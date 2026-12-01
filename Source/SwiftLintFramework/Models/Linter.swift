@@ -175,7 +175,9 @@ private extension Rule {
         let enabledViolations: [StyleViolation]
         if file.contents.hasPrefix("#!") { // if a violation happens on the same line as a shebang, ignore it
             enabledViolations = enabledViolationsAndRegions.compactMap { violation, _ in
-                if violation.location.line == 1 { return nil }
+                if violation.location.line == 1 {
+                    return nil
+                }
                 return violation
             }
         } else {

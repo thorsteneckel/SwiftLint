@@ -571,7 +571,9 @@ private func verifyExamples(triggers: [Example],
             config: config,
             requiresFileOnDisk: requiresFileOnDisk
         )
-        if unexpectedViolations.isEmpty { continue }
+        if unexpectedViolations.isEmpty {
+            continue
+        }
         let nonTriggerWithViolations = render(violations: unexpectedViolations, in: nonTrigger.code)
         Testing.Issue.record(
             "nonTriggeringExample violated: \n\(nonTriggerWithViolations)",

@@ -29,7 +29,11 @@ struct IndentationWidthRule: OptInRule {
             var tabs = 0
             var spaces = 0
             for char in line.content.prefix(length) {
-                if char == "\t" { tabs += 1 } else if char == " " { spaces += 1 }
+                if char == "\t" {
+                    tabs += 1
+                } else if char == " " {
+                    spaces += 1
+                }
             }
             self.tabCount = tabs
             self.spaceCount = spaces
@@ -100,7 +104,9 @@ struct IndentationWidthRule: OptInRule {
         for line in file.lines {
             // Skip whitespace-only lines, comments, compiler directives, multiline strings
             let indentationCharacterCount = line.content.countOfLeadingCharacters(in: CharacterSet(charactersIn: " \t"))
-            if shouldSkipLine(line: line, indentationCharacterCount: indentationCharacterCount, in: file) { continue }
+            if shouldSkipLine(line: line, indentationCharacterCount: indentationCharacterCount, in: file) {
+                continue
+            }
 
             let prefix = IndentationPrefix(line: line, length: indentationCharacterCount)
 
@@ -115,7 +121,9 @@ struct IndentationWidthRule: OptInRule {
 
             // Determine indentation from prefix
             let (indentation, mixedViolation) = parseIndentation(line: line, prefix: prefix, file: file)
-            if let mixedViolation { violations.append(mixedViolation) }
+            if let mixedViolation {
+                violations.append(mixedViolation)
+            }
 
             // Catch indented first line
             guard previousLineIndentations.isNotEmpty else {
@@ -200,7 +208,9 @@ struct IndentationWidthRule: OptInRule {
     private func checkMultilineConditionAlignment(
         line: Line, expectedColumn: Int, prefix: IndentationPrefix, file: SwiftLintFile
     ) -> StyleViolation? {
-        if !configuration.includeMultilineConditions { return nil }
+        if !configuration.includeMultilineConditions {
+            return nil
+        }
         let actualColumn = prefix.spacesEquivalent(indentationWidth: configuration.indentationWidth)
         guard actualColumn != expectedColumn else { return nil }
         return makeViolation(
