@@ -162,6 +162,14 @@ struct NoSpaceInsideParensRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideStringInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NumberSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NumberSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ObjectLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ObjectLiteralRule.description)
     }
 }

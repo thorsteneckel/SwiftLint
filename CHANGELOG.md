@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `no_space_inside_string_interpolation` rule for spaces next
+  to interpolation parentheses.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_space_inside_subscripts` rule for spaces next to
   subscript brackets.  
   [thorsteneckel](https://github.com/thorsteneckel)

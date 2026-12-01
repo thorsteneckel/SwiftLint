@@ -817,6 +817,11 @@ no_space_inside_parens:
   meta:
     opt-in: true
     correctable: false
+no_space_inside_string_interpolation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 no_space_inside_subscripts:
   severity: warning
   meta:
