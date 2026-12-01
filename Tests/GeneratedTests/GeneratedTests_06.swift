@@ -138,6 +138,14 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideArrayLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OperatorUsageWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OperatorUsageWhitespaceRule.description)
     }
 }

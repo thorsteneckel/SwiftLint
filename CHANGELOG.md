@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `no_space_inside_array_literal` rule for spaces next to array
+  literal brackets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `trailing_comment_spacing` rule for the space before
   end-of-line comments.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -802,6 +802,11 @@ no_space_in_method_call:
   meta:
     opt-in: false
     correctable: true
+no_space_inside_array_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 no_space_inside_parens:
   severity: warning
   meta:

@@ -13,7 +13,7 @@ struct ForceCastRule: Rule {
         nonTriggeringExamples: #examples([
             "NSNumber() as? Int"
         ]),
-        triggeringExamples: #examples([ "NSNumber() ↓as! Int" ])
+        triggeringExamples: #examples(["NSNumber() ↓as! Int"])
     )
 }
 
