@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypeBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypeBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypeContentsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VariableShadowingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalParameterAlignmentOnCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalParameterAlignmentOnCallRule.description)
     }
 }

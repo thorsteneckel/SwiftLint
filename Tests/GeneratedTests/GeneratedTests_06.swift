@@ -146,6 +146,14 @@ struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OneDeclarationPerFileRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OpeningBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OpeningBraceRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `no_space_inside_dictionary_literal` rule for spaces next to
+  dictionary literal brackets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_space_inside_array_literal` rule for spaces next to array
   literal brackets.  
   [thorsteneckel](https://github.com/thorsteneckel)

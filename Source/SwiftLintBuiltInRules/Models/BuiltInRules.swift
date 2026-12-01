@@ -144,6 +144,7 @@ public let builtInRules: [any Rule.Type] = [
     NoNestedTernaryRule.self,
     NoSpaceInMethodCallRule.self,
     NoSpaceInsideArrayLiteralRule.self,
+    NoSpaceInsideDictionaryLiteralRule.self,
     NoSpaceInsideParensRule.self,
     NonOptionalStringDataConversionRule.self,
     NonOverridableClassDeclarationRule.self,

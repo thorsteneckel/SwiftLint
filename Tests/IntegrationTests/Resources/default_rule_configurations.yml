@@ -807,6 +807,11 @@ no_space_inside_array_literal:
   meta:
     opt-in: true
     correctable: false
+no_space_inside_dictionary_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 no_space_inside_parens:
   severity: warning
   meta:
