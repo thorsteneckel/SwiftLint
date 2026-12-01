@@ -105,7 +105,10 @@ struct AttributesRuleTests {
             alwaysOnNewLineDescription,
             ruleConfiguration: [
                 "always_on_same_line": [
-                    "@discardableResult", "@objc", "@IBAction", "@IBDesignable",
+                    "@discardableResult",
+                    "@objc",
+                    "@IBAction",
+                    "@IBDesignable",
                 ],
             ]
         )

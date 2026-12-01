@@ -13,14 +13,18 @@ struct TrailingWhitespaceRule: Rule {
         description: "Lines should not have trailing whitespace",
         kind: .style,
         nonTriggeringExamples: #examples([
-            "let name: String\n", "//\n", "// \n",
-            "let name: String //\n", "let name: String // \n",
+            "let name: String\n",
+            "//\n",
+            "// \n",
+            "let name: String //\n",
+            "let name: String // \n",
             "let stringWithSpace = \"hello \"\n",
             "let multiline = \"\"\"\n    line with spaces    \n    \"\"\"   \n"
                 .asExample(configuration: ["ignores_literals": true]),
         ]),
         triggeringExamples: #examples([
-            "let name: String↓ \n", "/* */ let name: String↓ \n",
+            "let name: String↓ \n",
+            "/* */ let name: String↓ \n",
             "let codeWithSpace = 123↓    \n"
                 .asExample(configuration: ["ignores_literals": true], testWrappingInComment: false),
         ]),

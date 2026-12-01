@@ -107,7 +107,9 @@ private enum TwoArgsXCTAssert: String {
     case notEqual = "XCTAssertNotEqual"
 
     private static let protectedArguments: Set<String> = [
-        "false", "true", "nil"
+        "false",
+        "true",
+        "nil",
     ]
 
     private func suggestion(for protectedArgument: String, hasOptional: Bool) -> String? {

@@ -24,7 +24,9 @@ struct CheckstyleReporter: Reporter {
 
     private static func generateForViolationFile(_ file: String, violations: [StyleViolation]) -> String {
         [
-            "\n\t<file name=\"", file, "\">\n",
+            "\n\t<file name=\"",
+            file,
+            "\">\n",
             violations.map(generateForSingleViolation).joined(),
             "\t</file>",
         ].joined()
@@ -40,8 +42,12 @@ struct CheckstyleReporter: Reporter {
         return [
             "\t\t<error line=\"\(line)\" ",
             "column=\"\(col)\" ",
-            "severity=\"", severity, "\" ",
-            "message=\"", reason, "\" ",
+            "severity=\"",
+            severity,
+            "\" ",
+            "message=\"",
+            reason,
+            "\" ",
             "source=\"\(source)\"/>\n",
         ].joined()
     }
