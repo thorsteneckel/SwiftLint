@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `prefer_else_if` rule for an `else` block containing only an
+  `if` statement.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `force_unwrap_optional_chain` rule to flag forced unwrapping
   of an optional chain's result.  
   [thorsteneckel](https://github.com/thorsteneckel)
