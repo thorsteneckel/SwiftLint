@@ -648,20 +648,27 @@ private extension Configuration {
     static func emptyDefaultConfiguration() -> Self {
         Configuration(rulesMode: .defaultConfiguration(disabled: [], optIn: []))
     }
+
     static func optInDefaultConfiguration(_ ruleIdentifier: String) -> Self {
         Configuration(rulesMode: .defaultConfiguration(disabled: [], optIn: [ruleIdentifier]))
     }
+
     static func optInDisabledDefaultConfiguration(_ ruleIdentifier: String) -> Self {
         Configuration(rulesMode: .defaultConfiguration(disabled: [ruleIdentifier], optIn: [ruleIdentifier]))
     }
+
     static func disabledDefaultConfiguration(_ ruleIdentifier: String) -> Self {
         Configuration(rulesMode: .defaultConfiguration(disabled: [ruleIdentifier], optIn: []))
     }
+
     static func emptyOnlyConfiguration() -> Self { Configuration(rulesMode: .onlyConfiguration([])) }
+
     static func enabledOnlyConfiguration(_ ruleIdentifier: String) -> Self {
         Configuration(rulesMode: .onlyConfiguration([ruleIdentifier]))
     }
+
     static func allEnabledConfiguration() -> Self { Configuration(rulesMode: .allCommandLine)}
+
     static func onlyRuleConfiguration(_ ruleIdentifier: String) -> Self {
         Configuration(rulesMode: .onlyCommandLine([ruleIdentifier]))
     }

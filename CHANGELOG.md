@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blank_line_between_methods` rule for adjacent methods in
+  type and extension member lists.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_space_before_member_or_subscript` rule for spacing before
   member and subscript access.  
   [thorsteneckel](https://github.com/thorsteneckel)

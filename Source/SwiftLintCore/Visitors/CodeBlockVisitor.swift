@@ -72,6 +72,7 @@ open class CodeBlockVisitor<Configuration: RuleConfiguration>: ViolationsSyntaxV
             collectViolations(for: body)
         }
     }
+
     override open func visitPost(_ node: InitializerDeclSyntax) {
         collectViolations(for: node.body)
     }

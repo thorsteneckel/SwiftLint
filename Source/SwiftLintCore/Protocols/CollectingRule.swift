@@ -50,12 +50,14 @@ public extension CollectingRule {
         storage.collect(info: collectInfo(for: file, compilerArguments: compilerArguments),
                         for: file, in: self)
     }
+
     func validate(file: SwiftLintFile, using storage: RuleStorage, compilerArguments: [String]) -> [StyleViolation] {
         guard let info = storage.collectedInfo(for: self) else {
             queuedFatalError("Attempt to validate a CollectingRule before collecting info for it")
         }
         return validate(file: file, collectedInfo: info, compilerArguments: compilerArguments)
     }
+
     func collectInfo(for file: SwiftLintFile, compilerArguments _: [String]) -> FileInfo {
         collectInfo(for: file)
     }
@@ -65,9 +67,11 @@ public extension CollectingRule {
                   compilerArguments _: [String]) -> [StyleViolation] {
         validate(file: file, collectedInfo: collectedInfo)
     }
+
     func validate(file _: SwiftLintFile) -> [StyleViolation] {
         queuedFatalError("Must call `validate(file:collectedInfo:)` for CollectingRule")
     }
+
     func validate(file _: SwiftLintFile, compilerArguments _: [String]) -> [StyleViolation] {
         queuedFatalError("Must call `validate(file:collectedInfo:compilerArguments:)` for CollectingRule")
     }
@@ -79,11 +83,13 @@ public extension CollectingRule where Self: AnalyzerRule {
             "Must call `collect(infoFor:compilerArguments:)` for AnalyzerRule & CollectingRule"
         )
     }
+
     func validate(file _: SwiftLintFile) -> [StyleViolation] {
         queuedFatalError(
             "Must call `validate(file:collectedInfo:compilerArguments:)` for AnalyzerRule & CollectingRule"
         )
     }
+
     func validate(file _: SwiftLintFile, collectedInfo _: [SwiftLintFile: FileInfo]) -> [StyleViolation] {
         queuedFatalError(
             "Must call `validate(file:collectedInfo:compilerArguments:)` for AnalyzerRule & CollectingRule"
