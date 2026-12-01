@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `mixed_logical_operators` rule for explicit grouping of `&&`
+  and `||`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_space_inside_parens` rule for single-line parentheses.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOptionalBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOptionalBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypeNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypesafeArrayInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypesafeArrayInitRule.description)
     }
 }

@@ -37,7 +37,7 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
             .windowsOfThreeTokens()
             .compactMap { previous, current, next -> ByteRange? in
                 if current.tokenKind != .colon ||
-                    !configuration.applyToDictionaries && dictionaryPositions.contains(current.position) ||
+                    (!configuration.applyToDictionaries && dictionaryPositions.contains(current.position)) ||
                     positionsToSkip.contains(current.position) {
                     return nil
                 }

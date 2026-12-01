@@ -154,6 +154,14 @@ struct MissingDocsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MixedLogicalOperatorsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedLogicalOperatorsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ModifierOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineLiteralBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineLiteralBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersBracketsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersBracketsRule.description)
     }
 }
