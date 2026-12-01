@@ -186,6 +186,14 @@ struct MultilineArgumentsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MultilineArrayElementsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineArrayElementsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineFunctionChainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineFunctionChainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineLiteralBracketsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineLiteralBracketsRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `multiline_array_elements` rule to place elements of a
+  multiline array literal on separate lines.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_space_inside_string_interpolation` rule for spaces next
   to interpolation parentheses.  
   [thorsteneckel](https://github.com/thorsteneckel)

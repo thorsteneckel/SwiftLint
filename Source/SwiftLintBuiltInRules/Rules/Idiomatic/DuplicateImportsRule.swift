@@ -7,9 +7,14 @@ struct DuplicateImportsRule: SwiftSyntaxCorrectableRule {
 
     // List of all possible import kinds
     static let importKinds = [
-        "typealias", "struct", "class",
-        "enum", "protocol", "let",
-        "var", "func",
+        "typealias",
+        "struct",
+        "class",
+        "enum",
+        "protocol",
+        "let",
+        "var",
+        "func",
     ]
 
     static let description = RuleDescription(

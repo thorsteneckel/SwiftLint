@@ -55,9 +55,35 @@ struct MixedLogicalOperatorsRule: Rule {
 private extension MixedLogicalOperatorsRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         private let knownOperators: Set<String> = [
-            "&&", "||", "??", "==", "!=", "===", "!==", "<", "<=", ">", ">=", "~=",
-            "+", "-", "*", "/", "%", "&", "|", "^", "&+", "&-", "&*",
-            "<<", ">>", "&<<", "&>>", "...", "..<",
+            "&&",
+            "||",
+            "??",
+            "==",
+            "!=",
+            "===",
+            "!==",
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "~=",
+            "+",
+            "-",
+            "*",
+            "/",
+            "%",
+            "&",
+            "|",
+            "^",
+            "&+",
+            "&-",
+            "&*",
+            "<<",
+            ">>",
+            "&<<",
+            "&>>",
+            "...",
+            "..<",
         ]
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {

@@ -70,9 +70,12 @@ private extension SwiftLintFile {
             .filepath
 
         let arguments = [
-            "-F", frameworks,
-            "-sdk", sdk,
-            "-Xfrontend", "-enable-objc-interop",
+            "-F",
+            frameworks,
+            "-sdk",
+            sdk,
+            "-Xfrontend",
+            "-enable-objc-interop",
             "-j4",
             path!.filepath,
         ]

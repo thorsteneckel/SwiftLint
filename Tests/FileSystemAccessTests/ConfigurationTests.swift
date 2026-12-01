@@ -370,8 +370,12 @@ struct ConfigurationTests {  // swiftlint:disable:this type_body_length
         let filenames = paths.map(\.lastPathComponent).sorted()
         let expectedFilenames = [
             "DirectoryLevel1.swift",
-            "Level0.swift", "Level1.swift", "Level2.swift", "Level3.swift",
-            "Main.swift", "Sub.swift",
+            "Level0.swift",
+            "Level1.swift",
+            "Level2.swift",
+            "Level3.swift",
+            "Main.swift",
+            "Sub.swift",
         ]
 
         #expect(Set(expectedFilenames) == Set(filenames))
@@ -569,7 +573,11 @@ struct ConfigurationTests {  // swiftlint:disable:this type_body_length
     func excludeByPrefixForceExcludesDirectory() {
         let configuration = Configuration(
             excludedPaths: [
-                "Level1/Level2", "Directory.swift", "ChildConfig", "ParentConfig", "NestedConfig"
+                "Level1/Level2",
+                "Directory.swift",
+                "ChildConfig",
+                "ParentConfig",
+                "NestedConfig",
             ].map { $0.url() }
         )
         let paths = configuration.lintablePaths(
@@ -585,7 +593,11 @@ struct ConfigurationTests {  // swiftlint:disable:this type_body_length
     func excludeByPrefixForceExcludesDirectoryThatIsNotInExcludedButHasChildrenThatAre() {
         let configuration = Configuration(
             excludedPaths: [
-                "Level1", "Directory.swift/DirectoryLevel1.swift", "ChildConfig", "ParentConfig", "NestedConfig"
+                "Level1",
+                "Directory.swift/DirectoryLevel1.swift",
+                "ChildConfig",
+                "ParentConfig",
+                "NestedConfig",
             ].map { $0.url() }
         )
         let paths = configuration.lintablePaths(

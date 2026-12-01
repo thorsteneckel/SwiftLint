@@ -87,10 +87,16 @@ private struct ExpressibleByCompiler {
     }
 
     static let allProtocols = [
-        byArrayLiteral, byNilLiteral, byBooleanLiteral,
-        byFloatLiteral, byIntegerLiteral, byUnicodeScalarLiteral,
-        byExtendedGraphemeClusterLiteral, byStringLiteral,
-        byStringInterpolation, byDictionaryLiteral,
+        byArrayLiteral,
+        byNilLiteral,
+        byBooleanLiteral,
+        byFloatLiteral,
+        byIntegerLiteral,
+        byUnicodeScalarLiteral,
+        byExtendedGraphemeClusterLiteral,
+        byStringLiteral,
+        byStringInterpolation,
+        byDictionaryLiteral,
     ]
 
     static let possibleNumberOfArguments: Set<Int> = {

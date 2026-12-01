@@ -27,8 +27,19 @@ public extension SwiftDeclarationAttributeKind {
 
         public init?(rawAttribute: String) {
             let allModifierGroups: Set<SwiftDeclarationAttributeKind.ModifierGroup> = [
-                .acl, .setterACL, .mutators, .override, .owned, .atPrefixed, .dynamic, .final, .typeMethods,
-                .required, .convenience, .lazy, .isolation,
+                .acl,
+                .setterACL,
+                .mutators,
+                .override,
+                .owned,
+                .atPrefixed,
+                .dynamic,
+                .final,
+                .typeMethods,
+                .required,
+                .convenience,
+                .lazy,
+                .isolation,
             ]
             let modifierGroup = allModifierGroups.first {
                 $0.swiftDeclarationAttributeKinds.contains(where: { $0.rawValue == rawAttribute })

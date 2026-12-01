@@ -3,7 +3,12 @@ import SourceKittenFramework
 import SwiftSyntax
 
 private let attributeNamesImplyingObjc: Set<String> = [
-    "IBAction", "IBOutlet", "IBInspectable", "GKInspectable", "IBDesignable", "NSManaged"
+    "IBAction",
+    "IBOutlet",
+    "IBInspectable",
+    "GKInspectable",
+    "IBDesignable",
+    "NSManaged",
 ]
 
 struct RedundantObjcAttributeRule: SwiftSyntaxRule, SubstitutionCorrectableRule {
