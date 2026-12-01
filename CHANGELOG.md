@@ -12,7 +12,7 @@
 
 ### Enhancements
 
-* Add the opt-in `no_nested_ternary` rule for nested ternary result branches.  
+* Add the opt-in `no_nested_ternary` rule for nested ternary expressions.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
