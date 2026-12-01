@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredDeinitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredDeinitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredEnumCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
     }
 }

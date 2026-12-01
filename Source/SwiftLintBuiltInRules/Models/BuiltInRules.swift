@@ -127,6 +127,7 @@ public let builtInRules: [any Rule.Type] = [
     MultilineArgumentsRule.self,
     MultilineArrayElementsRule.self,
     MultilineCallArgumentsRule.self,
+    MultilineDictionaryElementsRule.self,
     MultilineFunctionChainsRule.self,
     MultilineLiteralBracketsRule.self,
     MultilineParametersBracketsRule.self,

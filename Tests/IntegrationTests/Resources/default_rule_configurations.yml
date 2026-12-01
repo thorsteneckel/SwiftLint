@@ -730,6 +730,11 @@ multiline_call_arguments:
   meta:
     opt-in: true
     correctable: true
+multiline_dictionary_elements:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 multiline_function_chains:
   severity: warning
   meta:
