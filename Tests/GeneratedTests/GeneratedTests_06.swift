@@ -114,6 +114,14 @@ struct NoMagicNumbersRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoNestedTernaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoNestedTernaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalEnumCaseMatchingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalEnumCaseMatchingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OrphanedDocCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OrphanedDocCommentRule.description)
     }
 }

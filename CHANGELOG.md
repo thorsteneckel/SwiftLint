@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `no_nested_ternary` rule for nested ternary result branches.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_else_if` rule for an `else` block containing only an
   `if` statement.  
   [thorsteneckel](https://github.com/thorsteneckel)
