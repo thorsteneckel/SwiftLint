@@ -435,6 +435,11 @@ force_try:
   meta:
     opt-in: false
     correctable: false
+force_unwrap_optional_chain:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 force_unwrapping:
   severity: warning
   ignored_literal_argument_functions: ["Data(hexString:)", "NSImage(named:)", "NSURL(string:)", "UIImage(named:)", "URL(string:)"]

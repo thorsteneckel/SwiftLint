@@ -79,6 +79,7 @@ public let builtInRules: [any Rule.Type] = [
     ForWhereRule.self,
     ForceCastRule.self,
     ForceTryRule.self,
+    ForceUnwrapOptionalChainRule.self,
     ForceUnwrappingRule.self,
     FunctionBodyLengthRule.self,
     FunctionDefaultParameterAtEndRule.self,
