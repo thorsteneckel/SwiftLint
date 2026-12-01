@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `statement_after_opening_brace` rule for block body layout.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `multiline_dictionary_elements` rule to place entries of a
   multiline dictionary literal on separate lines.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -139,7 +139,11 @@ public enum Issue: LocalizedError, Equatable {
     private var message: String {
         switch self {
         case let .invalidConfiguration(id, message):
-            let message = if let message { ": \(message)" } else { "." }
+            let message = if let message {
+                ": \(message)"
+            } else {
+                "."
+            }
             return "Invalid configuration for '\(id)' rule\(message) Falling back to default."
         case let .invalidRegexPattern(id, pattern):
             return "Invalid regular expression pattern '\(pattern)' used to configure '\(id)' rule."

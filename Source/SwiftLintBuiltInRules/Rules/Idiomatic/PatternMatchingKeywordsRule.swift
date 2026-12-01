@@ -152,7 +152,9 @@ private extension PatternMatchingKeywordsRule {
 
             if !categories.contains(.reference) {
                 let specifiers = categories.compactMap {
-                    if case let .binding(specifier) = $0 { return specifier }
+                    if case let .binding(specifier) = $0 {
+                        return specifier
+                    }
                     return nil
                 }
 
@@ -208,7 +210,9 @@ private enum GroupCategory: Equatable {
         }
 
         let specifiers = categories.compactMap {
-            if case let .binding(specifier) = $0 { return specifier }
+            if case let .binding(specifier) = $0 {
+                return specifier
+            }
             return nil
         }
         guard let first = specifiers.first else {

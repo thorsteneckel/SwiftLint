@@ -94,7 +94,9 @@ struct Glob {
             let hFind: HANDLE = String(cString: cPath).withCString(encodedAs: UTF16.self) {
                 FindFirstFileW($0, &ffd)
             }
-            if hFind == INVALID_HANDLE_VALUE { return }
+            if hFind == INVALID_HANDLE_VALUE {
+                return
+            }
             defer { FindClose(hFind) }
 
             repeat {
@@ -104,7 +106,9 @@ struct Glob {
                         String(decodingCString: $0, as: UTF16.self)
                     }
                 }
-                if name == "." || name == ".." { continue }
+                if name == "." || name == ".." {
+                    continue
+                }
                 let isDir = (ffd.dwFileAttributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0
                 let matchedURL = base.appending(path: name, directoryHint: isDir ? .isDirectory : .inferFromPath)
 

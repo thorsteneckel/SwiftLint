@@ -217,7 +217,9 @@ private extension FunctionCallExprSyntax {
         case "accessibility":
             return arguments.contains { arg in
                 guard let label = arg.label?.text else { return false }
-                if ["label", "value", "hint"].contains(label) { return true }
+                if ["label", "value", "hint"].contains(label) {
+                    return true
+                }
                 if label == "hidden" {
                     return arg.expression.as(BooleanLiteralExprSyntax.self)?.literal.tokenKind == .keyword(.true)
                 }
