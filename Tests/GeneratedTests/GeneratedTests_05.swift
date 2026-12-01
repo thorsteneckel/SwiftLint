@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LargeTupleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LargeTupleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineArrayElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineArrayElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCallArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCallArgumentsRule.description)
     }
 }

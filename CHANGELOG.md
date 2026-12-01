@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `imports_at_top` rule to check file-level import placement.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Extend `no_nested_ternary` to detect nested expressions in conditions and
   other descendant expressions.  
   [thorsteneckel](https://github.com/thorsteneckel)
