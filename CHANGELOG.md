@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `multiple_statements_on_one_line` rule for semicolon-separated
+  statements and declarations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `statement_after_opening_brace` rule for block body layout.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

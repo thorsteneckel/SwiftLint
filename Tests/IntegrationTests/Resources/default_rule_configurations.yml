@@ -761,6 +761,11 @@ multiple_closures_with_trailing_closure:
   meta:
     opt-in: false
     correctable: false
+multiple_statements_on_one_line:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: true
 nesting:
   type_level:
     warning: 1
