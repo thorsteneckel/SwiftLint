@@ -8,7 +8,7 @@ struct ForceUnwrapOptionalChainRule: Rule {
     static let description = RuleDescription(
         identifier: "force_unwrap_optional_chain",
         name: "Force Unwrap Optional Chain",
-        description: "Avoid force unwrapping the result of an optional chain",
+        description: "Avoid force unwrapping the grouped result of an optional chain; explicit casts are not checked",
         kind: .lint,
         nonTriggeringExamples: #examples([
             "let name = user?.name",
@@ -20,6 +20,9 @@ struct ForceUnwrapOptionalChainRule: Rule {
             "let value = (user?.name).optionalProperty!",
             "let value = ((user?.name).optionalProperty)!",
             "let value = (lookup(user?.id))!",
+            "let value = (user?.id as Int?)!",
+            "let value = (user?.id as? Int?)!",
+            "let value = (user?.id as! Int??)!",
             "let value = (value: user?.name)!".asExample(excludeFromDocumentation: true),
             "let value = (user?.name,)!".asExample(excludeFromDocumentation: true),
         ]),

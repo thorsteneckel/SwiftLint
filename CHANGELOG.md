@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Document that `force_unwrap_optional_chain` does not follow explicit casts.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `no_nested_ternary` rule for nested ternary result branches.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
