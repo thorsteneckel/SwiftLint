@@ -45,7 +45,7 @@ struct VerticalWhitespaceRule: Rule {
             "let c = 0\n\n\nlet num = 1\n": "let c = 0\n\nlet num = 1\n",
             "// bca \n\n\n": "// bca \n\n",
             "class CCCC {\n  \n  \n  \n}": "class CCCC {\n  \n}",
-        ]) // End of line autocorrections are handled by Trailing Newline Rule.
+        ])  // End of line autocorrections are handled by Trailing Newline Rule.
     )
 }
 
@@ -84,7 +84,7 @@ private extension VerticalWhitespaceRule {
                 case .newlines(let count), .carriageReturns(let count), .formfeeds(let count), .verticalTabs(let count):
                     process(count, 1)
                 case .carriageReturnLineFeeds(let count):
-                    process(count, 2) // CRLF is 2 bytes
+                    process(count, 2)  // CRLF is 2 bytes
                 case .spaces, .tabs:
                     currentPosition += piece.sourceLength
                 default:

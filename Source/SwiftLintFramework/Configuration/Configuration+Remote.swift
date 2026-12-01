@@ -1,4 +1,4 @@
-import Foundation // swiftlint:disable:this file_name
+import Foundation  // swiftlint:disable:this file_name
 import SourceKittenFramework
 
 #if canImport(FoundationNetworking)
@@ -87,13 +87,13 @@ internal extension Configuration.FileGraph.FilePath {
 #if os(Windows)
                 Sleep(50)
 #else
-                usleep(50_000) // Sleep for 50 ms
+                usleep(50_000)  // Sleep for 50 ms
 #endif
             }
 
             // Handle wrong data
             guard
-                taskResult.2 == nil, // No error
+                taskResult.2 == nil,  // No error
                 (taskResult.1 as? HTTPURLResponse)?.statusCode == 200,
                 let configStr = (taskResult.0.flatMap { String(data: $0, encoding: .utf8) })
             else {

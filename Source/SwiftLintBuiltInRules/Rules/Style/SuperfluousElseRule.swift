@@ -274,7 +274,7 @@ private extension SuperfluousElseRule {
         }
 
         override func visitAny(_ node: Syntax) -> Syntax? {
-            numberOfCorrections == 0 ? node : nil // Avoid skipping all `if` expressions in a code block.
+            numberOfCorrections == 0 ? node : nil  // Avoid skipping all `if` expressions in a code block.
         }
 
         override func visit(_ list: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {

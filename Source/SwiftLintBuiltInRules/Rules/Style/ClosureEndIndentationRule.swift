@@ -199,14 +199,14 @@ private extension ClosureEndIndentationRule {
             // `file.lines` counts CRLF line endings differently, corrupting files.
             let sourceLines = locationConverter.sourceLines
             guard lineNumber > 0, lineNumber <= sourceLines.count else {
-                return 1 // Should not happen
+                return 1  // Should not happen
             }
             let lineContent = sourceLines[lineNumber - 1]
 
             if let firstCharIndex = lineContent.firstIndex(where: { !$0.isWhitespace }) {
                 return lineContent.distance(from: lineContent.startIndex, to: firstCharIndex) + 1
             }
-            return 1 // Empty or whitespace-only line
+            return 1  // Empty or whitespace-only line
         }
     }
 }

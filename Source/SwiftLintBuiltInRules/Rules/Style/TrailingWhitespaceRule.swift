@@ -54,11 +54,11 @@ private extension TrailingWhitespaceRule {
             // Process each line for trailing whitespace violations
             for lineContents in file.lines {
                 let line = lineContents.content
-                let lineNumber = lineContents.index // 1-based
+                let lineNumber = lineContents.index  // 1-based
 
                 // Calculate trailing whitespace info
                 guard let trailingWhitespaceInfo = line.trailingWhitespaceInfo() else {
-                    continue // No trailing whitespace
+                    continue  // No trailing whitespace
                 }
 
                 // Apply `ignoresEmptyLines` configuration
@@ -200,7 +200,7 @@ private extension TrailingWhitespaceRule {
 
             // Calculate the byte position of the last non-whitespace character
             let contentUpToLastChar = effectiveContent.prefix(through: lastNonWhitespaceIdx)
-            let byteOffsetToLastChar = contentUpToLastChar.utf8.count - 1 // -1 for position of char
+            let byteOffsetToLastChar = contentUpToLastChar.utf8.count - 1  // -1 for position of char
             let lineStartPos = locationConverter.position(ofLine: lineNumber, column: 1)
             let lastNonWhitespacePos = lineStartPos.advanced(by: byteOffsetToLastChar)
 
@@ -322,7 +322,7 @@ private extension String {
         var charCount = 0
         var byteLen = 0
         for char in reversed() {
-            if char.isWhitespace, char == " " || char == "\t" { // Only count spaces and tabs
+            if char.isWhitespace, char == " " || char == "\t" {  // Only count spaces and tabs
                 charCount += 1
                 byteLen += char.utf8.count
             } else {

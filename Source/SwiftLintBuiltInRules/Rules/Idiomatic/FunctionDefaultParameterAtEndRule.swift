@@ -87,7 +87,7 @@ private extension FunctionDefaultParameterAtEndRule {
                     if index + 1 == numberOfParameters,
                        param.isInheritedIsolation,
                        configuration.ignoreFirstIsolationInheritanceParameter {
-                        break // It's the last element anyway.
+                        break  // It's the last element anyway.
                     }
                     violations.append(param.positionAfterSkippingLeadingTrivia)
                 }

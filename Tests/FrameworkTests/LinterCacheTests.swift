@@ -18,7 +18,7 @@ private struct CacheTestHelper {
     fileprivate init(dict: [String: Any], cache: LinterCache) {
         ruleList = RuleList(rules: RuleWithLevelsMock.self)
         ruleDescription = ruleList.list.values.first!.description
-        configuration = try! Configuration(dict: dict, ruleList: ruleList) // swiftlint:disable:this force_try
+        configuration = try! Configuration(dict: dict, ruleList: ruleList)  // swiftlint:disable:this force_try
         self.cache = cache
     }
 
@@ -37,7 +37,7 @@ private struct CacheTestHelper {
     }
 
     fileprivate func makeConfig(dict: [String: Any]) -> Configuration {
-        try! Configuration(dict: dict, ruleList: ruleList) // swiftlint:disable:this force_try
+        try! Configuration(dict: dict, ruleList: ruleList)  // swiftlint:disable:this force_try
     }
 
     fileprivate func touch(file: URL) {

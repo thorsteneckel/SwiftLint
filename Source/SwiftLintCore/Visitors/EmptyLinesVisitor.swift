@@ -44,7 +44,7 @@ public final class EmptyLinesVisitor: SyntaxVisitor {
             // EOF on line 1 with no preceding content means the file is empty.
             let eofLine = locationConverter.location(for: token.positionAfterSkippingLeadingTrivia).line
             if eofLine > 1 || !linesWithContent.isEmpty {
-                lastLine = max(lastLine, eofLine - 1) // Don't count the EOF line itself.
+                lastLine = max(lastLine, eofLine - 1)  // Don't count the EOF line itself.
             }
         }
 
