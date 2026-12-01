@@ -139,6 +139,7 @@ public let builtInRules: [any Rule.Type] = [
     NoFallthroughOnlyRule.self,
     NoGroupingExtensionRule.self,
     NoMagicNumbersRule.self,
+    NoSpaceBeforeMemberOrSubscriptRule.self,
     NoSpaceInMethodCallRule.self,
     NonOptionalStringDataConversionRule.self,
     NonOverridableClassDeclarationRule.self,
