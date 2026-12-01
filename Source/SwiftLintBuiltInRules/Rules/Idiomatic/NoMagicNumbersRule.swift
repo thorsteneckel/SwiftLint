@@ -370,8 +370,19 @@ private extension ExprSyntaxProtocol {
             return false
         }
         let uiColorInitializerLabels = [
-            "white", "alpha", "red", "displayP3Red", "green", "blue", "hue",
-            "saturation", "brightness", "cgColor", "ciColor", "resource", "patternImage",
+            "white",
+            "alpha",
+            "red",
+            "displayP3Red",
+            "green",
+            "blue",
+            "hue",
+            "saturation",
+            "brightness",
+            "cgColor",
+            "ciColor",
+            "resource",
+            "patternImage",
         ]
         if uiColorInitializerLabels.contains(label),
            let call = param.parent?.as(LabeledExprListSyntax.self)?.parent?.as(FunctionCallExprSyntax.self) {

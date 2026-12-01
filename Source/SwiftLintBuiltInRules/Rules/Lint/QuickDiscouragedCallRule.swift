@@ -131,7 +131,13 @@ private enum QuickCallKind: String {
     case fitBehavesLike
 
     static let restrictiveKinds: Set<QuickCallKind> = [
-        .describe, .fdescribe, .xdescribe, .context, .fcontext, .xcontext, .sharedExamples
+        .describe,
+        .fdescribe,
+        .xdescribe,
+        .context,
+        .fcontext,
+        .xcontext,
+        .sharedExamples,
     ]
 }
 

@@ -704,6 +704,11 @@ multiline_arguments_brackets:
   meta:
     opt-in: true
     correctable: false
+multiline_array_elements:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 multiline_call_arguments:
   severity: warning
   allows_single_line: true
