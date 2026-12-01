@@ -200,6 +200,7 @@ public extension CorrectableRule {
     func correct(file: SwiftLintFile, compilerArguments _: [String]) -> Int {
         correct(file: file)
     }
+
     func correct(file: SwiftLintFile, using _: RuleStorage, compilerArguments: [String]) -> Int {
         correct(file: file, compilerArguments: compilerArguments)
     }
