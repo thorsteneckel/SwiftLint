@@ -802,6 +802,11 @@ no_nested_ternary:
   meta:
     opt-in: true
     correctable: false
+no_space_before_member_or_subscript:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 no_space_in_method_call:
   severity: warning
   meta:
