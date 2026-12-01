@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `restricted_imports` rule for configured import restrictions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `one_variable_per_declaration` rule for separate bindings.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

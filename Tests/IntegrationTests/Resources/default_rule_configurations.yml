@@ -1176,6 +1176,17 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_imports:
+  severity: warning
+  restricted_modules: []
+  restricted_imports: []
+  allowed_imports: []
+  allow_testable_imports: false
+  true_conditions: []
+  false_conditions: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
