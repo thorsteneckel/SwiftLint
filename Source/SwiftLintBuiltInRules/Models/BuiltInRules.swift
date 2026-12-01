@@ -56,6 +56,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyEnumArgumentsRule.self,
     EmptyParametersRule.self,
     EmptyParenthesesWithTrailingClosureRule.self,
+    EmptySourceFileRule.self,
     EmptyStringRule.self,
     EmptyXCTestMethodRule.self,
     EnumCaseAssociatedValuesLengthRule.self,

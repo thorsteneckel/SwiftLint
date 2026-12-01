@@ -295,6 +295,13 @@ empty_parentheses_with_trailing_closure:
   meta:
     opt-in: false
     correctable: true
+empty_source_file:
+  severity: warning
+  allow_comment_only: true
+  allow_directive_only: true
+  meta:
+    opt-in: true
+    correctable: false
 empty_string:
   severity: warning
   meta:

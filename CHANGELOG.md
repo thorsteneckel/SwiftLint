@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `empty_source_file` rule for source files without declarations
+  or executable content, with configurable comment-only and directive-only allowances.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_imports` rule for configured import restrictions.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
