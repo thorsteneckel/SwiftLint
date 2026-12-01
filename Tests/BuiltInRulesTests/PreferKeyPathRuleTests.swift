@@ -33,9 +33,9 @@ struct PreferKeyPathRuleTests {
                 "f.g { $0 }".asExample(configuration: Self.extendedMode):
                     "f.g(\\.self)",
                 "f { $0 }"
-                    .asExample(configuration: Self.extendedModeAndIgnoreIdentity): // no change with option enabled
+                    .asExample(configuration: Self.extendedModeAndIgnoreIdentity):  // no change with option enabled
                     "f { $0 }",
-                "f.map { $0 }".asExample(configuration: Self.ignoreIdentity): // no change with option enabled
+                "f.map { $0 }".asExample(configuration: Self.ignoreIdentity):  // no change with option enabled
                     "f.map { $0 }",
             ]))
 

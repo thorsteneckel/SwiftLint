@@ -235,7 +235,7 @@ private extension FunctionCallExprSyntax {
         // Check for .accessibilityElement(children: .ignore) which exempts children
         if let childrenArg = arguments.first(where: { $0.label?.text == "children" }) {
             let childrenValue = childrenArg.expression.as(MemberAccessExprSyntax.self)?.declName.baseName.text
-            return childrenValue == "ignore" // Only .ignore exempts individual children
+            return childrenValue == "ignore"  // Only .ignore exempts individual children
         }
 
         // .accessibilityElement() with no arguments defaults to behavior that exempts children

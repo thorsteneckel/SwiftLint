@@ -1,4 +1,4 @@
-import Foundation // swiftlint:disable:this file_name
+import Foundation  // swiftlint:disable:this file_name
 import SourceKittenFramework
 
 internal extension Configuration.FileGraph {

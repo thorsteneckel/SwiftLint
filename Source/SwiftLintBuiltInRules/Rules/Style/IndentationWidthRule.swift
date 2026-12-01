@@ -277,7 +277,7 @@ struct IndentationWidthRule: OptInRule {
             (
                 (lastSpaceEquivalent - currentSpaceEquivalent) >= 0 &&
                 (lastSpaceEquivalent - currentSpaceEquivalent).isMultiple(of: configuration.indentationWidth)
-            ) // Allow unindent if it stays in the grid
+            )  // Allow unindent if it stays in the grid
         )
     }
 }

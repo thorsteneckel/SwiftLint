@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `trailing_comment_spacing` rule for the space before
+  end-of-line comments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `mixed_logical_operators` rule for explicit grouping of `&&`
   and `||`.  
   [thorsteneckel](https://github.com/thorsteneckel)

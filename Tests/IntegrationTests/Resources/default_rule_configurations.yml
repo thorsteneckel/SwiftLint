@@ -1265,6 +1265,12 @@ trailing_comma:
   meta:
     opt-in: false
     correctable: true
+trailing_comment_spacing:
+  severity: warning
+  minimum_spaces: 2
+  meta:
+    opt-in: true
+    correctable: false
 trailing_newline:
   severity: warning
   meta:

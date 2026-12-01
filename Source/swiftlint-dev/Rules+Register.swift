@@ -88,7 +88,7 @@ private struct ProcessedRulesContext {
             self.totalShards = baseRuleNames.isEmpty ? 0 : 1
             return
         }
-        self.totalShards = (baseRuleNames.count + shardSize - 1) / shardSize // Ceiling division
+        self.totalShards = (baseRuleNames.count + shardSize - 1) / shardSize  // Ceiling division
     }
 
     /// Returns the rule names for a specific shard index

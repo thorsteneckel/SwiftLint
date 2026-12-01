@@ -153,11 +153,11 @@ struct GlobTests {
     }
 
     @Test
-    func globstarToleratesUnreadableSubdirectory() throws { // swiftlint:disable:this function_body_length
+    func globstarToleratesUnreadableSubdirectory() throws {  // swiftlint:disable:this function_body_length
 #if !os(Windows)
         if getuid() == 0 {
             // Permission-bit tests cannot exercise the tolerance fix when running as root.
-            return // TODO: [6/20/2028] Replace with `Test.cancel()` when available.
+            return  // TODO: [6/20/2028] Replace with `Test.cancel()` when available.
         }
 #endif
 
@@ -214,7 +214,7 @@ struct GlobTests {
 
         if (try? fileManager.contentsOfDirectory(atPath: unreadableDir.filepath)) != nil {
             // User has elevated privileges allowing bypass of deny ACLs; cannot test tolerance on Windows runners.
-            return // TODO: [6/20/2028] Replace with `Test.cancel()` when available.
+            return  // TODO: [6/20/2028] Replace with `Test.cancel()` when available.
         }
 #else
         // Make `a/b/c` unreadable. This is what previously made

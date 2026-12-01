@@ -9,9 +9,9 @@ import Testing
 private let detectingTypes = ["actor", "class", "struct", "enum"]
 
 @Suite(.rulesRegistered)
-struct NestingRuleTests { // swiftlint:disable:this type_body_length
+struct NestingRuleTests {  // swiftlint:disable:this type_body_length
     @Test
-    func nestingWithAlwaysAllowOneTypeInFunctions() { // swiftlint:disable:this function_body_length
+    func nestingWithAlwaysAllowOneTypeInFunctions() {  // swiftlint:disable:this function_body_length
         var nonTriggeringExamples = NestingRule.description.nonTriggeringExamples
         nonTriggeringExamples.append(contentsOf: detectingTypes.flatMap { type -> [Example] in
             #examples([
@@ -216,7 +216,7 @@ struct NestingRuleTests { // swiftlint:disable:this type_body_length
     }
 
     @Test
-    func nestingWithoutCheckNestingInClosuresAndStatements() { // swiftlint:disable:this function_body_length
+    func nestingWithoutCheckNestingInClosuresAndStatements() {  // swiftlint:disable:this function_body_length
         var nonTriggeringExamples = NestingRule.description.nonTriggeringExamples
         // swiftlint:disable:next closure_body_length
         nonTriggeringExamples.append(contentsOf: detectingTypes.flatMap { type -> [Example] in

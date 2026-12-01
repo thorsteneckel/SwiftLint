@@ -71,7 +71,7 @@ struct LegacyNSGeometryFunctionsRule: Rule {
             "↓NSOffsetRect(rect, -2, 8.3)": "rect.offsetBy(dx: -2, dy: 8.3)",
             "↓NSUnionRect(rect1, rect2)": "rect1.union(rect2)",
             "↓NSContainsRect( rect1,rect2     )": "rect1.contains(rect2)",
-            "↓NSPointInRect(point  ,rect)": "rect.contains(point)", // note order of arguments
+            "↓NSPointInRect(point  ,rect)": "rect.contains(point)",  // note order of arguments
             "↓NSIntersectsRect(  rect1,rect2 )": "rect1.intersects(rect2)",
             "↓NSIntersectsRect(rect1, rect2 )\n↓NSWidth(rect  )":
                 "rect1.intersects(rect2)\nrect.width",

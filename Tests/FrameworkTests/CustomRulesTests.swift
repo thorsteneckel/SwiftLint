@@ -113,7 +113,7 @@ struct CustomRulesTests {  // swiftlint:disable:this type_body_length
                 "match_kinds": "comment",
                 "severity": "error",
             ],
-            "invalid_rule": ["name": "InvalidRule"], // missing `regex`
+            "invalid_rule": ["name": "InvalidRule"],  // missing `regex`
         ]
         var customRulesConfig = CustomRulesConfiguration()
         try customRulesConfig.apply(configuration: configDict)
@@ -1139,7 +1139,7 @@ struct CustomRulesTests {  // swiftlint:disable:this type_body_length
             "attribute_only": [
                 "regex": "\\w+",
                 "execution_mode": "swiftsyntax",
-                "match_kinds": "attributeBuiltin", // Very specific kind that won't match normal code
+                "match_kinds": "attributeBuiltin",  // Very specific kind that won't match normal code
                 "message": "Found attribute",
             ],
         ]

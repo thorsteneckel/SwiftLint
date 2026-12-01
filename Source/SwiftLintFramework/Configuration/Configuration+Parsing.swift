@@ -5,7 +5,7 @@ extension Configuration {
     internal enum Key: String, CaseIterable {
         case cachePath = "cache_path"
         case disabledRules = "disabled_rules"
-        case enabledRules = "enabled_rules" // deprecated in favor of optInRules
+        case enabledRules = "enabled_rules"  // deprecated in favor of optInRules
         case excluded = "excluded"
         case included = "included"
         case optInRules = "opt_in_rules"

@@ -64,7 +64,7 @@ private extension AccessibilityTraitForButtonRule {
 }
 
 private struct AccessibilityButtonTraitDeterminator {
-    static let maxSearchDepth = 20 // Limit for traversing up the syntax tree
+    static let maxSearchDepth = 20  // Limit for traversing up the syntax tree
 
     static func isExempt(tapGestureNode: FunctionCallExprSyntax) -> Bool {
         // 1. Check if accessibility traits are present anywhere in the same modifier chain
@@ -174,9 +174,9 @@ private struct AccessibilityButtonTraitDeterminator {
         var currentExpr: ExprSyntax? = expression
 
         // Traverse down if it's a chain of gesture modifiers like .onEnded to find the base gesture.
-        while let memberCall = currentExpr?.as(FunctionCallExprSyntax.self), // e.g. TapGesture().onEnded()
+        while let memberCall = currentExpr?.as(FunctionCallExprSyntax.self),  // e.g. TapGesture().onEnded()
               let memberAccess = memberCall.calledExpression.as(MemberAccessExprSyntax.self),
-              memberAccess.base != nil { // Ensure it's a chain like x.method()
+              memberAccess.base != nil {  // Ensure it's a chain like x.method()
             currentExpr = memberAccess.base
         }
 
@@ -187,7 +187,7 @@ private struct AccessibilityButtonTraitDeterminator {
         }
 
         // Check count argument: TapGesture() or TapGesture(count: 1)
-        if gestureCall.arguments.isEmpty { return true } // Default count is 1
+        if gestureCall.arguments.isEmpty { return true }  // Default count is 1
 
         if let countArg = gestureCall.arguments.first(where: { $0.label?.text == "count" }) {
             return countArg.expression.as(IntegerLiteralExprSyntax.self)?.literal.text == "1"
@@ -213,7 +213,7 @@ private extension FunctionCallExprSyntax {
         let name = calledExpr.declName.baseName.text
 
         if name == "onTapGesture" {
-            if arguments.isEmpty { return true } // Default count is 1
+            if arguments.isEmpty { return true }  // Default count is 1
             if let countArg = arguments.first(where: { $0.label?.text == "count" }) {
                 return countArg.expression.as(IntegerLiteralExprSyntax.self)?.literal.text == "1"
             }

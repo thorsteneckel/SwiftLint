@@ -143,7 +143,7 @@ struct SwiftSyntaxKindBridgeTests {
         #expect(tokenTypes.contains(SyntaxKind.docComment.rawValue))     // /// A sample class
         #expect(tokenTypes.contains(SyntaxKind.comment.rawValue))        // // Properties
         #expect(tokenTypes.contains(SyntaxKind.attributeID.rawValue))    // @objc    // @objc
-        #expect(tokenTypes.contains(SyntaxKind.typeidentifier.rawValue)) // String, UUID
+        #expect(tokenTypes.contains(SyntaxKind.typeidentifier.rawValue))  // String, UUID
         #expect(tokenTypes.contains(SyntaxKind.string.rawValue))         // "test", "Hello, \\(name)!"
     }
 

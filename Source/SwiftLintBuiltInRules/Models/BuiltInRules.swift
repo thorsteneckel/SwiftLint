@@ -221,6 +221,7 @@ public let builtInRules: [any Rule.Type] = [
     ToggleBoolRule.self,
     TrailingClosureRule.self,
     TrailingCommaRule.self,
+    TrailingCommentSpacingRule.self,
     TrailingNewlineRule.self,
     TrailingSemicolonRule.self,
     TrailingWhitespaceRule.self,

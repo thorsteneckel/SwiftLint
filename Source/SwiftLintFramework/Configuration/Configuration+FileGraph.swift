@@ -169,11 +169,11 @@ package extension Configuration {
                     let remoteConfigTimeout =
                         vertex.configurationDict[Configuration.Key.remoteConfigTimeout.rawValue]
                             as? TimeInterval
-                            ?? remoteConfigTimeoutOverride // from vertex parent
+                            ?? remoteConfigTimeoutOverride  // from vertex parent
                     let remoteConfigTimeoutIfCached =
                         vertex.configurationDict[Configuration.Key.remoteConfigTimeoutIfCached.rawValue]
                             as? TimeInterval
-                            ?? remoteConfigTimeoutIfCachedOverride // from vertex parent
+                            ?? remoteConfigTimeoutIfCachedOverride  // from vertex parent
 
                     try process(
                         vertex: referencedVertex,

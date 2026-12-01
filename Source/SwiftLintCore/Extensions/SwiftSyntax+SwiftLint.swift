@@ -390,7 +390,7 @@ public extension TypeSyntax {
 
 private extension String {
     var isZero: Bool {
-        if self == "0" { // fast path
+        if self == "0" {  // fast path
             return true
         }
 
