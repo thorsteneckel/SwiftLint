@@ -17,10 +17,12 @@ struct RuleConfigurationTests {
         let config =
             [
                 "type_level": [
-                    "warning": 7, "error": 17,
+                    "warning": 7,
+                    "error": 17,
                 ],
                 "function_level": [
-                    "warning": 8, "error": 18,
+                    "warning": 8,
+                    "error": 18,
                 ],
                 "check_nesting_in_closures_and_statements": false,
                 "always_allow_one_type_in_functions": true,
