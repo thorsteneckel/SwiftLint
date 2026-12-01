@@ -12,12 +12,20 @@
 
 ### Enhancements
 
+* Add the opt-in `empty_source_file` rule for source files without declarations
+  or executable content, with configurable comment-only and directive-only allowances.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
   [GandaLF2006](https://github.com/GandaLF2006)
 
 ### Bug Fixes
+
+* Fix `swiftlint:disable` command ranges around Unicode text by using UTF-16
+  columns consistently.  
+  [thorsteneckel](https://github.com/thorsteneckel)
 
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  

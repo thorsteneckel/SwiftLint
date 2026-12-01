@@ -29,13 +29,17 @@ final class CommandVisitor: SyntaxVisitor {
                 let offset = comment.utf8.distance(from: comment.utf8.startIndex, to: lower)
                 let location = locationConverter.location(for: position.advanced(by: offset))
                 let line = locationConverter.sourceLines[location.line - 1]
-                guard let character = line.characterPosition(of: location.column) else {
+                guard location.column > 0, location.column <= line.utf8.count,
+                      let prefix = String(bytes: line.utf8.prefix(location.column - 1), encoding: .utf8) else {
                     break
                 }
+                // Region locations use one-based UTF-16 columns, while SwiftSyntax locations use UTF-8 bytes.
+                let character = prefix.utf16.count + 1
+                let commandString = String(comment[lower...])
                 let command = Command(
-                    commandString: String(comment[lower...]),
+                    commandString: commandString,
                     line: location.line,
-                    range: character..<(character + piece.sourceLength.utf8Length - offset)
+                    range: character..<(character + commandString.utf16.count)
                 )
                 commands.append(command)
             default:
