@@ -114,6 +114,14 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }
