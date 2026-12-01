@@ -230,7 +230,7 @@ let package = Package(
             exclude: [
                 "Resources",
             ],
-            swiftSettings: swiftFeatures + targetedConcurrency // Set to strict once SwiftLintFramework is updated
+            swiftSettings: swiftFeatures + targetedConcurrency  // Set to strict once SwiftLintFramework is updated
         ),
         .testTarget(
             name: "MacroTests",

@@ -14,7 +14,7 @@ private extension Configuration {
 }
 
 @Suite(.rulesRegistered)
-struct MultipleConfigurationsTests { // swiftlint:disable:this type_body_length
+struct MultipleConfigurationsTests {  // swiftlint:disable:this type_body_length
     // MARK: - Rules Merging
     @Test(.workingDirectory(Constants.Dir.level0))
     func merge() {
@@ -73,7 +73,7 @@ struct MultipleConfigurationsTests { // swiftlint:disable:this type_body_length
 
         // Also test the other way around
         let mergedConfiguration2 = onlyConfiguration.merged(withChild: baseConfiguration)
-        #expect(mergedConfiguration2.rules.count == 3) // 2 opt-ins + 1 from the only rules
+        #expect(mergedConfiguration2.rules.count == 3)  // 2 opt-ins + 1 from the only rules
         #expect(mergedConfiguration2.contains(rule: TodoRule.self))
         #expect(mergedConfiguration2.contains(rule: ForceCastRule.self))
         #expect(mergedConfiguration2.contains(rule: ForceTryRule.self))
@@ -600,7 +600,7 @@ struct MultipleConfigurationsTests { // swiftlint:disable:this type_body_length
             """,
         ]
         let remoteConfig = Configuration.FileGraph.FilePath.$mockedNetworkResults.withValue(mockedNetworkResults) {
-            Configuration(configurationFiles: []) // Not specifying a file means the .swiftlint.yml will be used.
+            Configuration(configurationFiles: [])  // Not specifying a file means the .swiftlint.yml will be used.
         }
 
         // If the remote file is not allowed to reference a local file, the config should equal the default config.
@@ -616,7 +616,7 @@ struct MultipleConfigurationsTests { // swiftlint:disable:this type_body_length
             """,
         ]
         let remoteConfig = Configuration.FileGraph.FilePath.$mockedNetworkResults.withValue(mockedNetworkResults) {
-            Configuration(configurationFiles: []) // Not specifying a file means the .swiftlint.yml will be used.
+            Configuration(configurationFiles: [])  // Not specifying a file means the .swiftlint.yml will be used.
         }
         // If the cycle is properly detected, the config should equal the default config.
         #expect(remoteConfig == Configuration())

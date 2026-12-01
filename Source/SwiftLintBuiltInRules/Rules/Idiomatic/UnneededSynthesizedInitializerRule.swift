@@ -158,7 +158,7 @@ private extension StructDeclSyntax {
     }
 
     // Does the body initialize all, and only, the stored properties for the struct?
-    private func initializerBody( // swiftlint:disable:this cyclomatic_complexity
+    private func initializerBody(  // swiftlint:disable:this cyclomatic_complexity
         _ initializerBody: CodeBlockSyntax?,
         matches storedProperties: [VariableDeclSyntax]
     ) -> Bool {

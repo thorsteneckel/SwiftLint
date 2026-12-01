@@ -49,7 +49,7 @@ struct RuleConfigurationDescriptionTests {  // swiftlint:disable:this type_body_
     }
 
     @Test
-    func descriptionFromConfiguration() throws { // swiftlint:disable:this function_body_length
+    func descriptionFromConfiguration() throws {  // swiftlint:disable:this function_body_length
         var configuration = MockConfiguration()
         try configuration.apply(configuration: Void())  // Configure to set keys.
         let description = RuleConfigurationDescription.from(configuration: configuration)
@@ -323,7 +323,7 @@ struct RuleConfigurationDescriptionTests {  // swiftlint:disable:this type_body_
     }
 
     @Test
-    func basicTypes() { // swiftlint:disable:this function_body_length
+    func basicTypes() {  // swiftlint:disable:this function_body_length
         let description = description {
             "flag" => .flag(true)
             "string" => .string("value")
@@ -420,7 +420,7 @@ struct RuleConfigurationDescriptionTests {  // swiftlint:disable:this type_body_
     }
 
     @Test
-    func nestedDescription() { // swiftlint:disable:this function_body_length
+    func nestedDescription() {  // swiftlint:disable:this function_body_length
         let description = description {
             "flag" => .flag(true)
             "nested 1"

@@ -196,9 +196,9 @@ internal extension Configuration {
                 .filter(\.configurationRuleWrapper.initializedWithNonEmptyConfiguration)
 
             let rulesUniqueToChildConfig = childConfigSet.subtracting(mainConfigSet)
-            return childConfigRulesWithConfig // Include, if rule is configured in child
-                .union(rulesUniqueToChildConfig) // Include, if rule is in child config only
-                .union(mainConfigSet) // Use configurations from parent for remaining rules
+            return childConfigRulesWithConfig  // Include, if rule is configured in child
+                .union(rulesUniqueToChildConfig)  // Include, if rule is in child config only
+                .union(mainConfigSet)  // Use configurations from parent for remaining rules
                 .map(\.configurationRuleWrapper)
         }
 
@@ -237,7 +237,7 @@ internal extension Configuration {
             let childDisabled = child.validate(ruleIds: childDisabled, valid: validRuleIdentifiers)
             let childOptIn = child.validate(optInRuleIds: childOptIn, valid: validRuleIdentifiers)
 
-            switch mode { // Switch parent's mode. Child is in default mode.
+            switch mode {  // Switch parent's mode. Child is in default mode.
             case var .defaultConfiguration(disabled, optIn):
                 disabled = validate(ruleIds: disabled, valid: validRuleIdentifiers)
                 optIn = child.validate(optInRuleIds: optIn, valid: validRuleIdentifiers)

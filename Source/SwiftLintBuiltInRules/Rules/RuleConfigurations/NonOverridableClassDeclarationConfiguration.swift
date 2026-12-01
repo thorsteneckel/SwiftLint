@@ -1,6 +1,6 @@
 import SwiftLintCore
 
-@AutoConfigParser // swiftlint:disable:next type_name
+@AutoConfigParser  // swiftlint:disable:next type_name
 struct NonOverridableClassDeclarationConfiguration: SeverityBasedRuleConfiguration {
     @AcceptableByConfigurationElement
     enum FinalClassModifier: String {

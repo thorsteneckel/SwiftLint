@@ -17,7 +17,7 @@ private extension Command {
 }
 
 @Suite(.rulesRegistered)
-struct CommandTests { // swiftlint:disable:this type_body_length
+struct CommandTests {  // swiftlint:disable:this type_body_length
 
     // MARK: Command Creation
 

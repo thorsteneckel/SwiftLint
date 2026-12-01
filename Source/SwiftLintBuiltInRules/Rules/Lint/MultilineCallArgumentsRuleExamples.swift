@@ -2,7 +2,7 @@ import SwiftLintCore
 
 // swiftlint:disable file_length
 
-struct MultilineCallArgumentsRuleExamples { // swiftlint:disable:this type_body_length
+struct MultilineCallArgumentsRuleExamples {  // swiftlint:disable:this type_body_length
     static let nonTriggeringExamples: [Example] = #examples([
         // MARK: - All configuration options shown
         """

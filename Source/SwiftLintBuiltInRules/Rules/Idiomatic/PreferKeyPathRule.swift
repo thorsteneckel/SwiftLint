@@ -88,10 +88,10 @@ struct PreferKeyPathRule: Rule {
             "f.drop ↓{ element in element.a }": "f.drop(while: \\.a)",
             "f.compactMap ↓{ $0.a.b.c.d }": "f.compactMap(\\.a.b.c.d)",
 
-            "f { $0 }".asExample(configuration: extendedModeAndIgnoreIdentity): // no change with option enabled
+            "f { $0 }".asExample(configuration: extendedModeAndIgnoreIdentity):  // no change with option enabled
             "f { $0 }".asExample(configuration: extendedModeAndIgnoreIdentity),
 
-            "f.map { $0 }".asExample(configuration: ignoreIdentity): // no change with option enabled
+            "f.map { $0 }".asExample(configuration: ignoreIdentity):  // no change with option enabled
             "f.map { $0 }".asExample(configuration: ignoreIdentity),
 
             """

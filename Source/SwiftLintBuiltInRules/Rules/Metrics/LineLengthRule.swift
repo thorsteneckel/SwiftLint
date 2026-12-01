@@ -65,7 +65,7 @@ private extension LineLengthRule {
                 regexLiteralLines = regexVisitor.walk(tree: node, handler: \.lines)
             }
 
-            return .skipChildren // We'll do the main processing in visitPost
+            return .skipChildren  // We'll do the main processing in visitPost
         }
 
         override func visitPost(_: SourceFileSyntax) {
@@ -110,7 +110,7 @@ private extension LineLengthRule {
                 strippedString = stripLiterals(fromSourceString: strippedString, withDelimiter: "#colorLiteral")
                 strippedString = stripLiterals(fromSourceString: strippedString, withDelimiter: "#imageLiteral")
 
-                let length = strippedString.count // Character count for reporting
+                let length = strippedString.count  // Character count for reporting
 
                 // Check against configured length limits
                 for param in configuration.params where length > param.value {
@@ -118,11 +118,11 @@ private extension LineLengthRule {
                         "currently it has \(length) characters"
                     // Position the violation at the start of the line, consistent with original behavior
                     violations.append(ReasonedRuleViolation(
-                        position: locationConverter.position(ofLine: line.index, column: 1), // Start of the line
+                        position: locationConverter.position(ofLine: line.index, column: 1),  // Start of the line
                         reason: reason,
                         severity: param.severity
                     ))
-                    break // Only report one violation (the most severe one reached) per line
+                    break  // Only report one violation (the most severe one reached) per line
                 }
             }
         }

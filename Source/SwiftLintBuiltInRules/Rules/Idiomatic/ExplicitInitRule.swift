@@ -19,7 +19,7 @@ struct ExplicitInitRule: Rule {
                     super.init()
                 }
             }
-            """, // super
+            """,  // super
             """
             struct S {
                 let n: Int
@@ -29,16 +29,16 @@ struct ExplicitInitRule: Rule {
                     self.init(n: 1)
                 }
             }
-            """, // self
+            """,  // self
             """
             [1].flatMap(String.init)
-            """, // pass init as closure
+            """,  // pass init as closure
             """
             [String.self].map { $0.init(1) }
-            """, // initialize from a metatype value
+            """,  // initialize from a metatype value
             """
             [String.self].map { type in type.init(1) }
-            """, // initialize from a metatype value
+            """,  // initialize from a metatype value
             """
             Observable.zip(obs1, obs2, resultSelector: MyType.init).asMaybe()
             """,

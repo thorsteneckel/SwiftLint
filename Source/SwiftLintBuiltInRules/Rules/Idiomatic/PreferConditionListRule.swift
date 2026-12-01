@@ -103,7 +103,7 @@ private extension PreferConditionListRule {
                let opToken = opExpr.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                opToken.text == "&&" {
                 violations.append(opToken.positionAfterSkippingLeadingTrivia)
-                collectViolations(for: opExpr.leftOperand) // Expressions are left-recursive.
+                collectViolations(for: opExpr.leftOperand)  // Expressions are left-recursive.
             }
         }
     }

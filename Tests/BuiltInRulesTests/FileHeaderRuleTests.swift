@@ -249,7 +249,7 @@ struct FileHeaderRuleTests {
                 "required_pattern": #"""
                     \/\/ Test
 
-                    """#, // The empty line at the end is important since YAML adds it as well in `|` blocks.
+                    """#,  // The empty line at the end is important since YAML adds it as well in `|` blocks.
             ],
             skipCommentTests: true,
             testMultiByteOffsets: false
@@ -286,7 +286,7 @@ struct FileHeaderRuleTests {
                     \/\/  Copyright © \d{4} Dummy Corporation\. All rights reserved\.
                     \/\/
 
-                    """#, // The empty line at the end is important since YAML adds it as well in `|` blocks.
+                    """#,  // The empty line at the end is important since YAML adds it as well in `|` blocks.
             ],
             skipCommentTests: true,
             testMultiByteOffsets: false

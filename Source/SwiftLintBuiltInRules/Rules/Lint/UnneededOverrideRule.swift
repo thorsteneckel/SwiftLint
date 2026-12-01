@@ -67,8 +67,8 @@ private extension FunctionDeclSyntax {
 private extension InitializerDeclSyntax {
     var isUnneededOverride: Bool {
         guard
-            optionalMark == nil, // init? can be overridden with init! and vice versa.
-            !modifiers.contains(keyword: .private) // An initializer can be hidden by overriding it.
+            optionalMark == nil,  // init? can be overridden with init! and vice versa.
+            !modifiers.contains(keyword: .private)  // An initializer can be hidden by overriding it.
         else {
             return false
         }

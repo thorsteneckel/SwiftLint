@@ -1,7 +1,7 @@
 import SwiftLintCore
 
-@AutoConfigParser
-struct ImplicitOptionalInitializationConfiguration: SeverityBasedRuleConfiguration { // swiftlint:disable:this type_name
+@AutoConfigParser  // swiftlint:disable:next type_name
+struct ImplicitOptionalInitializationConfiguration: SeverityBasedRuleConfiguration {
     @AcceptableByConfigurationElement
     enum Style: String {
         case always

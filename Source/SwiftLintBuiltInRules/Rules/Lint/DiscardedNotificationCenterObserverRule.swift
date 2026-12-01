@@ -183,14 +183,14 @@ private extension DiscardedNotificationCenterObserverRule {
                 default: break
                 }
             } else if parent.is(LabeledExprSyntax.self) {
-                return // result is passed as an argument to a function
+                return  // result is passed as an argument to a function
             } else if parent.is(ArrayElementSyntax.self) {
-                return // result is an array literal element
+                return  // result is an array literal element
             } else if
                 let previousToken = node.previousToken(viewMode: .sourceAccurate),
                 case .equal = previousToken.tokenKind,
                 previousToken.previousToken(viewMode: .sourceAccurate)?.tokenKind != .wildcard {
-                return // result is assigned to something other than the wildcard keyword (`_`)
+                return  // result is assigned to something other than the wildcard keyword (`_`)
             }
             violations.append(node.positionAfterSkippingLeadingTrivia)
         }
