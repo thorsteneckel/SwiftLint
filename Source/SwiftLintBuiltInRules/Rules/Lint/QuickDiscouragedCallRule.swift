@@ -41,15 +41,14 @@ private extension QuickDiscouragedCallRule {
         }
 
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
-            if let calledName = node.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text {
-                if let kind = QuickCallKind(rawValue: calledName) {
-                    if let closure = node.trailingClosure {
-                        quickScope.push((kind, closure.statements.id))
-                        return .visitChildren
-                    }
-                    quickScope.push(nil)
-                    return .skipChildren
+            if let calledName = node.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text,
+               let kind = QuickCallKind(rawValue: calledName) {
+                if let closure = node.trailingClosure {
+                    quickScope.push((kind, closure.statements.id))
+                    return .visitChildren
                 }
+                quickScope.push(nil)
+                return .skipChildren
             }
             if let scope = quickScope.lastSuspiciousScope(node) {
                 violations.append(.violation(at: node.positionAfterSkippingLeadingTrivia, kind: scope.kind))

@@ -134,10 +134,8 @@ private extension PreferSelfInStaticReferencesRule {
         }
 
         override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
-            if case .likeClass = parentDeclScopes.peek() {
-                if node.declName.baseName.tokenKind == .keyword(.self) {
-                    return .skipChildren
-                }
+            if case .likeClass = parentDeclScopes.peek(), node.declName.baseName.tokenKind == .keyword(.self) {
+                return .skipChildren
             }
             // In a member-type extension (e.g. `extension Foo.Bar`), match the
             // extended-type access chain structurally; a single token can't
@@ -338,12 +336,11 @@ private extension PreferSelfInStaticReferencesRule {
             guard case .likeStruct = parentDeclScopes.peek() else {
                 return .skipChildren
             }
-            if let varDecl = node.parent?.parent?.parent?.as(VariableDeclSyntax.self) {
-                if varDecl.parent?.is(CodeBlockItemSyntax.self) == true    // Local variable declaration
-                   || varDecl.bindings.onlyElement?.accessorBlock != nil   // Computed property
-                   || !node.type.is(IdentifierTypeSyntax.self) {           // Complex or collection type
-                    return .visitChildren
-                }
+            if let varDecl = node.parent?.parent?.parent?.as(VariableDeclSyntax.self),
+               varDecl.parent?.is(CodeBlockItemSyntax.self) == true    // Local variable declaration
+               || varDecl.bindings.onlyElement?.accessorBlock != nil   // Computed property
+               || !node.type.is(IdentifierTypeSyntax.self) {           // Complex or collection type
+                return .visitChildren
             }
             return .skipChildren
         }

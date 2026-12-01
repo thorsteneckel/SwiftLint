@@ -152,11 +152,10 @@ private func orphanedDocCommentOffsets(in pieces: [TriviaPiece], isEndOfFile: Bo
 
         if let previousCommentEndLine,
            pendingDocCommentOffset != nil,
-           currentLine > previousCommentEndLine + 1 {
-            if let offset = pendingDocCommentOffset {
-                orphanedDocCommentOffsets.append(offset)
-                pendingDocCommentOffset = nil
-            }
+           currentLine > previousCommentEndLine + 1,
+           let offset = pendingDocCommentOffset {
+            orphanedDocCommentOffsets.append(offset)
+            pendingDocCommentOffset = nil
         }
 
         pendingDocCommentOffset = pendingDocCommentOffset ?? utf8Offset
