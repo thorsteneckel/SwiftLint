@@ -80,11 +80,9 @@ private extension TrailingWhitespaceRule {
                 }
 
                 // Apply `ignoresLiterals` configuration
-                if configuration.ignoresLiterals {
-                    // Check if line contains string literals
-                    if stringLiteralLines.contains(lineNumber) {
-                        continue
-                    }
+                // Check if line contains string literals
+                if configuration.ignoresLiterals, stringLiteralLines.contains(lineNumber) {
+                    continue
                 }
 
                 // Calculate violation position

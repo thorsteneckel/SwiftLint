@@ -85,13 +85,11 @@ private extension UnneededThrowsRule {
         }
 
         override func visitPost(_ node: PatternBindingSyntax) {
-            if node.lintableFunctionType != nil {
-                if let closedScope = scopes.closeScope() {
-                    validate(
-                        scope: closedScope,
-                        construct: "closure type"
-                    )
-                }
+            if node.lintableFunctionType != nil, let closedScope = scopes.closeScope() {
+                validate(
+                    scope: closedScope,
+                    construct: "closure type"
+                )
             }
         }
 

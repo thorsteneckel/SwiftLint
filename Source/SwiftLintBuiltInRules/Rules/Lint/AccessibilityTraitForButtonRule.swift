@@ -128,10 +128,9 @@ private struct AccessibilityButtonTraitDeterminator {
             }
 
             // Check if this parent node is a function call with accessibility traits
-            if let funcCall = node.as(FunctionCallExprSyntax.self) {
-                if funcCall.providesButtonOrLinkTrait() || funcCall.isAccessibilityHiddenTrue() {
-                    return true
-                }
+            if let funcCall = node.as(FunctionCallExprSyntax.self),
+               funcCall.providesButtonOrLinkTrait() || funcCall.isAccessibilityHiddenTrue() {
+                return true
             }
 
             // Stop at certain boundaries
