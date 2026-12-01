@@ -74,6 +74,14 @@ struct OneDeclarationPerFileRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OneVariablePerDeclarationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneVariablePerDeclarationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferTypeCheckingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferTypeCheckingRule.description)
     }
 }

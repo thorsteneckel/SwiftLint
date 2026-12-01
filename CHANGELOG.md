@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `one_variable_per_declaration` rule for separate bindings.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `sole_nested_if` rule to identify nested conditions that may be combined.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -160,6 +160,7 @@ public let builtInRules: [any Rule.Type] = [
     NumberSeparatorRule.self,
     ObjectLiteralRule.self,
     OneDeclarationPerFileRule.self,
+    OneVariablePerDeclarationRule.self,
     OpeningBraceRule.self,
     OperatorUsageWhitespaceRule.self,
     OptionalDataStringConversionRule.self,

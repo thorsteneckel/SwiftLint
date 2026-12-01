@@ -30,7 +30,8 @@ private extension FileLengthRule {
                     .walk(tree: node, handler: \.linesWithCode).count
                 : file.lines.count
 
-            let severity: ViolationSeverity, upperBound: Int
+            let severity: ViolationSeverity
+            let upperBound: Int
             if let error = configuration.severityConfiguration.error, lineCount > error {
                 severity = .error
                 upperBound = error

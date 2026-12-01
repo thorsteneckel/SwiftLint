@@ -34,7 +34,8 @@ open class BodyLengthVisitor<LevelConfig: SeverityLevelsBasedRuleConfiguration>:
         let rightBraceLine = locationConverter.location(for: rightBracePosition).line
         let lineCount = file.bodyLineCountIgnoringCommentsAndWhitespace(leftBraceLine: leftBraceLine,
                                                                         rightBraceLine: rightBraceLine)
-        let severity: ViolationSeverity, upperBound: Int
+        let severity: ViolationSeverity
+        let upperBound: Int
         if let error = configuration.severityConfiguration.error, lineCount > error {
             severity = .error
             upperBound = error

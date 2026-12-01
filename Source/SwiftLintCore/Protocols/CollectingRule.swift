@@ -104,7 +104,8 @@ public extension Array where Element == any Rule {
             return false
         }
         return !zip(lhs, rhs).contains { pair in
-            let first = pair.0, second = pair.1
+            let first = pair.0
+            let second = pair.1
             return !first.isEqualTo(second)
         }
     }
