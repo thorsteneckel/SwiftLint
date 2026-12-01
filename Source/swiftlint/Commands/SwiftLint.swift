@@ -9,12 +9,11 @@ import SwiftLintFramework
 @main
 struct SwiftLint: AsyncParsableCommand {
     static let configuration: CommandConfiguration = {
-        if let directory = ProcessInfo.processInfo.environment["BUILD_WORKSPACE_DIRECTORY"] {
-            if !FileManager.default.changeCurrentDirectoryPath(directory) {
-                queuedFatalError("""
-                    Could not change current directory to \(directory) specified by BUILD_WORKSPACE_DIRECTORY.
-                    """)
-            }
+        if let directory = ProcessInfo.processInfo.environment["BUILD_WORKSPACE_DIRECTORY"],
+           !FileManager.default.changeCurrentDirectoryPath(directory) {
+            queuedFatalError("""
+                Could not change current directory to \(directory) specified by BUILD_WORKSPACE_DIRECTORY.
+                """)
         }
 
         RuleRegistry.registerAllRulesOnce()

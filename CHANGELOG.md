@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `sole_nested_if` rule to identify nested conditions that may be combined.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `imports_at_top` rule to check file-level import placement.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

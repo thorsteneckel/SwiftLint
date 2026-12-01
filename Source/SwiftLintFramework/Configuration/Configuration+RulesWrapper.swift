@@ -256,14 +256,13 @@ internal extension Configuration {
             case var .onlyConfiguration(onlyRules):
                 // Also add identifiers of child custom rules iff the custom_rules rule is enabled
                 // (parent custom rules are already added)
-                if (onlyRules.contains { $0 == CustomRules.identifier }) {
-                    if let childCustomRulesRule = child.allRulesWrapped.customRules {
-                        onlyRules = onlyRules.union(
-                            Set(
-                                childCustomRulesRule.customRuleIdentifiers
-                            )
+                if (onlyRules.contains { $0 == CustomRules.identifier }),
+                   let childCustomRulesRule = child.allRulesWrapped.customRules {
+                    onlyRules = onlyRules.union(
+                        Set(
+                            childCustomRulesRule.customRuleIdentifiers
                         )
-                    }
+                    )
                 }
 
                 onlyRules = validate(ruleIds: onlyRules, valid: validRuleIdentifiers)

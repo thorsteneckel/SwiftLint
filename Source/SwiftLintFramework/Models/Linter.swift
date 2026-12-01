@@ -234,11 +234,10 @@ private extension [Region] {
         }
 
         return convertedRegions.sorted {
-            if $0.start == $1.start {
-                if let lhsDisabledRuleIdentifier = $0.disabledRuleIdentifiers.first,
-                   let rhsDisabledRuleIdentifier = $1.disabledRuleIdentifiers.first {
-                    return lhsDisabledRuleIdentifier < rhsDisabledRuleIdentifier
-                }
+            if $0.start == $1.start,
+               let lhsDisabledRuleIdentifier = $0.disabledRuleIdentifiers.first,
+               let rhsDisabledRuleIdentifier = $1.disabledRuleIdentifiers.first {
+                return lhsDisabledRuleIdentifier < rhsDisabledRuleIdentifier
             }
             return $0.start < $1.start
         }

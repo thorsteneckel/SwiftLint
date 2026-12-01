@@ -79,30 +79,26 @@ private extension ShorthandArgumentRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: ClosureExprSyntax) {
             let arguments = ShorthandArgumentCollector().walk(tree: node.statements, handler: \.arguments)
-            if configuration.alwaysDisallowMoreThanOne {
-                if arguments.map(\.name).unique.count > 1 {
-                    violations.append(contentsOf: arguments.map {
-                        ReasonedRuleViolation(
-                            position: $0.position,
-                            reason: "Multiple different shorthand arguments should be avoided",
-                            severity: configuration.severity
-                        )
-                    })
-                    // In this case, the rule triggers on all shorthand arguments, thus exit here.
-                    return
-                }
+            if configuration.alwaysDisallowMoreThanOne, arguments.map(\.name).unique.count > 1 {
+                violations.append(contentsOf: arguments.map {
+                    ReasonedRuleViolation(
+                        position: $0.position,
+                        reason: "Multiple different shorthand arguments should be avoided",
+                        severity: configuration.severity
+                    )
+                })
+                // In this case, the rule triggers on all shorthand arguments, thus exit here.
+                return
             }
             let complexArguments = arguments.filter(\.isComplex)
-            if configuration.alwaysDisallowMemberAccess {
-                if complexArguments.isNotEmpty {
-                    violations.append(contentsOf: complexArguments.map {
-                        ReasonedRuleViolation(
-                            position: $0.position,
-                            reason: "Accessing members of shorthand arguments should be avoided",
-                            severity: configuration.severity
-                        )
-                    })
-                }
+            if configuration.alwaysDisallowMemberAccess, complexArguments.isNotEmpty {
+                violations.append(contentsOf: complexArguments.map {
+                    ReasonedRuleViolation(
+                        position: $0.position,
+                        reason: "Accessing members of shorthand arguments should be avoided",
+                        severity: configuration.severity
+                    )
+                })
             }
             let startLine = node.startLocation(converter: locationConverter, afterLeadingTrivia: true).line
             violations.append(contentsOf: arguments.compactMap { argument -> ReasonedRuleViolation? in

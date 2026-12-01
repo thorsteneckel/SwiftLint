@@ -89,10 +89,9 @@ private extension ExplicitTypeInterfaceRule {
                 if configuration.allowedKinds.contains(.instance) {
                     checkViolation(node)
                 }
-            } else if node.parent?.is(CodeBlockItemSyntax.self) == true {
-                if configuration.allowedKinds.contains(.local) {
-                    checkViolation(node)
-                }
+            } else if node.parent?.is(CodeBlockItemSyntax.self) == true,
+                      configuration.allowedKinds.contains(.local) {
+                checkViolation(node)
             }
         }
 
