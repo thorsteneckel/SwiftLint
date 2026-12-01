@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `empty_source_file` rule for source files without declarations
+  or executable content, with configurable comment-only and directive-only allowances.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

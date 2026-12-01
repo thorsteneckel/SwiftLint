@@ -166,6 +166,11 @@ public extension Rule {
 /// A rule that is not enabled by default. Rules conforming to this need to be explicitly enabled by users.
 public protocol OptInRule: Rule {}
 
+/// A rule whose file-level diagnostics may be reported on a shebang's line.
+///
+/// Conform only if diagnostics describe the file itself, rather than the shebang's contents.
+public protocol ShebangLineReportingRule: Rule {}
+
 /// A rule that can correct violations.
 public protocol CorrectableRule: Rule {
     /// Attempts to correct the violations to this rule in the specified file.
