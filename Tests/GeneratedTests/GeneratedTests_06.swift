@@ -130,6 +130,14 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideParensRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideParensRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalDataStringConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalDataStringConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalEnumCaseMatchingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalEnumCaseMatchingRule.description)
     }
 }

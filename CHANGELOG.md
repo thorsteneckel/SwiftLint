@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `no_space_inside_parens` rule for single-line parentheses.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Document that `force_unwrap_optional_chain` does not follow explicit casts.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
