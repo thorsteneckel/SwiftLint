@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Extend `no_nested_ternary` to detect nested expressions in conditions and
+  other descendant expressions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `multiple_statements_on_one_line` rule for semicolon-separated
   statements and declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
