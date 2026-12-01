@@ -218,7 +218,8 @@ private extension ClosureExprSyntax {
         }
         if let call = parent.as(FunctionCallExprSyntax.self) {
             // Trailing closure.
-            return call.additionalTrailingClosures.isNotEmpty || restrictToStandardFunctions && !call.isStandardFunction
+            return call.additionalTrailingClosures.isNotEmpty ||
+                (restrictToStandardFunctions && !call.isStandardFunction)
         }
         return false
     }
