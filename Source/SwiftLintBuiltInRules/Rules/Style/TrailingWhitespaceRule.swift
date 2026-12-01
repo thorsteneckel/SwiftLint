@@ -269,7 +269,9 @@ private extension TrailingWhitespaceRule {
             }
 
             for lineNum in startLine...endLine {
-                if lineNum <= 0 || lineNum > file.lines.count { continue }
+                if lineNum <= 0 || lineNum > file.lines.count {
+                    continue
+                }
 
                 let lineInfo = file.lines[lineNum - 1]
                 let lineContent = lineInfo.content
@@ -312,7 +314,9 @@ private struct TrailingWhitespaceInfo {
 
 private extension String {
     func hasTrailingWhitespace() -> Bool {
-        if isEmpty { return false }
+        if isEmpty {
+            return false
+        }
         guard let lastScalar = unicodeScalars.last else { return false }
         return CharacterSet.whitespaces.contains(lastScalar)
     }

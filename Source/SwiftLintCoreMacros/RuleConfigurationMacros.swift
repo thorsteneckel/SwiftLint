@@ -149,7 +149,11 @@ private extension VariableDeclSyntax {
             }
             return false
         }
-        return if case let .attribute(unwrapped) = attribute { unwrapped } else { nil }
+        return if case let .attribute(unwrapped) = attribute {
+            unwrapped
+        } else {
+            nil
+        }
     }
 }
 

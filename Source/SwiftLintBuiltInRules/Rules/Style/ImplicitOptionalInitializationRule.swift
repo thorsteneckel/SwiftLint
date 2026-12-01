@@ -118,7 +118,9 @@ private extension InitializerClauseSyntax? {
 
 private extension TypeAnnotationSyntax {
     var isOptionalType: Bool {
-        if type.is(OptionalTypeSyntax.self) { return true }
+        if type.is(OptionalTypeSyntax.self) {
+            return true
+        }
 
         if let type = type.as(IdentifierTypeSyntax.self),
             let genericClause = type.genericArgumentClause {

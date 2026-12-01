@@ -378,7 +378,9 @@ private extension MultilineCallArgumentsRule {
 
         private func line(for position: AbsolutePosition) -> Int {
             let key = position.utf8Offset
-            if let cached = lineCache[key] { return cached }
+            if let cached = lineCache[key] {
+                return cached
+            }
             let line = locationConverter.location(for: position).line
             lineCache[key] = line
             return line
