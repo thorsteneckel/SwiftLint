@@ -186,6 +186,14 @@ struct FinalTestCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FirstConditionOnKeywordLineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FirstConditionOnKeywordLineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }

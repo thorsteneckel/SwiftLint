@@ -409,6 +409,11 @@ final_test_case:
   meta:
     opt-in: true
     correctable: true
+first_condition_on_keyword_line:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 first_where:
   severity: warning
   meta:
