@@ -15,6 +15,7 @@ public let builtInRules: [any Rule.Type] = [
     CaptureVariableRule.self,
     ClassDelegateProtocolRule.self,
     ClosingBraceRule.self,
+    ClosingCallParenthesisIndentationRule.self,
     ClosureBodyLengthRule.self,
     ClosureEndIndentationRule.self,
     ClosureParameterPositionRule.self,

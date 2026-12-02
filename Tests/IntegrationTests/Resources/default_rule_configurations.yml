@@ -69,6 +69,11 @@ closing_brace:
   meta:
     opt-in: false
     correctable: true
+closing_call_parenthesis_indentation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 closure_body_length:
   warning: 30
   error: 100
