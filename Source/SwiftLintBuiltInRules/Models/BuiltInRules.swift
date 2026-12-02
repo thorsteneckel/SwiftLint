@@ -228,6 +228,7 @@ public let builtInRules: [any Rule.Type] = [
     UnhandledThrowingTaskRule.self,
     UnneededBreakInSwitchRule.self,
     UnneededEscapingRule.self,
+    UnneededExtendedStringDelimiterRule.self,
     UnneededOverrideRule.self,
     UnneededParenthesesInClosureArgumentRule.self,
     UnneededSynthesizedInitializerRule.self,
