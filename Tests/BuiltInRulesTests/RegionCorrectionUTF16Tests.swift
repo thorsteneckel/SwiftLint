@@ -37,7 +37,8 @@ struct RegionCorrectionUTF16Tests {
     func doesNotCorrectDisabledCodeBeforeEnable(newline: String) {
         for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
             let line = "let text = \"\(content)\"; func f()->Int { 0 } // swiftlint:enable return_arrow_whitespace"
-            let source = "// swiftlint:disable return_arrow_whitespace" + newline + line + newline
+            let source = "let header = 0" + newline + "// swiftlint:disable return_arrow_whitespace" + newline +
+                line + newline
             let (result, count) = correct(source)
             #expect(count == 0)
             #expect(result == source)
@@ -49,7 +50,8 @@ struct RegionCorrectionUTF16Tests {
         for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
             let line = "let text = \"\(content)\"; let callback: (Void) -> Void = {} " +
                 "// swiftlint:enable empty_parameters"
-            let source = "// swiftlint:disable empty_parameters" + newline + line + newline
+            let source = "let header = 0" + newline + "// swiftlint:disable empty_parameters" + newline +
+                line + newline
             let (result, count) = correctWithRewriter(source)
             #expect(count == 0)
             #expect(result == source)
