@@ -130,6 +130,14 @@ struct ClosureEndIndentationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ClosureParameterInSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureParameterInSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureParameterPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `closure_parameter_in_spacing` rule for spacing before `in` in simple closure signatures.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
