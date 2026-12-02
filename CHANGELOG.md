@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `constant_boolean_condition` rule for literal conditions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `return_count` metric for explicit returns in callable bodies.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

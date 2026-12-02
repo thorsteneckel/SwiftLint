@@ -26,6 +26,14 @@ struct ConditionalReturnsOnNewlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConstantBooleanConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConstantBooleanConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContainsOverFilterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DynamicInlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DynamicInlineRule.description)
     }
 }
