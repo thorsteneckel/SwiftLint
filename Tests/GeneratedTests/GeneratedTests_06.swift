@@ -18,6 +18,14 @@ struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MutableModuleVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MutableModuleVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSLocalizedStringKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }

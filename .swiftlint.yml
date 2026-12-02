@@ -37,6 +37,8 @@ disabled_rules:
   - multiline_call_arguments
   - multiline_function_chains
   - multiline_parameters_brackets
+  # Project-level globals include a task-local value and a synchronized regex cache.
+  - mutable_module_variable
   - no_extension_access_modifier
   - no_grouping_extension
   - no_magic_numbers
