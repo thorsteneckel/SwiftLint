@@ -46,8 +46,11 @@ struct InvalidSwiftLintCommandRule: Rule, SourceKitFreeRule {
     }
 
     private func badPrefixViolations(in file: SwiftLintFile) -> [StyleViolation] {
-        (file.commands + file.invalidCommands).compactMap { command in
-            command.isPrecededByInvalidCharacter(in: file)
+        let commands = file.commands + file.invalidCommands
+        guard !commands.isEmpty else { return [] }
+        let sourceLines = file.locationConverter.sourceLines
+        return commands.compactMap { command in
+            command.isPrecededByInvalidCharacter(in: sourceLines)
                 ? styleViolation(
                     for: command,
                     in: file,
@@ -74,13 +77,12 @@ struct InvalidSwiftLintCommandRule: Rule, SourceKitFreeRule {
 }
 
 private extension Command {
-    func isPrecededByInvalidCharacter(in file: SwiftLintFile) -> Bool {
+    func isPrecededByInvalidCharacter(in sourceLines: [String]) -> Bool {
         guard line > 0, let character = range?.lowerBound, character > 1 else {
             return false
         }
-        let lines = file.locationConverter.sourceLines
-        guard line <= lines.count else { return false }
-        let line = lines[line - 1]
+        guard line <= sourceLines.count else { return false }
+        let line = sourceLines[line - 1]
         // Command ranges use one-based UTF-16 columns, not extended grapheme-cluster offsets.
         let utf16 = line.utf16
         let scalars = line.unicodeScalars
