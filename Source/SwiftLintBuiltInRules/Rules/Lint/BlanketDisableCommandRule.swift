@@ -1,6 +1,7 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftSyntax
 
 struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
     var configuration = BlanketDisableCommandConfiguration()
@@ -215,13 +216,39 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
 
 private extension Command {
     func location(of ruleIdentifier: String, in file: SwiftLintFile) -> Location {
-        var location = range?.upperBound
-        if line > 0, line <= file.lines.count {
-            let line = file.lines[line - 1].content
-            if let ruleIdentifierIndex = line.range(of: ruleIdentifier)?.lowerBound {
-                location = line.distance(from: line.startIndex, to: ruleIdentifierIndex) + 1
+        let sourceLines = file.locationConverter.sourceLines
+        guard line > 0, line <= sourceLines.count, let range, range.lowerBound > 0 else {
+            return Location(file: file.path, line: line, character: range?.upperBound)
+        }
+        let sourceLine = sourceLines[line - 1] as NSString
+        guard range.upperBound - 1 <= sourceLine.length else {
+            return Location(file: file.path, line: line, character: range.upperBound)
+        }
+        let command = sourceLine.substring(with: NSRange(location: range.lowerBound - 1, length: range.count))
+        let arguments = command.components(separatedBy: " - ").first ?? command
+        let column = identifierColumn(ruleIdentifier, in: arguments, startingAt: range.lowerBound)
+        return Location(file: file.path, line: line, character: column ?? range.upperBound)
+    }
+
+    private func identifierColumn(_ identifier: String, in command: String, startingAt start: Int) -> Int? {
+        var token = ""
+        var offset = 0
+        var tokenOffset = 0
+        var hasAction = false
+        for scalar in command.unicodeScalars {
+            if CharacterSet.whitespacesAndNewlines.contains(scalar) {
+                if !token.isEmpty {
+                    if hasAction, token == identifier { return start + tokenOffset }
+                    hasAction = true
+                    token = ""
+                }
+                offset += scalar.value > 0xFFFF ? 2 : 1
+                tokenOffset = offset
+            } else {
+                token.unicodeScalars.append(scalar)
+                offset += scalar.value > 0xFFFF ? 2 : 1
             }
         }
-        return Location(file: file.path, line: line, character: location)
+        return hasAction && token == identifier ? start + tokenOffset : nil
     }
 }
