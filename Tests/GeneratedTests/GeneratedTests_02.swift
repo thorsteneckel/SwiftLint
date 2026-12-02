@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CompilerProtocolInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompilerProtocolInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
     }
 }

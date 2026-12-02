@@ -74,6 +74,14 @@ struct BalancedXCTestLifecycleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterGuardRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterGuardRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBetweenMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommentSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompilerProtocolInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompilerProtocolInitRule.description)
     }
 }

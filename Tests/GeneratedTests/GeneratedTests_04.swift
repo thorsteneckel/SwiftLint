@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileTypesOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileTypesOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IndentationWidthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }
