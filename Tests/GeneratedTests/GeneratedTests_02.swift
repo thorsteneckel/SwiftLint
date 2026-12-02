@@ -178,6 +178,14 @@ struct DuplicateImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DuplicateTestLiteralArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateTestLiteralArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }
