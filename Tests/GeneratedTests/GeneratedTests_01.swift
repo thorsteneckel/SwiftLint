@@ -74,6 +74,14 @@ struct BalancedXCTestLifecycleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterGuardRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterGuardRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlanketDisableCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }
