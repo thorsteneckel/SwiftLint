@@ -19,6 +19,9 @@
 
 ### Bug Fixes
 
+* Preserve catch bindings and comments when correcting `untyped_error_in_catch`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)
