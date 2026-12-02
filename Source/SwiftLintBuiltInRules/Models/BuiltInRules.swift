@@ -14,6 +14,7 @@ public let builtInRules: [any Rule.Type] = [
     BlockBasedKVORule.self,
     CaptureVariableRule.self,
     ClassDelegateProtocolRule.self,
+    ClosingBraceOnNewlineRule.self,
     ClosingBraceRule.self,
     ClosureBodyLengthRule.self,
     ClosureEndIndentationRule.self,

@@ -69,6 +69,13 @@ closing_brace:
   meta:
     opt-in: false
     correctable: true
+closing_brace_on_newline:
+  severity: warning
+  allow_single_line: true
+  allow_empty: true
+  meta:
+    opt-in: true
+    correctable: false
 closure_body_length:
   warning: 30
   error: 100
