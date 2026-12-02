@@ -1157,6 +1157,11 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+sorted_package_dependency_urls:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default
