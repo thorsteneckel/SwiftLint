@@ -33,6 +33,8 @@ struct TrailingWhitespaceRule: Rule {
 
 private extension TrailingWhitespaceRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
+        private lazy var physicalLines = makePhysicalLines()
+
         // Pre-computed comment information for performance
         private var linesFullyCoveredByBlockComments = Set<Int>()
         private var linesEndingWithComment = Set<Int>()
@@ -52,9 +54,9 @@ private extension TrailingWhitespaceRule {
             }
 
             // Process each line for trailing whitespace violations
-            for lineContents in file.lines {
+            for (index, lineContents) in physicalLines.enumerated() {
                 let line = lineContents.content
-                let lineNumber = lineContents.index // 1-based
+                let lineNumber = index + 1
 
                 // Calculate trailing whitespace info
                 guard let trailingWhitespaceInfo = line.trailingWhitespaceInfo() else {
@@ -88,7 +90,7 @@ private extension TrailingWhitespaceRule {
                 }
 
                 // Calculate violation position
-                let lineStartPos = locationConverter.position(ofLine: lineNumber, column: 1)
+                let lineStartPos = lineContents.start
                 let violationStartOffset = line.utf8.count - trailingWhitespaceInfo.byteLength
                 let violationPosition = lineStartPos.advanced(by: violationStartOffset)
 
@@ -100,6 +102,29 @@ private extension TrailingWhitespaceRule {
                 ))
             }
             return .skipChildren
+        }
+
+        private func makePhysicalLines() -> [PhysicalLine] {
+            let bytes = Array(file.contents.utf8)
+            var lines: [PhysicalLine] = []
+            var start = 0
+            var index = 0
+            while index < bytes.count {
+                guard bytes[index] == 10 || bytes[index] == 13 else {
+                    index += 1
+                    continue
+                }
+                lines.append(PhysicalLine(content: String(decoding: bytes[start..<index], as: UTF8.self),
+                                          start: AbsolutePosition(utf8Offset: start)))
+                if bytes[index] == 13, index + 1 < bytes.count, bytes[index + 1] == 10 {
+                    index += 1
+                }
+                index += 1
+                start = index
+            }
+            lines.append(PhysicalLine(content: String(decoding: bytes[start..<bytes.count], as: UTF8.self),
+                                      start: AbsolutePosition(utf8Offset: start)))
+            return lines
         }
 
         /// Pre-computes all comment information in a single pass for better performance
@@ -154,8 +179,9 @@ private extension TrailingWhitespaceRule {
 
         /// Determines which lines end with comments based on line comment ranges
         private func determineLineEndingComments(using lineCommentRanges: [Int: [Range<AbsolutePosition>]]) {
-            for lineNumber in 1...file.lines.count {
-                let line = file.lines[lineNumber - 1].content
+            for (index, lineInfo) in physicalLines.enumerated() {
+                let lineNumber = index + 1
+                let line = lineInfo.content
 
                 // Skip if no trailing whitespace
                 guard let trailingWhitespaceInfo = line.trailingWhitespaceInfo() else {
@@ -201,7 +227,7 @@ private extension TrailingWhitespaceRule {
             // Calculate the byte position of the last non-whitespace character
             let contentUpToLastChar = effectiveContent.prefix(through: lastNonWhitespaceIdx)
             let byteOffsetToLastChar = contentUpToLastChar.utf8.count - 1 // -1 for position of char
-            let lineStartPos = locationConverter.position(ofLine: lineNumber, column: 1)
+            let lineStartPos = physicalLines[lineNumber - 1].start
             let lastNonWhitespacePos = lineStartPos.advanced(by: byteOffsetToLastChar)
 
             // Check if this position falls within any comment range on this line
@@ -269,11 +295,11 @@ private extension TrailingWhitespaceRule {
             }
 
             for lineNum in startLine...endLine {
-                if lineNum <= 0 || lineNum > file.lines.count { continue }
+                if lineNum <= 0 || lineNum > physicalLines.count { continue }
 
-                let lineInfo = file.lines[lineNum - 1]
+                let lineInfo = physicalLines[lineNum - 1]
                 let lineContent = lineInfo.content
-                let lineStartPos = locationConverter.position(ofLine: lineNum, column: 1)
+                let lineStartPos = lineInfo.start
 
                 // Check if the line's non-whitespace content is fully within the block comment
                 if let firstNonWhitespaceIdx = lineContent.firstIndex(where: { !$0.isWhitespace }),
@@ -302,6 +328,11 @@ private extension TrailingWhitespaceRule {
             }
         }
     }
+}
+
+private struct PhysicalLine {
+    let content: String
+    let start: AbsolutePosition
 }
 
 // Helper struct to return both character count and byte length for whitespace
