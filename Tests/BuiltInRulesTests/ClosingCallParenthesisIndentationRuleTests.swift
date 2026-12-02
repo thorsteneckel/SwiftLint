@@ -60,6 +60,26 @@ struct ClosingCallParenthesisIndentationRuleTests {
     }
 
     @Test
+    func ignoresByteOrderMarkWhenMeasuringFirstLineIndentation() {
+        let source = "\u{FEFF}    call(\n        value: 1\n    )"
+        #expect(ClosingCallParenthesisIndentationRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+        let misaligned = "\u{FEFF}    call(\n        value: 1\n      )"
+        #expect(ClosingCallParenthesisIndentationRule().validate(file: SwiftLintFile(contents: misaligned)).count == 1)
+    }
+
+    @Test(arguments: ["\u{00A0}", "\u{0B}", "\u{0C}"])
+    func ignoresNonSpaceLeadingWhitespace(indentation: String) {
+        let source = indentation + "call(\n    value: 1\n  )"
+        #expect(ClosingCallParenthesisIndentationRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
+    @Test(arguments: ["écrire", "😀call", "変数"])
+    func checksUnicodeCallNames(name: String) {
+        let source = "    " + name + "(\n        value: 1\n      )"
+        #expect(ClosingCallParenthesisIndentationRule().validate(file: SwiftLintFile(contents: source)).count == 1)
+    }
+
+    @Test
     func disablesAndEnablesReporting() throws {
         let source = """
         first(

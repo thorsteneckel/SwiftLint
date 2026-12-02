@@ -13,8 +13,9 @@ struct ClosingCallParenthesisIndentationRule: Rule {
             A project may choose to align a hanging call parenthesis with the indentation of the line containing
             the opening parenthesis. This optional style checks function calls with at least one argument only
             when the first argument starts on a later line and the closing parenthesis is the first non-space
-            character on its line. Indentation is compared as spaces; either line containing tabs in its leading
-            indentation is skipped. Nested calls are checked independently.
+            character on its line. Indentation is compared as spaces; lines with tabs or other leading whitespace
+            are skipped. A UTF-8 byte order mark at the beginning of the file is ignored. Nested calls are checked
+            independently.
 
             Calls with a first argument on the opening line, same-line closing parentheses, empty argument lists,
             malformed calls, macro or attributed contexts, function declarations, and grouped expressions are
@@ -74,10 +75,23 @@ private extension ClosingCallParenthesisIndentationRule {
         private func indentation(at start: Int, before end: Int, requireOnlySpaces: Bool) -> Int? {
             guard start <= end, end <= bytes.count else { return nil }
             var index = start
+            if start == 0, end >= 3, bytes.starts(with: [0xEF, 0xBB, 0xBF]) { index = 3 }
+            let indentationStart = index
             while index < end, bytes[index] == 32 { index += 1 }
-            if index < end, bytes[index] == 9 { return nil }
+            if index < end, beginsWithUnsupportedWhitespace(at: index, before: end) { return nil }
             if requireOnlySpaces, index != end { return nil }
-            return index - start
+            return index - indentationStart
+        }
+
+        private func beginsWithUnsupportedWhitespace(at index: Int, before end: Int) -> Bool {
+            let first = bytes[index]
+            if first < 0x80 { return (9...13).contains(first) }
+            var iterator = bytes[index..<end].makeIterator()
+            var decoder = UTF8()
+            switch decoder.decode(&iterator) {
+            case let .scalarValue(scalar): return scalar.properties.isWhitespace
+            case .emptyInput, .error: return true
+            }
         }
 
         private func isInsideExcludedContext(_ node: some SyntaxProtocol) -> Bool {
