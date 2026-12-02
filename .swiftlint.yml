@@ -18,6 +18,8 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  # The registry and rule examples intentionally contain large collections.
+  - collection_literal_length
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type

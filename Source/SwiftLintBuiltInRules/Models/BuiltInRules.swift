@@ -20,6 +20,7 @@ public let builtInRules: [any Rule.Type] = [
     ClosureParameterPositionRule.self,
     ClosureSpacingRule.self,
     CollectionAlignmentRule.self,
+    CollectionLiteralLengthRule.self,
     ColonRule.self,
     CommaInheritanceRule.self,
     CommaRule.self,
