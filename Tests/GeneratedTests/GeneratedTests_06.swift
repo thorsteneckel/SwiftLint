@@ -202,9 +202,9 @@ struct OrphanedDocCommentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
+struct OuterLoopContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
+        verifyRule(OuterLoopContinueRule.description)
     }
 }
