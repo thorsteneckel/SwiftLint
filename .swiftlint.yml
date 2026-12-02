@@ -44,6 +44,8 @@ disabled_rules:
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
+  # Guard exits and exhaustive switches commonly use multiple returns.
+  - return_count
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
