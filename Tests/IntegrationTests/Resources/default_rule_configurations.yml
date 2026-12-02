@@ -1210,6 +1210,12 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+task_comment_marker:
+  severity: warning
+  allowed_markers: [TODO]
+  meta:
+    opt-in: true
+    correctable: false
 test_case_accessibility:
   severity: warning
   allowed_prefixes: []
