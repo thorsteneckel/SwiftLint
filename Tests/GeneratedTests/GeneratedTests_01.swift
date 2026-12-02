@@ -162,6 +162,14 @@ struct CollectionAlignmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CollectionLiteralLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollectionLiteralLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompilerProtocolInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ComputedAccessorsOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ComputedAccessorsOrderRule.description)
     }
 }

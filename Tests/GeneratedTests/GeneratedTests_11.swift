@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnneededSynthesizedInitializerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededSynthesizedInitializerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededThrowsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct XCTSpecificMatcherRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(XCTSpecificMatcherRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct YodaConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(YodaConditionRule.description)
     }
 }

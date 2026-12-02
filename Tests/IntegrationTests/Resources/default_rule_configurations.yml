@@ -101,6 +101,12 @@ collection_alignment:
   meta:
     opt-in: true
     correctable: false
+collection_literal_length:
+  warning: 10
+  error: 20
+  meta:
+    opt-in: true
+    correctable: false
 colon:
   severity: warning
   flexible_right_spacing: false

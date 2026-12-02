@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `collection_literal_length` metric for array and dictionary
+  literals, with configurable warning and error thresholds.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `empty_source_file` rule for source files without declarations
   or executable content, with configurable comment-only and directive-only allowances.  
   [thorsteneckel](https://github.com/thorsteneckel)
