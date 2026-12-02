@@ -82,6 +82,14 @@ struct DeploymentTargetRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DeprecatedInlineRuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeprecatedInlineRuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }
