@@ -18,6 +18,13 @@ array_init:
   meta:
     opt-in: true
     correctable: false
+ascii_declaration_identifiers:
+  severity: warning
+  allowed_identifiers: []
+  check_imports: true
+  meta:
+    opt-in: true
+    correctable: false
 async_without_await:
   severity: warning
   meta:

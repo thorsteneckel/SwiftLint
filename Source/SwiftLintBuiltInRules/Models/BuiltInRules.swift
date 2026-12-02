@@ -6,6 +6,7 @@ public let builtInRules: [any Rule.Type] = [
     AccessibilityTraitForButtonRule.self,
     AnonymousArgumentInMultilineClosureRule.self,
     ArrayInitRule.self,
+    AsciiDeclarationIdentifiersRule.self,
     AsyncWithoutAwaitRule.self,
     AttributeNameSpacingRule.self,
     AttributesRule.self,
