@@ -1,6 +1,7 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftSyntax
 
 struct InvalidSwiftLintCommandRule: Rule, SourceKitFreeRule {
     var configuration = SeverityConfiguration<Self>(.warning)
@@ -36,7 +37,7 @@ struct InvalidSwiftLintCommandRule: Rule, SourceKitFreeRule {
             "// ↓swiftlint:enable: ",
             "// ↓swiftlint:disable: unused_import",
             "// s↓swiftlint:disable unused_import",
-            "// 🤵🏼‍♀️swiftlint:disable unused_import".asExample(excludeFromDocumentation: true),
+            "// 🤵🏼‍♀️↓swiftlint:disable unused_import".asExample(excludeFromDocumentation: true),
         ]).skipWrappingInCommentTests()
     )
 
@@ -74,14 +75,21 @@ struct InvalidSwiftLintCommandRule: Rule, SourceKitFreeRule {
 
 private extension Command {
     func isPrecededByInvalidCharacter(in file: SwiftLintFile) -> Bool {
-        guard line > 0, let character = range?.lowerBound, character > 1, line <= file.lines.count else {
+        guard line > 0, let character = range?.lowerBound, character > 1 else {
             return false
         }
-        let line = file.lines[line - 1].content
-        guard line.count > character,
-              let char = line[line.index(line.startIndex, offsetBy: character - 2)].unicodeScalars.first else {
+        let lines = file.locationConverter.sourceLines
+        guard line <= lines.count else { return false }
+        let line = lines[line - 1]
+        // Command ranges use one-based UTF-16 columns, not extended grapheme-cluster offsets.
+        let utf16 = line.utf16
+        let scalars = line.unicodeScalars
+        guard let commandIndex = utf16.index(utf16.startIndex, offsetBy: character - 1, limitedBy: utf16.endIndex),
+              let scalarIndex = commandIndex.samePosition(in: scalars), scalarIndex > scalars.startIndex else {
             return false
         }
+        // Check the immediately preceding scalar, including a combining mark after whitespace or `/`.
+        let char = scalars[scalars.index(before: scalarIndex)]
         return !CharacterSet.whitespaces.union(CharacterSet(charactersIn: "/")).contains(char)
     }
 
