@@ -63,6 +63,9 @@ balanced_xctest_lifecycle: &unit_test_configuration
   test_parent_classes:
     - SwiftLintTestCase
     - XCTestCase
+# The => configuration DSL benefits from descriptive key and value names.
+binary_operator_parameter_names:
+  excluded_operators: ["=>"]
 closure_body_length:
     warning: 50
     error: 100
