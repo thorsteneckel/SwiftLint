@@ -162,6 +162,14 @@ struct OneDeclarationPerFileRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OneSidedRangeLineBreakRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneSidedRangeLineBreakRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }
