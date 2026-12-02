@@ -47,6 +47,8 @@ disabled_rules:
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
+  # SwiftLint contains parenthesized ternary conditions.
+  - ternary_condition_parens
   - todo
   - trailing_closure
   - type_contents_order
