@@ -146,6 +146,14 @@ struct MissingDocsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MixedNumberedLocalNamesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedNumberedLocalNamesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ModifierOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
