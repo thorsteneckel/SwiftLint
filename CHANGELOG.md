@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `return_count` metric for explicit returns in callable bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `outer_loop_continue` rule for labelled continues across nested loops.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

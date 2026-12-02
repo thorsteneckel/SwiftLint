@@ -1210,6 +1210,11 @@ return_arrow_whitespace:
   meta:
     opt-in: false
     correctable: true
+return_count:
+  warning: 6
+  meta:
+    opt-in: true
+    correctable: false
 return_value_from_void_function:
   severity: warning
   meta:

@@ -212,6 +212,7 @@ public let builtInRules: [any Rule.Type] = [
     RequiredEnumCaseRule.self,
     RestrictedImportsRule.self,
     ReturnArrowWhitespaceRule.self,
+    ReturnCountRule.self,
     ReturnValueFromVoidFunctionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
