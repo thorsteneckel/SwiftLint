@@ -550,6 +550,12 @@ indentation_width:
   meta:
     opt-in: true
     correctable: false
+inline_swiftlint_command:
+  severity: warning
+  allowed_rules: []
+  meta:
+    opt-in: true
+    correctable: false
 invalid_swiftlint_command:
   severity: warning
   meta:
