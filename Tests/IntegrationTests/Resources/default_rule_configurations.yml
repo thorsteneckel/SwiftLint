@@ -964,6 +964,11 @@ orphaned_doc_comment:
   meta:
     opt-in: false
     correctable: false
+outer_loop_continue:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 overridden_super_call:
   severity: warning
   excluded: []

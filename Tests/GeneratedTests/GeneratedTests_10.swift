@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StrictFilePrivateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StrictFilePrivateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededOverrideRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededOverrideRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededParenthesesInClosureArgumentRule.description)
     }
 }

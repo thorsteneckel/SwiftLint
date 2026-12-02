@@ -138,6 +138,14 @@ struct OrphanedDocCommentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OuterLoopContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OuterLoopContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverriddenSuperCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferKeyPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferNimbleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferNimbleRule.description)
     }
 }

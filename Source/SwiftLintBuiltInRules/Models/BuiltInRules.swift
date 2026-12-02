@@ -168,6 +168,7 @@ public let builtInRules: [any Rule.Type] = [
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,
     OrphanedDocCommentRule.self,
+    OuterLoopContinueRule.self,
     OverriddenSuperCallRule.self,
     OverrideInExtensionRule.self,
     PatternMatchingKeywordsRule.self,

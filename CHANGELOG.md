@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `outer_loop_continue` rule for labelled continues across nested loops.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `collection_literal_length` metric for array and dictionary
   literals, with configurable warning and error thresholds.  
   [thorsteneckel](https://github.com/thorsteneckel)
