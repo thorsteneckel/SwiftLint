@@ -101,8 +101,11 @@ public struct Region: Equatable, Sendable {
     }
 
     private func sourcePosition(
-        line: Int, character: Int?, isStart: Bool,
-        sourceLines: [String], locationConverter: SourceLocationConverter
+        line: Int,
+        character: Int?,
+        isStart: Bool,
+        sourceLines: [String],
+        locationConverter: SourceLocationConverter
     ) -> AbsolutePosition? {
         if line <= 0 {
             return isStart ? locationConverter.position(ofLine: 1, column: 1) : nil
@@ -121,9 +124,21 @@ public struct Region: Equatable, Sendable {
         for scalar in sourceLines[line - 1].unicodeScalars {
             let value = scalar.value
             let utf16Length = value > 0xFFFF ? 2 : 1
-            let utf8Length = value <= 0x7F ? 1 : value <= 0x7FF ? 2 : value <= 0xFFFF ? 3 : 4
+            let utf8Length: Int
+            switch value {
+            case ...0x7F:
+                utf8Length = 1
+            case ...0x7FF:
+                utf8Length = 2
+            case ...0xFFFF:
+                utf8Length = 3
+            default:
+                utf8Length = 4
+            }
             if target < utf16Offset + utf16Length {
-                if isStart, target > utf16Offset { utf8Offset += utf8Length }
+                if isStart, target > utf16Offset {
+                    utf8Offset += utf8Length
+                }
                 return locationConverter.position(ofLine: line, column: utf8Offset + 1)
             }
             utf16Offset += utf16Length

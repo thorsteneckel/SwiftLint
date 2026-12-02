@@ -35,7 +35,7 @@ struct RegionCorrectionUTF16Tests {
 
     @Test(arguments: ["\n", "\r\n", "\r"])
     func doesNotCorrectDisabledCodeBeforeEnable(newline: String) {
-        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
+        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
             let line = "let text = \"\(content)\"; func f()->Int { 0 } // swiftlint:enable return_arrow_whitespace"
             let source = "let header = 0" + newline + "// swiftlint:disable return_arrow_whitespace" + newline +
                 line + newline
@@ -47,7 +47,7 @@ struct RegionCorrectionUTF16Tests {
 
     @Test(arguments: ["\n", "\r\n", "\r"])
     func rewriterDoesNotCorrectDisabledCodeBeforeEnable(newline: String) {
-        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
+        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
             let line = "let text = \"\(content)\"; let callback: (Void) -> Void = {} " +
                 "// swiftlint:enable empty_parameters"
             let source = "let header = 0" + newline + "// swiftlint:disable empty_parameters" + newline +
@@ -60,7 +60,7 @@ struct RegionCorrectionUTF16Tests {
 
     @Test(arguments: ["\n", "\r\n", "\r"])
     func rewriterCorrectsEnabledCodeBeforeDisable(newline: String) {
-        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
+        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
             let line = "let text = \"\(content)\"; let callback: (Void) -> Void = {} " +
                 "// swiftlint:disable empty_parameters"
             let source = line + newline
@@ -72,7 +72,7 @@ struct RegionCorrectionUTF16Tests {
 
     @Test(arguments: ["\n", "\r\n", "\r"])
     func correctsEnabledCodeBeforeDisable(newline: String) {
-        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1_100)] {
+        for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
             let line = "let text = \"\(content)\"; func f()->Int { 0 } // swiftlint:disable return_arrow_whitespace"
             let source = line + newline
             let (result, count) = correct(source)

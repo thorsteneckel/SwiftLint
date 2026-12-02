@@ -231,11 +231,13 @@ private extension Command {
         guard line > 0, line <= sourceLines.count, let range, range.lowerBound > 0 else {
             return Location(file: file.path, line: line, character: range?.upperBound)
         }
-        let sourceLine = sourceLines[line - 1] as NSString
-        guard range.upperBound - 1 <= sourceLine.length else {
+        let utf16 = sourceLines[line - 1].utf16
+        guard let lower = utf16.index(utf16.startIndex, offsetBy: range.lowerBound - 1, limitedBy: utf16.endIndex),
+              let upper = utf16.index(utf16.startIndex, offsetBy: range.upperBound - 1, limitedBy: utf16.endIndex)
+        else {
             return Location(file: file.path, line: line, character: range.upperBound)
         }
-        let command = sourceLine.substring(with: NSRange(location: range.lowerBound - 1, length: range.count))
+        let command = String(decoding: utf16[lower..<upper], as: UTF16.self)
         let arguments = command.components(separatedBy: " - ").first ?? command
         let column = identifierColumn(ruleIdentifier, in: arguments, startingAt: range.lowerBound)
         return Location(file: file.path, line: line, character: column ?? range.upperBound)
@@ -249,7 +251,9 @@ private extension Command {
         for scalar in command.unicodeScalars {
             if CharacterSet.whitespacesAndNewlines.contains(scalar) {
                 if !token.isEmpty {
-                    if hasAction, token == identifier { return start + tokenOffset }
+                    if hasAction, token == identifier {
+                        return start + tokenOffset
+                    }
                     hasAction = true
                     token = ""
                 }
