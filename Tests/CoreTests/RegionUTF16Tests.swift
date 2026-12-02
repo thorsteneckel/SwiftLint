@@ -49,11 +49,11 @@ struct RegionUTF16Tests {
 
     @Test
     func preservesLongColumnsAndEndOfFileSentinel() throws {
-        let contents = String(repeating: "a", count: 1_500) + "x"
+        let contents = String(repeating: "a", count: 1500) + "x"
         let file = SwiftLintFile(contents: contents)
-        let range = try #require(region(startLine: 1, startColumn: 1_501, endLine: .max, endColumn: .max)
+        let range = try #require(region(startLine: 1, startColumn: 1501, endLine: .max, endColumn: .max)
             .toSourceRange(locationConverter: file.locationConverter))
-        #expect(range.start.offset == 1_500)
+        #expect(range.start.offset == 1500)
         #expect(range.end.offset == contents.utf8.count)
     }
 
