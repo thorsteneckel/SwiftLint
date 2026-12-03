@@ -92,7 +92,7 @@ struct LocalBindingCountRuleTests {
     }
 
     @Test
-    func conditionalCompilationInTheFunctionSkipsItsCount() throws {
+    func conditionalBranchesAloneDoNotExceedTheLowerBound() throws {
         let rule = try LocalBindingCountRule(configuration: ["warning": 1])
         let source = """
         func f() {
@@ -105,6 +105,72 @@ struct LocalBindingCountRuleTests {
         }
         """
         #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
+    @Test
+    func reportsOnlyUnconditionalNamesAsLowerBound() throws {
+        let rule = try LocalBindingCountRule(configuration: ["warning": 1, "error": 2])
+        let source = """
+        func f() {
+            let a = 1
+            #if FIRST
+            let hiddenA = 1
+            #if SECOND
+            let hiddenB = 2
+            #endif
+            #else
+            let hiddenC = 3
+            #endif
+            let b = 2
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = rule.validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.severity == .warning)
+        #expect(result.first?.reason.contains("at least 2 local binding names") == true)
+    }
+
+    @Test
+    func lowerBoundCanExceedErrorThreshold() throws {
+        let rule = try LocalBindingCountRule(configuration: ["warning": 1, "error": 2])
+        let source = "func f() {\nlet a = 1; let b = 2; let c = 3\n#if FIRST\nlet d = 4\n#endif\n}"
+        let result = rule.validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.severity == .error)
+        #expect(result.first?.reason.contains("at least 3 local binding names") == true)
+    }
+
+    @Test
+    func nestedConditionalDeclarationsDoNotCountAsUnconditional() throws {
+        let rule = try LocalBindingCountRule(configuration: ["warning": 1])
+        let source = """
+        func f() {
+            let a = 1
+            #if FIRST
+            let b = 2
+            #if SECOND
+            let c = 3
+            #endif
+            #else
+            let d = 4
+            let e = 5
+            #endif
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).isEmpty)
+    }
+
+    @Test
+    func malformedPatternStillSkipsFunctionWithConditionalCompilation() throws {
+        let rule = try LocalBindingCountRule(configuration: ["warning": 1])
+        let source = "func f() {\nlet a = 1; let b = 2; let .some(x) = value\n#if FIRST\nprint(a)\n#endif\n}"
+        let file = SwiftLintFile(contents: source)
+        #expect(file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).isEmpty)
     }
 
     @Test
@@ -122,7 +188,7 @@ struct LocalBindingCountRuleTests {
         """
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
-        #expect(result.first?.reason.contains("2 local binding names") == true)
+        #expect(result.first?.reason.contains("Function has 2 local binding names") == true)
     }
 
     @Test
