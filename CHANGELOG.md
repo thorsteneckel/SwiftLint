@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add an opt-in advisory for blank lines between adjacent global functions.  
+* Add an opt-in advisory for blank lines between adjacent global functions,
+  including within individual conditional-compilation branches.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
