@@ -170,6 +170,14 @@ struct IdentifierNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IdentityModuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdentityModuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitlyUnwrappedOptionalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
     }
 }

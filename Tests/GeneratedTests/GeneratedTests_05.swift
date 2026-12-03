@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImportsAtTopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImportsAtTopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InclusiveLanguageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LowerACLThanParentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LowerACLThanParentRule.description)
     }
 }
