@@ -19,6 +19,9 @@
 
 ### Bug Fixes
 
+* Preserve disabled return statements when correcting `return_value_from_void_function`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)

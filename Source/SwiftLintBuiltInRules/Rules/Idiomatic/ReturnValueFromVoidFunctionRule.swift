@@ -30,6 +30,7 @@ private extension ReturnValueFromVoidFunctionRule {
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
             guard let returnStmt = statements.last?.item.as(ReturnStmtSyntax.self),
+                  !isDisabled(atStartPositionOf: returnStmt),
                   let expr = returnStmt.expression,
                   Syntax(statements).enclosingFunction()?.returnsVoid == true else {
                 return super.visit(statements)
