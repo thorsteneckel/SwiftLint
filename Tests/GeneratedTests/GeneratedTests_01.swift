@@ -26,6 +26,14 @@ struct AccessibilityTraitForButtonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AdjacentStringLiteralPlusRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AdjacentStringLiteralPlusRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ColonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommaInheritanceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommaInheritanceRule.description)
     }
 }

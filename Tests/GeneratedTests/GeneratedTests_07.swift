@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSNumberInitAsFunctionReferenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSObjectPreferIsEqualRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OneDeclarationPerFileRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneVariablePerDeclarationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneVariablePerDeclarationRule.description)
     }
 }

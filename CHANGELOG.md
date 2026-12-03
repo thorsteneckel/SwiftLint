@@ -163,6 +163,9 @@
 * Add the opt-in `silent_catch_continue` advisory for selected loop error handlers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add an opt-in advisory for adjacent simple string literals joined by `+`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

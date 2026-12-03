@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExtensionAccessModifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExtensionAccessModifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalOperandsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalOperandsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdentifierNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdentifierNameRule.description)
     }
 }
