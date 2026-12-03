@@ -25,7 +25,10 @@ struct ControlFlowBodyDepthRuleTests {
     func defaultThresholdBoundaries() {
         let rule = ControlFlowBodyDepthRule()
         let cases: [(Int, ViolationSeverity?)] = [
-            (3, nil), (4, .warning), (5, .warning), (6, .error),
+            (3, nil),
+            (4, .warning),
+            (5, .warning),
+            (6, .error),
         ]
         for (depth, expected) in cases {
             let blocks = String(repeating: "if ready { ", count: depth) + String(repeating: "}", count: depth)
