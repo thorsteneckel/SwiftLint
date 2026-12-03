@@ -25,7 +25,7 @@ struct MultilineBlockCommentStyleRule: Rule {
         kind: .style,
         nonTriggeringExamples: #examples([
             "/*\n Header.\n*/\nlet value = 1",
-            "#!/usr/bin/env swift\n/*\n Header.\n*/\nlet value = 1",
+            "#!/usr/bin/env swift\n/*\n Header.\n*/\nlet value = 1".asExample(testMultiByteOffsets: false),
             "let value = 1\n/* Single line. */",
             "let value = /*\n inline\n */ 1",
             "let value = 1\n/**\n Documentation.\n */",
