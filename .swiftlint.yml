@@ -18,6 +18,7 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  - compound_expect_conjunction
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type

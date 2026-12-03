@@ -123,6 +123,11 @@ compiler_protocol_init:
   meta:
     opt-in: false
     correctable: false
+compound_expect_conjunction:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 computed_accessors_order:
   severity: warning
   order: get_set
