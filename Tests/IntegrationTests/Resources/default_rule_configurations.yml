@@ -1751,6 +1751,12 @@ weak_delegate:
   meta:
     opt-in: true
     correctable: false
+wrapped_initializer_indentation:
+  severity: warning
+  indentation_width: 4
+  meta:
+    opt-in: true
+    correctable: false
 xct_specific_matcher:
   severity: warning
   matchers: [one-argument-asserts, two-argument-asserts]
