@@ -14,6 +14,17 @@ struct OppositeBooleanReturnBranchesRuleTests {
         #expect(OppositeBooleanReturnBranchesRule().validate(file: file).count == 1)
     }
 
+    @Test(arguments: [
+        "@MainActor func f() -> Bool { if ready { return true } else { return false } }",
+        "@MainActor struct S { func f() -> Bool { if ready { return true } else { return false } } }",
+        "let f = { @Sendable () -> Bool in if ready { return true } else { return false } }",
+    ])
+    func checksAttributedScopes(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(OppositeBooleanReturnBranchesRule().validate(file: file).count == 1)
+    }
+
     @Test
     func reportsASideEffectingConditionWithoutSuggestingAFix() {
         let source = "func f() -> Bool { if check() { return true } else { return false } }"
@@ -31,8 +42,8 @@ struct OppositeBooleanReturnBranchesRuleTests {
         "func f() -> Bool { if ready { work(); return true } else { return false } }",
         "func f() -> Bool { if ready { /* reason */ return true } else { return false } }",
         "func f() -> Bool { if ready { return true } else { return false // reason\n} }",
-        "@MainActor func f() -> Bool { if ready { return true } else { return false } }",
         "#example({ if ready { return true } else { return false } })",
+        "@Feature({ if ready { return true } else { return false } }) func f() {}",
         "#if DEBUG\nfunc f() -> Bool { if ready { return true } else { return false } }\n#endif",
         "func f() -> Bool { if #predicate { return true } else { return false } }",
         "let value = if ready { true } else { false }",
@@ -75,6 +86,21 @@ struct OppositeBooleanReturnBranchesRuleTests {
     }
 
     @Test
+    func honorsNextLineDisableInAttributedScope() throws {
+        let source = """
+        @MainActor func f() -> Bool {
+            // swiftlint:disable:next opposite_boolean_return_branches
+            if ready { return true } else { return false }
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(OppositeBooleanReturnBranchesRule().validate(file: file).count == 1)
+        let config = try #require(makeConfig(nil, OppositeBooleanReturnBranchesRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
     func severityCanBeConfigured() throws {
         let rule = try OppositeBooleanReturnBranchesRule(configuration: ["severity": "error"])
         let file = SwiftLintFile(contents: "func f() -> Bool { if ready { return true } else { return false } }")
@@ -89,7 +115,7 @@ struct OppositeBooleanReturnBranchesRuleTests {
         let source = """
         func first() -> Bool { if a { return true } else { return false } }
         // swiftlint:disable opposite_boolean_return_branches
-        func ignored() -> Bool { if b { return true } else { return false } }
+        @MainActor func ignored() -> Bool { if b { return true } else { return false } }
         // swiftlint:enable opposite_boolean_return_branches
         func last() -> Bool { if c { return true } else { return false } }
         """
