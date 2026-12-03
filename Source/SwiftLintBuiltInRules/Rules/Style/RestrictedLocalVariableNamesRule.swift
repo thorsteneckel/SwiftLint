@@ -3,7 +3,7 @@ import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
 struct RestrictedLocalVariableNamesRule: Rule {
-    var configuration = RestrictedLocalVariableNamesConfiguration()
+    var configuration = RestrictedLocalNamesConfiguration<Self>()
 
     private static let exampleConfiguration = ["restricted_names": ["foo", "l"]]
 

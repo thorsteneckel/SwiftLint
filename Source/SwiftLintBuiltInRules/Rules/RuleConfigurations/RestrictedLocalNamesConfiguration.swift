@@ -1,7 +1,7 @@
 import SwiftLintCore
 
 @AutoConfigParser
-struct RestrictedLocalVariableNamesConfiguration: SeverityBasedRuleConfiguration {
+struct RestrictedLocalNamesConfiguration<Parent: Rule>: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>(.warning)
     @ConfigurationElement(key: "restricted_names")
