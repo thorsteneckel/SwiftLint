@@ -4,7 +4,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct DuplicateRegexCharacterClassElementRuleTests {
+struct DuplicateRegexClassElementTests {
     @Test
     func severityCanBeConfigured() throws {
         let file = SwiftLintFile(contents: "let regex = #/[aa]/#")
