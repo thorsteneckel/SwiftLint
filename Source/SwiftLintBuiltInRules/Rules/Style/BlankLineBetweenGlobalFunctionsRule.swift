@@ -49,7 +49,8 @@ private extension BlankLineBetweenGlobalFunctionsRule {
         }
 
         override func visitPost(_ node: IfConfigClauseSyntax) {
-            guard isAtGlobalScope(node), let statements = node.elements?.as(CodeBlockItemListSyntax.self) else { return }
+            guard isAtGlobalScope(node),
+                  let statements = node.elements?.as(CodeBlockItemListSyntax.self) else { return }
             check(statements)
         }
 
