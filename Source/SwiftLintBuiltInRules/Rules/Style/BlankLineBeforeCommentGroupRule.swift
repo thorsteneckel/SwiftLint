@@ -33,7 +33,7 @@ struct BlankLineBeforeCommentGroupRule: Rule {
             "func f() {\n    work() // Explain this action.\n    finish()\n}",
             "func f() {\n    work()\n    /// Explain a declaration.\n    finish()\n}",
             "func f() {\n    work()\n    // MARK: - Actions\n    finish()\n}",
-            "func f() {\n    work()\n    // swiftlint:disable rule\n    finish()\n}",
+            "func f() {\n    work()\n    // swiftlint marker.\n    finish()\n}",
             "func f() {\n    let x = 1\n    // Explain the next action.\n    finish()\n}",
             "func f() {\n    guard ready else { return }\n    // Explain the next action.\n    finish()\n}",
         ]),
