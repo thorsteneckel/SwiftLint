@@ -174,7 +174,8 @@
 * Add an opt-in advisory for blank lines after conditional import blocks.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add an opt-in advisory for blank lines between adjacent global functions.  
+* Add an opt-in advisory for blank lines between adjacent global functions,
+  including within individual conditional-compilation branches.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `uninitialized_local_variable` advisory for selected local declarations.  
