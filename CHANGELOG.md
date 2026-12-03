@@ -118,7 +118,8 @@
 * Add an opt-in advisory for blank lines before return statements.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `duplicate_test_literal_argument` advisory for repeated literal spellings in test arguments.  
+* Add the opt-in `duplicate_test_literal_argument` advisory for repeated literal
+  spellings in one or two direct test argument arrays.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in metric for nested closures passed directly to calls.  
