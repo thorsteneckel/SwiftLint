@@ -199,17 +199,26 @@ private extension DirectReturnRule {
     }
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
+        private lazy var allDisabledRegionsMapped: Bool = {
+            let disabled = file.regions().filter {
+                $0.areRulesDisabled(ruleIDs: DirectReturnRule.description.allIdentifiers)
+            }
+            return disabled.count == disabledRegions.count
+        }()
+
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
-            // Moving an earlier initializer past later bindings could change their evaluation order.
-            guard let (binding, returnStmt) = statements.violation,
+            // Check the original source positions before nested corrections can shift them.
+            let shouldCorrect = canCorrectOriginal(statements)
+            let visitedStatements = super.visit(statements)
+            guard shouldCorrect, let (binding, returnStmt) = visitedStatements.violation,
                   let bindingList = binding.parent?.as(PatternBindingListSyntax.self),
                   bindingList.last?.id == binding.id,
                   let varDecl = bindingList.parent?.as(VariableDeclSyntax.self), varDecl.attributes.isEmpty,
                   var initExpression = binding.initializer?.value else {
-                return super.visit(statements)
+                return visitedStatements
             }
             numberOfCorrections += 1
-            var newStmtList = Array(statements.dropLast(2))
+            var newStmtList = Array(visitedStatements.dropLast(2))
             let newBindingList = bindingList
                 .filter { $0 != binding }
                 .enumerated()
@@ -254,7 +263,24 @@ private extension DirectReturnRule {
                     )
                 )
             }
-            return super.visit(CodeBlockItemListSyntax(newStmtList))
+            return CodeBlockItemListSyntax(newStmtList)
+        }
+
+        private func canCorrectOriginal(_ statements: CodeBlockItemListSyntax) -> Bool {
+            guard allDisabledRegionsMapped,
+                  let (binding, _) = statements.violation,
+                  let bindings = binding.parent?.as(PatternBindingListSyntax.self),
+                  bindings.last?.id == binding.id,
+                  let declaration = bindings.parent?.as(VariableDeclSyntax.self), declaration.attributes.isEmpty,
+                  binding.initializer != nil,
+                  let first = statements.dropLast().last, let last = statements.last else { return false }
+            let start = first.position
+            let end = last.endPosition
+            return !disabledRegions.contains { region in
+                let regionStart = locationConverter.position(ofLine: region.start.line, column: region.start.column)
+                let regionEnd = locationConverter.position(ofLine: region.end.line, column: region.end.column)
+                return regionStart < end && regionEnd >= start
+            }
         }
     }
 }
