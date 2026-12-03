@@ -170,6 +170,14 @@ struct SilentCatchContinueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SimpleBinaryContinuationIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedFirstLastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedFirstLastRule.description)
     }
 }

@@ -75,6 +75,7 @@ disabled_rules:
   - return_count
   # Broad catches intentionally report failures at project boundaries.
   - single_bare_catch
+  - simple_binary_continuation_indentation
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
