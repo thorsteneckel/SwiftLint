@@ -23,9 +23,8 @@ struct BlankLineBeforeCommentGroupRule: Rule {
             before the first or after the last item, macros, attributes and malformed syntax. Conditional-compilation
             contexts and adjacent items containing directives are skipped; a separate `#if` elsewhere in the block
             does not suppress the check. Physical line breaks are counted as LF, CRLF or CR; only spaces and tabs
-            are accepted as indentation. No automatic correction is provided. `blank_line_after_guard` is kept
-            separate by excluding guard statements; `comment_spacing` checks spacing after markers, and
-            `vertical_whitespace` limits excessive blank lines.
+            are accepted as indentation. No automatic correction is provided. `comment_spacing` checks spacing
+            after markers, and `vertical_whitespace` limits excessive blank lines.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
