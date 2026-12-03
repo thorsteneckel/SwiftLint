@@ -4,7 +4,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct ClosingCallParenthesisIndentationRuleTests {
+struct ClosingCallParenIndentationTests {
     @Test
     func severityCanBeConfigured() throws {
         let file = SwiftLintFile(contents: "call(\n    value: 1\n    )")
