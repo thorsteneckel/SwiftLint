@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `duplicate_test_literal_argument` advisory for repeated literal spellings in test arguments.  
+* Add the opt-in `duplicate_test_literal_argument` advisory for repeated literal
+  spellings in one or two direct test argument arrays.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
