@@ -290,6 +290,11 @@ empty_parentheses_with_trailing_closure:
   meta:
     opt-in: false
     correctable: true
+empty_private_final_class:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_string:
   severity: warning
   meta:

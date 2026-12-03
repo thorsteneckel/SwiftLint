@@ -34,6 +34,14 @@ struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyPrivateFinalClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyPrivateFinalClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyStringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
