@@ -25,8 +25,7 @@ struct LocalTypedClosureBindingRule: Rule {
 
             This is a review hint, not proof that a named local function is appropriate or equivalent. Type inference,
             overloads, recursion, escaping, evaluation order, and captures can change behavior. No conversion or
-            automatic correction is provided. `closure_body_length` concerns length, and `immediately_invoked_closure`
-            reviews a different form.
+            automatic correction is provided. `closure_body_length` concerns closure length.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
