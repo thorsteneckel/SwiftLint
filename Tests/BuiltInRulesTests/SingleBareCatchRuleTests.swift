@@ -124,8 +124,20 @@ struct SingleBareCatchRuleTests {
 
     @Test
     func untypedCatchCorrectionCanIntroduceAdvisory() {
-        let source = "func f() { do { try work() } catch let error { log(error) } }"
-        let expected = "func f() { do { try work() } catch { log(error) } }"
+        let source = """
+        func f() {
+            do { try work() } catch let error {
+                log(error)
+            }
+        }
+        """
+        let expected = """
+        func f() {
+            do { try work() } catch {
+                log(error)
+            }
+        }
+        """
         let untyped = UntypedErrorInCatchRule()
         let bare = SingleBareCatchRule()
         let configuration = Configuration(
