@@ -1,5 +1,6 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+import SwiftSyntax
 import TestHelpers
 import Testing
 
@@ -14,6 +15,11 @@ struct DuplicateTestLiteralArgumentRuleTests {
         """
         let result = DuplicateTestLiteralArgumentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.map(\.location.line) == [1, 1, 3])
+        #expect(result.map(\.reason) == [
+            "Repeated literal spelling: \"1\"",
+            "Repeated literal spelling: \"1\"",
+            "Repeated literal spelling: \"false\"",
+        ])
     }
 
     @Test(arguments: [
@@ -35,9 +41,9 @@ struct DuplicateTestLiteralArgumentRuleTests {
         let result = DuplicateTestLiteralArgumentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 3)
         #expect(result.map(\.reason) == [
-            "Repeated literal spelling in test argument source 1",
-            "Repeated literal spelling in test argument source 2",
-            "Repeated literal spelling in test argument source 2",
+            "Repeated literal spelling in test argument source 1: \"1\"",
+            "Repeated literal spelling in test argument source 2: \"2\"",
+            "Repeated literal spelling in test argument source 2: \"2\"",
         ])
         #expect(result.map(\.location.character) == [22, 30, 33])
     }
@@ -56,13 +62,31 @@ struct DuplicateTestLiteralArgumentRuleTests {
         "@Test(arguments: [], [2, 2]) func f(_ a: Int, _ b: Int) {}",
         "@Test(arguments: [1, 1], [repeat each values]) func f(_ a: Int, _ b: Int) {}",
         "@Test(arguments: [repeat each values], [2, 2]) func f(_ a: Int, _ b: Int) {}",
+        "@Test(arguments: [1, 1], [try repeat each values]) func f(_ a: Int, _ b: Int) {}",
+        "@Test(arguments: [await repeat each values], [2, 2]) func f(_ a: Int, _ b: Int) {}",
+        "@Test(arguments: [1, 1], [try await repeat each values]) func f(_ a: Int, _ b: Int) {}",
+        "@Test(arguments: [1, 1], [make(repeat each values)]) func f(_ a: Int, _ b: Int) {}",
         "@Test(arguments: [1, 1], values) func f(_ a: Int, _ b: Int) {}",
         "@Test(arguments: values, [2, 2]) func f(_ a: Int, _ b: Int) {}",
         "@Test(arguments: [1, 1], [2, 2], [3, 3]) func f(_ a: Int, _ b: Int, _ c: Int) {}",
         "@Test(arguments: [1, 2], [1, 2]) func f(_ a: Int, _ b: Int) {}",
     ])
     func skipsEmptyUncertainAndDifferentSources(source: String) {
-        #expect(DuplicateTestLiteralArgumentRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(DuplicateTestLiteralArgumentRule().validate(file: file).isEmpty)
+    }
+
+    @Test
+    func fixedElementsStillProveMixedPackSourcesNonempty() {
+        let source = "@Test(arguments: [1, 1], [try repeat each values, 2, 2]) func f(_ a: Int, _ b: Int) {}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = DuplicateTestLiteralArgumentRule().validate(file: file)
+        #expect(result.map(\.reason) == [
+            "Repeated literal spelling in test argument source 1: \"1\"",
+            "Repeated literal spelling in test argument source 2: \"2\"",
+        ])
     }
 
     @Test
@@ -91,6 +115,38 @@ struct DuplicateTestLiteralArgumentRuleTests {
         let source = "@Test(arguments: [\"\(composed)\", \"\(decomposed)\", \"\(composed)\"]) func f(_ s: String) {}"
         let result = DuplicateTestLiteralArgumentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.reason == "Repeated literal spelling: \(String("\"\(composed)\"").debugDescription)")
+    }
+
+    @Test
+    func reportsMultilineAndRawUnicodeSpellingsOnOneLine() {
+        let multiline = "\"\"\"\nline one\nline two\n\"\"\""
+        let rawUnicode = "#\"é\"#"
+        let source = "@Test(arguments: [\(multiline), \(multiline)], [\(rawUnicode), \(rawUnicode)]) " +
+            "func f(_ a: String, _ b: String) {}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = DuplicateTestLiteralArgumentRule().validate(file: file)
+        #expect(result.map(\.reason) == [
+            "Repeated literal spelling in test argument source 1: \(multiline.debugDescription)",
+            "Repeated literal spelling in test argument source 2: \(rawUnicode.debugDescription)",
+        ])
+        #expect(result.allSatisfy { !$0.reason.contains("\n") && !$0.reason.contains("\r") })
+    }
+
+    @Test
+    func marksTruncatedSpellingWhileComparingEntireLiteral() {
+        let body = String(repeating: "a", count: 200)
+        let first = "\"" + body + "x\""
+        let second = "\"" + body + "y\""
+        let source = "@Test(arguments: [\(first), \(second), \(first)]) func f(_ s: String) {}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = DuplicateTestLiteralArgumentRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.reason.contains("(truncated after 160 Unicode scalars)") == true)
+        #expect(result.first?.reason.contains(body) == false)
+        #expect(result.first?.reason.contains("\n") == false)
     }
 
     @Test

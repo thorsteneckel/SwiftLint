@@ -13,10 +13,14 @@ struct DuplicateTestLiteralArgumentRule: Rule {
             This optional advisory reports the second and later occurrences of exactly the same literal spelling
             in one direct array literal or in each of two direct array literals supplied to an `@Test` or
             `@Testing.Test` function attribute. Two arrays are treated as written Cartesian sources, and compared
-            independently only if each contains an element that is not a parameter-pack expansion. If either is
-            empty or consists solely of pack expansions, neither is checked. Each attribute is checked independently.
+            independently only if each contains an element without a parameter-pack expansion anywhere in its
+            expression. If either is empty or every element contains an expansion, neither is checked. Each attribute
+            is checked independently. This conservative test also skips expansions inside `try` or `await` expressions.
             The comparison uses exact UTF-8 bytes and covers integer, floating-point, Boolean, nil, and non-interpolated
-            string literals. Comments and whitespace outside literals are ignored. Other expressions, including
+            string literals. Each finding includes an escaped, single-line spelling preview and, for two sources,
+            the source number. Previews longer than 160 Unicode scalars are explicitly marked as truncated; full
+            spellings are always used for comparison.
+            Comments and whitespace outside literals are ignored. Other expressions, including
             negative numbers, interpolated strings, tuples, `zip`, non-array sources, and more than two argument
             collections, are not compared. Syntax errors in the attribute cause the attribute to be skipped.
 
@@ -70,7 +74,14 @@ private extension DuplicateTestLiteralArgumentRule {
         }
 
         private func hasFixedElement(_ array: ArrayExprSyntax) -> Bool {
-            array.elements.contains { !$0.expression.is(PackExpansionExprSyntax.self) }
+            array.elements.contains { !containsPackExpansion(Syntax($0.expression)) }
+        }
+
+        private func containsPackExpansion(_ node: Syntax) -> Bool {
+            if node.is(PackExpansionExprSyntax.self) {
+                return true
+            }
+            return node.children(viewMode: .sourceAccurate).contains { containsPackExpansion($0) }
         }
 
         private func check(_ array: ArrayExprSyntax, source: Int?) {
@@ -78,14 +89,34 @@ private extension DuplicateTestLiteralArgumentRule {
             for element in array.elements {
                 let expression = element.expression
                 guard isSimpleLiteral(expression) else { continue }
-                if !seen.insert(Array(expression.trimmedDescription.utf8)).inserted {
-                    let reason = source.map { "Repeated literal spelling in test argument source \($0)" }
+                let spelling = expression.trimmedDescription
+                if !seen.insert(Array(spelling.utf8)).inserted {
+                    let sourceDescription = source.map { " in test argument source \($0)" } ?? ""
                     violations.append(ReasonedRuleViolation(
                         position: expression.positionAfterSkippingLeadingTrivia,
-                        reason: reason
+                        reason: "Repeated literal spelling\(sourceDescription): \(displaySpelling(spelling))"
                     ))
                 }
             }
+        }
+
+        private func displaySpelling(_ spelling: String) -> String {
+            let scalars = spelling.unicodeScalars
+            let limit = 160
+            let preview = String(scalars.prefix(limit))
+            let escaped = preview.debugDescription.unicodeScalars.map { scalar -> String in
+                switch scalar.value {
+                case 0x0A: return "\\n"
+                case 0x0B: return "\\u{000B}"
+                case 0x0C: return "\\u{000C}"
+                case 0x0D: return "\\r"
+                case 0x85: return "\\u{0085}"
+                case 0x2028: return "\\u{2028}"
+                case 0x2029: return "\\u{2029}"
+                default: return String(scalar)
+                }
+            }.joined()
+            return scalars.count > limit ? "\(escaped) (truncated after 160 Unicode scalars)" : escaped
         }
 
         private func isSimpleLiteral(_ expression: ExprSyntax) -> Bool {
