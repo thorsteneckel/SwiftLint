@@ -275,6 +275,7 @@ public let builtInRules: [any Rule.Type] = [
     UnusedOptionalBindingRule.self,
     UnusedParameterRule.self,
     UnusedSetterValueRule.self,
+    UnusedVoidExpressionRule.self,
     ValidIBInspectableRule.self,
     VariableShadowingRule.self,
     VerticalParameterAlignmentOnCallRule.self,

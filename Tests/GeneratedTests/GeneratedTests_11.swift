@@ -194,17 +194,17 @@ struct UnusedSetterValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
+struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
+        verifyRule(UnusedVoidExpressionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VariableShadowingRuleGeneratedTests {
+struct ValidIBInspectableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VariableShadowingRule.description)
+        verifyRule(ValidIBInspectableRule.description)
     }
 }
