@@ -5,7 +5,11 @@ import Testing
 struct SwiftVersionTests {
     @Test
     func detectSwiftVersion() {  // swiftlint:disable:this function_body_length
-#if compiler(>=6.4)
+#if compiler(>=6.4.2)
+        let version = "6.4.2"
+#elseif compiler(>=6.4.1)
+        let version = "6.4.1"
+#elseif compiler(>=6.4)
         let version = "6.4.0"
 #elseif compiler(>=6.3.3)
         let version = "6.3.3"
