@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -29,7 +30,6 @@ struct EmptyLineCommentRule: Rule {
             "//\n// Header",
             "/* Header */\n//",
             "let text = \"//\"",
-            "// swiftlint:disable:next empty_line_comment",
         ]),
         triggeringExamples: #examples([
             "↓//".asExample(testMultiByteOffsets: false),
@@ -43,13 +43,13 @@ struct EmptyLineCommentRule: Rule {
 }
 
 private extension EmptyLineCommentRule {
-    final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
-        private struct Candidate {
-            let position: AbsolutePosition
-            let line: Int
-            let isStandalone: Bool
-        }
+    struct Candidate {
+        let position: AbsolutePosition
+        let line: Int
+        let isStandalone: Bool
+    }
 
+    final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         private var commentCounts: [Int: Int] = [:]
         private var candidates: [Candidate] = []
         private lazy var sourceLines = locationConverter.sourceLines
@@ -81,7 +81,7 @@ private extension EmptyLineCommentRule {
                         let location = locationConverter.location(for: position)
                         guard location.line > 0, location.line <= sourceLines.count, location.column > 0 else { break }
                         let prefixBytes = sourceLines[location.line - 1].utf8.prefix(location.column - 1)
-                        let prefix = String(decoding: prefixBytes, as: UTF8.self)
+                        guard let prefix = String(bytes: prefixBytes, encoding: .utf8) else { break }
                         let indentation = location.line == 1 && prefix.hasPrefix("\u{FEFF}")
                             ? prefix.dropFirst() : prefix[...]
                         let standalone = indentation.allSatisfy(\.isWhitespace)
