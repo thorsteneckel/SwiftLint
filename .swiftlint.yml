@@ -20,6 +20,8 @@ disabled_rules:
   - anonymous_argument_in_multiline_closure
   - conditional_returns_on_newline
   - contrasted_opening_brace
+  # Proposed control-flow depth thresholds are not calibrated for this project.
+  - control_flow_body_depth
   - convenience_type
   - discouraged_default_parameter
   - discouraged_optional_collection

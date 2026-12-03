@@ -160,6 +160,12 @@ contrasted_opening_brace:
   meta:
     opt-in: true
     correctable: true
+control_flow_body_depth:
+  warning: 3
+  error: 5
+  meta:
+    opt-in: true
+    correctable: false
 control_statement:
   severity: warning
   meta:
