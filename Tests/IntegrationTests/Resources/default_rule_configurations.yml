@@ -1316,6 +1316,11 @@ unneeded_escaping:
   meta:
     opt-in: true
     correctable: true
+unneeded_extended_string_delimiter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unneeded_override:
   severity: warning
   affect_initializers: false

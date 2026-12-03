@@ -18,6 +18,14 @@ struct UnneededEscapingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnneededExtendedStringDelimiterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededExtendedStringDelimiterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededOverrideRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidFunctionInTernaryConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
     }
 }
