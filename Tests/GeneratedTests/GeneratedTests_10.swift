@@ -82,6 +82,14 @@ struct ShorthandOptionalBindingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SilentCatchContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SilentCatchContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntacticSugarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntacticSugarRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestCaseAccessibilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestCaseAccessibilityRule.description)
     }
 }

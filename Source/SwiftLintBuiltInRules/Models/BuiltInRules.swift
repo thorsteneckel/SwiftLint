@@ -236,6 +236,7 @@ public let builtInRules: [any Rule.Type] = [
     ShorthandArgumentRule.self,
     ShorthandOperatorRule.self,
     ShorthandOptionalBindingRule.self,
+    SilentCatchContinueRule.self,
     SingleTestClassRule.self,
     SoleNestedIfRule.self,
     SortedEnumCasesRule.self,
