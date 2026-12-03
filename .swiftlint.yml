@@ -31,6 +31,8 @@ disabled_rules:
   - force_unwrapping
   - function_default_parameter_at_end
   - indentation_width
+  # The project intentionally uses inline comments to explain statements.
+  - inline_statement_comment
   - missing_docs
   - multiline_arguments
   - multiline_arguments_brackets
