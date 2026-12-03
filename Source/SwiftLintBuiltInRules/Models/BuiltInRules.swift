@@ -148,6 +148,7 @@ public let builtInRules: [any Rule.Type] = [
     OneDeclarationPerFileRule.self,
     OpeningBraceRule.self,
     OperatorUsageWhitespaceRule.self,
+    OppositeBooleanReturnBranchesRule.self,
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,
     OrphanedDocCommentRule.self,

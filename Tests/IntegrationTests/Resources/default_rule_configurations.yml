@@ -859,6 +859,11 @@ operator_usage_whitespace:
   meta:
     opt-in: true
     correctable: true
+opposite_boolean_return_branches:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 optional_data_string_conversion:
   severity: warning
   include_implicit_init: false
