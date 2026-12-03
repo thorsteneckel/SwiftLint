@@ -18,11 +18,13 @@ struct SimpleBinaryContinuationIndentationRule: Rule {
             is a proposed default, not evidence of an adopted formatter profile.
 
             This syntax-only advisory does not resolve operator overloads or precedence and makes no claim about
-            value or behavior. Multiple operators, parenthesized or nested expressions, prefix operators, macros,
-            conditional compilation, attribute and macro arguments, strings, regexes, tabs, comments and malformed
-            syntax are conservatively excluded. Valid SwiftLint line commands in the operator-to-operand gap are
-            handled by the normal directive machinery; ordinary, invalid, block and documentation comments in the
-            checked gaps are skipped. The rule does not check leading-operator layouts or complex chains.
+            value or behavior. Multiple operators in one sequence, nested binary sequences, parenthesized expressions,
+            prefix operators, macro or attribute arguments, conditional-compilation branches and malformed syntax are
+            excluded. A simple sequence may also appear inside a call, array or subscript. Strings and regex contexts
+            are skipped. Tabs in measured indentation or token gaps, comments in checked gaps and raw comment or `#`
+            markers before the left operand on its line cause conservative skips; tabs elsewhere do not. Valid SwiftLint
+            line commands in the operator-to-operand gap use normal directive handling. The rule does not check
+            leading-operator layouts or complex chains.
 
             General `indentation_width` checks may overlap, and a wrapped initializer or argument rule may check a
             different boundary of the same expression. Coordinate the choice with the actual formatter before
@@ -60,8 +62,12 @@ private extension SimpleBinaryContinuationIndentationRule {
         }
 
         private func isSimpleOperand(_ expression: ExprSyntax) -> Bool {
-            expression.is(DeclReferenceExprSyntax.self) || expression.is(IntegerLiteralExprSyntax.self) ||
-                expression.is(FloatLiteralExprSyntax.self)
+            if let reference = expression.as(DeclReferenceExprSyntax.self) {
+                guard reference.moduleSelector == nil, reference.argumentNames == nil else { return false }
+                if case .identifier = reference.baseName.tokenKind { return true }
+                return false
+            }
+            return expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self)
         }
 
         private func check(left: TokenSyntax, leftLast: TokenSyntax, operator operation: TokenSyntax,

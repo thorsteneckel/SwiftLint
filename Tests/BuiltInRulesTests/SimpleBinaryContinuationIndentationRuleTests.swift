@@ -15,12 +15,27 @@ struct SimpleBinaryContinuationIndentationRuleTests {
     }
 
     @Test(arguments: [
+        "let x = foo(a +\n  b)",
+        "let x = [a +\n  b]",
+        "let x = array[a +\n  b]",
+        "let\tx = a +\n  b",
+    ])
+    func checksSimpleSequencesInSupportedEnclosingContexts(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(SimpleBinaryContinuationIndentationRule().validate(file: file).count == 1)
+    }
+
+    @Test(arguments: [
         "let x = a + b",
         "let x = a +\n    b",
         "let x = a +\n  b + c",
         "let x = a +\n  -b",
         "let x = (a +\n  b)",
-        "let x = a customOp\n  b",
+        "let x = a <+>\n  b",
+        "let x = a\n  + b",
+        "let x = foo(_:) +\n  b",
+        "let x = a +\n  foo(_:)",
         "let x = a +\n  // explanation\n  b",
         "let x = a +\n\tb",
         "#if DEBUG\nlet x = a +\n  b\n#endif",
