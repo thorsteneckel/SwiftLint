@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -13,8 +14,10 @@ struct EmptyCatchHandlerRule: Rule {
             This optional advisory reports a catch body with no statements and no comments attached to its
             catch clause. A finding asks for manual review; it does not determine whether ignoring an error is
             appropriate or require logging. Intentional cancellation handling and API boundaries may warrant an
-            exception. Comments attached to the catch clause are conservatively treated as an exception, including
-            SwiftLint directives. Use SwiftLint exclusions or disable commands for other intentional cases.
+            exception. Ordinary comments attached to the catch clause are conservatively treated as an exception.
+            Recognized SwiftLint line-comment commands are handled by the normal disable-command machinery instead;
+            block and documentation comments are not interpreted as commands. Use SwiftLint exclusions or disable
+            commands for other intentional cases.
 
             Both unpatterned and patterned catches are checked, including catches in typed `do` statements and
             multiple-catch chains. Conditional-compilation branches are inspected as written; a catch body
@@ -49,7 +52,18 @@ private extension EmptyCatchHandlerRule {
 
         private func containsComment(_ node: some SyntaxProtocol) -> Bool {
             node.tokens(viewMode: .sourceAccurate).contains { token in
-                token.leadingTrivia.containsComments || token.trailingTrivia.containsComments
+                containsIntentionalComment(token.leadingTrivia) || containsIntentionalComment(token.trailingTrivia)
+            }
+        }
+
+        private func containsIntentionalComment(_ trivia: Trivia) -> Bool {
+            trivia.contains { piece in
+                if case let .lineComment(comment) = piece,
+                   let start = comment.range(of: "swiftlint:")?.lowerBound {
+                    let command = Command(commandString: String(comment[start...]), line: 1, range: 0..<0)
+                    return command.action == .invalid || command.modifier == .invalid || command.ruleIdentifiers.isEmpty
+                }
+                return !piece.isWhitespace && !piece.isNewline
             }
         }
 

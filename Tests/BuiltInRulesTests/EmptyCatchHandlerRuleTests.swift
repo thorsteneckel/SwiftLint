@@ -43,6 +43,50 @@ struct EmptyCatchHandlerRuleTests {
     }
 
     @Test
+    func directiveProducesRawFindingAndIsNotSuperfluous() throws {
+        let source = "do { try work() } catch {} // swiftlint:disable:this empty_catch_handler"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(EmptyCatchHandlerRule().validate(file: file).count == 1)
+
+        let config = try #require(makeConfig(nil, EmptyCatchHandlerRule.identifier))
+        #expect(config.rules.contains { type(of: $0).identifier == "superfluous_disable_command" })
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
+    func intentionalCommentStillMakesDisableCommandSuperfluous() throws {
+        let source = "do { try work() } catch { /* intentional */ } // swiftlint:disable:this empty_catch_handler"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(EmptyCatchHandlerRule().validate(file: file).isEmpty)
+
+        let config = try #require(makeConfig(nil, EmptyCatchHandlerRule.identifier))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.map(\.ruleIdentifier) == ["superfluous_disable_command"])
+    }
+
+    @Test(arguments: [
+        "do { try work() } catch {} // ordinary explanation",
+        "do { try work() } catch {} // swiftlint:disable:unknown empty_catch_handler",
+        "do { try work() } catch {} /* swiftlint:disable:this empty_catch_handler */",
+        "do { try work() } catch {} /// swiftlint:disable:this empty_catch_handler",
+    ])
+    func ordinaryCommentsAndUnrecognizedCommandsRemainExempt(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(EmptyCatchHandlerRule().validate(file: file).isEmpty)
+    }
+
+    @Test
+    func unrelatedValidDirectiveDoesNotHideTheRawFinding() {
+        let source = "do { try work() } catch {} // swiftlint:disable:this force_cast"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(EmptyCatchHandlerRule().validate(file: file).count == 1)
+    }
+
+    @Test
     func checksConditionalBranchesAsWritten() {
         let source = """
         #if FIRST
