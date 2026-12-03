@@ -66,7 +66,7 @@ private extension EmptyTaskCommentDescriptionRule {
             guard let start = body.firstIndex(where: { !$0.properties.isWhitespace }) else { return }
             let content = body[start...]
             for marker in ["TODO:", "FIXME:"] where content.starts(with: marker.unicodeScalars) {
-                guard content.dropFirst(marker.unicodeScalars.count).allSatisfy({ $0.properties.isWhitespace }) else {
+                guard content.dropFirst(marker.unicodeScalars.count).allSatisfy(\.properties.isWhitespace) else {
                     return
                 }
                 violations.append(offset.advanced(by: comment[..<start].utf8.count))
