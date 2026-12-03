@@ -19,8 +19,15 @@ struct ConditionalImportSpacingRuleTests {
         }
     }
 
-    @Test(arguments: ["struct S {}", "class C {}", "actor A {}", "enum E {}", "protocol P {}",
-                      "extension S {}", "func f() {}"])
+    @Test(arguments: [
+        "struct S {}",
+        "class C {}",
+        "actor A {}",
+        "enum E {}",
+        "protocol P {}",
+        "extension S {}",
+        "func f() {}",
+    ])
     func supportsSelectedTopLevelDeclarations(declaration: String) {
         let source = "#if FIRST\nimport First\n#endif\n" + declaration
         #expect(BlankLineAfterConditionalImportsRule().validate(file: SwiftLintFile(contents: source)).count == 1)
