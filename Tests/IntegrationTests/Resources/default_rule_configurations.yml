@@ -336,7 +336,7 @@ empty_parameters:
   severity: warning
   meta:
     opt-in: false
-    correctable: true
+    correctable: false
 empty_parentheses_with_trailing_closure:
   severity: warning
   meta:

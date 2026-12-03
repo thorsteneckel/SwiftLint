@@ -22,15 +22,15 @@ struct RegionCorrectionUTF16Tests {
 
     private func correctWithRewriter(_ source: String) -> (String, Int) {
         let file = SwiftLintFile(contents: source)
-        let rule = EmptyParametersRule()
+        let rule = JoinedDefaultParameterRule()
         let configuration = Configuration(
-            rulesMode: .onlyConfiguration(["empty_parameters"]),
+            rulesMode: .onlyConfiguration(["joined_default_parameter"]),
             allRulesWrapped: [(rule, false)]
         )
         let storage = RuleStorage()
         let linter = Linter(file: file, configuration: configuration).collect(into: storage)
         let corrections = linter.correct(using: storage)
-        return (file.contents, corrections["empty_parameters"] ?? 0)
+        return (file.contents, corrections["joined_default_parameter"] ?? 0)
     }
 
     @Test(arguments: ["\n", "\r\n", "\r"])
@@ -48,9 +48,9 @@ struct RegionCorrectionUTF16Tests {
     @Test(arguments: ["\n", "\r\n", "\r"])
     func rewriterDoesNotCorrectDisabledCodeBeforeEnable(newline: String) {
         for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
-            let line = "let text = \"\(content)\"; let callback: (Void) -> Void = {} " +
-                "// swiftlint:enable empty_parameters"
-            let source = "let header = 0" + newline + "// swiftlint:disable empty_parameters" + newline +
+            let line = "let text = \"\(content)\"; let joined = [\"a\", \"b\"].joined(separator: \"\") " +
+                "// swiftlint:enable joined_default_parameter"
+            let source = "let header = 0" + newline + "// swiftlint:disable joined_default_parameter" + newline +
                 line + newline
             let (result, count) = correctWithRewriter(source)
             #expect(count == 0)
@@ -61,12 +61,12 @@ struct RegionCorrectionUTF16Tests {
     @Test(arguments: ["\n", "\r\n", "\r"])
     func rewriterCorrectsEnabledCodeBeforeDisable(newline: String) {
         for content in [String(repeating: "😀", count: 50), String(repeating: "a", count: 1100)] {
-            let line = "let text = \"\(content)\"; let callback: (Void) -> Void = {} " +
-                "// swiftlint:disable empty_parameters"
+            let line = "let text = \"\(content)\"; let joined = [\"a\", \"b\"].joined(separator: \"\") " +
+                "// swiftlint:disable joined_default_parameter"
             let source = line + newline
             let (result, count) = correctWithRewriter(source)
             #expect(count == 1)
-            #expect(result == source.replacingOccurrences(of: "(Void) -> Void", with: "() -> Void"))
+            #expect(result == source.replacingOccurrences(of: ".joined(separator: \"\")", with: ".joined()"))
         }
     }
 

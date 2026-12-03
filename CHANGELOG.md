@@ -192,6 +192,10 @@
 * Fix correction offsets for CRLF line endings in `trailing_whitespace`.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Pause `empty_parameters` diagnostics and autocorrection: changing `(Void)` to `()` can change function arity.
+  Existing disable commands may now be reported as superfluous.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)
