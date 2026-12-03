@@ -1,5 +1,6 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+import SwiftLintFramework
 import SwiftSyntax
 import TestHelpers
 import Testing
@@ -72,12 +73,54 @@ struct SilentCatchContinueRuleTests {
         #expect(result.first { $0.location.line == 2 }?.location.character == 59)
     }
 
+    @Test(arguments: [
+        "while ready { do { try work() } catch { continue } // swiftlint:disable:this silent_catch_continue\n}",
+        "while ready { do { try work() }\n// swiftlint:disable:next silent_catch_continue\ncatch { continue }\n}",
+    ])
+    func attachedDisableCommandsSuppressTheFindingWithoutBeingSuperfluous(source: String) throws {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(SilentCatchContinueRule().validate(file: file).count == 1)
+
+        let config = try #require(makeConfig(nil, SilentCatchContinueRule.identifier))
+        #expect(config.rules.contains { type(of: $0).identifier == "superfluous_disable_command" })
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
     @Test
-    func attachedDirectiveCommentIsConservativelySkipped() {
-        let source = "while ready { do { try work() } catch { continue } // swiftlint:disable:this silent_catch_continue\n}"
+    func intentionalCommentStillMakesDisableCommandSuperfluous() throws {
+        let source = """
+        while ready { do { try work() } catch { /* intentional */ continue } // swiftlint:disable:this silent_catch_continue
+        }
+        """
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
         #expect(SilentCatchContinueRule().validate(file: file).isEmpty)
+        let config = try #require(makeConfig(nil, SilentCatchContinueRule.identifier))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.map(\.ruleIdentifier) == ["superfluous_disable_command"])
+    }
+
+    @Test(arguments: [
+        "while ready { do { try work() } catch { continue } // ordinary explanation\n}",
+        "while ready { do { try work() } catch { continue } // swiftlint:disable:unknown silent_catch_continue\n}",
+        "while ready { do { try work() } catch { continue } /* swiftlint:disable:this silent_catch_continue */ }",
+        "while ready { do { try work() } catch { continue } /// swiftlint:disable:this silent_catch_continue\n}",
+    ])
+    func ordinaryCommentsAndInvalidCommandsStayExempt(source: String) throws {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(SilentCatchContinueRule().validate(file: file).isEmpty)
+        let config = try #require(makeConfig(nil, SilentCatchContinueRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
+    func unrelatedValidDirectiveDoesNotHideTheRawFinding() {
+        let source = "while ready { do { try work() } catch { continue } // swiftlint:disable:this force_cast\n}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(SilentCatchContinueRule().validate(file: file).count == 1)
     }
 
     @Test

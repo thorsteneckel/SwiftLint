@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -19,8 +20,8 @@ struct SilentCatchContinueRule: Rule {
 
             Patterns, `where` clauses, labeled continues, typed `do` throws clauses, comments attached to the
             entire `do` item, macros, conditional compilation, and malformed `do` or catch statements are skipped.
-            Comments include SwiftLint directive comments attached to that item; a directive there may prevent the
-            raw advisory and therefore appear superfluous to directive checking. This conservative comment exclusion
+            Recognized SwiftLint line-comment commands are handled by the normal disable-command machinery instead;
+            block and documentation comments are not interpreted as commands. This conservative comment exclusion
             can miss other cases and cannot prove whether a reason exists elsewhere. Annotated contexts are allowed,
             but macro expansions and attribute arguments are excluded. This hint does not move or remove code and
             provides no automatic correction. `outer_loop_continue` checks a labeled-loop concern, while
@@ -82,14 +83,18 @@ private extension SilentCatchContinueRule {
 
         private func containsComment(_ node: some SyntaxProtocol) -> Bool {
             node.tokens(viewMode: .sourceAccurate).contains { token in
-                (token.leadingTrivia + token.trailingTrivia).contains { piece in
-                    switch piece {
-                    case .lineComment, .blockComment, .docLineComment, .docBlockComment:
-                        true
-                    default:
-                        false
-                    }
+                containsIntentionalComment(token.leadingTrivia) || containsIntentionalComment(token.trailingTrivia)
+            }
+        }
+
+        private func containsIntentionalComment(_ trivia: Trivia) -> Bool {
+            trivia.contains { piece in
+                if case let .lineComment(comment) = piece,
+                   let start = comment.range(of: "swiftlint:")?.lowerBound {
+                    let command = Command(commandString: String(comment[start...]), line: 1, range: 0..<0)
+                    return command.action == .invalid || command.modifier == .invalid || command.ruleIdentifiers.isEmpty
                 }
+                return !piece.isWhitespace && !piece.isNewline
             }
         }
 
