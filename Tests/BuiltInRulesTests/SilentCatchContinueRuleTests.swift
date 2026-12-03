@@ -68,7 +68,7 @@ struct SilentCatchContinueRuleTests {
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
         let result = SilentCatchContinueRule().validate(file: file)
-        #expect(result.map(\.location.line).sorted() == [2, 3])
+        #expect(result.compactMap(\.location.line).sorted() == [2, 3])
         #expect(result.first { $0.location.line == 2 }?.location.character == 59)
     }
 
