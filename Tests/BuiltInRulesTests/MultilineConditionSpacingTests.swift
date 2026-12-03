@@ -5,7 +5,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct BlankLineAfterMultilineConditionRuleTests {
+struct MultilineConditionSpacingTests {
     @Test
     func checksSupportedMultilineBodies() {
         let source = """
