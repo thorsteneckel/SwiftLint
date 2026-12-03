@@ -761,6 +761,12 @@ literal_expression_end_indentation:
   meta:
     opt-in: true
     correctable: true
+local_binding_count:
+  warning: 10
+  error: 15
+  meta:
+    opt-in: true
+    correctable: false
 local_doc_comment:
   severity: warning
   meta:

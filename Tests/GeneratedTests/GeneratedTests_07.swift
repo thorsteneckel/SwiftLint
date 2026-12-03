@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultipleStatementsOnOneLineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultipleStatementsOnOneLineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MutableModuleVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonOverridableClassDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonOverridableClassDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NotificationCenterDetachmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NotificationCenterDetachmentRule.description)
     }
 }

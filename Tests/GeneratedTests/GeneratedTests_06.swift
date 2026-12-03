@@ -74,6 +74,14 @@ struct LiteralExpressionEndIndentationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LocalBindingCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LocalBindingCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultipleClosuresWithTrailingClosureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultipleStatementsOnOneLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultipleStatementsOnOneLineRule.description)
     }
 }
