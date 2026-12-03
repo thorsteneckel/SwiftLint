@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add an opt-in advisory for test catch assertions without an expected-error check.  
+* Add an opt-in advisory for test catch assertions without an expected-error
+  check, including selected literal-only setup declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
