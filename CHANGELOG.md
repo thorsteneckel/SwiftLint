@@ -124,6 +124,9 @@
 * Add an opt-in metric for nested closures passed directly to calls.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add an opt-in metric for explicit optional-chain length.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

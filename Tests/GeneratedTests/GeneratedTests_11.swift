@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypeNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypeNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalParameterAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalParameterAlignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceBetweenCasesRule.description)
     }
 }

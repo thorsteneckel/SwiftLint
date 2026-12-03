@@ -162,6 +162,14 @@ struct OperatorUsageWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OptionalChainLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalChainLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OptionalDataStringConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverriddenSuperCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverriddenSuperCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverrideInExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverrideInExtensionRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SoleNestedIfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SoleNestedIfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypeContentsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypeContentsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeNameRule.description)
     }
 }
