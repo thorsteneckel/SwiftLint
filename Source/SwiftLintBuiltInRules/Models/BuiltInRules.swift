@@ -139,6 +139,7 @@ public let builtInRules: [any Rule.Type] = [
     MultilineParametersRule.self,
     MultipleClosuresWithTrailingClosureRule.self,
     MultipleStatementsOnOneLineRule.self,
+    MutableModuleVariableRule.self,
     NSLocalizedStringKeyRule.self,
     NSLocalizedStringRequireBundleRule.self,
     NSNumberInitAsFunctionReferenceRule.self,

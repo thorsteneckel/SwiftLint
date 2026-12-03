@@ -794,6 +794,11 @@ multiple_statements_on_one_line:
   meta:
     opt-in: true
     correctable: true
+mutable_module_variable:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nesting:
   type_level:
     warning: 1
