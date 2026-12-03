@@ -44,6 +44,8 @@ disabled_rules:
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
+  # Broad catches intentionally report failures at project boundaries.
+  - single_bare_catch
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
