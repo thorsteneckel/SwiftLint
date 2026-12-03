@@ -9,6 +9,11 @@ struct ReturnValueFromVoidFunctionRule: Rule {
         identifier: "return_value_from_void_function",
         name: "Return Value from Void Function",
         description: "Returning values from Void functions should be avoided",
+        rationale: """
+            Automatic correction preserves uniform LF, CRLF, or CR line endings. Files with mixed line endings
+            are still diagnosed, but are not automatically corrected. If a file has no line ending, correction
+            inserts an LF.
+            """,
         kind: .idiomatic,
         minSwiftVersion: .fiveDotOne,
         nonTriggeringExamples: ReturnValueFromVoidFunctionRuleExamples.nonTriggeringExamples,
@@ -28,8 +33,42 @@ private extension ReturnValueFromVoidFunctionRule {
     }
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
+        private lazy var lineEnding: Trivia? = {
+            let bytes = Array(file.contents.utf8)
+            var found: String?
+            var index = 0
+            while index < bytes.count {
+                let byte = bytes[index]
+                if byte == 10 || byte == 13 {
+                    let isCRLF = byte == 13 && index + 1 < bytes.count && bytes[index + 1] == 10
+                    let ending: String
+                    if isCRLF {
+                        ending = "\r\n"
+                    } else if byte == 13 {
+                        ending = "\r"
+                    } else {
+                        ending = "\n"
+                    }
+                    if let found, found != ending {
+                        return nil
+                    }
+                    found = ending
+                    if isCRLF {
+                        index += 1
+                    }
+                }
+                index += 1
+            }
+            switch found {
+            case "\r\n": return .carriageReturnLineFeed
+            case "\r": return .carriageReturn
+            default: return .newline
+            }
+        }()
+
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
-            guard let returnStmt = statements.last?.item.as(ReturnStmtSyntax.self),
+            guard let lineEnding,
+                  let returnStmt = statements.last?.item.as(ReturnStmtSyntax.self),
                   let expr = returnStmt.expression,
                   Syntax(statements).enclosingFunction()?.returnsVoid == true else {
                 return super.visit(statements)
@@ -43,7 +82,7 @@ private extension ReturnValueFromVoidFunctionRule {
                         .with(\.expression, nil)
                         .with(
                             \.leadingTrivia,
-                            .newline + (returnStmt.leadingTrivia.indentation(isOnNewline: false) ?? []))
+                            lineEnding + (returnStmt.leadingTrivia.indentation(isOnNewline: false) ?? []))
                         .with(\.trailingTrivia, returnStmt.trailingTrivia)
                 ))),
             ]
