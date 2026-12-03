@@ -247,6 +247,7 @@ public let builtInRules: [any Rule.Type] = [
     ReturnValueFromVoidFunctionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
+    SemicolonSpacingRule.self,
     ShortLiteralRangeLoopRule.self,
     ShorthandArgumentRule.self,
     ShorthandOperatorRule.self,

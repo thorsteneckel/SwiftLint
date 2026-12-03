@@ -1386,6 +1386,11 @@ self_in_property_initialization:
   meta:
     opt-in: false
     correctable: false
+semicolon_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 short_literal_range_loop:
   severity: warning
   meta:
