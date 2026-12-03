@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingClosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingClosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedEnumeratedRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedEnumeratedRule.description)
     }
 }

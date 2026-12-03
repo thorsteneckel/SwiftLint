@@ -154,6 +154,14 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyLineCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyLineCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyXCTestMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyXCTestMethodRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EnumCaseAssociatedValuesLengthRule.description)
     }
 }

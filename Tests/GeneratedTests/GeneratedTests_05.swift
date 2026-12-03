@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForWhereRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForWhereRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForceCastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidSwiftLintCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvisibleCharacterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvisibleCharacterRule.description)
     }
 }

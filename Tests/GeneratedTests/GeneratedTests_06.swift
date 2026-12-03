@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvisibleCharacterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvisibleCharacterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IsDisjointRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedLogicalOperatorsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedLogicalOperatorsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedOperatorRangeBoundaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedOperatorRangeBoundaryRule.description)
     }
 }

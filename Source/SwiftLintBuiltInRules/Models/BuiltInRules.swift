@@ -70,6 +70,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyCollectionLiteralRule.self,
     EmptyCountRule.self,
     EmptyEnumArgumentsRule.self,
+    EmptyLineCommentRule.self,
     EmptyParametersRule.self,
     EmptyParenthesesWithTrailingClosureRule.self,
     EmptySourceFileRule.self,
