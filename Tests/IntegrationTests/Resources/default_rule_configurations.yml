@@ -739,6 +739,7 @@ multiple_closures_with_trailing_closure:
 nested_call_closure_depth:
   warning: 3
   error: 5
+  context_boundary_calls: []
   meta:
     opt-in: true
     correctable: false
