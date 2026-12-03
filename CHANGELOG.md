@@ -263,6 +263,11 @@
 * Preserve uniform line endings when correcting `return_value_from_void_function`.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Preserve evaluation order and property-wrapper behavior in `direct_return` by
+  leaving non-final and attributed bindings for manual review, and avoid
+  correcting disabled nested regions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)
