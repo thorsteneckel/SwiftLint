@@ -93,6 +93,33 @@ struct FirstMultilineElementIndentationRuleTests {
         #expect(violations(Example(code: source), config: config).isEmpty)
     }
 
+    @Test(arguments: [
+        "foo(\n  // ordinary explanation\n  value\n)",
+        "foo(\n  // swiftlint:disable:unknown first_multiline_element_indentation\n  value\n)",
+        "foo(\n  /* swiftlint:disable:next first_multiline_element_indentation */\n  value\n)",
+    ])
+    func ordinaryAndInvalidGapCommentsStayExemptInLinter(source: String) throws {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(FirstMultilineElementIndentationRule().validate(file: file).isEmpty)
+        let config = try #require(makeConfig(nil, FirstMultilineElementIndentationRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
+    func validThisDirectiveSuppressesFinding() throws {
+        let source = """
+        foo(
+          value // swiftlint:disable:this first_multiline_element_indentation
+        )
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(FirstMultilineElementIndentationRule().validate(file: file).count == 1)
+        let config = try #require(makeConfig(nil, FirstMultilineElementIndentationRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
     @Test
     func ordinaryCommentStillMakesDisableSuperfluous() throws {
         let source = """
