@@ -122,7 +122,8 @@
   spellings in one or two direct test argument arrays.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add an opt-in metric for nested closures passed directly to calls.  
+* Add an opt-in metric for nested closures passed directly to calls, with
+  configurable calls that start a new measurement scope.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in metric for explicit optional-chain length.  
