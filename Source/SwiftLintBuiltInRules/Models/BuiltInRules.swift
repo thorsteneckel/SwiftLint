@@ -34,6 +34,7 @@ public let builtInRules: [any Rule.Type] = [
     CommaRule.self,
     CommentSpacingRule.self,
     CommentedOutCodeRule.self,
+    CompactShortFunctionSignatureRule.self,
     CompilerProtocolInitRule.self,
     ComputedAccessorsOrderRule.self,
     ConditionKeywordSpacingRule.self,

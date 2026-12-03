@@ -66,6 +66,14 @@ struct CommentedOutCodeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CompactShortFunctionSignatureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactShortFunctionSignatureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedNotificationCenterObserverRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedNotificationCenterObserverRule.description)
     }
 }

@@ -164,6 +164,12 @@ commented_out_code:
   meta:
     opt-in: true
     correctable: false
+compact_short_function_signature:
+  severity: warning
+  max_line_length: 120
+  meta:
+    opt-in: true
+    correctable: false
 compiler_protocol_init:
   severity: warning
   meta:

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedNotificationCenterObserverRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedNotificationCenterObserverRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EnumCaseAssociatedValuesLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExpiringTodoRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExpiringTodoRule.description)
     }
 }
