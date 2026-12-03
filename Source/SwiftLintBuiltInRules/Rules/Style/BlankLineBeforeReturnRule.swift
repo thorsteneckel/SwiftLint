@@ -32,8 +32,16 @@ struct BlankLineBeforeReturnRule: Rule {
             "func f() -> Int {\n    let n = 1 // explanation\n    return n\n}",
             "func f() -> Int {\n    let n = 1\n    // Explain the result.\n    return n\n}",
             "func f() -> Int {\n    let n = 1\n    /* explanation\n\n       continued */\n    return n\n}",
-            "func f() -> Int {\n    let n = 1\n    // swiftlint:disable:next blank_line_before_return\n    return n\n}",
-            "func f(_ n: Int?) -> Int {\n    guard let n else {\n        log()\n        return 0\n    }\n\n    return n\n}",
+            """
+            func f(_ n: Int?) -> Int {
+                guard let n else {
+                    log()
+                    return 0
+                }
+
+                return n
+            }
+            """,
             "func f() -> Int {\n#if DEBUG\n    let n = 1\n    return n\n#endif\n}",
             "func f() -> Int {\n#if DEBUG\n    log()\n#endif\n    return 1\n}",
             "func f() -> Int {\n    #warning(\"review\")\n    return 1\n}",
@@ -48,7 +56,19 @@ struct BlankLineBeforeReturnRule: Rule {
             "var value: Int {\n    get {\n        work()\n        ↓return 1\n    }\n}",
             "func f() -> Int {\n    guard ready else { return 0 }\n    ↓return 1\n}",
             "func f() -> Int {\n    let n = 1;\n    ↓return n\n}",
-            "func f() -> Int {\n    guard ready else {\n        if condition {\n            log()\n            ↓return 0\n        }\n        return 0\n    }\n\n    return 1\n}",
+            """
+            func f() -> Int {
+                guard ready else {
+                    if condition {
+                        log()
+                        ↓return 0
+                    }
+                    return 0
+                }
+
+                return 1
+            }
+            """,
         ])
     )
 }

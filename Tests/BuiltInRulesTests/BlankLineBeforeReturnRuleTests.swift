@@ -30,6 +30,20 @@ struct BlankLineBeforeReturnRuleTests {
         #expect(BlankLineBeforeReturnRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
 
+    @Test
+    func reportsSuperfluousDisableWhenCommentedGapIsSkipped() throws {
+        let source = """
+        func f() -> Int {
+            let n = 1
+            // swiftlint:disable:next blank_line_before_return
+            return n
+        }
+        """
+        let config = try #require(makeConfig(nil, BlankLineBeforeReturnRule.identifier))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.map(\.ruleIdentifier) == ["superfluous_disable_command"])
+    }
+
     @Test(arguments: [
         "func f() -> Int { return 1 }",
         "func f() -> Int { let n = 1; return n }",
@@ -38,7 +52,17 @@ struct BlankLineBeforeReturnRuleTests {
         "func f() -> Int {\n    #warning(\"review\")\n    return 1\n}",
         "func f() -> Int {\n    #error(\"broken\")\n    return 1\n}",
         "let x = #example({\n    work()\n    return 1\n})",
-        "func f(_ n: Int) -> Int {\n    switch n {\n    case 0:\n        work()\n        return 1\n    default:\n        return 2\n    }\n}",
+        """
+        func f(_ n: Int) -> Int {
+            switch n {
+            case 0:
+                work()
+                return 1
+            default:
+                return 2
+            }
+        }
+        """,
         "func f() -> Int {\n    let n = 1\n    return n",
         "func f(_ n: Int?) -> Int {\n    guard let n else {\n        log()\n        return 0\n    }\n\n    return n\n}",
     ])
