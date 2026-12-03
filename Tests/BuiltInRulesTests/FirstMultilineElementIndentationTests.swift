@@ -5,7 +5,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct FirstMultilineElementIndentationRuleTests {
+struct FirstMultilineElementIndentationTests {
     @Test(arguments: [
         "func f(\n  a: Int\n) {}",
         "struct S {\n    init(\n      a: Int\n    ) {}\n}",
@@ -146,7 +146,7 @@ struct FirstMultilineElementIndentationRuleTests {
     @Test
     func invalidWidthRestoresDefault() async throws {
         let output = try await Issue.captureConsole {
-            var config = FirstMultilineElementIndentationConfiguration()
+            var config = FirstElementIndentationConfiguration<FirstMultilineElementIndentationRule>()
             try config.apply(configuration: ["indentation_width": 0])
             #expect(config.indentationWidth == 4)
         }

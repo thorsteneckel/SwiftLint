@@ -1,7 +1,7 @@
 import SwiftLintCore
 
 @AutoConfigParser
-struct FirstMultilineElementIndentationConfiguration: SeverityBasedRuleConfiguration {
+struct FirstElementIndentationConfiguration<Parent: Rule>: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>.warning
     @ConfigurationElement(key: "indentation_width", postprocessor: {

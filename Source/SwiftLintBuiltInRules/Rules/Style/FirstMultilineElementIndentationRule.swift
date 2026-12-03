@@ -4,7 +4,7 @@ import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
 struct FirstMultilineElementIndentationRule: Rule {
-    var configuration = FirstMultilineElementIndentationConfiguration()
+    var configuration = FirstElementIndentationConfiguration<Self>()
 
     static let description = RuleDescription(
         identifier: "first_multiline_element_indentation",
