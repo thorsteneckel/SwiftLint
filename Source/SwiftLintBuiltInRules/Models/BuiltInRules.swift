@@ -10,6 +10,7 @@ public let builtInRules: [any Rule.Type] = [
     AttributeNameSpacingRule.self,
     AttributesRule.self,
     BalancedXCTestLifecycleRule.self,
+    BlankLineBeforeCommentGroupRule.self,
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,
     CaptureVariableRule.self,
