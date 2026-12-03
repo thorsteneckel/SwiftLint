@@ -154,8 +154,16 @@ struct CommentedOutCodeRuleTests {
     @Test(arguments: ["\n", "\r\n", "\r"])
     func literalMarkersAndActualExampleWithPhysicalLineEndings(lineBreak: String) {
         let source = [
-            "// let café = \"\"\"", "// Usage:", "// do not edit", "// ```", "// \"\"\"", "// let count = 2",
-            "", "// Example:", "// start()", "// stop()",
+            "// let café = \"\"\"",
+            "// Usage:",
+            "// do not edit",
+            "// ```",
+            "// \"\"\"",
+            "// let count = 2",
+            "",
+            "// Example:",
+            "// start()",
+            "// stop()",
         ].joined(separator: lineBreak)
         #expect(CommentedOutCodeRule().validate(file: SwiftLintFile(contents: source)).count == 1)
     }
@@ -264,7 +272,11 @@ struct CommentedOutCodeRuleTests {
         let opening = "// let text = \"\"\"\n"
         let directive = "// swiftlint:disable:next unrelated_rule - " + String(repeating: "x", count: 9000)
         let source = opening + [
-            directive, "// let first = 1", "// let second = 2", "// swiftlint:disable:next unrelated_rule", "// \"\"\"",
+            directive,
+            "// let first = 1",
+            "// let second = 2",
+            "// swiftlint:disable:next unrelated_rule",
+            "// \"\"\"",
         ].joined(separator: "\n")
         let file = SwiftLintFile(contents: source)
         let index = CommentedOutCodeLineIndex(Array(source.utf8))
@@ -279,8 +291,12 @@ struct CommentedOutCodeRuleTests {
     func earlierLiteralInSeparateGroupDoesNotHideOversizedDirectiveBoundary() {
         let directive = "// swiftlint:disable:next unrelated_rule - " + String(repeating: "x", count: 9000)
         let source = [
-            "// let text = \"value\"", "// let count = 2", "", directive,
-            "// let first = 1", "// let second = 2",
+            "// let text = \"value\"",
+            "// let count = 2",
+            "",
+            directive,
+            "// let first = 1",
+            "// let second = 2",
         ].joined(separator: "\n")
         #expect(CommentedOutCodeRule().validate(file: SwiftLintFile(contents: source)).count == 2)
     }
@@ -313,8 +329,11 @@ struct CommentedOutCodeRuleTests {
     func rawGroupBudgetIncludesInlineDirectiveExplanations() {
         let suffix = " // swiftlint:disable:this commented_out_code " + String(repeating: "x", count: 4100)
         let source = [
-            "// let first = 1" + suffix, "// let second = 2" + suffix,
-            "", "// let later = 1", "// let last = 2",
+            "// let first = 1" + suffix,
+            "// let second = 2" + suffix,
+            "",
+            "// let later = 1",
+            "// let last = 2",
         ].joined(separator: "\n")
         #expect(CommentedOutCodeRule().validate(file: SwiftLintFile(contents: source)).count == 1)
     }

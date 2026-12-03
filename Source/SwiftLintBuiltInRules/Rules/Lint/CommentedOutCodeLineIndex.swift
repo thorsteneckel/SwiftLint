@@ -39,7 +39,11 @@ struct CommentedOutCodeLineIndex {
         var upper = lineStarts.count
         while lower < upper {
             let middle = lower + (upper - lower) / 2
-            if lineStarts[middle] <= offset { lower = middle + 1 } else { upper = middle }
+            if lineStarts[middle] <= offset {
+                lower = middle + 1
+            } else {
+                upper = middle
+            }
         }
         return lower > 0 && offset <= linePrefixEnds[lower - 1]
     }

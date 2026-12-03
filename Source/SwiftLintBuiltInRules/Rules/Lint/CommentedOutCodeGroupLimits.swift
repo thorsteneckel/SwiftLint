@@ -39,7 +39,11 @@ struct CommentedOutCodeGroupLimits {
         var upper = oversized.count
         while lower < upper {
             let middle = lower + (upper - lower) / 2
-            if oversized[middle].lowerBound <= offset { lower = middle + 1 } else { upper = middle }
+            if oversized[middle].lowerBound <= offset {
+                lower = middle + 1
+            } else {
+                upper = middle
+            }
         }
         return lower > 0 && oversized[lower - 1].contains(offset)
     }
@@ -62,7 +66,9 @@ struct CommentedOutCodeGroupLimits {
         var result: Set<Int> = []
         for (index, line) in source.components(separatedBy: "\n").enumerated() {
             let leading = line.utf8.prefix { $0 == 32 || $0 == 9 }.count
-            if ranges.contains(where: { $0.contains(offset + leading) }) { result.insert(index) }
+            if ranges.contains(where: { $0.contains(offset + leading) }) {
+                result.insert(index)
+            }
             offset += line.utf8.count + 1
         }
         return result
@@ -83,7 +89,9 @@ struct CommentedOutCodeGroupLimits {
                 safeDirectiveOffsets.insert(position.utf8Offset)
             case .lineComment(let comment) where lineIndex.isStandaloneComment(at: position):
                 let line = lineNumber(position)
-                if let group, group.lastLine + 1 != line { finishGroup() }
+                if let group, group.lastLine + 1 != line {
+                    finishGroup()
+                }
                 if group == nil {
                     group = Group(
                         start: position.utf8Offset, end: position.utf8Offset,
@@ -123,7 +131,9 @@ struct CommentedOutCodeGroupLimits {
     }
 
     private mutating func finishGroup() {
-        if let group, group.oversized { oversized.append(group.start...group.end) }
+        if let group, group.oversized {
+            oversized.append(group.start...group.end)
+        }
         group = nil
     }
 }
