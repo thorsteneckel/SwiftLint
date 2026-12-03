@@ -19,8 +19,7 @@ struct EmptyPrivateFinalClassRule: Rule {
             This is a review hint, not proof that the class is unused or semantically empty. A private final class
             can carry identity or serve as a marker, and an extension in the same file may supply members. The
             rule does not resolve references, extensions, runtime behavior, or intent, and it offers no automatic
-            correction or deletion. `no_empty_block` covers other block kinds; `compact_empty_type_body` concerns
-            the layout of multiline empty type bodies.
+            correction or deletion. `no_empty_block` covers other block kinds.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
