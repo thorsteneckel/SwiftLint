@@ -82,6 +82,30 @@ struct CompactShortFunctionSignatureRuleTests {
     }
 
     @Test
+    func invalidWidthPrintsAnIssueAndRestoresTheDefault() async throws {
+        let output = try await Issue.captureConsole {
+            var config = CompactShortFunctionSignatureConfiguration()
+            try config.apply(configuration: ["max_line_length": 0])
+            #expect(config.maxLineLength == 120)
+        }
+        #expect(output == "warning: Invalid configuration for 'compact_short_function_signature' rule. " +
+                "Falling back to default.")
+    }
+
+    @Test
+    func countsUnicodeGraphemesAtTheWidthBoundary() throws {
+        let source = "func cafe\u{301}(\n    a: Int\n) {}"
+        let projected = "func cafe\u{301}( a: Int ) {}"
+        #expect(projected.count == 22)
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let fits = try CompactShortFunctionSignatureRule(configuration: ["max_line_length": projected.count])
+        let tooLong = try CompactShortFunctionSignatureRule(configuration: ["max_line_length": projected.count - 1])
+        #expect(fits.validate(file: file).count == 1)
+        #expect(tooLong.validate(file: file).isEmpty)
+    }
+
+    @Test
     func honorsSeverityAndDisableCommands() throws {
         let source = """
         // swiftlint:disable:next compact_short_function_signature
