@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOptionalBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOptionalBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingCommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingCommentSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingNewlineRule.description)
     }
 }

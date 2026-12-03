@@ -38,6 +38,7 @@ disabled_rules:
   - convenience_type
   - discouraged_default_parameter
   - discouraged_optional_collection
+  - empty_catch_handler
   - explicit_acl
   - explicit_enum_raw_value
   - explicit_public_any_signature
