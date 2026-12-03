@@ -160,7 +160,8 @@
 * Add the opt-in `final_bare_return` advisory for selected function bodies.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `silent_catch_continue` advisory for selected loop error handlers.  
+* Add the opt-in `silent_catch_continue` advisory for selected loop error
+  handlers, including nested control flow and multiple catch clauses.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in advisory for adjacent simple string literals joined by `+`.  
