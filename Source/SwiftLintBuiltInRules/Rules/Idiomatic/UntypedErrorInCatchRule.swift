@@ -179,8 +179,12 @@ private extension UntypedErrorInCatchRule {
             guard let next = brace.nextToken(viewMode: .sourceAccurate) else { return false }
             let trivia = brace.trailingTrivia + next.leadingTrivia
             for byte in trivia.description.utf8 {
-                if byte == 10 || byte == 13 { return true }
-                if byte != 32 && byte != 9 { return false }
+                if byte == 10 || byte == 13 {
+                    return true
+                }
+                if byte != 32 && byte != 9 {
+                    return false
+                }
             }
             return false
         }
