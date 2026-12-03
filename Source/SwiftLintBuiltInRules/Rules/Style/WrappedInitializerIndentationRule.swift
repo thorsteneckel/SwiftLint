@@ -17,7 +17,8 @@ struct WrappedInitializerIndentationRule: Rule {
             of four is a project-style proposal, not evidence of an adopted formatter configuration.
 
             This narrow advisory checks simple identifiers, numeric, Boolean and nil literals, and direct unqualified
-            calls. It skips attributes, multiple bindings, complex types, strings, collections, operators, `try`,
+            calls. A written type annotation may be a simple unqualified name, optionally followed by `?`. It skips
+            attributes, multiple bindings, complex types, strings, collections, operators, `try`,
             `await`, macros, closures, conditional compilation and malformed syntax. It does not check properties,
             top-level declarations, later assignments or continuation lines within an initializer. Tabs and uncertain
             trivia gaps are skipped. Valid SwiftLint line commands in the gap use normal directive handling; ordinary,
@@ -66,7 +67,8 @@ private extension WrappedInitializerIndentationRule {
 
         private func isSimpleType(_ type: TypeSyntax?) -> Bool {
             guard let type else { return true }
-            guard let identifier = type.as(IdentifierTypeSyntax.self) else { return false }
+            let unwrapped = type.as(OptionalTypeSyntax.self)?.wrappedType ?? type
+            guard let identifier = unwrapped.as(IdentifierTypeSyntax.self) else { return false }
             return identifier.genericArgumentClause == nil
         }
 
