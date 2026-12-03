@@ -74,8 +74,15 @@ private extension ExplicitPublicAnySignatureRule {
         }
 
         private func isObjectiveC(_ node: some SyntaxProtocol, attributes: AttributeListSyntax) -> Bool {
-            let objcAttributes = ["objc", "IBAction", "IBOutlet", "IBInspectable", "GKInspectable", "IBDesignable",
-                                  "NSManaged"]
+            let objcAttributes = [
+                "objc",
+                "IBAction",
+                "IBOutlet",
+                "IBInspectable",
+                "GKInspectable",
+                "IBDesignable",
+                "NSManaged",
+            ]
             if objcAttributes.contains(where: { attributes.contains(attributeNamed: $0) }) {
                 return true
             }
