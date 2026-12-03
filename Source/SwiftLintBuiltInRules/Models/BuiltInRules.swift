@@ -271,6 +271,7 @@ public let builtInRules: [any Rule.Type] = [
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
     UnhandledThrowingTaskRule.self,
+    UninitializedLocalVariableRule.self,
     UnneededBreakInSwitchRule.self,
     UnneededEscapingRule.self,
     UnneededOverrideRule.self,
