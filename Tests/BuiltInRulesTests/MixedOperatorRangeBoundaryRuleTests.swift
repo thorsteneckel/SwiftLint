@@ -86,6 +86,32 @@ struct MixedOperatorRangeBoundaryRuleTests {
     }
 
     @Test
+    func validThisCommandInsideSequenceIsNotSuperfluous() throws {
+        let source = """
+        let x = 0..<n + // swiftlint:disable:this mixed_operator_range_boundary
+            1
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(MixedOperatorRangeBoundaryRule().validate(file: file).count == 1)
+        let config = try #require(makeConfig(nil, MixedOperatorRangeBoundaryRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test(arguments: [
+        "let x = 0..<n + // ordinary explanation\n    1",
+        "let x = 0..<n + // swiftlint:disable:unknown mixed_operator_range_boundary\n    1",
+        "let x = 0..<n /* swiftlint:disable:this mixed_operator_range_boundary */ + 1",
+    ])
+    func ordinaryAndInvalidInteriorCommentsStayExemptInLinter(source: String) throws {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(MixedOperatorRangeBoundaryRule().validate(file: file).isEmpty)
+        let config = try #require(makeConfig(nil, MixedOperatorRangeBoundaryRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
     func intentionalCommentStillMakesDisableSuperfluous() throws {
         let source = "let x = 0..<n /* intentional */ - 1 // swiftlint:disable:this mixed_operator_range_boundary"
         let file = SwiftLintFile(contents: source)
