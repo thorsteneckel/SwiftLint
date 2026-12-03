@@ -146,6 +146,14 @@ struct IndentationWidthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InlineStatementCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InlineStatementCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LeadingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LeadingWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyCGGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyCGGeometryFunctionsRule.description)
     }
 }

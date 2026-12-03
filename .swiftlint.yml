@@ -48,6 +48,8 @@ disabled_rules:
   - force_unwrapping
   - function_default_parameter_at_end
   - indentation_width
+  # The project intentionally uses inline comments to explain statements.
+  - inline_statement_comment
   # The proposed local binding thresholds are not calibrated for this project.
   - local_binding_count
   - missing_docs
