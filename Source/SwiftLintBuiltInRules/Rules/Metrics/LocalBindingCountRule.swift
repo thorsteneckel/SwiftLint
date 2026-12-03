@@ -20,9 +20,11 @@ struct LocalBindingCountRule: Rule {
             counted. Initializers, accessors and closures are not checked as independent targets in this subset.
 
             A function containing syntax errors anywhere in its declaration, including nested scopes, is skipped.
-            Unsupported declaration patterns or conditional-compilation blocks in its counted scope also cause a
-            skip. Nested callable and type scopes are excluded from those latter checks. Macro calls and their
-            arguments are not inspected or expanded, and functions inside macro arguments are not checked.
+            Unsupported declaration patterns in its counted scope also cause a skip. For conditional-compilation
+            blocks, only names written outside those blocks count; a finding reports this count as a lower bound.
+            This can miss a violation when conditional branches add names, but does not add mutually exclusive
+            branches together. Nested callable and type scopes are excluded from those latter checks. Macro calls
+            and their arguments are not inspected or expanded, and functions inside macro arguments are not checked.
             This syntax metric does not measure
             variable lifetime, data flow, or generated bindings. Use SwiftLint file exclusions for generated code.
             The default warning and error thresholds of ten and fifteen are uncalibrated project proposals, not
@@ -46,6 +48,8 @@ struct LocalBindingCountRule: Rule {
             "↓func f() { let (a, (b, _)) = values }".asExample(configuration: Self.smallLimit),
             "↓func f() { let a = 1, b = 2 }".asExample(configuration: Self.smallLimit),
             "↓func f() { if ready { let a = 1; let b = 2 } }".asExample(configuration: Self.smallLimit),
+            "↓func f() {\nlet a = 1; let b = 2\n#if DEBUG\nlet c = 3\n#endif\n}"
+                .asExample(configuration: Self.smallLimit),
         ])
     )
 }
@@ -55,10 +59,11 @@ private extension LocalBindingCountRule {
         override func visitPost(_ node: FunctionDeclSyntax) {
             guard !node.hasError, !isInsideMacro(node), let body = node.body,
                   let count = Counter.count(Syntax(body)) else { return }
-            for parameter in configuration.params where count > parameter.value {
+            for parameter in configuration.params where count.minimum > parameter.value {
+                let quantity = count.isLowerBound ? "at least \(count.minimum)" : "\(count.minimum)"
                 violations.append(ReasonedRuleViolation(
                     position: node.funcKeyword.positionAfterSkippingLeadingTrivia,
-                    reason: "Function has \(count) local binding names; the limit is \(parameter.value)",
+                    reason: "Function has \(quantity) local binding names; the limit is \(parameter.value)",
                     severity: parameter.severity
                 ))
                 return
@@ -77,26 +82,32 @@ private extension LocalBindingCountRule {
         }
     }
 
+    struct Count {
+        var minimum = 0
+        var isLowerBound = false
+    }
+
     enum Counter {
-        static func count(_ node: Syntax) -> Int? {
+        static func count(_ node: Syntax) -> Count? {
             if isIndependentScope(node) || node.is(MacroExpansionExprSyntax.self) ||
                 node.is(MacroExpansionDeclSyntax.self) {
-                return 0
+                return Count()
             }
             if node.is(IfConfigDeclSyntax.self) {
-                return nil
+                return Count(isLowerBound: true)
             }
-            var total = 0
+            var total = Count()
             if let item = node.as(CodeBlockItemSyntax.self),
                let declaration = item.item.as(VariableDeclSyntax.self) {
                 for binding in declaration.bindings {
                     guard let names = names(in: binding.pattern) else { return nil }
-                    total += names
+                    total.minimum += names
                 }
             }
             for child in node.children(viewMode: .sourceAccurate) {
                 guard let childCount = count(child) else { return nil }
-                total += childCount
+                total.minimum += childCount.minimum
+                total.isLowerBound = total.isLowerBound || childCount.isLowerBound
             }
             return total
         }
