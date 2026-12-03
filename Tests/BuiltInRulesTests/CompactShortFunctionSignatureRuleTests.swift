@@ -1,5 +1,5 @@
 @testable import SwiftLintBuiltInRules
-import SwiftLintCore
+@testable import SwiftLintCore
 import SwiftSyntax
 import TestHelpers
 import Testing
