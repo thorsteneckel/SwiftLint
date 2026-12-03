@@ -25,7 +25,10 @@ struct LocalBindingCountRuleTests {
     func defaultThresholdBoundaries() {
         let rule = LocalBindingCountRule()
         let cases: [(Int, ViolationSeverity?)] = [
-            (10, nil), (11, .warning), (15, .warning), (16, .error),
+            (10, nil),
+            (11, .warning),
+            (15, .warning),
+            (16, .error),
         ]
         for (count, expected) in cases {
             let declarations = (0..<count).map { "let value\($0) = \($0)" }.joined(separator: "; ")
