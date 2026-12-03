@@ -104,8 +104,16 @@ private extension InlineStatementCommentRule {
             if firstWord.contains(":") {
                 return true
             }
-            let prefixes = ["swiftlint", "swift-format", "sourcery", "periphery", "swiftgen", "nolint", "noqa",
-                            "noinspection"]
+            let prefixes = [
+                "swiftlint",
+                "swift-format",
+                "sourcery",
+                "periphery",
+                "swiftgen",
+                "nolint",
+                "noqa",
+                "noinspection",
+            ]
             return prefixes.contains { text.hasPrefix($0) } || text.contains("swiftlint:")
         }
     }
