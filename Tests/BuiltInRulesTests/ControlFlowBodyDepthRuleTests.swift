@@ -13,6 +13,8 @@ struct ControlFlowBodyDepthRuleTests {
             ("func f() { if a {} }", nil),
             ("func f() { if a { while b {} } }", .warning),
             ("func f() { if a { while b { for x in xs {} } } }", .error),
+            ("func f() { switch value { case 0: if ready {}; default: break } }", .warning),
+            ("func f() { do { work() } catch { switch value { case 0: if ready {}; default: break } } }", .error),
         ]
         for (source, expected) in cases {
             let result = rule.validate(file: SwiftLintFile(contents: source))
@@ -77,14 +79,48 @@ struct ControlFlowBodyDepthRuleTests {
     }
 
     @Test
-    func otherControlConstructsAreTransparent() throws {
+    func switchCasesAreSiblingsAndNestedBodiesAddDepth() throws {
+        let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
+        let siblings = SwiftLintFile(contents: "func f() { switch value { case 0: a(); case 1: b(); default: c() } }")
+        let nested = SwiftLintFile(contents: "func f() { switch value { case 0: if ready {}; default: break } }")
+        #expect(!siblings.syntaxTree.hasError)
+        #expect(!nested.syntaxTree.hasError)
+        #expect(rule.validate(file: siblings).isEmpty)
+        let result = rule.validate(file: nested)
+        #expect(result.count == 1)
+        #expect(result.first?.reason.contains("depth is 2") == true)
+    }
+
+    @Test
+    func catchesAreSiblingsAndNestedCatchesAddDepth() throws {
+        let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
+        let siblings = SwiftLintFile(contents: "func f() { do { work() } catch First.error { a() } catch { b() } }")
+        let nested = SwiftLintFile(contents: "func f() { do { work() } catch { do { work() } catch { recover() } } }")
+        #expect(!siblings.syntaxTree.hasError)
+        #expect(!nested.syntaxTree.hasError)
+        #expect(rule.validate(file: siblings).isEmpty)
+        let result = rule.validate(file: nested)
+        #expect(result.count == 1)
+        #expect(result.first?.reason.contains("depth is 2") == true)
+    }
+
+    @Test
+    func switchSubjectRemainsAtEnclosingDepth() throws {
+        let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
+        let source = "func f() { switch (if ready { 0 } else { 1 }) { case 0: break; default: break } }"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).isEmpty)
+    }
+
+    @Test
+    func guardDoAndDeferRemainTransparent() throws {
         let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
         let source = """
         func f() {
             guard ready else { if a {} else {} ; return }
-            do { if b {} } catch { if c {} }
-            switch value { case 1: if d {}; default: if e {} }
-            defer { if f {} }
+            do { if b {} }
+            defer { if c {} }
         }
         """
         let file = SwiftLintFile(contents: source)
@@ -98,8 +134,8 @@ struct ControlFlowBodyDepthRuleTests {
         let source = """
         func outer() {
             if a {
-                let action = { if b { if c {} } }
-                func inner() { if x { if y {} } }
+                let action = { switch value { case 0: if c {}; default: break } }
+                func inner() { do { work() } catch { if y {} } }
             }
         }
         """
@@ -111,8 +147,12 @@ struct ControlFlowBodyDepthRuleTests {
     @Test
     func initializerIsCheckedSeparately() throws {
         let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
-        let source = "struct S { init() { for x in values { if x.ready {} } } }"
-        #expect(rule.validate(file: SwiftLintFile(contents: source)).count == 1)
+        let source = "struct S { init() { switch value { case 0: if ready {}; default: break } } }"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = rule.validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.reason.contains("depth is 2") == true)
     }
 
     @Test
@@ -135,6 +175,27 @@ struct ControlFlowBodyDepthRuleTests {
     }
 
     @Test
+    func conditionalCompilationInsideSwitchUsesDeepestBranch() throws {
+        let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 2])
+        let source = """
+        func f() {
+            switch value {
+            #if FIRST
+            case 0: do { work() } catch { if retry {} }
+            #else
+            default: break
+            #endif
+            }
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = rule.validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.reason.contains("depth is 3") == true)
+    }
+
+    @Test
     func skipsFunctionInsideMacroArgumentAndMalformedFunction() throws {
         let rule = try ControlFlowBodyDepthRule(configuration: ["warning": 1])
         let macro = SwiftLintFile(contents: "#example({ func f() { if a { if b {} } } })")
@@ -148,11 +209,11 @@ struct ControlFlowBodyDepthRuleTests {
     @Test
     func honorsDisableAndEnableCommands() throws {
         let source = """
-        func first() { if a { if b {} } }
+        func first() { switch value { case 0: if ready {}; default: break } }
         // swiftlint:disable control_flow_body_depth
-        func disabled() { if a { if b {} } }
+        func disabled() { do { work() } catch { if ready {} } }
         // swiftlint:enable control_flow_body_depth
-        func last() { if a { if b {} } }
+        func last() { do { work() } catch { if ready {} } }
         """
         let config = try #require(makeConfig(["warning": 1], ControlFlowBodyDepthRule.identifier,
                                              skipDisableCommandTests: true))
