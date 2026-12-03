@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CommentSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommentSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateImportsRule.description)
     }
 }

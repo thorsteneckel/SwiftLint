@@ -11,6 +11,7 @@ public let builtInRules: [any Rule.Type] = [
     AttributesRule.self,
     BalancedXCTestLifecycleRule.self,
     BlankLineAfterGuardRule.self,
+    BlankLineBeforeReturnRule.self,
     BlankLineBetweenMethodsRule.self,
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,

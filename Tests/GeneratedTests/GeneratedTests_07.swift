@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoNestedTernaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoNestedTernaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PeriodSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PeriodSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferAssetSymbolsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferAssetSymbolsRule.description)
     }
 }

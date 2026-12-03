@@ -82,6 +82,14 @@ struct BlankLineAfterGuardRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineBeforeReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBeforeReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBetweenMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommaRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommentSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommentSpacingRule.description)
     }
 }

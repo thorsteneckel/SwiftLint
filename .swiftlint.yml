@@ -20,6 +20,8 @@ disabled_rules:
   - anonymous_argument_in_multiline_closure
   # This project commonly keeps guard clauses adjacent to their next item.
   - blank_line_after_guard
+  # The project commonly keeps return statements adjacent to preceding code.
+  - blank_line_before_return
   # The registry and rule examples intentionally contain large collections.
   - collection_literal_length
   - conditional_returns_on_newline
