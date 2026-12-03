@@ -20,8 +20,8 @@ struct BareCatchRethrowRule: Rule {
             source-location directive in a sibling item is not inspected. This is a syntax-only advisory, not a
             proof of symbol resolution, control flow, or equivalent error propagation.
             The surrounding scope, typed throws, `defer`, and intended debugging or API behavior may matter.
-            No handler or enclosing scope is removed and no automatic correction is provided. `single_bare_catch`
-            excludes catches containing a throw, while `untyped_error_in_catch` addresses explicit bindings.
+            No handler or enclosing scope is removed and no automatic correction is provided.
+            `untyped_error_in_catch` addresses explicit bindings.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
