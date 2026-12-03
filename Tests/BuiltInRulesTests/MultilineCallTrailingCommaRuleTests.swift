@@ -112,6 +112,7 @@ struct MultilineCallTrailingCommaRuleTests {
         let config = try #require(makeConfig(nil, MultilineCallTrailingCommaRule.identifier,
                                              skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: config)
-        #expect(result.map(\.location.line) == [2, 10])
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [2, 10])
     }
 }
