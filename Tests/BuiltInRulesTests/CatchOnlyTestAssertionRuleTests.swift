@@ -9,7 +9,12 @@ struct CatchOnlyTestAssertionRuleTests {
     @Test(arguments: [
         "@Test func check() { do { try work() } catch { #expect(error is Failure) } }",
         "@Test func check() { let x = 1; do { try work(x) } catch { #expect(error is Failure) } }",
-        #"@Test func check() { let flag = true; let rate = 1.5; let name = "hi"; do { try work() } catch { #expect(error is Failure) } }"#,
+        """
+        @Test func check() {
+            let flag = true; let rate = 1.5; let name = "hi"
+            do { try work() } catch { #expect(error is Failure) }
+        }
+        """,
         "@Test(\"name\") func check() { do { try worker.run(1) } catch { #expect(error is Failure, \"detail\") } }",
         "@Test func check() async { do { try await worker.run() } catch { #expect(error is Failure) } }",
     ])
@@ -44,7 +49,12 @@ struct CatchOnlyTestAssertionRuleTests {
         "@Test func check() { @Wrapper let n = 1; do { try work() } catch { #expect(error is Failure) } }",
         #"@Test func check() { let n = "value: \(setup())"; do { try work() } catch { #expect(error is Failure) } }"#,
         "@Test func check() {\n#if DEBUG\nlet n = 1\n#endif\ndo { try work() } catch { #expect(error is Failure) }\n}",
-        "@Test func check() { let n = 1; do { try work(); Issue.record(\"Expected failure\") } catch { #expect(error is Failure) } }",
+        """
+        @Test func check() {
+            let n = 1
+            do { try work(); Issue.record("Expected failure") } catch { #expect(error is Failure) }
+        }
+        """,
         "@Test func check() { do { try work() } catch let e as Failure { #expect(e.isValid) } }",
         "@Test func check() { do { try work() } catch where acceptable(error) { #expect(error is Failure) } }",
         "@Test func check() { do { try work() } catch First.bad { #expect(true) } catch { #expect(false) } }",
@@ -107,7 +117,9 @@ struct CatchOnlyTestAssertionRuleTests {
     @Test
     func severityCanBeConfigured() throws {
         let rule = try CatchOnlyTestAssertionRule(configuration: ["severity": "error"])
-        let file = SwiftLintFile(contents: "@Test func check() { let value = 1; do { try work() } catch { #expect(error is E) } }")
+        let file = SwiftLintFile(contents: """
+        @Test func check() { let value = 1; do { try work() } catch { #expect(error is E) } }
+        """)
         #expect(rule.validate(file: file).first?.severity == .error)
         #expect(throws: Issue.invalidConfiguration(ruleID: CatchOnlyTestAssertionRule.identifier)) {
             try CatchOnlyTestAssertionRule(configuration: ["severity": "invalid"])
