@@ -8,8 +8,14 @@ import Testing
 struct BlankLineBeforeCommentGroupRuleTests {
     @Test(arguments: ["\n", "\r\n", "\r"])
     func reportsOneGroupBetweenDirectStatements(lineBreak: String) {
-        let source = ["func f() {", "  work()", "  // Explain the next action.",
-                      "  // Keep the group together.", "  finish()", "}"].joined(separator: lineBreak)
+        let source = [
+            "func f() {",
+            "  work()",
+            "  // Explain the next action.",
+            "  // Keep the group together.",
+            "  finish()",
+            "}",
+        ].joined(separator: lineBreak)
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
         let result = BlankLineBeforeCommentGroupRule().validate(file: file)
