@@ -13,10 +13,10 @@ struct BlankLineBeforeCommentGroupRule: Rule {
         rationale: """
             This optional style advisory checks consecutive executable items in the same code block, closure, or
             implicit getter. It reports a group of ordinary full-line `//` comments immediately before the second
-            item if the group immediately follows the first item without a blank line. The comments stay attached
-            to the following item. A group is eligible only when each comment starts with `// ` or `//` and a tab,
-            begins with a letter, ends in a period, and contains no colon. This deliberately narrow prose shape
-            avoids many marker and directive forms, but projects with custom directives should configure exclusions.
+            item if the group immediately follows the first item without a blank line. The check does not infer
+            which item the comments describe. A group is eligible only when each comment starts with `// ` or `//`
+            and a tab, begins with a letter, ends in a period, and contains no colon. This narrow prose shape avoids
+            many marker and directive forms, but projects with custom directives should configure exclusions.
 
             The check skips block and documentation comments, empty comments, recognized task, MARK, generation and
             formatting markers, mixed comment forms, inline comments, declarations, guard statements, comments
