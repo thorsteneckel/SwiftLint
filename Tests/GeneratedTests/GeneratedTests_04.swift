@@ -82,6 +82,14 @@ struct IBInspectableInExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalBooleanReturnBranchesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalOperandsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
