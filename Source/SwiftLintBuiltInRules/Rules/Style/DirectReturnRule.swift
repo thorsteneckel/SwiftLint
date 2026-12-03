@@ -194,8 +194,10 @@ private extension DirectReturnRule {
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
+            // Moving an earlier initializer past later bindings could change their evaluation order.
             guard let (binding, returnStmt) = statements.violation,
                   let bindingList = binding.parent?.as(PatternBindingListSyntax.self),
+                  bindingList.last?.id == binding.id,
                   let varDecl = bindingList.parent?.as(VariableDeclSyntax.self),
                   var initExpression = binding.initializer?.value else {
                 return super.visit(statements)
