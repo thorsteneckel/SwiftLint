@@ -5,7 +5,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct ReturnValueFromVoidFunctionDirectiveTests {
+struct VoidReturnDirectiveTests {
     private func lintAndCorrect(_ source: String) -> ([StyleViolation], String, Int) {
         let rule = ReturnValueFromVoidFunctionRule()
         let identifier = ReturnValueFromVoidFunctionRule.identifier
