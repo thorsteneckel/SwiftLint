@@ -71,7 +71,8 @@ struct TaskCommentMarkerRuleTests {
         let config = try #require(makeConfig(nil, TaskCommentMarkerRule.identifier,
                                              skipDisableCommandTests: true))
         let result = TestHelpers.violations(Example(code: source), config: config)
-        #expect(result.map(\.location.line) == [1, 5])
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [1, 5])
     }
 
     @Test
