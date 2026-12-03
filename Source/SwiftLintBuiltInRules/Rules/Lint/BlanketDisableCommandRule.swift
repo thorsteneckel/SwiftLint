@@ -1,6 +1,7 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftSyntax
 
 struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
     var configuration = BlanketDisableCommandConfiguration()
@@ -71,12 +72,13 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
         var violations: [StyleViolation] = []
         var ruleIdentifierToCommandMap: [RuleIdentifier: Command] = [:]
         var disabledRuleIdentifiers: Set<RuleIdentifier> = []
+        let context = CommandLocationContext(file: file)
 
         for command in file.commands {
             if command.action == .disable {
                 violations += validateAlreadyDisabledRules(
                     for: command,
-                    in: file,
+                    in: context,
                     disabledRuleIdentifiers: disabledRuleIdentifiers
                 )
             }
@@ -84,7 +86,7 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
             if command.action == .enable {
                 violations += validateAlreadyEnabledRules(
                     for: command,
-                    in: file,
+                    in: context,
                     disabledRuleIdentifiers: disabledRuleIdentifiers
                 )
             }
@@ -104,11 +106,11 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
         }
 
         violations += validateBlanketDisables(
-            in: file,
+            in: context,
             disabledRuleIdentifiers: disabledRuleIdentifiers,
             ruleIdentifierToCommandMap: ruleIdentifierToCommandMap
         )
-        violations += validateAlwaysBlanketDisable(file: file)
+        violations += validateAlwaysBlanketDisable(in: context)
 
         return violations
     }
@@ -116,52 +118,52 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
     private func violation(
         for command: Command,
         ruleIdentifier: RuleIdentifier,
-        in file: SwiftLintFile,
+        in context: CommandLocationContext,
         reason: String
     ) -> StyleViolation {
-        violation(for: command, ruleIdentifier: ruleIdentifier.stringRepresentation, in: file, reason: reason)
+        violation(for: command, ruleIdentifier: ruleIdentifier.stringRepresentation, in: context, reason: reason)
     }
 
     private func violation(
         for command: Command,
         ruleIdentifier: String,
-        in file: SwiftLintFile,
+        in context: CommandLocationContext,
         reason: String
     ) -> StyleViolation {
         StyleViolation(
             ruleDescription: Self.description,
             severity: configuration.severity,
-            location: command.location(of: ruleIdentifier, in: file),
+            location: command.location(of: ruleIdentifier, in: context),
             reason: reason
         )
     }
 
     private func validateAlreadyDisabledRules(
         for command: Command,
-        in file: SwiftLintFile,
+        in context: CommandLocationContext,
         disabledRuleIdentifiers: Set<RuleIdentifier>
     ) -> [StyleViolation] {
         let alreadyDisabledRuleIdentifiers = command.ruleIdentifiers.intersection(disabledRuleIdentifiers)
         return alreadyDisabledRuleIdentifiers.map {
             let reason = "The disabled '\($0.stringRepresentation)' rule was already disabled"
-            return violation(for: command, ruleIdentifier: $0, in: file, reason: reason)
+            return violation(for: command, ruleIdentifier: $0, in: context, reason: reason)
         }
     }
 
     private func validateAlreadyEnabledRules(
         for command: Command,
-        in file: SwiftLintFile,
+        in context: CommandLocationContext,
         disabledRuleIdentifiers: Set<RuleIdentifier>
     ) -> [StyleViolation] {
         let notDisabledRuleIdentifiers = command.ruleIdentifiers.subtracting(disabledRuleIdentifiers)
         return notDisabledRuleIdentifiers.map {
             let reason = "The enabled '\($0.stringRepresentation)' rule was not disabled"
-            return violation(for: command, ruleIdentifier: $0, in: file, reason: reason)
+            return violation(for: command, ruleIdentifier: $0, in: context, reason: reason)
         }
     }
 
     private func validateBlanketDisables(
-        in file: SwiftLintFile,
+        in context: CommandLocationContext,
         disabledRuleIdentifiers: Set<RuleIdentifier>,
         ruleIdentifierToCommandMap: [RuleIdentifier: Command]
     ) -> [StyleViolation] {
@@ -179,32 +181,32 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
                              '\(disabledRuleIdentifier.stringRepresentation)' rule once, \
                              or re-enable it as soon as possible`
                              """
-                return violation(for: command, ruleIdentifier: disabledRuleIdentifier, in: file, reason: reason)
+                return violation(for: command, ruleIdentifier: disabledRuleIdentifier, in: context, reason: reason)
             }
             return nil
         }
     }
 
-    private func validateAlwaysBlanketDisable(file: SwiftLintFile) -> [StyleViolation] {
+    private func validateAlwaysBlanketDisable(in context: CommandLocationContext) -> [StyleViolation] {
         var violations: [StyleViolation] = []
 
         guard configuration.alwaysBlanketDisableRuleIdentifiers.isEmpty == false else {
             return []
         }
 
-        for command in file.commands {
+        for command in context.file.commands {
             let ruleIdentifiers: Set<String> = Set(command.ruleIdentifiers.map(\.stringRepresentation))
             let intersection = ruleIdentifiers.intersection(configuration.alwaysBlanketDisableRuleIdentifiers)
             if command.action == .enable {
                 violations.append(contentsOf: intersection.map {
                     let reason = "The '\($0)' rule applies to the whole file and thus doesn't need to be re-enabled"
-                    return violation(for: command, ruleIdentifier: $0, in: file, reason: reason)
+                    return violation(for: command, ruleIdentifier: $0, in: context, reason: reason)
                 })
             } else if command.modifier != nil {
                 violations.append(contentsOf: intersection.map {
                     let reason = "The '\($0)' rule applies to the whole file and thus cannot be disabled locally " +
                                  "with 'previous', 'this' or 'next'"
-                    return violation(for: command, ruleIdentifier: $0, in: file, reason: reason)
+                    return violation(for: command, ruleIdentifier: $0, in: context, reason: reason)
                 })
             }
         }
@@ -213,15 +215,55 @@ struct BlanketDisableCommandRule: Rule, SourceKitFreeRule {
     }
 }
 
+private final class CommandLocationContext {
+    let file: SwiftLintFile
+    lazy var sourceLines = file.locationConverter.sourceLines
+
+    init(file: SwiftLintFile) {
+        self.file = file
+    }
+}
+
 private extension Command {
-    func location(of ruleIdentifier: String, in file: SwiftLintFile) -> Location {
-        var location = range?.upperBound
-        if line > 0, line <= file.lines.count {
-            let line = file.lines[line - 1].content
-            if let ruleIdentifierIndex = line.range(of: ruleIdentifier)?.lowerBound {
-                location = line.distance(from: line.startIndex, to: ruleIdentifierIndex) + 1
+    func location(of ruleIdentifier: String, in context: CommandLocationContext) -> Location {
+        let file = context.file
+        let sourceLines = context.sourceLines
+        guard line > 0, line <= sourceLines.count, let range, range.lowerBound > 0 else {
+            return Location(file: file.path, line: line, character: range?.upperBound)
+        }
+        let utf16 = sourceLines[line - 1].utf16
+        guard let lower = utf16.index(utf16.startIndex, offsetBy: range.lowerBound - 1, limitedBy: utf16.endIndex),
+              let upper = utf16.index(utf16.startIndex, offsetBy: range.upperBound - 1, limitedBy: utf16.endIndex)
+        else {
+            return Location(file: file.path, line: line, character: range.upperBound)
+        }
+        let command = String(decoding: utf16[lower..<upper], as: UTF16.self)
+        let arguments = command.components(separatedBy: " - ").first ?? command
+        let column = identifierColumn(ruleIdentifier, in: arguments, startingAt: range.lowerBound)
+        return Location(file: file.path, line: line, character: column ?? range.upperBound)
+    }
+
+    private func identifierColumn(_ identifier: String, in command: String, startingAt start: Int) -> Int? {
+        var token = ""
+        var offset = 0
+        var tokenOffset = 0
+        var hasAction = false
+        for scalar in command.unicodeScalars {
+            if CharacterSet.whitespacesAndNewlines.contains(scalar) {
+                if !token.isEmpty {
+                    if hasAction, token == identifier {
+                        return start + tokenOffset
+                    }
+                    hasAction = true
+                    token = ""
+                }
+                offset += scalar.value > 0xFFFF ? 2 : 1
+                tokenOffset = offset
+            } else {
+                token.unicodeScalars.append(scalar)
+                offset += scalar.value > 0xFFFF ? 2 : 1
             }
         }
-        return Location(file: file.path, line: line, character: location)
+        return hasAction && token == identifier ? start + tokenOffset : nil
     }
 }
