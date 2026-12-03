@@ -12,6 +12,8 @@ struct WrappedInitializerIndentationRuleTests {
         "func f() {\n    let x =\n          make()\n}",
         "func f() {\n    let x =\n      make(\n          value\n      )\n}",
         "func f() {\n    let café =\n      value\n}",
+        "func f() { let action = {\n    let x =\n      value\n} }",
+        "func f() { switch kind { default:\n    let x =\n      value\n} }",
     ])
     func reportsSimpleLocalInitializers(source: String) {
         let file = SwiftLintFile(contents: source)
@@ -84,6 +86,21 @@ struct WrappedInitializerIndentationRuleTests {
             let value =
                 // swiftlint:disable:next wrapped_initializer_indentation
               make()
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(WrappedInitializerIndentationRule().validate(file: file).count == 1)
+        let config = try #require(makeConfig(nil, WrappedInitializerIndentationRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
+    func validThisDirectiveSuppressesFinding() throws {
+        let source = """
+        func f() {
+            let value =
+              make() // swiftlint:disable:this wrapped_initializer_indentation
         }
         """
         let file = SwiftLintFile(contents: source)

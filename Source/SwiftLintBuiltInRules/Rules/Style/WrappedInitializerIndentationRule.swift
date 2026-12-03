@@ -60,7 +60,8 @@ private extension WrappedInitializerIndentationRule {
         private func isLocal(_ node: VariableDeclSyntax) -> Bool {
             guard let item = node.parent?.as(CodeBlockItemSyntax.self),
                   let list = item.parent?.as(CodeBlockItemListSyntax.self), let owner = list.parent else { return false }
-            return owner.is(CodeBlockSyntax.self) || owner.is(ClosureExprSyntax.self)
+            return owner.is(CodeBlockSyntax.self) || owner.is(ClosureExprSyntax.self) ||
+                owner.is(SwitchCaseSyntax.self)
         }
 
         private func isSimpleType(_ type: TypeSyntax?) -> Bool {
