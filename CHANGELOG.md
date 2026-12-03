@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `opposite_boolean_return_branches` advisory for reviewing opposite Boolean returns.  
+* Add the opt-in `opposite_boolean_return_branches` advisory for reviewing
+  opposite Boolean returns, including those in attributed contexts.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

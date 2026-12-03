@@ -18,9 +18,10 @@ struct OppositeBooleanReturnBranchesRule: Rule {
             The rule does not resolve condition or result types, overloaded operators, effects, or result-builder
             behavior. It makes no claim that returning or negating the condition would preserve type, evaluation,
             or behavior. It offers no automatic correction or branch rewrite. Comments inside the `if` syntax,
-            attributed contexts, macros, conditional compilation, and malformed nodes are skipped. Comments
-            immediately before or after the `if` are outside the checked syntax. Matching literals are outside
-            this check; `implicit_return` checks configurable single-return bodies.
+            macros, conditional compilation, and malformed nodes are skipped. Attributed functions, types, and
+            closures are checked, but syntax inside attribute or macro arguments is excluded. Comments immediately
+            before or after the `if` are outside the checked syntax. Matching literals are outside this check;
+            `implicit_return` checks configurable single-return bodies.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
@@ -29,11 +30,11 @@ struct OppositeBooleanReturnBranchesRule: Rule {
             "func f() -> Bool { if ready { return true } else if other { return false } else { return true } }",
             "func f() -> Bool { if let value = value { return true } else { return false } }",
             "func f() -> Bool { if ready { /* explanation */ return true } else { return false } }",
-            "@MainActor func f() -> Bool { if ready { return true } else { return false } }",
             "let value = if ready { true } else { false }",
         ]),
         triggeringExamples: #examples([
             "func f() -> Bool { ↓if ready { return true } else { return false } }",
+            "@MainActor func f() -> Bool { ↓if ready { return true } else { return false } }",
             "func f() -> Bool { ↓if check() { return false } else { return true } }",
         ])
     )
@@ -97,14 +98,6 @@ private extension OppositeBooleanReturnBranchesRule {
             while let current = ancestor {
                 if current.is(IfConfigDeclSyntax.self) || current.is(MacroExpansionExprSyntax.self) ||
                     current.is(MacroExpansionDeclSyntax.self) || current.is(AttributeSyntax.self) {
-                    return true
-                }
-                if let declaration = current.asProtocol((any WithAttributesSyntax).self),
-                   !declaration.attributes.isEmpty {
-                    return true
-                }
-                if let closure = current.as(ClosureExprSyntax.self),
-                   let signature = closure.signature, !signature.attributes.isEmpty {
                     return true
                 }
                 ancestor = current.parent
