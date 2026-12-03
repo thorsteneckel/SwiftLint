@@ -118,6 +118,12 @@ comment_spacing:
   meta:
     opt-in: false
     correctable: true
+compact_short_function_signature:
+  severity: warning
+  max_line_length: 120
+  meta:
+    opt-in: true
+    correctable: false
 compiler_protocol_init:
   severity: warning
   meta:

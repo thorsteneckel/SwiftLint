@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `compact_short_function_signature` style advisory for simple
+  signatures that fit on one projected line.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

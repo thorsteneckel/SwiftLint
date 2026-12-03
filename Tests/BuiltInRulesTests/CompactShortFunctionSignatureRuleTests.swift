@@ -1,0 +1,76 @@
+@testable import SwiftLintBuiltInRules
+import SwiftLintCore
+import SwiftSyntax
+import TestHelpers
+import Testing
+
+@Suite(.rulesRegistered)
+struct CompactShortFunctionSignatureRuleTests {
+    @Test
+    func checksProjectedWidthInclusively() throws {
+        let source = "func f(\n    a: Int\n) {}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let fits = try CompactShortFunctionSignatureRule(configuration: ["max_line_length": 19])
+        let tooLong = try CompactShortFunctionSignatureRule(configuration: ["max_line_length": 18])
+        #expect(fits.validate(file: file).count == 1)
+        #expect(tooLong.validate(file: file).isEmpty)
+    }
+
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func handlesPhysicalLineEndings(lineBreak: String) {
+        let source = ["func f(", "    a: Int", ") {}"].joined(separator: lineBreak)
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(CompactShortFunctionSignatureRule().validate(file: file).count == 1)
+    }
+
+    @Test(arguments: [
+        "func f(a: Int) {}",
+        "func f(\n    a: Int // explanation\n) {}",
+        "func f<T>(\n    a: T\n) {}",
+        "func f(\n    a: Int = 1\n) {}",
+        "func f(\n    a: [Int]\n) {}",
+        "@MainActor func f(\n    a: Int\n) {}",
+        "public func f(\n    a: Int\n) {}",
+        "func f(\n\ta: Int\n) {}",
+        "#if DEBUG\nfunc f(\n    a: Int\n) {}\n#endif",
+        "#example({ func f(\n    a: Int\n) {} })",
+        "struct S { init(\n    a: Int\n) {} }",
+        "func f(\n    a: Int",
+    ])
+    func skipsExcludedForms(source: String) {
+        #expect(CompactShortFunctionSignatureRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
+    @Test
+    func keepsPrefixAndSuffixInTheWidth() throws {
+        let source = "    func f(\n        a: Int\n    ) { work() }"
+        let file = SwiftLintFile(contents: source)
+        let rule = try CompactShortFunctionSignatureRule(configuration: ["max_line_length": 19])
+        #expect(rule.validate(file: file).isEmpty)
+    }
+
+    @Test
+    func supportsEffectsAndUnicode() {
+        let source = "func grüßen(\n    name: String\n) async throws -> Bool { true }"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(CompactShortFunctionSignatureRule().validate(file: file).count == 1)
+    }
+
+    @Test
+    func honorsSeverityAndDisableCommands() throws {
+        let source = """
+        // swiftlint:disable:next compact_short_function_signature
+        func f(
+            a: Int
+        ) {}
+        """
+        let file = SwiftLintFile(contents: source)
+        let rule = try CompactShortFunctionSignatureRule(configuration: ["severity": "error"])
+        #expect(rule.validate(file: file).first?.severity == .error)
+        let config = try #require(makeConfig(nil, CompactShortFunctionSignatureRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+}
