@@ -17,6 +17,8 @@ analyzer_rules:
 opt_in_rules:
   - all
 disabled_rules:
+  # The project intentionally splits some descriptive string literals.
+  - adjacent_string_literal_plus
   - anonymous_argument_in_multiline_closure
   - conditional_returns_on_newline
   - contrasted_opening_brace
