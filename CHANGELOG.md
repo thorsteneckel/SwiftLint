@@ -12,7 +12,7 @@
 
 ### Enhancements
 
-* Add the opt-in `docc_heading_without_blank_line` advisory for simple documentation headings.
+* Add the opt-in `docc_heading_without_blank_line` advisory for simple documentation headings.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
