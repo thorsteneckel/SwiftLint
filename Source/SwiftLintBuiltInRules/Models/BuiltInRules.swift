@@ -240,6 +240,7 @@ public let builtInRules: [any Rule.Type] = [
     ShorthandOperatorRule.self,
     ShorthandOptionalBindingRule.self,
     SilentCatchContinueRule.self,
+    SingleBareCatchRule.self,
     SingleTestClassRule.self,
     SoleNestedIfRule.self,
     SortedEnumCasesRule.self,

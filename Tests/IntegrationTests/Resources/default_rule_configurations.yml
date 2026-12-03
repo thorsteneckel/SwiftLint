@@ -1351,6 +1351,11 @@ silent_catch_continue:
   meta:
     opt-in: true
     correctable: false
+single_bare_catch:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_test_class:
   severity: warning
   test_parent_classes: ["QuickSpec", "XCTestCase"]

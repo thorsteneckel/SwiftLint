@@ -114,6 +114,14 @@ struct SilentCatchContinueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SingleBareCatchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleBareCatchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StrongIBOutletRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SuperfluousElseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SuperfluousElseRule.description)
     }
 }

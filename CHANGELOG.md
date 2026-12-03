@@ -175,6 +175,9 @@
 * Add the opt-in `uninitialized_local_variable` advisory for selected local declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add an opt-in advisory for a single unpatterned catch with a nonempty body.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

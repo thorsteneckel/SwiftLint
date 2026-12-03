@@ -60,6 +60,8 @@ disabled_rules:
   - required_deinit
   # Guard exits and exhaustive switches commonly use multiple returns.
   - return_count
+  # Broad catches intentionally report failures at project boundaries.
+  - single_bare_catch
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
