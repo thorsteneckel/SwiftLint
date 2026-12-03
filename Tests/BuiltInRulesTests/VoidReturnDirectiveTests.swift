@@ -206,9 +206,8 @@ struct VoidReturnDirectiveTests {
                 "    return print(\"enabled\")",
                 "}",
             ].joined(separator: newline)
-            // This rule currently inserts LF for its new return, including in CRLF input.
             let expected = source.replacingOccurrences(
-                of: "    return print(\"enabled\")", with: "    print(\"enabled\")\n    return"
+                of: "    return print(\"enabled\")", with: "    print(\"enabled\")\(newline)    return"
             )
             let (violations, result, count) = lintAndCorrect(source)
             #expect(violations.count == 1)
