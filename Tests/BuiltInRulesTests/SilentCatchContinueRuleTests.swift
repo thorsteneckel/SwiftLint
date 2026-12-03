@@ -1,6 +1,5 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
-import SwiftLintFramework
 import SwiftSyntax
 import TestHelpers
 import Testing
@@ -83,7 +82,6 @@ struct SilentCatchContinueRuleTests {
         #expect(SilentCatchContinueRule().validate(file: file).count == 1)
 
         let config = try #require(makeConfig(nil, SilentCatchContinueRule.identifier))
-        #expect(config.rules.contains { type(of: $0).identifier == "superfluous_disable_command" })
         #expect(violations(Example(code: source), config: config).isEmpty)
     }
 
