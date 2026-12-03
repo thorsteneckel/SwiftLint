@@ -32,6 +32,7 @@ disabled_rules:
   - function_default_parameter_at_end
   - indentation_width
   - missing_docs
+  - mixed_operator_range_boundary
   - multiline_arguments
   - multiline_arguments_brackets
   - multiline_call_arguments
