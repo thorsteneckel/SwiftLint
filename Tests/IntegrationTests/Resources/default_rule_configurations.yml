@@ -336,6 +336,11 @@ explicit_init:
   meta:
     opt-in: true
     correctable: true
+explicit_public_any_signature:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 explicit_self:
   severity: warning
   meta:

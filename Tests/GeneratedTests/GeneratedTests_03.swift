@@ -90,6 +90,14 @@ struct ExplicitInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitPublicAnySignatureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitPublicAnySignatureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
