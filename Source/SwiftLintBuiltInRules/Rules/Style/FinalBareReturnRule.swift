@@ -69,7 +69,9 @@ private extension FinalBareReturnRule {
 
         private func containsExcludedSyntax(_ node: Syntax) -> Bool {
             // Attribute arguments are not part of the function body; their own functions are excluded by ancestry.
-            if node.is(AttributeSyntax.self) { return false }
+            if node.is(AttributeSyntax.self) {
+                return false
+            }
             if node.is(IfConfigDeclSyntax.self) || node.is(PoundSourceLocationSyntax.self) ||
                 node.is(MacroExpansionExprSyntax.self) || node.is(MacroExpansionDeclSyntax.self) {
                 return true
