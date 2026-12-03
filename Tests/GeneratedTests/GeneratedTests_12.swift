@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypeBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypeBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypeContentsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedVoidExpressionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
     }
 }

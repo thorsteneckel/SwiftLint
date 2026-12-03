@@ -58,6 +58,7 @@ disabled_rules:
   - mixed_operator_range_boundary
   - multiline_arguments
   - multiline_arguments_brackets
+  - multiline_block_comment_style
   - multiline_call_arguments
   - multiline_function_chains
   - multiline_parameters_brackets

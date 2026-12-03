@@ -861,6 +861,11 @@ multiline_array_elements:
   meta:
     opt-in: true
     correctable: false
+multiline_block_comment_style:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 multiline_call_arguments:
   severity: warning
   allows_single_line: true
