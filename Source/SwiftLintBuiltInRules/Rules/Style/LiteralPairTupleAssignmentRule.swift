@@ -20,8 +20,7 @@ struct LiteralPairTupleAssignmentRule: Rule {
             This is a spelling-based review hint, not proof that the names are independent local variables. They
             may refer to properties with setters or observers, and assignment and evaluation order can matter.
             Literal types, bindings, and effects are not resolved. Splitting the assignment is not assumed to be
-            equivalent, and no automatic correction is offered. `duplicate_tuple_assignment_target` checks
-            repeated targets; `one_variable_per_declaration` concerns declarations rather than assignments.
+            equivalent, and no automatic correction is offered.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
