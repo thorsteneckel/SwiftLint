@@ -48,7 +48,9 @@ private extension MultilineBlockCommentStyleRule {
         private lazy var bytes = Array(file.contents.utf8)
         private lazy var firstCodeOffset: Int? = file.syntaxTree.tokens(viewMode: .sourceAccurate)
             .first { token in
-                if case .shebang = token.tokenKind { return false }
+                if case .shebang = token.tokenKind {
+                    return false
+                }
                 return token.tokenKind != .endOfFile
             }?.positionAfterSkippingLeadingTrivia.utf8Offset
 
@@ -87,21 +89,37 @@ private extension MultilineBlockCommentStyleRule {
 
         private func hasExcludedMarker(_ comment: String) -> Bool {
             let lowercase = comment.lowercased()
-            return ["copyright", "license", "spdx", "all rights reserved", "©", "swiftlint:",
-                    "swift-format", "swiftformat:", "sourcery:", "clang-format", "#-"]
+            return [
+                "copyright",
+                "license",
+                "spdx",
+                "all rights reserved",
+                "©",
+                "swiftlint:",
+                "swift-format",
+                "swiftformat:",
+                "sourcery:",
+                "clang-format",
+                "#-",
+            ]
                 .contains(where: lowercase.contains)
         }
 
         private func isStandalone(start: Int, end: Int) -> Bool {
             var lineStart = start
-            while lineStart > 0, !isLineBreak(bytes[lineStart - 1]) { lineStart -= 1 }
+            while lineStart > 0, !isLineBreak(bytes[lineStart - 1]) {
+                lineStart -= 1
+            }
             var lineEnd = end
-            while lineEnd < bytes.count, !isLineBreak(bytes[lineEnd]) { lineEnd += 1 }
+            while lineEnd < bytes.count, !isLineBreak(bytes[lineEnd]) {
+                lineEnd += 1
+            }
             return bytes[lineStart..<start].allSatisfy(isIndentation) &&
                 bytes[end..<lineEnd].allSatisfy(isIndentation)
         }
 
         private func isLineBreak(_ byte: UInt8) -> Bool { byte == 10 || byte == 13 }
+
         private func isIndentation(_ byte: UInt8) -> Bool { byte == 32 || byte == 9 }
     }
 }
