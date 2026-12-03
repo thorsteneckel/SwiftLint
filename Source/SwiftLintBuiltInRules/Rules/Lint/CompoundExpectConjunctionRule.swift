@@ -20,8 +20,7 @@ struct CompoundExpectConjunctionRule: Rule {
             or establish that the operands are independent. In particular, short-circuit evaluation can protect the
             right operand from an invalid access, and an overloaded operator may behave differently. Splitting an
             expectation may change behavior or require a different control flow. No automatic correction is offered.
-            `discouraged_assert` checks a different assertion form, and `duplicate_test_literal_argument` compares
-            literal spellings in test argument arrays.
+            `discouraged_assert` checks a different assertion form.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
