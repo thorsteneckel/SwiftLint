@@ -130,6 +130,14 @@ struct ContrastedOpeningBraceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ControlFlowBodyDepthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ControlFlowBodyDepthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ControlStatementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedDefaultParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDirectInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDirectInitRule.description)
     }
 }

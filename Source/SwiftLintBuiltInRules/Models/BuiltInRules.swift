@@ -42,6 +42,7 @@ public let builtInRules: [any Rule.Type] = [
     ContainsOverFirstNotNilRule.self,
     ContainsOverRangeNilComparisonRule.self,
     ContrastedOpeningBraceRule.self,
+    ControlFlowBodyDepthRule.self,
     ControlStatementRule.self,
     ConvenienceTypeRule.self,
     CyclomaticComplexityRule.self,
