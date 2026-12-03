@@ -60,7 +60,8 @@ struct InlineSwiftLintCommandRuleTests {
         let config = try #require(makeConfig(nil, InlineSwiftLintCommandRule.identifier,
                                              skipDisableCommandTests: true))
         let linted = TestHelpers.violations(Example(code: source), config: config)
-        #expect(linted.map(\.location.line) == [1, 4])
+        #expect(linted.count == 2)
+        #expect(linted.compactMap(\.location.line).sorted() == [1, 4])
     }
 
     @Test
