@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LineLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LineLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralExpressionEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NegatedIdentifierIfElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NegatedIdentifierIfElseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestedCallClosureDepthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestedCallClosureDepthRule.description)
     }
 }

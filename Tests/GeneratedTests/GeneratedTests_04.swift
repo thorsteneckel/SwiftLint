@@ -170,6 +170,14 @@ struct IBInspectableInExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalBooleanReturnBranchesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalOperandsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitGetterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitOptionalInitializationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitOptionalInitializationRule.description)
     }
 }

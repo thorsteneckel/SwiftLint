@@ -97,6 +97,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionParameterCountRule.self,
     GenericTypeNameRule.self,
     IBInspectableInExtensionRule.self,
+    IdenticalBooleanReturnBranchesRule.self,
     IdenticalOperandsRule.self,
     IdentifierNameRule.self,
     IdentityModuleAliasRule.self,
