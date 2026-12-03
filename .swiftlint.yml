@@ -41,6 +41,8 @@ disabled_rules:
   - no_grouping_extension
   - no_magic_numbers
   - one_declaration_per_file
+  # The proposed chain threshold is not calibrated for this project.
+  - optional_chain_length
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
