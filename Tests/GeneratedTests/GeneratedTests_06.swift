@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LetVarWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LetVarWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NSObjectPreferIsEqualRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NegatedIdentifierIfElseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NegatedIdentifierIfElseRule.description)
     }
 }

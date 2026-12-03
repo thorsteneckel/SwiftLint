@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FallthroughRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FallthroughRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdentityModuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdentityModuleAliasRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitGetterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitGetterRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NegatedIdentifierIfElseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NegatedIdentifierIfElseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OperatorUsageWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OperatorUsageWhitespaceRule.description)
     }
 }

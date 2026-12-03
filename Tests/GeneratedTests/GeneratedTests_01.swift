@@ -122,6 +122,14 @@ struct CaptureVariableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CatchOnlyTestAssertionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CatchOnlyTestAssertionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommaInheritanceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommaInheritanceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommaRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommaRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CommaRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommaRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedOptionalCollectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedOptionalCollectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateConditionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateConditionsRule.description)
     }
 }
