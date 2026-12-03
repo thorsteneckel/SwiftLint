@@ -170,6 +170,14 @@ struct FinalTestCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FirstMultilineElementIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FirstMultilineElementIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceCastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceCastRule.description)
     }
 }

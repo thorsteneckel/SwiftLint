@@ -47,6 +47,7 @@ disabled_rules:
   - explicit_type_interface
   - exponential_notation_style
   - file_types_order
+  - first_multiline_element_indentation
   # The proposed flat-condition threshold is not calibrated for this project.
   - flat_condition_complexity
   - force_unwrapping

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoFallthroughOnlyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoFallthroughOnlyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoGroupingExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OuterLoopContinueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OuterLoopContinueRule.description)
     }
 }

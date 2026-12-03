@@ -97,6 +97,7 @@ public let builtInRules: [any Rule.Type] = [
     FileTypesOrderRule.self,
     FinalBareReturnRule.self,
     FinalTestCaseRule.self,
+    FirstMultilineElementIndentationRule.self,
     FirstWhereRule.self,
     FlatConditionComplexityRule.self,
     FlatMapOverMapReduceRule.self,
