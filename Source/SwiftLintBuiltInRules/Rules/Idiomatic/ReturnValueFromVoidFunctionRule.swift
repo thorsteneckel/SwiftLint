@@ -29,14 +29,17 @@ private extension ReturnValueFromVoidFunctionRule {
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
-            guard let returnStmt = statements.last?.item.as(ReturnStmtSyntax.self),
-                  !isDisabled(atStartPositionOf: returnStmt),
-                  let expr = returnStmt.expression,
-                  Syntax(statements).enclosingFunction()?.returnsVoid == true else {
-                return super.visit(statements)
+            let originalReturn = statements.last?.item.as(ReturnStmtSyntax.self)
+            let isEnabled = originalReturn.map { !isDisabled(atStartPositionOf: $0) } ?? false
+            let returnsVoid = Syntax(statements).enclosingFunction()?.returnsVoid == true
+            let visitedStatements = super.visit(statements)
+            guard isEnabled, returnsVoid,
+                  let returnStmt = visitedStatements.last?.item.as(ReturnStmtSyntax.self),
+                  let expr = returnStmt.expression else {
+                return visitedStatements
             }
             numberOfCorrections += 1
-            let newStmtList = Array(statements.dropLast()) + [
+            let newStmtList = Array(visitedStatements.dropLast()) + [
                 CodeBlockItemSyntax(item: .expr(expr))
                     .with(\.leadingTrivia, returnStmt.leadingTrivia),
                 CodeBlockItemSyntax(item: .stmt(StmtSyntax(
@@ -48,7 +51,7 @@ private extension ReturnValueFromVoidFunctionRule {
                         .with(\.trailingTrivia, returnStmt.trailingTrivia)
                 ))),
             ]
-            return super.visit(CodeBlockItemListSyntax(newStmtList))
+            return CodeBlockItemListSyntax(newStmtList)
         }
     }
 }

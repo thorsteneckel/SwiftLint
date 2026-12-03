@@ -125,4 +125,67 @@ struct VoidReturnDirectiveTests {
         #expect(secondCount == 0)
         #expect(resultAgain == expected)
     }
+
+    @Test
+    func correctsEnabledNestedAndOuterReturnsOnce() {
+        let source = """
+        func outer() {
+            func nested() {
+                return print("inner")
+            }
+            return print("outer")
+        }
+        """
+        let expected = """
+        func outer() {
+            func nested() {
+                print("inner")
+                return
+            }
+            print("outer")
+            return
+        }
+        """
+        let (violations, result, count) = lintAndCorrect(source)
+        #expect(violations.count == 2)
+        #expect(count == 2)
+        #expect(result == expected)
+
+        let (remainingViolations, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(remainingViolations.isEmpty)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
+
+    @Test
+    func correctsEnabledNestedReturnBeforeDisabledOuterReturn() {
+        let source = """
+        func outer() {
+            func nested() {
+                return print("inner")
+            }
+            // swiftlint:disable return_value_from_void_function
+            return print("outer")
+        }
+        """
+        let expected = """
+        func outer() {
+            func nested() {
+                print("inner")
+                return
+            }
+            // swiftlint:disable return_value_from_void_function
+            return print("outer")
+        }
+        """
+        let (violations, result, count) = lintAndCorrect(source)
+        #expect(violations.count == 1)
+        #expect(count == 1)
+        #expect(result == expected)
+
+        let (remainingViolations, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(remainingViolations.isEmpty)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
 }
