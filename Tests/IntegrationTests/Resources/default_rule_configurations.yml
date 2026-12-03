@@ -414,6 +414,11 @@ first_where:
   meta:
     opt-in: true
     correctable: false
+flat_condition_complexity:
+  warning: 3
+  meta:
+    opt-in: true
+    correctable: false
 flatmap_over_map_reduce:
   severity: warning
   meta:
