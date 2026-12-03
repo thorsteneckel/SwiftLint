@@ -14,6 +14,7 @@ public let builtInRules: [any Rule.Type] = [
     BlankLineAfterConditionalImportsRule.self,
     BlankLineAfterGuardRule.self,
     BlankLineBeforeReturnRule.self,
+    BlankLineBetweenGlobalFunctionsRule.self,
     BlankLineBetweenMethodsRule.self,
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,

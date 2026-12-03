@@ -62,6 +62,11 @@ blank_line_before_return:
   meta:
     opt-in: true
     correctable: false
+blank_line_between_global_functions:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_between_methods:
   severity: warning
   meta:

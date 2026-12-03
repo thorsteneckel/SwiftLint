@@ -106,6 +106,14 @@ struct BlankLineBeforeReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineBetweenGlobalFunctionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBetweenGlobalFunctionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBetweenMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CollectionAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CollectionAlignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CollectionLiteralLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CollectionLiteralLengthRule.description)
     }
 }
