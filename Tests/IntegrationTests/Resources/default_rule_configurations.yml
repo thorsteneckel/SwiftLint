@@ -295,6 +295,11 @@ empty_string:
   meta:
     opt-in: true
     correctable: false
+empty_task_comment_description:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_xctest_method:
   severity: warning
   test_parent_classes: ["QuickSpec", "XCTestCase"]
