@@ -12,8 +12,9 @@
 
 ### Enhancements
 
-* Add the opt-in `final_bare_return` advisory for selected function bodies, including
-  explicitly written `Void` and `()` return types and single-item bodies.<br>
+* Add the opt-in `final_bare_return` advisory for selected function bodies,
+  including explicitly written `Void` and `()` return types and single-item
+  bodies.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
