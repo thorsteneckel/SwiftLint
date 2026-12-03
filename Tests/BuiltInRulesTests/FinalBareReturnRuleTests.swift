@@ -7,6 +7,13 @@ import Testing
 @Suite(.rulesRegistered)
 struct FinalBareReturnRuleTests {
     @Test(arguments: [
+        "func f() { return }",
+        "func f() -> Void { return }",
+        "func f() -> () { work(); return }",
+        "@MainActor func f() { work(); return }",
+        "@MainActor struct S { func f() { return } }",
+        "func outer() { @MainActor func inner() {}; work(); return }",
+        "func outer() { let action = { @Sendable in work() }; action(); return }",
         "func f() { work(); return }",
         "func f() { work(); return; }",
         "func f() { defer { work() }; return }",
@@ -22,20 +29,21 @@ struct FinalBareReturnRuleTests {
     }
 
     @Test(arguments: [
-        "func f() { return }",
         "func f() { if ready { return }; work() }",
         "func f() { if ready { return } }",
-        "func f() -> Void { work(); return }",
         "func f() -> Int? { return nil }",
+        "func f() -> Void { return nil }",
+        "func f() -> Other { return }",
+        "func f() -> Void<Int> { return }",
+        "func f() { guard ready else { return }; work() }",
+        "func f() { while ready { return } }",
         "func f() { let body = { work(); return }; body() }",
         "struct S { init() { work(); return } }",
         "var value: Int { get { work(); return 1 } }",
-        "@MainActor func f() { work(); return }",
         "func f() {\n#if DEBUG\nwork()\n#endif\nreturn\n}",
         "#if DEBUG\nfunc f() { work(); return }\n#endif",
         "func f() { #example(); return }",
         "#example({ func f() { work(); return } })",
-        "@MainActor struct S { func f() { work(); return } }",
     ])
     func ignoresOtherOrExcludedForms(source: String) {
         let file = SwiftLintFile(contents: source)
@@ -43,14 +51,14 @@ struct FinalBareReturnRuleTests {
         #expect(FinalBareReturnRule().validate(file: file).isEmpty)
     }
 
-    @Test(arguments: [
-        "func outer() { @MainActor func inner() {}; work(); return }",
-        "func outer() { let action = { @Sendable in work() }; action(); return }",
-    ])
-    func skipsAttributesInNestedScopes(source: String) {
+    @Test
+    func excludesFunctionsInAttributeArgumentsButReportsTheDeclaration() {
+        let source = "@Example({ func hidden() { return } }) func visible() { return }"
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        #expect(FinalBareReturnRule().validate(file: file).isEmpty)
+        let result = FinalBareReturnRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.character == 57)
     }
 
     @Test
