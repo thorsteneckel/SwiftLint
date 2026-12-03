@@ -138,6 +138,14 @@ struct ExplicitACLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitEmptyClosureParametersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitEmptyClosureParametersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitEnumRawValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FatalErrorMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHeaderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHeaderRule.description)
     }
 }

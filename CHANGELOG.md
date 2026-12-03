@@ -139,6 +139,9 @@
 * Add the opt-in `short_literal_range_loop` advisory for reviewing explicitly written short ranges.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the opt-in `explicit_empty_closure_parameters` rule for reviewing empty closure signatures.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
