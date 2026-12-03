@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OptionalChainLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalChainLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OptionalDataStringConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateUnitTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateUnitTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ProhibitedInterfaceBuilderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ProhibitedInterfaceBuilderRule.description)
     }
 }

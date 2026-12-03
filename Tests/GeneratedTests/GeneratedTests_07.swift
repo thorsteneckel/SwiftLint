@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NestingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NimbleOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OppositeBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OppositeBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalChainLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalChainLengthRule.description)
     }
 }

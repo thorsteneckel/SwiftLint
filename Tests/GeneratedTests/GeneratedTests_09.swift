@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProhibitedInterfaceBuilderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProhibitedInterfaceBuilderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProhibitedSuperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReturnValueFromVoidFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfBindingRule.description)
     }
 }

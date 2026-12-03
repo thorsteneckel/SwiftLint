@@ -194,17 +194,17 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct NestedCallClosureDepthRuleGeneratedTests {
+struct NegatedIdentifierIfElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NestedCallClosureDepthRule.description)
+        verifyRule(NegatedIdentifierIfElseRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NestingRuleGeneratedTests {
+struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NestingRule.description)
+        verifyRule(NestedCallClosureDepthRule.description)
     }
 }

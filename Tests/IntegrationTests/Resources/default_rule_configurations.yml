@@ -830,6 +830,11 @@ mutable_module_variable:
   meta:
     opt-in: true
     correctable: false
+negated_identifier_if_else:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nested_call_closure_depth:
   warning: 3
   error: 5
