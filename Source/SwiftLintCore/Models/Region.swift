@@ -124,17 +124,7 @@ public struct Region: Equatable, Sendable {
         for scalar in sourceLines[line - 1].unicodeScalars {
             let value = scalar.value
             let utf16Length = value > 0xFFFF ? 2 : 1
-            let utf8Length: Int
-            switch value {
-            case ...0x7F:
-                utf8Length = 1
-            case ...0x7FF:
-                utf8Length = 2
-            case ...0xFFFF:
-                utf8Length = 3
-            default:
-                utf8Length = 4
-            }
+            let utf8Length = scalar.utf8.count
             if target < utf16Offset + utf16Length {
                 if isStart, target > utf16Offset {
                     utf8Offset += utf8Length
