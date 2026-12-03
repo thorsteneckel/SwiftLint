@@ -12,13 +12,14 @@ struct ControlFlowBodyDepthRule: Rule {
         name: "Control Flow Body Depth",
         description: "Limit the nesting depth of selected control-flow bodies in functions and initializers",
         rationale: """
-            This optional metric measures maximum syntactic nesting of `if`, `else`, `for`, `while`, and `repeat`
-            bodies within each function or initializer. The first such body has depth one. An `else if` continues
+            This optional metric measures maximum syntactic nesting of `if`, `else`, `for`, `while`, `repeat`,
+            `switch`, and `catch` bodies within each function or initializer. The first such body has depth one.
+            Each `switch` adds one level for all its cases; each `catch` body adds one level. An `else if` continues
             at the same depth as its preceding `if`; an `if` inside an `else` block is nested. Sibling bodies are
             compared by their maximum, not added. A control expression in a condition is examined at the enclosing
             depth, not inside the body whose condition it is.
 
-            Other constructs, including `guard`, `switch`, `do`, `catch`, and `defer`, add no depth; their contents
+            Other constructs, including `guard`, `do`, and `defer`, add no depth; their contents
             may contain counted bodies. Closures, local types, accessors and nested callable bodies do not contribute
             to their enclosing function or initializer. Syntactically present nested functions and initializers are
             checked independently. Macro calls and their arguments are not inspected or expanded, and functions or
@@ -38,11 +39,17 @@ struct ControlFlowBodyDepthRule: Rule {
             "func f() { if a {}; if b {} }".asExample(configuration: Self.smallLimit),
             "func f() { if a { let body = { if b {} } } }".asExample(configuration: Self.smallLimit),
             "func f() { guard ready else { if a {} }; work() }".asExample(configuration: Self.smallLimit),
+            "func f() { switch value { case 0: a(); default: b() } }".asExample(configuration: Self.smallLimit),
+            "func f() { do { work() } catch First.error { a() } catch { b() } }"
+                .asExample(configuration: Self.smallLimit),
         ]),
         triggeringExamples: #examples([
             "↓func f() { if a { if b {} } }".asExample(configuration: Self.smallLimit),
             "↓func f() { if a {} else { if b {} } }".asExample(configuration: Self.smallLimit),
             "↓func f() { for x in values { while x.ready {} } }".asExample(configuration: Self.smallLimit),
+            "↓func f() { switch value { case 0: if ready {}; default: break } }"
+                .asExample(configuration: Self.smallLimit),
+            "↓func f() { do { work() } catch { if ready {} } }".asExample(configuration: Self.smallLimit),
             "struct S { ↓init() { while ready { repeat { work() } while retry } } }"
                 .asExample(configuration: Self.smallLimit),
         ])
@@ -100,6 +107,12 @@ private extension ControlFlowBodyDepthRule {
         private static func isCountedBody(_ child: Syntax, of node: Syntax) -> Bool {
             if let conditional = node.as(IfExprSyntax.self) {
                 return child.id == conditional.body.id || child.id == conditional.elseBody?.as(CodeBlockSyntax.self)?.id
+            }
+            if let switchExpression = node.as(SwitchExprSyntax.self) {
+                return child.id == switchExpression.cases.id
+            }
+            if let catchClause = node.as(CatchClauseSyntax.self) {
+                return child.id == catchClause.body.id
             }
             if let loop = node.as(ForStmtSyntax.self) {
                 return child.id == loop.body.id
