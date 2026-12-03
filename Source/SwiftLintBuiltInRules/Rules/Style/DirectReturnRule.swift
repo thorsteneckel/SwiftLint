@@ -9,6 +9,12 @@ struct DirectReturnRule: Rule {
         identifier: "direct_return",
         name: "Direct Return",
         description: "Directly return the expression instead of assigning it to a variable first",
+        rationale: """
+            This rule reports a binding immediately returned from the same block. It does not automatically
+            correct a declaration with attributes, since a property wrapper can change the returned value, or a
+            binding followed by other bindings, since their initializer evaluation order could change. Those
+            cases remain available for manual review.
+            """,
         kind: .style,
         nonTriggeringExamples: #examples([
             """
@@ -198,7 +204,7 @@ private extension DirectReturnRule {
             guard let (binding, returnStmt) = statements.violation,
                   let bindingList = binding.parent?.as(PatternBindingListSyntax.self),
                   bindingList.last?.id == binding.id,
-                  let varDecl = bindingList.parent?.as(VariableDeclSyntax.self),
+                  let varDecl = bindingList.parent?.as(VariableDeclSyntax.self), varDecl.attributes.isEmpty,
                   var initExpression = binding.initializer?.value else {
                 return super.visit(statements)
             }

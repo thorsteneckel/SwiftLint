@@ -20,6 +20,54 @@ struct DirectReturnRuleTests {
     }
 
     @Test
+    func reportsButDoesNotRewritePropertyWrapper() {
+        let source = """
+        @propertyWrapper
+        struct Adjusted {
+            private var storage: Int
+
+            init(wrappedValue: Int) { storage = wrappedValue + 1 }
+
+            var wrappedValue: Int {
+                get { storage + 1 }
+                set { storage = newValue }
+            }
+        }
+        func f() -> Int {
+            @Adjusted var result = 1
+            return result
+        }
+        """
+        let rule = DirectReturnRule()
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).count == 1)
+        #expect(rule.correct(file: file) == 0)
+        #expect(file.contents == source)
+    }
+
+    @Test
+    func correctsOrdinarySingleBinding() {
+        let source = """
+        func f() -> Int {
+            let result = produce()
+            return result
+        }
+        """
+        let expected = """
+        func f() -> Int {
+            return produce()
+        }
+        """
+        let rule = DirectReturnRule()
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).count == 1)
+        #expect(rule.correct(file: file) == 1)
+        #expect(file.contents == expected)
+    }
+
+    @Test
     func correctsLastBindingWithoutReorderingEarlierInitializers() {
         let source = """
         func f() -> Int {

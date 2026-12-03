@@ -19,8 +19,8 @@
 
 ### Bug Fixes
 
-* Preserve evaluation order in `direct_return` by leaving non-final bindings
-  for manual review.  
+* Preserve evaluation order and property-wrapper behavior in `direct_return` by
+  leaving non-final and attributed bindings for manual review.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Preserve inline comments when `control_statement` removes parentheses during
