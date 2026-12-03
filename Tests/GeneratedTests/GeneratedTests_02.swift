@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CollectionAlignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollectionAlignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CollectionLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedAssertRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDefaultParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDefaultParameterRule.description)
     }
 }

@@ -98,6 +98,14 @@ struct BlankLineAfterGuardRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineBeforeCommentGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBeforeCommentGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBeforeReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CollectionAlignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CollectionAlignmentRule.description)
     }
 }

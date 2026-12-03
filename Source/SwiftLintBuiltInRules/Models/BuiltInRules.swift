@@ -13,6 +13,7 @@ public let builtInRules: [any Rule.Type] = [
     BalancedXCTestLifecycleRule.self,
     BlankLineAfterConditionalImportsRule.self,
     BlankLineAfterGuardRule.self,
+    BlankLineBeforeCommentGroupRule.self,
     BlankLineBeforeReturnRule.self,
     BlankLineBetweenGlobalFunctionsRule.self,
     BlankLineBetweenMethodsRule.self,

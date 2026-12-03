@@ -57,6 +57,11 @@ blank_line_after_guard:
   meta:
     opt-in: true
     correctable: false
+blank_line_before_comment_group:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_before_return:
   severity: warning
   meta:
