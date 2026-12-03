@@ -35,6 +35,8 @@ disabled_rules:
   - multiline_arguments
   - multiline_arguments_brackets
   - multiline_call_arguments
+  # Keep the optional comma style disabled until repository self-lint is verified.
+  - multiline_call_trailing_comma
   - multiline_function_chains
   - multiline_parameters_brackets
   - no_extension_access_modifier
