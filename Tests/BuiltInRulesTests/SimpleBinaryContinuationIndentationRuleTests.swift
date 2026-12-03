@@ -4,7 +4,7 @@ import SwiftSyntax
 import TestHelpers
 import Testing
 
-@Suite(.rulesRegistered)
+@Suite(.rulesRegistered)  // swiftlint:disable:next type_name
 struct SimpleBinaryContinuationIndentationRuleTests {
     @Test(arguments: ["+", "-", "*", "/"])
     func reportsSimpleWrittenOperators(operation: String) {

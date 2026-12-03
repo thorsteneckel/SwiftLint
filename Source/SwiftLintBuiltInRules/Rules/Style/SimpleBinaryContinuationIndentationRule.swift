@@ -64,7 +64,9 @@ private extension SimpleBinaryContinuationIndentationRule {
         private func isSimpleOperand(_ expression: ExprSyntax) -> Bool {
             if let reference = expression.as(DeclReferenceExprSyntax.self) {
                 guard reference.moduleSelector == nil, reference.argumentNames == nil else { return false }
-                if case .identifier = reference.baseName.tokenKind { return true }
+                if case .identifier = reference.baseName.tokenKind {
+                    return true
+                }
                 return false
             }
             return expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self)
@@ -85,7 +87,13 @@ private extension SimpleBinaryContinuationIndentationRule {
                   opEnd <= rightStart, rightStart <= sourceBytes.count else { return }
             let beforeOp = leftLast.trailingTrivia + operation.leadingTrivia
             guard beforeOp.sourceLength.utf8Length == opStart - leftEnd,
-                  beforeOp.allSatisfy({ if case .spaces = $0 { true } else { false } }) else { return }
+                  beforeOp.allSatisfy({
+                      if case .spaces = $0 {
+                          true
+                      } else {
+                          false
+                      }
+                  }) else { return }
             let afterOp = operation.trailingTrivia + right.leadingTrivia
             guard afterOp.sourceLength.utf8Length == rightStart - opEnd,
                   afterOp.contains(where: \.isNewline), afterOp.allSatisfy(isAllowedGapPiece) else { return }
