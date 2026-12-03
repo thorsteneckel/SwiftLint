@@ -8,10 +8,17 @@ import Testing
 struct SilentCatchContinueRuleTests {
     @Test(arguments: [
         "for item in items { do { try work(item) } catch { continue } }",
+        "for x in xs { if ready { do { try work(x) } catch { continue } } }",
+        "for x in xs { switch x { default: do { try work(x) } catch { continue } } }",
+        "for x in xs { do { do { try work(x) } catch { continue } } catch {} }",
+        "for x in xs { while ready { if ready { do { try work(x) } catch { continue } } } }",
+        "for x in xs { do { try work(x) } catch Failure.expected {} catch { continue } }",
+        "@MainActor func f() { for x in xs { do { try work(x) } catch { continue } } }",
+        "for x in xs { let f = { for y in ys { do { try work(y) } catch { continue } } }; f() }",
         "while ready { do { try work() } catch { continue } }",
         "repeat { do { try work() } catch { continue } } while ready",
     ])
-    func reportsAnUnpatternedCatchInADirectLoopBody(source: String) {
+    func reportsAnUnpatternedCatchInALoopBody(source: String) {
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
         #expect(SilentCatchContinueRule().validate(file: file).count == 1)
@@ -23,9 +30,10 @@ struct SilentCatchContinueRuleTests {
         "for item in items { do { try work(item) } catch { /* expected */ continue } }",
         "for item in items { do { /* context */ try work(item) } catch { continue } }",
         "outer: for item in items { do { try work(item) } catch { continue outer } }",
-        "for item in items { if ready { do { try work(item) } catch { continue } } }",
-        "for item in items { do { try work(item) } catch SomeError.expected {} catch { continue } }",
-        "@MainActor func f() { for x in xs { do { try work(x) } catch { continue } } }",
+        "for x in xs { do { try work(x) } catch Failure.expected where ready { continue } catch { log(error) } }",
+        "for x in xs { let f = { do { try work(x) } catch { continue } }; f() }",
+        "for x in xs { func inner() { do { try work(x) } catch { continue } } }",
+        "for x in xs { struct S { func f() { do { try work(x) } catch { continue } } } }",
         "#example({ for x in xs { do { try work(x) } catch { continue } } })",
         "#if DEBUG\nfor x in xs { do { try work(x) } catch { continue } }\n#endif",
         "for x in xs { do {\n#if DEBUG\ntry work(x)\n#endif\n} catch { continue } }",
@@ -47,6 +55,29 @@ struct SilentCatchContinueRuleTests {
         let rule = SilentCatchContinueRule()
         #expect(rule.validate(file: commented).isEmpty)
         #expect(rule.validate(file: uncommented).count == 1)
+    }
+
+    @Test
+    func reportsOnlyUnpatternedCatchesAtTheirOwnPositions() {
+        let source = """
+        while ready {
+            do { try work() } catch Failure.expected { continue } catch { continue }
+            if ready { do { try work() } catch { continue } }
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = SilentCatchContinueRule().validate(file: file)
+        #expect(result.map(\.location.line).sorted() == [2, 3])
+        #expect(result.first { $0.location.line == 2 }?.location.character == 59)
+    }
+
+    @Test
+    func attachedDirectiveCommentIsConservativelySkipped() {
+        let source = "while ready { do { try work() } catch { continue } // swiftlint:disable:this silent_catch_continue\n}"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(SilentCatchContinueRule().validate(file: file).isEmpty)
     }
 
     @Test

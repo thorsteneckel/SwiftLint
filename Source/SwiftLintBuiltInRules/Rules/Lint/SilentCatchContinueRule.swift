@@ -10,17 +10,21 @@ struct SilentCatchContinueRule: Rule {
         name: "Silent Catch Continue",
         description: "Review a catch that only continues the surrounding loop",
         rationale: """
-            This optional advisory reports an unpatterned `catch` whose only statement is an unlabeled
-            `continue`, when its `do` statement is directly in a `for`, `while`, or `repeat` body. It does not
-            infer the error-handling strategy. Skipping a failed element can be intentional, for example during
-            best-effort processing; counters, collected errors, or other policies may be appropriate.
+            This optional advisory reports each unpatterned `catch` whose only statement is an unlabeled
+            `continue`, when the catch is inside a `for`, `while`, or `repeat` body. The search crosses nested
+            control flow but stops at a function, closure, accessor, or type boundary. Multiple catch clauses are
+            checked independently. The rule does not infer the error-handling strategy. Skipping a failed element
+            can be intentional, for example during best-effort processing; counters, collected errors, or other
+            policies may be appropriate.
 
-            Only a `do` with one catch is checked. Patterns, `where` clauses, labeled continues, typed `do`
-            throws clauses, comments attached to the `do` item, attributed contexts, macros, conditional
-            compilation, and malformed `do` or catch statements are skipped. This conservative comment
-            exclusion can miss other cases and cannot prove whether a reason exists elsewhere. This hint does not
-            move or remove code and provides no automatic correction. `outer_loop_continue` checks a labeled-loop
-            concern, while `untyped_error_in_catch` checks catch bindings.
+            Patterns, `where` clauses, labeled continues, typed `do` throws clauses, comments attached to the
+            entire `do` item, macros, conditional compilation, and malformed `do` or catch statements are skipped.
+            Comments include SwiftLint directive comments attached to that item; a directive there may prevent the
+            raw advisory and therefore appear superfluous to directive checking. This conservative comment exclusion
+            can miss other cases and cannot prove whether a reason exists elsewhere. Annotated contexts are allowed,
+            but macro expansions and attribute arguments are excluded. This hint does not move or remove code and
+            provides no automatic correction. `outer_loop_continue` checks a labeled-loop concern, while
+            `untyped_error_in_catch` checks catch bindings.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
@@ -28,12 +32,13 @@ struct SilentCatchContinueRule: Rule {
             "for item in items { do { try work(item) } catch SomeError.expected { continue } }",
             "for item in items { do { try work(item) } catch { /* expected */ continue } }",
             "outer: for item in items { do { try work(item) } catch { continue outer } }",
-            "for item in items { if ready { do { try work(item) } catch { continue } } }",
             "func f() { do { try work() } catch { return } }",
         ]),
         triggeringExamples: #examples([
             "for item in items { do { try work(item) } ↓catch { continue } }",
             "while ready { do { try work() } ↓catch { continue } }",
+            "for x in xs { if ready { do { try work(x) } ↓catch { continue } } }",
+            "for x in xs { do { try work(x) } catch Failure.expected {} ↓catch { continue } }",
             "repeat { do { try work() } ↓catch { continue } } while ready",
         ])
     )
@@ -50,24 +55,27 @@ private extension SilentCatchContinueRule {
                   let doStatement = clauses.parent?.as(DoStmtSyntax.self),
                   let doItem = doStatement.parent?.as(CodeBlockItemSyntax.self),
                   !doStatement.hasError, doStatement.throwsClause == nil,
-                  doStatement.catchClauses.count == 1, !containsComment(doItem),
+                  !containsComment(doItem),
                   !containsExcludedSyntax(Syntax(doStatement)),
-                  isDirectlyInLoop(doStatement), !hasExcludedAncestor(doStatement) else { return }
+                  isInsideLoopBody(doStatement), !hasExcludedAncestor(doStatement) else { return }
             violations.append(node.catchKeyword.positionAfterSkippingLeadingTrivia)
         }
 
-        private func isDirectlyInLoop(_ node: DoStmtSyntax) -> Bool {
-            guard let item = node.parent?.as(CodeBlockItemSyntax.self),
-                  let list = item.parent?.as(CodeBlockItemListSyntax.self),
-                  let body = list.parent?.as(CodeBlockSyntax.self), let owner = body.parent else { return false }
-            if let loop = owner.as(ForStmtSyntax.self) {
-                return loop.body.id == body.id
-            }
-            if let loop = owner.as(WhileStmtSyntax.self) {
-                return loop.body.id == body.id
-            }
-            if let loop = owner.as(RepeatStmtSyntax.self) {
-                return loop.body.id == body.id
+        private func isInsideLoopBody(_ node: DoStmtSyntax) -> Bool {
+            var ancestor = node.parent
+            while let current = ancestor {
+                if current.is(FunctionDeclSyntax.self) || current.is(InitializerDeclSyntax.self) ||
+                    current.is(DeinitializerDeclSyntax.self) || current.is(AccessorDeclSyntax.self) ||
+                    current.is(SubscriptDeclSyntax.self) || current.is(ClosureExprSyntax.self) ||
+                    current.asProtocol((any DeclGroupSyntax).self) != nil {
+                    return false
+                }
+                if let body = current.as(CodeBlockSyntax.self), let owner = body.parent {
+                    if let loop = owner.as(ForStmtSyntax.self), loop.body.id == body.id { return true }
+                    if let loop = owner.as(WhileStmtSyntax.self), loop.body.id == body.id { return true }
+                    if let loop = owner.as(RepeatStmtSyntax.self), loop.body.id == body.id { return true }
+                }
+                ancestor = current.parent
             }
             return false
         }
@@ -98,14 +106,6 @@ private extension SilentCatchContinueRule {
             while let current = ancestor {
                 if current.is(IfConfigDeclSyntax.self) || current.is(MacroExpansionExprSyntax.self) ||
                     current.is(MacroExpansionDeclSyntax.self) || current.is(AttributeSyntax.self) {
-                    return true
-                }
-                if let declaration = current.asProtocol((any WithAttributesSyntax).self),
-                   !declaration.attributes.isEmpty {
-                    return true
-                }
-                if let closure = current.as(ClosureExprSyntax.self),
-                   let signature = closure.signature, !signature.attributes.isEmpty {
                     return true
                 }
                 ancestor = current.parent

@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `silent_catch_continue` advisory for selected loop error handlers.  
+* Add the opt-in `silent_catch_continue` advisory for selected loop error
+  handlers, including nested control flow and multiple catch clauses.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
