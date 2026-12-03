@@ -88,7 +88,7 @@ struct SilentCatchContinueRuleTests {
     @Test
     func intentionalCommentStillMakesDisableCommandSuperfluous() throws {
         let source = """
-        while ready { do { try work() } catch { /* intentional */ continue } // swiftlint:disable:this silent_catch_continue
+        while ok { do { try f() } catch { /* intentional */ continue } // swiftlint:disable:this silent_catch_continue
         }
         """
         let file = SwiftLintFile(contents: source)

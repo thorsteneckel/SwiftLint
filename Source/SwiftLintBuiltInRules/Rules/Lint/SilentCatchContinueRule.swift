@@ -72,9 +72,15 @@ private extension SilentCatchContinueRule {
                     return false
                 }
                 if let body = current.as(CodeBlockSyntax.self), let owner = body.parent {
-                    if let loop = owner.as(ForStmtSyntax.self), loop.body.id == body.id { return true }
-                    if let loop = owner.as(WhileStmtSyntax.self), loop.body.id == body.id { return true }
-                    if let loop = owner.as(RepeatStmtSyntax.self), loop.body.id == body.id { return true }
+                    if let loop = owner.as(ForStmtSyntax.self), loop.body.id == body.id {
+                        return true
+                    }
+                    if let loop = owner.as(WhileStmtSyntax.self), loop.body.id == body.id {
+                        return true
+                    }
+                    if let loop = owner.as(RepeatStmtSyntax.self), loop.body.id == body.id {
+                        return true
+                    }
                 }
                 ancestor = current.parent
             }
