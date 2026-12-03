@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferElseIfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferElseIfRule.description)
     }
 }

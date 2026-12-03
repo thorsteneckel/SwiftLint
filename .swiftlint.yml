@@ -53,6 +53,7 @@ disabled_rules:
   # The proposed local binding thresholds are not calibrated for this project.
   - local_binding_count
   - missing_docs
+  - mixed_operator_range_boundary
   - multiline_arguments
   - multiline_arguments_brackets
   - multiline_call_arguments

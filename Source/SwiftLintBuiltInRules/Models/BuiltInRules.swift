@@ -146,6 +146,7 @@ public let builtInRules: [any Rule.Type] = [
     MarkRule.self,
     MissingDocsRule.self,
     MixedLogicalOperatorsRule.self,
+    MixedOperatorRangeBoundaryRule.self,
     ModifierOrderRule.self,
     MultilineArgumentsBracketsRule.self,
     MultilineArgumentsRule.self,

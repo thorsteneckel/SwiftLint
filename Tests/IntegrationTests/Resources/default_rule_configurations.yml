@@ -822,6 +822,11 @@ mixed_logical_operators:
   meta:
     opt-in: true
     correctable: false
+mixed_operator_range_boundary:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 modifier_order:
   severity: warning
   preferred_modifier_order: [override, isolation, acl, setterACL, dynamic, mutators, lazy, final, required, convenience, typeMethods, owned]
