@@ -57,4 +57,72 @@ struct VoidReturnDirectiveTests {
         #expect(secondCount == 0)
         #expect(resultAgain == expected)
     }
+
+    @Test
+    func preservesDisabledReturnInNestedFunctionWhenOuterReturnIsCorrected() {
+        let source = """
+        func outer() {
+            func nested() {
+                print("before")
+                // swiftlint:disable return_value_from_void_function
+                return print("disabled")
+            }
+            // swiftlint:enable return_value_from_void_function
+            return print("outer")
+        }
+        """
+        let expected = """
+        func outer() {
+            func nested() {
+                print("before")
+                // swiftlint:disable return_value_from_void_function
+                return print("disabled")
+            }
+            // swiftlint:enable return_value_from_void_function
+            print("outer")
+            return
+        }
+        """
+        let (violations, result, count) = lintAndCorrect(source)
+        #expect(violations.count == 1)
+        #expect(count == 1)
+        #expect(result == expected)
+
+        let (remainingViolations, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(remainingViolations.isEmpty)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
+
+    @Test
+    func preservesReturnDisabledOnItsOwnLine() {
+        let source = """
+        func disabledBranch() {
+            print("before")
+            return print("disabled") // swiftlint:disable:this return_value_from_void_function
+        }
+        func enabledBranch() {
+            return print("enabled")
+        }
+        """
+        let expected = """
+        func disabledBranch() {
+            print("before")
+            return print("disabled") // swiftlint:disable:this return_value_from_void_function
+        }
+        func enabledBranch() {
+            print("enabled")
+            return
+        }
+        """
+        let (violations, result, count) = lintAndCorrect(source)
+        #expect(violations.count == 1)
+        #expect(count == 1)
+        #expect(result == expected)
+
+        let (remainingViolations, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(remainingViolations.isEmpty)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
 }
