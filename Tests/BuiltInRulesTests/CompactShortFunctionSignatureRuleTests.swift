@@ -52,6 +52,28 @@ struct CompactShortFunctionSignatureRuleTests {
     }
 
     @Test
+    func precedingSourceLocationIsNotAnEnclosingConditional() {
+        let source = """
+        #sourceLocation(file: "generated.swift", line: 42)
+        func f(
+            a: Int
+        ) {}
+        #sourceLocation()
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(CompactShortFunctionSignatureRule().validate(file: file).count == 1)
+    }
+
+    @Test
+    func rawCommentMarkerInSuffixStringIsConservativelySkipped() {
+        let source = #"func f(\#n    a: Int\#n) { print("https://example.com") }"#
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(CompactShortFunctionSignatureRule().validate(file: file).isEmpty)
+    }
+
+    @Test
     func supportsEffectsAndUnicode() {
         let source = "func grüßen(\n    name: String\n) async throws -> Bool { true }"
         let file = SwiftLintFile(contents: source)

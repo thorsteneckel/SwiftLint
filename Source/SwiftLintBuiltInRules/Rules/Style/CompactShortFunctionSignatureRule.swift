@@ -12,16 +12,19 @@ struct CompactShortFunctionSignatureRule: Rule {
         description: "Review simple multiline function signatures that fit on a projected line",
         rationale: """
             This optional project style reviews a narrow subset of multiline function declarations. It includes
-            only functions without attributes, modifiers, generics, default values, comments, macros, or conditional
-            compilation, using simple unqualified parameter and result types. Tabs and uncertain syntax are skipped.
-            Initializers and other declarations are not checked. This intentionally does not cover every signature.
+            only functions without attributes, modifiers, generics, or default values, using simple unqualified
+            parameter and result types. Malformed declarations, conditional-compilation branches and macro or
+            attribute arguments are skipped. Initializers and other declarations are not checked. This intentionally
+            does not cover every signature.
 
             The rule projects the complete first through last signature lines by replacing each line ending and
             subsequent indentation with one space. Existing spaces, indentation before the function, and the final
             line's suffix are retained. The projection is counted as Swift characters, like `line_length`, and is
-            reported only when it does not exceed `max_line_length` (default 120). A tab anywhere in those lines,
-            comments, directives, or syntax errors cause the function to be skipped. This projection does not predict
-            formatter output and no automatic correction is provided.
+            reported only when it does not exceed `max_line_length` (default 120). Tabs or the raw text markers `//`,
+            `/*`, or `#` on any projected line cause a conservative skip, including when those markers are inside
+            a string in the final-line suffix. Comments and directives on other lines do not automatically exclude a
+            declaration; in particular, a preceding `#sourceLocation` is not treated as an enclosing branch.
+            This projection does not predict formatter output and no automatic correction is provided.
 
             Coordinate this style with the actual formatter and `multiline_parameters`: settings that require one
             parameter per line conflict with this advisory. The line-width limit is a project choice, not a claim
