@@ -160,6 +160,7 @@ public let builtInRules: [any Rule.Type] = [
     MultilineLiteralBracketsRule.self,
     MultilineParametersBracketsRule.self,
     MultilineParametersRule.self,
+    MultilineTernaryExpressionRule.self,
     MultipleClosuresWithTrailingClosureRule.self,
     MultipleStatementsOnOneLineRule.self,
     MutableModuleVariableRule.self,

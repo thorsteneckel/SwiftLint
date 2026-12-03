@@ -62,6 +62,8 @@ disabled_rules:
   - multiline_call_arguments
   - multiline_function_chains
   - multiline_parameters_brackets
+  # SwiftLint intentionally uses multiline ternary expressions.
+  - multiline_ternary_expression
   # Project-level globals include a task-local value and a synchronized regex cache.
   - mutable_module_variable
   # The proposed nesting thresholds are not calibrated for this project.
