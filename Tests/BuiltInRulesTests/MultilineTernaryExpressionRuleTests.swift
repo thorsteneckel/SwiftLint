@@ -97,7 +97,7 @@ struct MultilineTernaryExpressionRuleTests {
             ? left : right
         """
         let configuration = try #require(makeConfig(nil, MultilineTernaryExpressionRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [2, 8])
@@ -113,7 +113,7 @@ struct MultilineTernaryExpressionRuleTests {
             ? left : right
         """
         let configuration = try #require(makeConfig(nil, MultilineTernaryExpressionRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 1)
         #expect(result.first?.location.line == 5)
