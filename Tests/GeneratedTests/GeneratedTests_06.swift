@@ -162,6 +162,14 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NestedCallClosureDepthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedCallClosureDepthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoFallthroughOnlyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoFallthroughOnlyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoGroupingExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoGroupingExtensionRule.description)
     }
 }

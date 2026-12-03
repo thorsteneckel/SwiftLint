@@ -45,6 +45,8 @@ disabled_rules:
   - multiline_parameters_brackets
   # Project-level globals include a task-local value and a synchronized regex cache.
   - mutable_module_variable
+  # The proposed nesting thresholds are not calibrated for this project.
+  - nested_call_closure_depth
   - no_extension_access_modifier
   - no_grouping_extension
   - no_magic_numbers
