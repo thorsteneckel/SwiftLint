@@ -53,6 +53,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicateConditionsRule.self,
     DuplicateEnumCasesRule.self,
     DuplicateImportsRule.self,
+    DuplicateTestLiteralArgumentRule.self,
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicInlineRule.self,
     EmptyCollectionLiteralRule.self,

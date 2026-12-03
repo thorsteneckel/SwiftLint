@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SortedFirstLastRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SortedFirstLastRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypesafeArrayInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnavailableConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnavailableConditionRule.description)
     }
 }

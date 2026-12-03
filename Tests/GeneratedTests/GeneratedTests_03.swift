@@ -18,6 +18,14 @@ struct DuplicateImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DuplicateTestLiteralArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateTestLiteralArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileNameNoSpaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileNameNoSpaceRule.description)
     }
 }

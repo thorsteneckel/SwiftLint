@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MissingDocsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MissingDocsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MixedLogicalOperatorsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoGroupingExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoGroupingExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoMagicNumbersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoMagicNumbersRule.description)
     }
 }
