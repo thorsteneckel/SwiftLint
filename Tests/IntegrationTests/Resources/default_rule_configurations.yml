@@ -42,6 +42,11 @@ balanced_xctest_lifecycle:
   meta:
     opt-in: true
     correctable: false
+bare_catch_rethrow:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blanket_disable_command:
   severity: warning
   allowed_rules: ["file_header", "file_length", "file_name", "file_name_no_space", "single_test_class"]
