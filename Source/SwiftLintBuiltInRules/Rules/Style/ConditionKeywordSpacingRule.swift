@@ -15,9 +15,12 @@ struct ConditionKeywordSpacingRule: Rule {
             or more than one space. Exactly one space is allowed. Empty gaps, line breaks, comments and other
             whitespace are skipped. The rule does not automatically correct source code.
 
-            Conditions beginning with a parenthesis are excluded to avoid overlapping `control_statement`.
-            Availability conditions, macros, attributed contexts, malformed syntax, and the `while` of a `repeat`
-            statement are also skipped. Conditional-compilation branches are inspected as written. The distinct
+            Conditions beginning with a parenthesis are excluded to avoid overlapping `control_statement`, even
+            when the parentheses are necessary. A first condition beginning in availability, macro or attribute
+            syntax is skipped; later occurrences do not suppress a finding. Conditions within macro or attribute
+            arguments, malformed syntax, and the `while` of a `repeat` statement are also skipped. Written
+            conditions in attributed declarations and closures are checked. Conditional-compilation branches are
+            inspected as written. The distinct
             `first_condition_on_keyword_line` rule checks a multiline gap; `statement_position` and
             `function_name_whitespace` check other token pairs. Enable this rule only with a compatible formatter
             and indentation profile. No general spacing policy for other Swift keywords is implied.
@@ -32,12 +35,13 @@ struct ConditionKeywordSpacingRule: Rule {
             "if  (ready) {}",
             "if  #available(macOS 14, *) {}",
             "if  #predicate() {}",
-            "@MainActor func f() { if  ready {} }",
             "repeat {} while  ready",
             "let text = \"if  ready\"",
         ]),
         triggeringExamples: #examples([
             "if  ↓ready {}",
+            "@MainActor func f() { if  ↓ready {} }",
+            "if  ↓ready, #available(macOS 14, *) {}",
             "guard\t↓ready else { return }".asExample(testWrappingInString: false),
             "while \t↓ready { break }".asExample(testWrappingInString: false),
             "if  ↓let value = optional {}",
@@ -69,7 +73,7 @@ private extension ConditionKeywordSpacingRule {
         private func check(keyword: TokenSyntax, conditions: ConditionElementListSyntax) {
             guard keyword.presence == .present, let condition = conditions.first,
                   let token = condition.firstToken(viewMode: .sourceAccurate), token.presence == .present,
-                  token.tokenKind != .leftParen, !containsExcludedSyntax(Syntax(conditions)) else { return }
+                  token.tokenKind != .leftParen, !isExcludedFirstToken(token, condition: condition) else { return }
             let start = keyword.endPositionBeforeTrailingTrivia.utf8Offset
             let position = token.positionAfterSkippingLeadingTrivia
             let end = position.utf8Offset
@@ -79,12 +83,16 @@ private extension ConditionKeywordSpacingRule {
             violations.append(position)
         }
 
-        private func containsExcludedSyntax(_ node: Syntax) -> Bool {
-            if node.is(AvailabilityConditionSyntax.self) || node.is(MacroExpansionExprSyntax.self) ||
-                node.is(MacroExpansionDeclSyntax.self) || node.is(AttributeSyntax.self) {
-                return true
+        private func isExcludedFirstToken(_ token: TokenSyntax, condition: ConditionElementSyntax) -> Bool {
+            var ancestor = token.parent
+            while let current = ancestor, current.id != condition.id {
+                if current.is(AvailabilityConditionSyntax.self) || current.is(MacroExpansionExprSyntax.self) ||
+                    current.is(MacroExpansionDeclSyntax.self) || current.is(AttributeSyntax.self) {
+                    return true
+                }
+                ancestor = current.parent
             }
-            return node.children(viewMode: .sourceAccurate).contains { containsExcludedSyntax($0) }
+            return false
         }
 
         private func hasExcludedAncestor(_ node: some SyntaxProtocol) -> Bool {
@@ -92,14 +100,6 @@ private extension ConditionKeywordSpacingRule {
             while let current = ancestor {
                 if current.is(MacroExpansionExprSyntax.self) || current.is(MacroExpansionDeclSyntax.self) ||
                     current.is(AttributeSyntax.self) {
-                    return true
-                }
-                if let declaration = current.asProtocol((any WithAttributesSyntax).self),
-                   !declaration.attributes.isEmpty {
-                    return true
-                }
-                if let closure = current.as(ClosureExprSyntax.self),
-                   let signature = closure.signature, !signature.attributes.isEmpty {
                     return true
                 }
                 ancestor = current.parent

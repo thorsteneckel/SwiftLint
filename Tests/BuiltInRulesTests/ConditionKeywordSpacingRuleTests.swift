@@ -15,6 +15,13 @@ struct ConditionKeywordSpacingRuleTests {
         "if  let value = optional {}",
         "if  !ready {}",
         "if first {} else if  second {}",
+        "@MainActor func f() { if  ready {} }",
+        "@MainActor struct S { func f() { guard  ready else { return } } }",
+        "let work = { @MainActor in while  ready { break } }",
+        "if  ready, #available(macOS 14, *) {}",
+        "if  ready, #predicate() {}",
+        "if  let item = #example(), item != nil {}",
+        "if  ready && #predicate() {}",
     ])
     func reportsHorizontalGaps(source: String) {
         let file = SwiftLintFile(contents: source)
@@ -32,10 +39,9 @@ struct ConditionKeywordSpacingRuleTests {
         "if  (ready) {}",
         "if  #available(macOS 14, *) {}",
         "if  #predicate() {}",
-        "if  ready, #predicate() {}",
-        "@MainActor func f() { if  ready {} }",
-        "let work = { @MainActor in if  ready {} }",
         "let work = #example({ if  ready {} })",
+        "@Feature({ if  ready {} }) func f() {}",
+        "if  (a || b) && c {}",
         "repeat {} while  ready",
         "let text = \"if  ready\"",
     ])
@@ -52,9 +58,9 @@ struct ConditionKeywordSpacingRuleTests {
 
     @Test
     func checksAllConditionalBranches() {
-        let source = "#if FIRST\nif  first {}\n#else\nwhile  second {}\n#endif"
+        let source = "@MainActor func f() {\n#if FIRST\nif  first {}\n#else\nwhile  second {}\n#endif\n}"
         let result = ConditionKeywordSpacingRule().validate(file: SwiftLintFile(contents: source))
-        #expect(result.map(\.location.line) == [2, 4])
+        #expect(result.map(\.location.line) == [3, 5])
     }
 
     @Test
@@ -79,11 +85,11 @@ struct ConditionKeywordSpacingRuleTests {
     @Test
     func honorsDisableAndEnableCommands() throws {
         let source = """
-        if  first {}
+        @MainActor func first() { if  ready {} }
         // swiftlint:disable condition_keyword_spacing
-        if  ignored {}
+        @MainActor func ignored() { if  ready {} }
         // swiftlint:enable condition_keyword_spacing
-        while  last { break }
+        @MainActor func last() { while  ready { break } }
         """
         let config = try #require(makeConfig(nil, ConditionKeywordSpacingRule.identifier,
                                              skipDisableCommandTests: true))
