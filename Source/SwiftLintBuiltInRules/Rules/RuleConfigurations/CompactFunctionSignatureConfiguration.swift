@@ -1,7 +1,7 @@
 import SwiftLintCore
 
 @AutoConfigParser
-struct CompactShortFunctionSignatureConfiguration: SeverityBasedRuleConfiguration {
+struct CompactFunctionSignatureConfiguration<Parent: Rule>: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>.warning
     @ConfigurationElement(key: "max_line_length", postprocessor: {

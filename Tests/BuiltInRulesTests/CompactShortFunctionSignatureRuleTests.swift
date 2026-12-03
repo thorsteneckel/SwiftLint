@@ -84,7 +84,7 @@ struct CompactShortFunctionSignatureRuleTests {
     @Test
     func invalidWidthPrintsAnIssueAndRestoresTheDefault() async throws {
         let output = try await Issue.captureConsole {
-            var config = CompactShortFunctionSignatureConfiguration()
+            var config = CompactFunctionSignatureConfiguration<CompactShortFunctionSignatureRule>()
             try config.apply(configuration: ["max_line_length": 0])
             #expect(config.maxLineLength == 120)
         }

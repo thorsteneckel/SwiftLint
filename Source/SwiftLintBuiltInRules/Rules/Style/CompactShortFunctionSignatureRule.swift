@@ -4,7 +4,7 @@ import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
 struct CompactShortFunctionSignatureRule: Rule {
-    var configuration = CompactShortFunctionSignatureConfiguration()
+    var configuration = CompactFunctionSignatureConfiguration<Self>()
 
     static let description = RuleDescription(
         identifier: "compact_short_function_signature",
@@ -87,10 +87,14 @@ private extension CompactShortFunctionSignatureRule {
             while index < last {
                 let byte = sourceBytes[index]
                 if newline(byte) {
-                    if byte == 13, index + 1 < last, sourceBytes[index + 1] == 10 { index += 1 }
+                    if byte == 13, index + 1 < last, sourceBytes[index + 1] == 10 {
+                        index += 1
+                    }
                     projection.append(32)
                     index += 1
-                    while index < last, sourceBytes[index] == 32 { index += 1 }
+                    while index < last, sourceBytes[index] == 32 {
+                        index += 1
+                    }
                 } else {
                     projection.append(byte)
                     index += 1
