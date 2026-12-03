@@ -18,8 +18,9 @@ struct FinalBareReturnRule: Rule {
 
             Functions with syntax errors, conditional compilation, source-location directives, or macro syntax in
             their declaration are skipped, as are functions in macro or conditional-compilation contexts. These
-            conservative exclusions include such syntax in nested scopes. Attributes on functions or their enclosing
-            contexts are allowed, but functions written inside attribute arguments are excluded. Result-builder and
+            conservative exclusions include such syntax in nested scopes, except inside attributes, which are not
+            inspected. Attributes on functions or their enclosing contexts are allowed, but functions written inside
+            attribute arguments are excluded. Result-builder and
             other contextual behavior cannot always be inferred; use project exclusions where appropriate. This rule
             does not prove that removing a return is safe, and does not change code or comments.
 
