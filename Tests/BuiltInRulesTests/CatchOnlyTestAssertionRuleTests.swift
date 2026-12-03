@@ -5,7 +5,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct TestCatchAssertionWithoutExpectedErrorRuleTests {
+struct CatchOnlyTestAssertionRuleTests {
     @Test(arguments: [
         "@Test func check() { do { try work() } catch { #expect(error is Failure) } }",
         "@Test(\"name\") func check() { do { try worker.run(1) } catch { #expect(error is Failure, \"detail\") } }",
@@ -14,7 +14,7 @@ struct TestCatchAssertionWithoutExpectedErrorRuleTests {
     func reportsSelectedForms(source: String) {
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        let result = TestCatchAssertionWithoutExpectedErrorRule().validate(file: file)
+        let result = CatchOnlyTestAssertionRule().validate(file: file)
         #expect(result.count == 1)
         #expect(result.first?.severity == .warning)
     }
@@ -42,7 +42,7 @@ struct TestCatchAssertionWithoutExpectedErrorRuleTests {
         "let text = \"@Test func check() { do { try work() } catch { #expect(error is Failure) } }\"",
     ])
     func skipsOutsideTheSelectedScope(source: String) {
-        let result = TestCatchAssertionWithoutExpectedErrorRule().validate(file: SwiftLintFile(contents: source))
+        let result = CatchOnlyTestAssertionRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.isEmpty)
     }
 
@@ -53,7 +53,7 @@ struct TestCatchAssertionWithoutExpectedErrorRuleTests {
             @Test func inner() { do { try work() } catch { #expect(error is Failure) } }
         }
         """
-        let result = TestCatchAssertionWithoutExpectedErrorRule().validate(file: SwiftLintFile(contents: source))
+        let result = CatchOnlyTestAssertionRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
         #expect(result.first?.location.line == 2)
     }
@@ -65,23 +65,23 @@ struct TestCatchAssertionWithoutExpectedErrorRuleTests {
         """
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        #expect(TestCatchAssertionWithoutExpectedErrorRule().validate(file: file).count == 1)
+        #expect(CatchOnlyTestAssertionRule().validate(file: file).count == 1)
     }
 
     @Test
     func skipsMalformedFunction() {
         let file = SwiftLintFile(contents: "@Test func check() { do { try work() } catch { #expect(error is ) } }")
         #expect(file.syntaxTree.hasError)
-        #expect(TestCatchAssertionWithoutExpectedErrorRule().validate(file: file).isEmpty)
+        #expect(CatchOnlyTestAssertionRule().validate(file: file).isEmpty)
     }
 
     @Test
     func severityCanBeConfigured() throws {
-        let rule = try TestCatchAssertionWithoutExpectedErrorRule(configuration: ["severity": "error"])
+        let rule = try CatchOnlyTestAssertionRule(configuration: ["severity": "error"])
         let file = SwiftLintFile(contents: "@Test func check() { do { try work() } catch { #expect(error is E) } }")
         #expect(rule.validate(file: file).first?.severity == .error)
-        #expect(throws: Issue.invalidConfiguration(ruleID: TestCatchAssertionWithoutExpectedErrorRule.identifier)) {
-            try TestCatchAssertionWithoutExpectedErrorRule(configuration: ["severity": "invalid"])
+        #expect(throws: Issue.invalidConfiguration(ruleID: CatchOnlyTestAssertionRule.identifier)) {
+            try CatchOnlyTestAssertionRule(configuration: ["severity": "invalid"])
         }
     }
 
@@ -94,7 +94,7 @@ struct TestCatchAssertionWithoutExpectedErrorRuleTests {
         // swiftlint:enable test_catch_assertion_without_expected_error
         @Test func last() { do { try work() } catch { #expect(error is E) } }
         """
-        let config = try #require(makeConfig(nil, TestCatchAssertionWithoutExpectedErrorRule.identifier,
+        let config = try #require(makeConfig(nil, CatchOnlyTestAssertionRule.identifier,
                                              skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: config)
         #expect(result.count == 2)

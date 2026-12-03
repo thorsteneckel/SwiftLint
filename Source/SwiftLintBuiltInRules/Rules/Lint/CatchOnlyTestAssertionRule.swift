@@ -2,7 +2,7 @@ import SwiftLintCore
 import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
-struct TestCatchAssertionWithoutExpectedErrorRule: Rule {
+struct CatchOnlyTestAssertionRule: Rule {
     var configuration = SeverityConfiguration<Self>(.warning)
 
     static let description = RuleDescription(
@@ -44,7 +44,7 @@ struct TestCatchAssertionWithoutExpectedErrorRule: Rule {
     )
 }
 
-private extension TestCatchAssertionWithoutExpectedErrorRule {
+private extension CatchOnlyTestAssertionRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: FunctionDeclSyntax) {
             guard !node.hasError, node.attributes.contains(attributeNamed: "Test"),
