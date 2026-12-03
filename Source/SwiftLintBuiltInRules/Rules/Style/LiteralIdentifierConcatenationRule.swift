@@ -20,7 +20,7 @@ struct LiteralIdentifierConcatenationRule: Rule {
             The check does not resolve the name, literal type, or `+` overload. Interpolation may select different
             conversions or behavior, and logging privacy, localization, and intended output may matter. A report
             does not establish that interpolation is appropriate or equivalent, and no correction is offered.
-            `adjacent_string_literal_plus` checks a separate spelling with two literal operands.
+            Expressions with two literal operands are outside this check.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
