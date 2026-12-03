@@ -60,7 +60,8 @@ private extension WrappedInitializerIndentationRule {
 
         private func isLocal(_ node: VariableDeclSyntax) -> Bool {
             guard let item = node.parent?.as(CodeBlockItemSyntax.self),
-                  let list = item.parent?.as(CodeBlockItemListSyntax.self), let owner = list.parent else { return false }
+                  let list = item.parent?.as(CodeBlockItemListSyntax.self),
+                  let owner = list.parent else { return false }
             return owner.is(CodeBlockSyntax.self) || owner.is(ClosureExprSyntax.self) ||
                 owner.is(SwitchCaseSyntax.self)
         }
@@ -76,7 +77,9 @@ private extension WrappedInitializerIndentationRule {
             guard !containsExcludedSyntax(Syntax(value)) else { return false }
             if value.is(DeclReferenceExprSyntax.self) || value.is(IntegerLiteralExprSyntax.self) ||
                 value.is(FloatLiteralExprSyntax.self) || value.is(BooleanLiteralExprSyntax.self) ||
-                value.is(NilLiteralExprSyntax.self) { return true }
+                value.is(NilLiteralExprSyntax.self) {
+                return true
+            }
             guard let call = value.as(FunctionCallExprSyntax.self) else { return false }
             return call.calledExpression.is(DeclReferenceExprSyntax.self) && call.trailingClosure == nil &&
                 call.additionalTrailingClosures.isEmpty
@@ -89,7 +92,9 @@ private extension WrappedInitializerIndentationRule {
                 node.is(PostfixOperatorExprSyntax.self) || node.is(TryExprSyntax.self) ||
                 node.is(AwaitExprSyntax.self) || node.is(ClosureExprSyntax.self) ||
                 node.is(MacroExpansionExprSyntax.self) || node.is(MacroExpansionDeclSyntax.self) ||
-                node.is(IfConfigDeclSyntax.self) || node.is(AttributeSyntax.self) { return true }
+                node.is(IfConfigDeclSyntax.self) || node.is(AttributeSyntax.self) {
+                return true
+            }
             return node.children(viewMode: .sourceAccurate).contains { containsExcludedSyntax($0) }
         }
 
