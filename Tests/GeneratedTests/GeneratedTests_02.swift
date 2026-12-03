@@ -194,17 +194,17 @@ struct DynamicInlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct EmptyCollectionLiteralRuleGeneratedTests {
+struct EmptyCatchHandlerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionLiteralRule.description)
+        verifyRule(EmptyCatchHandlerRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
+struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
+        verifyRule(EmptyCollectionLiteralRule.description)
     }
 }
