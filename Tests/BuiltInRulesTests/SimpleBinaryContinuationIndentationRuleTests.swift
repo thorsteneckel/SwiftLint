@@ -67,6 +67,8 @@ struct SimpleBinaryContinuationIndentationRuleTests {
         #expect(width.validate(file: file).isEmpty)
         let extreme = try SimpleBinaryContinuationIndentationRule(configuration: ["indentation_width": Int.max])
         #expect(extreme.validate(file: file).count == 1)
+        let indented = SwiftLintFile(contents: "func f() {\n    let x = a +\n      b\n}")
+        #expect(extreme.validate(file: indented).count == 1)
     }
 
     @Test
