@@ -194,17 +194,17 @@ struct SelfInPropertyInitializationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ShorthandArgumentRuleGeneratedTests {
+struct ShortLiteralRangeLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShorthandArgumentRule.description)
+        verifyRule(ShortLiteralRangeLoopRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
+struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
+        verifyRule(ShorthandArgumentRule.description)
     }
 }

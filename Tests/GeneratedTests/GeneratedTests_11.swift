@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypeBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedVoidExpressionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
     }
 }
