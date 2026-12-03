@@ -20,8 +20,7 @@ struct BlankLineBetweenGlobalFunctionsRule: Rule {
             conditional compilation, source-location directives and syntax errors. Other trivia in the gap is
             conservatively skipped. This can exclude valid code, including documented or attributed APIs. A file's
             generated status is not resolved automatically; use project exclusions where needed. No automatic
-            correction is offered. `blank_line_between_methods` addresses type and extension member methods,
-            whereas `vertical_whitespace` limits excessive blank lines.
+            correction is offered. `vertical_whitespace` limits excessive blank lines.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([

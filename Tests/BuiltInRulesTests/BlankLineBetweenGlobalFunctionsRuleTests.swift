@@ -39,6 +39,14 @@ struct BlankLineBetweenGlobalFunctionsRuleTests {
     }
 
     @Test
+    func reportsEachAdjacentPair() {
+        let source = "func first() {}\nfunc second() {}\nfunc third() {}"
+        let result = BlankLineBetweenGlobalFunctionsRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [2, 3])
+    }
+
+    @Test
     func unrelatedConditionalBlockDoesNotSuppressAnEligiblePair() {
         let source = "#if DEBUG\nlet extra = 1\n#endif\nfunc first() {}\nfunc second() {}"
         let file = SwiftLintFile(contents: source)
