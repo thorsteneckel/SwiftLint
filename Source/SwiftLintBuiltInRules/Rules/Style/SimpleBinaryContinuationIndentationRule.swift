@@ -72,8 +72,12 @@ private extension SimpleBinaryContinuationIndentationRule {
             return expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self)
         }
 
-        private func check(left: TokenSyntax, leftLast: TokenSyntax, operator operation: TokenSyntax,
-                           right: TokenSyntax) {
+        private func check(
+            left: TokenSyntax,
+            leftLast: TokenSyntax,
+            operator operation: TokenSyntax,
+            right: TokenSyntax
+        ) {
             guard left.presence == .present, leftLast.presence == .present, operation.presence == .present,
                   right.presence == .present,
                   leftLast.nextToken(viewMode: .sourceAccurate)?.id == operation.id,
