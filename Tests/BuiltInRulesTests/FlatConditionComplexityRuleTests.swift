@@ -1,5 +1,6 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+import SwiftSyntax
 import TestHelpers
 import Testing
 
@@ -37,13 +38,60 @@ struct FlatConditionComplexityRuleTests {
         "if let item = make(a && b && c), item.isReady {}",
         "if #example(a && b && c) && d {}",
         "#if A && B && C\nlet value = 1\n#endif",
-        "@MainActor func f() { if a && b && c {} }",
-        "let f = { @MainActor in if a && b && c {} }",
+        "#example({ if a && b && c {} })",
+        "@Feature({ if a && b && c {} }) func f() {}",
         "repeat {} while a && b && c",
     ])
     func respectsFlatAndExcludedScopes(source: String) throws {
         let rule = try FlatConditionComplexityRule(configuration: ["warning": 2])
         #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
+    @Test(arguments: [
+        "@MainActor func f() { if a && b && c {} }",
+        "@MainActor struct S { func f() { if a && b && c {} } }",
+        "@Test func f() { guard a && b && c else { return } }",
+        "let f = { @MainActor in if a && b && c {} }",
+        "@Feature func f() { while a && b && c {} }",
+    ])
+    func checksWrittenConditionsInAttributedBodies(source: String) throws {
+        let rule = try FlatConditionComplexityRule(configuration: ["warning": 2])
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = rule.validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.severity == .warning)
+        #expect(result.first?.reason.contains("3 flat terms") == true)
+    }
+
+    @Test
+    func checksAttributedClosureIndependentlyOfEnclosingCondition() throws {
+        let rule = try FlatConditionComplexityRule(configuration: ["warning": 2])
+        let source = "func f() { if a && b && c { let action = { @MainActor in if d && e && f {} } } }"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(rule.validate(file: file).count == 2)
+    }
+
+    @Test
+    func checksConditionalBranchesInAttributedType() throws {
+        let rule = try FlatConditionComplexityRule(configuration: ["warning": 2])
+        let source = """
+        @MainActor struct S {
+            func f() {
+                #if FIRST
+                if a && b && c {}
+                #else
+                guard d && e && f else { return }
+                #endif
+            }
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = rule.validate(file: file)
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [4, 6])
     }
 
     @Test
@@ -75,11 +123,11 @@ struct FlatConditionComplexityRuleTests {
     @Test
     func honorsDisableAndEnableCommands() throws {
         let source = """
-        if a && b && c {}
+        @MainActor func first() { if a && b && c {} }
         // swiftlint:disable flat_condition_complexity
-        if d && e && f {}
+        @MainActor func disabled() { if d && e && f {} }
         // swiftlint:enable flat_condition_complexity
-        while g && h && i {}
+        @MainActor func last() { while g && h && i {} }
         """
         let config = try #require(makeConfig(["warning": 2], FlatConditionComplexityRule.identifier,
                                              skipDisableCommandTests: true))
