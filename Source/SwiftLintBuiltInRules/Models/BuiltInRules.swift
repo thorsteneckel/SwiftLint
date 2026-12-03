@@ -211,6 +211,7 @@ public let builtInRules: [any Rule.Type] = [
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,
     SyntacticSugarRule.self,
+    TaskCommentAuthorRule.self,
     TestCaseAccessibilityRule.self,
     TodoRule.self,
     ToggleBoolRule.self,
