@@ -115,7 +115,7 @@ struct SemicolonSpacingRuleTests {
         last();next()
         """
         let configuration = try #require(makeConfig(nil, SemicolonSpacingRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [1, 5])
@@ -129,7 +129,7 @@ struct SemicolonSpacingRuleTests {
         last();next()
         """
         let configuration = try #require(makeConfig(nil, SemicolonSpacingRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 1)
         #expect(result.first?.location.line == 3)
