@@ -78,7 +78,7 @@ private extension FirstMultilineElementIndentationRule {
             let prefix = sourceBytes[openingLine..<start].prefix { $0 == 32 || $0 == 9 }
             let indent = sourceBytes[elementLine..<element]
             guard !prefix.contains(9), indent.allSatisfy({ $0 == 32 }) else { return }
-            if indent.count != prefix.count + configuration.indentationWidth {
+            if indent.count < prefix.count || indent.count - prefix.count != configuration.indentationWidth {
                 violations.append(first.positionAfterSkippingLeadingTrivia)
             }
         }

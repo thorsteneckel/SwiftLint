@@ -61,6 +61,13 @@ struct FirstMultilineElementIndentationRuleTests {
     }
 
     @Test
+    func extremeWidthDoesNotOverflow() throws {
+        let source = "    foo(\n      value\n    )"
+        let rule = try FirstMultilineElementIndentationRule(configuration: ["indentation_width": Int.max])
+        #expect(rule.validate(file: SwiftLintFile(contents: source)).count == 1)
+    }
+
+    @Test
     func laterAlignmentIsLeftToExistingRules() {
         let parameter = SwiftLintFile(contents: "func f(\n  a: Int,\n  b: Int\n) {}")
         let argument = SwiftLintFile(contents: "foo(\n  a,\n  b\n)")
