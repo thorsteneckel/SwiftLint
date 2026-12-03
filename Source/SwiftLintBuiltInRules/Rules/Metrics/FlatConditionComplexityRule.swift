@@ -20,8 +20,9 @@ struct FlatConditionComplexityRule: Rule {
 
             The check applies to `if`, `guard` and `while`, including syntactic `else if` conditions independently;
             `repeat while` and compilation conditions are excluded. Conditions with syntax errors and conditions
-            inside macros, attributed declarations or attributed closure signatures are skipped. Unexpanded macros,
-            conditional compilation and overloaded operators are not semantically resolved; compilation branches
+            inside macro invocations or attributes are skipped; written bodies of attributed declarations and
+            closures are checked. Unexpanded macros, conditional compilation and overloaded operators are not
+            semantically resolved; compilation branches
             are inspected as written. The warning limit of three is an uncalibrated project proposal. Findings occur
             above the configured warning or error limit. Other style checks may review the same condition for
             different concerns. No correction is offered.
@@ -33,11 +34,12 @@ struct FlatConditionComplexityRule: Rule {
             "if check(a && b && c) && d {}".asExample(configuration: Self.smallLimit),
             "if let item = value, item.isReady {}".asExample(configuration: Self.smallLimit),
             "#if A && B && C\nlet value = 1\n#endif".asExample(configuration: Self.smallLimit),
-            "@MainActor func f() { if a && b && c {} }".asExample(configuration: Self.smallLimit),
+            "#example({ if a && b && c {} })".asExample(configuration: Self.smallLimit),
         ]),
         triggeringExamples: #examples([
             "↓if a && b && c && d {}",
             "↓if a && b || c {}".asExample(configuration: Self.smallLimit),
+            "@MainActor func f() { ↓if a && b && c {} }".asExample(configuration: Self.smallLimit),
             "↓if let item = value, item.isReady && enabled {}".asExample(configuration: Self.smallLimit),
             "↓guard a, b, c else { return }".asExample(configuration: Self.smallLimit),
             "↓while a && b && c {}".asExample(configuration: Self.smallLimit),
@@ -94,14 +96,6 @@ private extension FlatConditionComplexityRule {
             while let current = ancestor {
                 if current.is(MacroExpansionExprSyntax.self) || current.is(MacroExpansionDeclSyntax.self) ||
                     current.is(AttributeSyntax.self) {
-                    return true
-                }
-                if let declaration = current.asProtocol((any WithAttributesSyntax).self),
-                   !declaration.attributes.isEmpty {
-                    return true
-                }
-                if let closure = current.as(ClosureExprSyntax.self),
-                   let signature = closure.signature, !signature.attributes.isEmpty {
                     return true
                 }
                 ancestor = current.parent
