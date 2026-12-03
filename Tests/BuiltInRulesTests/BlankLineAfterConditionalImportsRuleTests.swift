@@ -5,7 +5,7 @@ import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
-struct BlankLineAfterConditionalImportsRuleTests {
+struct ConditionalImportSpacingRuleTests {
     @Test(arguments: ["\n", "\r\n", "\r"])
     func reportsNoBlankLineAfterSimpleImportBlock(lineBreak: String) {
         let source = ["#if FIRST", "import First", "#else", "import Second", "#endif", "struct S {}"]
