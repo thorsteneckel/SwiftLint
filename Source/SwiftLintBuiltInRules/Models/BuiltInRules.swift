@@ -175,6 +175,7 @@ public let builtInRules: [any Rule.Type] = [
     OneVariablePerDeclarationRule.self,
     OpeningBraceRule.self,
     OperatorUsageWhitespaceRule.self,
+    OppositeBooleanReturnBranchesRule.self,
     OptionalChainLengthRule.self,
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,

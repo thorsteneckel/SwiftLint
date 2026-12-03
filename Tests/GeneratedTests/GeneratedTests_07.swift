@@ -194,17 +194,17 @@ struct OperatorUsageWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct OptionalChainLengthRuleGeneratedTests {
+struct OppositeBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OptionalChainLengthRule.description)
+        verifyRule(OppositeBooleanReturnBranchesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OptionalDataStringConversionRuleGeneratedTests {
+struct OptionalChainLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OptionalDataStringConversionRule.description)
+        verifyRule(OptionalChainLengthRule.description)
     }
 }
