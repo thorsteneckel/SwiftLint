@@ -1,5 +1,6 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+@testable import SwiftLintFramework
 import SwiftSyntax
 import TestHelpers
 import Testing
@@ -119,5 +120,34 @@ struct SingleBareCatchRuleTests {
         let result = violations(Example(code: source), config: config)
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [1, 5])
+    }
+
+    @Test
+    func untypedCatchCorrectionCanIntroduceAdvisory() {
+        let source = "func f() { do { try work() } catch let error { log(error) } }"
+        let expected = "func f() { do { try work() } catch { log(error) } }"
+        let untyped = UntypedErrorInCatchRule()
+        let bare = SingleBareCatchRule()
+        let configuration = Configuration(
+            rulesMode: .onlyConfiguration([UntypedErrorInCatchRule.identifier, SingleBareCatchRule.identifier]),
+            allRulesWrapped: [(untyped, false), (bare, false)]
+        )
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let storage = RuleStorage()
+        let linter = Linter(file: file, configuration: configuration).collect(into: storage)
+        let before = linter.styleViolations(using: storage)
+        #expect(before.count == 1)
+        #expect(before.first?.ruleIdentifier == UntypedErrorInCatchRule.identifier)
+        let corrections = linter.correct(using: storage)
+        #expect(corrections == [UntypedErrorInCatchRule.identifier: 1])
+        #expect(file.contents == expected)
+
+        let correctedFile = SwiftLintFile(contents: file.contents)
+        let correctedStorage = RuleStorage()
+        let correctedLinter = Linter(file: correctedFile, configuration: configuration).collect(into: correctedStorage)
+        let after = correctedLinter.styleViolations(using: correctedStorage)
+        #expect(after.count == 1)
+        #expect(after.first?.ruleIdentifier == SingleBareCatchRule.identifier)
     }
 }

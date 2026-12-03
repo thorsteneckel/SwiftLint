@@ -21,8 +21,9 @@ struct SingleBareCatchRule: Rule {
             even in a nested scope, also causes a skip; this is a syntactic exclusion, not proof of propagation or
             of an error being handled. Macro syntax, conditional compilation, source-location directives and
             attributes in the do item or enclosing context are excluded. These conservative exclusions can skip
-            otherwise valid code. `untyped_error_in_catch` addresses explicit untyped bindings and `no_empty_block`
-            addresses empty blocks. This rule does not change code, add catch patterns, or provide a correction.
+            otherwise valid code. `untyped_error_in_catch` addresses explicit untyped bindings; its correction can
+            produce a bare catch that this advisory reports. `no_empty_block` addresses empty blocks. This rule does
+            not change code, add catch patterns, or provide a correction.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
