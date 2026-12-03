@@ -106,6 +106,14 @@ struct EmptyStringRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyTaskCommentDescriptionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyTaskCommentDescriptionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyXCTestMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FallthroughRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FatalErrorMessageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FatalErrorMessageRule.description)
     }
 }

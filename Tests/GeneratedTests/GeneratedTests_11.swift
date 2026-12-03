@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingSemicolonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedSetterValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedSetterValueRule.description)
     }
 }

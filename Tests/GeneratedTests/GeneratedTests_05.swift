@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImplicitReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImplicitReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LineLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralExpressionEndIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralExpressionEndIndentationRule.description)
     }
 }
