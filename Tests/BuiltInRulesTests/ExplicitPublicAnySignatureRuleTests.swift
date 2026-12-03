@@ -30,7 +30,6 @@ struct ExplicitPublicAnySignatureRuleTests {
 
     @Test(arguments: [
         "func f(_ value: Any) {}",
-        "open class C { open func f(_ value: Any) {} }",
         "public func f(_ value: Any?) {}",
         "public func f(_ value: [Any]) {}",
         "public func f(_ value: Swift.Any) {}",
@@ -39,22 +38,55 @@ struct ExplicitPublicAnySignatureRuleTests {
         "public typealias Item = Any\npublic func f(_ value: Item) {}",
         "public protocol P { func f(_ value: Any) }",
         "@objc public func f(_ value: Any) {}",
-        "public func f(@Example _ value: Any) {}",
-        "@Example struct C { public func f(_ value: Any) {} }",
-        "#example({ public func f(_ value: Any) {} })",
-        "let action = { @MainActor in public func f(_ value: Any) {} }",
+        "@objcMembers class C { public func f(_ value: Any) {} }",
+        "@objc extension C { public func f(_ value: Any) {} }",
+        "@IBAction public func f(_ value: Any) {}",
+        "#example({ class C { public func f(_ value: Any) {} } })",
+        "@Feature({ class C { public func f(_ value: Any) {} } }) func ignored() {}",
     ])
     func excludesOutsideScope(source: String) {
         #expect(ExplicitPublicAnySignatureRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
 
     @Test
-    func attributedParameterDoesNotSuppressOtherSignatureTypes() {
+    func attributedParameterAndOtherSignatureTypesAreChecked() {
         let source = "public func f(@Example _ x: Any, _ y: Any) -> Any { y }"
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
         let result = ExplicitPublicAnySignatureRule().validate(file: file)
-        #expect(result.map(\.location.character) == [39, 47])
+        #expect(result.count == 3)
+    }
+
+    @Test(arguments: [
+        "@MainActor public func f(_ value: Any) {}",
+        "@MainActor public struct S { public init(_ value: Any) {} }",
+        "@Feature struct S { public func f(_ value: Any) {} }",
+        "open class C { open func f(_ value: Any) {} }",
+        "@objcMembers class C { @nonobjc public func f(_ value: Any) {} }",
+        "@objcMembers class Outer { struct Inner { public func f(_ value: Any) {} } }",
+        "let action = { @MainActor in struct S { public func f(_ value: Any) {} } }",
+    ])
+    func checksExplicitlyAccessibleAttributedDeclarations(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = ExplicitPublicAnySignatureRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.severity == .warning)
+    }
+
+    @Test
+    func ignoresObjectiveCAndKeepsOtherAttributedMembers() {
+        let source = """
+        @MainActor public class C {
+            @objc public func bridged(_ value: Any) {}
+            public func swift(_ value: Any) {}
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = ExplicitPublicAnySignatureRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
     }
 
     @Test
@@ -86,11 +118,11 @@ struct ExplicitPublicAnySignatureRuleTests {
     @Test
     func honorsDisableAndEnableCommands() throws {
         let source = """
-        public func first(_ x: Any) {}
+        @MainActor public func first(_ x: Any) {}
         // swiftlint:disable explicit_public_any_signature
-        public func ignored(_ x: Any) {}
+        @MainActor public func ignored(_ x: Any) {}
         // swiftlint:enable explicit_public_any_signature
-        public func last(_ x: Any) {}
+        @MainActor public func last(_ x: Any) {}
         """
         let config = try #require(makeConfig(nil, ExplicitPublicAnySignatureRule.identifier,
                                              skipDisableCommandTests: true))
