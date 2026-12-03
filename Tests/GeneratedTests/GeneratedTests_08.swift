@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateOverFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateOverFilePrivateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateSubjectRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateSubjectRule.description)
     }
 }

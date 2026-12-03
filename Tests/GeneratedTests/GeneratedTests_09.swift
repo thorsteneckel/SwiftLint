@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateSubjectRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateSubjectRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReturnArrowWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReturnArrowWhitespaceRule.description)
     }
 }

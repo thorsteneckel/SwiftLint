@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSObjectPreferIsEqualRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSObjectPreferIsEqualRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NegatedIdentifierIfElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OneVariablePerDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OneVariablePerDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OpeningBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OpeningBraceRule.description)
     }
 }

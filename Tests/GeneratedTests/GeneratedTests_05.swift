@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdentityModuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdentityModuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacySwiftUIAspectRatioRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyUIGraphicsFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyUIGraphicsFunctionRule.description)
     }
 }

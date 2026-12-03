@@ -66,6 +66,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FinalBareReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FinalBareReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdentifierNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdentifierNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdentityModuleAliasRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdentityModuleAliasRule.description)
     }
 }
