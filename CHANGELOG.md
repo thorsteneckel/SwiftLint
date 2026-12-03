@@ -155,7 +155,8 @@
 * Add an opt-in advisory for identical Boolean returns in `if`/`else` branches.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add an opt-in advisory for test catch assertions without an expected-error check.  
+* Add an opt-in advisory for test catch assertions without an expected-error
+  check, including selected literal-only setup declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `final_bare_return` advisory for selected function bodies.  
