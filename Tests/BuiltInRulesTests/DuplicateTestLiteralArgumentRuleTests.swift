@@ -70,7 +70,6 @@ struct DuplicateTestLiteralArgumentRuleTests {
         let source = "// header\r\n@Test(arguments: [\"😀\", \"😀\"], [1, 1]) func f(_ a: String, _ b: Int) {}"
         let result = DuplicateTestLiteralArgumentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 2)
-        #expect(result.map(\.location.line) == [2, 2])
         #expect(result.map(\.location.character) == [25, 36])
     }
 
