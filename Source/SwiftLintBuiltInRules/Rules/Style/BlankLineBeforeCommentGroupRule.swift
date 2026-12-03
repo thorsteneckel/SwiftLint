@@ -109,9 +109,25 @@ private extension BlankLineBeforeCommentGroupRule {
             guard text.hasSuffix("."), !text.contains(":"),
                   let first = text.unicodeScalars.first, CharacterSet.letters.contains(first) else { return false }
             let lower = text.lowercased()
-            let excluded = ["mark", "todo", "fixme", "xxx", "swiftlint", "swiftformat", "swift-format",
-                            "clang-format", "sourcery", "codegen", "generated", "format", "lint", "nolint",
-                            "noinspection", "region", "endregion"]
+            let excluded = [
+                "mark",
+                "todo",
+                "fixme",
+                "xxx",
+                "swiftlint",
+                "swiftformat",
+                "swift-format",
+                "clang-format",
+                "sourcery",
+                "codegen",
+                "generated",
+                "format",
+                "lint",
+                "nolint",
+                "noinspection",
+                "region",
+                "endregion",
+            ]
             return !excluded.contains { lower.hasPrefix($0) }
         }
 
