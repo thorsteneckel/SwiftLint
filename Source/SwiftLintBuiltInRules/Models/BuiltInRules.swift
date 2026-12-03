@@ -52,6 +52,7 @@ public let builtInRules: [any Rule.Type] = [
     DynamicInlineRule.self,
     EmptyCollectionLiteralRule.self,
     EmptyCountRule.self,
+    EmptyDocLineCommentRule.self,
     EmptyEnumArgumentsRule.self,
     EmptyParametersRule.self,
     EmptyParenthesesWithTrailingClosureRule.self,
