@@ -38,7 +38,8 @@ struct ExplicitEmptyClosureParametersRuleTests {
                                                     skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
 
-        #expect(result.map(\.location.line) == [1, 4, 8])
+        #expect(result.count == 3)
+        #expect(result.compactMap(\.location.line).sorted() == [1, 4, 8])
     }
 
     @Test
