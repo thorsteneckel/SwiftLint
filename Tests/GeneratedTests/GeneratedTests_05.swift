@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IBInspectableInExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IBInspectableInExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyMultipleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyNSGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyNSGeometryFunctionsRule.description)
     }
 }

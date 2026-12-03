@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyNSGeometryFunctionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyNSGeometryFunctionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyObjcTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultipleStatementsOnOneLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultipleStatementsOnOneLineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MutableModuleVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MutableModuleVariableRule.description)
     }
 }

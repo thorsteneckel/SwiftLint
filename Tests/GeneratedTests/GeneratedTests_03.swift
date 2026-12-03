@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscouragedNoneNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscouragedNoneNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitSelfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitSelfRule.description)
     }
 }

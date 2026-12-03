@@ -66,6 +66,14 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConditionKeywordSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionKeywordSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalReturnsOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedDirectInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedDirectInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedNoneNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedNoneNameRule.description)
     }
 }
