@@ -54,7 +54,9 @@ private extension MixedOperatorRangeBoundaryRule {
         private func isSimpleOperand(_ expression: ExprSyntax) -> Bool {
             if let reference = expression.as(DeclReferenceExprSyntax.self) {
                 guard reference.moduleSelector == nil, reference.argumentNames == nil else { return false }
-                if case .identifier = reference.baseName.tokenKind { return true }
+                if case .identifier = reference.baseName.tokenKind {
+                    return true
+                }
                 return false
             }
             return expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self)
@@ -63,8 +65,12 @@ private extension MixedOperatorRangeBoundaryRule {
         private func rangeOperator(_ first: TokenSyntax, _ second: TokenSyntax) -> TokenSyntax? {
             let ranges = ["...", "..<"]
             let arithmetic = ["+", "-", "*", "/"]
-            if ranges.contains(first.text), arithmetic.contains(second.text) { return first }
-            if arithmetic.contains(first.text), ranges.contains(second.text) { return second }
+            if ranges.contains(first.text), arithmetic.contains(second.text) {
+                return first
+            }
+            if arithmetic.contains(first.text), ranges.contains(second.text) {
+                return second
+            }
             return nil
         }
 
