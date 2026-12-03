@@ -42,6 +42,7 @@ disabled_rules:
   - explicit_public_any_signature
   - explicit_top_level_acl
   - explicit_type_interface
+  - exponential_notation_style
   - file_types_order
   # The proposed flat-condition threshold is not calibrated for this project.
   - flat_condition_complexity

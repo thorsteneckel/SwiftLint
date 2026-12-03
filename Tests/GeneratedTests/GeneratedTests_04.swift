@@ -58,6 +58,14 @@ struct ExplicitTypeInterfaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExponentialNotationStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExponentialNotationStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceUnwrappingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceUnwrappingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionBodyLengthRule.description)
     }
 }
