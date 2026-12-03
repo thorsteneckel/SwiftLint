@@ -68,7 +68,9 @@ private extension EmptyDocLineCommentRule {
         private func owningDeclaration(of token: TokenSyntax) -> DeclSyntax? {
             var ancestor = token.parent
             while let current = ancestor {
-                if let declaration = current.as(DeclSyntax.self) { return declaration }
+                if let declaration = current.as(DeclSyntax.self) {
+                    return declaration
+                }
                 ancestor = current.parent
             }
             return nil
@@ -77,7 +79,9 @@ private extension EmptyDocLineCommentRule {
         private func isInConditionalCompilation(_ node: some SyntaxProtocol) -> Bool {
             var ancestor = node.parent
             while let current = ancestor {
-                if current.is(IfConfigDeclSyntax.self) { return true }
+                if current.is(IfConfigDeclSyntax.self) {
+                    return true
+                }
                 ancestor = current.parent
             }
             return false
@@ -100,7 +104,9 @@ private extension EmptyDocLineCommentRule {
                         onlyWhitespace = true
                     }
                     inGroup = true
-                    if groupStart == nil { groupStart = offset }
+                    if groupStart == nil {
+                        groupStart = offset
+                    }
                     onlyWhitespace = onlyWhitespace && comment.dropFirst(3).allSatisfy(\.isWhitespace)
                     lineBreaks = 0
                 case .docBlockComment:
@@ -112,7 +118,9 @@ private extension EmptyDocLineCommentRule {
                     hasDocBlock = true
                     lineBreaks = 0
                 case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
-                    if inGroup { lineBreaks += count }
+                    if inGroup {
+                        lineBreaks += count
+                    }
                 case .spaces, .tabs:
                     break
                 default:
