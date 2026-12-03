@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImportsAtTopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImportsAtTopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InclusiveLanguageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InclusiveLanguageRule.description)
     }
 }
