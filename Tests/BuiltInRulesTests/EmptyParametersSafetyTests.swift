@@ -76,4 +76,45 @@ struct EmptyParametersSafetyTests {
             try EmptyParametersRule(configuration: ["severity": "invalid"])
         }
     }
+
+    @Test
+    func reportsSuperfluousDisableForPausedRule() throws {
+        let source = """
+        // swiftlint:disable:next empty_parameters
+        let callback: (Void) -> Int = { _ in 7 }
+        let result = callback(())
+        """
+        let config = try #require(makeConfig(nil, EmptyParametersRule.identifier))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.count == 1)
+        #expect(result.first?.ruleIdentifier == "superfluous_disable_command")
+        #expect(result.first?.reason.contains(EmptyParametersRule.identifier) == true)
+    }
+
+    @Test
+    func anotherRuleCorrectsWhileSingleArgumentFunctionIsPreserved() {
+        let source = """
+        let callback: (Void) -> Int = { _ in 7 }
+        let result = callback(())
+        func value()->Int { 0 }
+        """
+        let expected = """
+        let callback: (Void) -> Int = { _ in 7 }
+        let result = callback(())
+        func value() -> Int { 0 }
+        """
+        let configuration = Configuration(
+            rulesMode: .onlyConfiguration([EmptyParametersRule.identifier, ReturnArrowWhitespaceRule.identifier]),
+            allRulesWrapped: [(EmptyParametersRule(), false), (ReturnArrowWhitespaceRule(), false)]
+        )
+        let file = SwiftLintFile(contents: source)
+        let storage = RuleStorage()
+        let linter = Linter(file: file, configuration: configuration).collect(into: storage)
+        let findings = linter.styleViolations(using: storage)
+        #expect(findings.count == 1)
+        #expect(findings.first?.ruleIdentifier == ReturnArrowWhitespaceRule.identifier)
+        let corrections = linter.correct(using: storage)
+        #expect(corrections == [ReturnArrowWhitespaceRule.identifier: 1])
+        #expect(file.contents == expected)
+    }
 }
