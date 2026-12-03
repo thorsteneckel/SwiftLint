@@ -23,8 +23,8 @@ struct FlatConditionComplexityRule: Rule {
             inside macros, attributed declarations or attributed closure signatures are skipped. Unexpanded macros,
             conditional compilation and overloaded operators are not semantically resolved; compilation branches
             are inspected as written. The warning limit of three is an uncalibrated project proposal. Findings occur
-            above the configured warning or error limit. `mixed_logical_operators` may also report the same condition
-            for a different style concern. No correction is offered.
+            above the configured warning or error limit. Other style checks may review the same condition for
+            different concerns. No correction is offered.
             """,
         kind: .metrics,
         nonTriggeringExamples: #examples([
