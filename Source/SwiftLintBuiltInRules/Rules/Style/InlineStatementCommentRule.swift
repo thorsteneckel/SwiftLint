@@ -18,8 +18,8 @@ struct InlineStatementCommentRule: Rule {
             block comments, compiler directives, and malformed items are also outside this check.
 
             Known tool-directive prefixes and comments whose first word contains a colon are conservatively skipped;
-            this may also skip ordinary prose. This is not a complete list of directives. Unlike
-            `trailing_comment_spacing`, this rule checks placement rather than the number of spaces. A project may
+            this may also skip ordinary prose. This is not a complete list of directives. This rule checks
+            placement rather than the number of spaces before a comment. A project may
             intentionally prefer inline comments. No comments are moved or changed automatically, because their
             association with code and line-scoped directives may matter.
             """,
