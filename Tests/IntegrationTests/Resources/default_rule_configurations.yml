@@ -736,6 +736,12 @@ multiple_closures_with_trailing_closure:
   meta:
     opt-in: false
     correctable: false
+nested_call_closure_depth:
+  warning: 3
+  error: 5
+  meta:
+    opt-in: true
+    correctable: false
 nesting:
   type_level:
     warning: 1
