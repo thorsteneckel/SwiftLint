@@ -11,6 +11,7 @@ public let builtInRules: [any Rule.Type] = [
     AttributeNameSpacingRule.self,
     AttributesRule.self,
     BalancedXCTestLifecycleRule.self,
+    BlankLineAfterConditionalImportsRule.self,
     BlankLineAfterGuardRule.self,
     BlankLineBeforeReturnRule.self,
     BlankLineBetweenMethodsRule.self,

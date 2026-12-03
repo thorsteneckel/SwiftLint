@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitTypeInterfaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitTypeInterfaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalOperandsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalOperandsRule.description)
     }
 }

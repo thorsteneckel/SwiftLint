@@ -82,6 +82,14 @@ struct BalancedXCTestLifecycleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterConditionalImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterConditionalImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterGuardRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CollectionLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CollectionLiteralLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ColonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ColonRule.description)
     }
 }

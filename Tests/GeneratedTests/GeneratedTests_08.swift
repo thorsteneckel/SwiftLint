@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OneDeclarationPerFileRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneDeclarationPerFileRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OneVariablePerDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateActionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateOutletRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateOutletRule.description)
     }
 }

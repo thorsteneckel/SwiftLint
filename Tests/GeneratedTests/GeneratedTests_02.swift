@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ColonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ColonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommaInheritanceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedObjectLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedOptionalBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedOptionalBooleanRule.description)
     }
 }

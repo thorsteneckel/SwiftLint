@@ -47,6 +47,11 @@ balanced_xctest_lifecycle:
   meta:
     opt-in: true
     correctable: false
+blank_line_after_conditional_imports:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_after_guard:
   severity: warning
   meta:
