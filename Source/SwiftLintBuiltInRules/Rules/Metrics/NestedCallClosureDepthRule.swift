@@ -70,7 +70,8 @@ private extension NestedCallClosureDepthRule {
             var ancestor = node.parent
             while let current = ancestor {
                 if let closure = current.as(ClosureExprSyntax.self) {
-                    guard !closure.hasError, let call = directCall(for: closure), !isContextBoundary(call) else { break }
+                    guard !closure.hasError, let call = directCall(for: closure),
+                          !isContextBoundary(call) else { break }
                     depth += 1
                 } else if startsIndependentScope(current) {
                     break

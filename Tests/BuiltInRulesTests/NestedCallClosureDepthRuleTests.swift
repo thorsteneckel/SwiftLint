@@ -179,6 +179,30 @@ struct NestedCallClosureDepthRuleTests {
     }
 
     @Test
+    func contextOnlyAndRepeatedConfigurationPreserveSeverityBehavior() throws {
+        var configuration = NestedCallClosureDepthConfiguration()
+        try configuration.apply(configuration: ["context_boundary_calls": "map"])
+        #expect(configuration.contextBoundaryCalls == ["map"])
+        #expect(configuration.severityConfiguration.warning == 3)
+        #expect(configuration.severityConfiguration.error == 5)
+
+        try configuration.apply(configuration: ["warning": 1])
+        #expect(configuration.contextBoundaryCalls == ["map"])
+        #expect(configuration.severityConfiguration.warning == 1)
+        #expect(configuration.severityConfiguration.error == nil)
+
+        try configuration.apply(configuration: [2, 4])
+        #expect(configuration.contextBoundaryCalls == ["map"])
+        #expect(configuration.severityConfiguration.warning == 2)
+        #expect(configuration.severityConfiguration.error == 4)
+
+        try configuration.apply(configuration: [:] as [String: Any])
+        #expect(configuration.contextBoundaryCalls == ["map"])
+        #expect(configuration.severityConfiguration.warning == 2)
+        #expect(configuration.severityConfiguration.error == 4)
+    }
+
+    @Test
     func invalidConfigurationRemainsRejected() {
         let id = NestedCallClosureDepthRule.identifier
         #expect(throws: Issue.nothingApplied(ruleID: id)) {
@@ -213,5 +237,4 @@ struct NestedCallClosureDepthRuleTests {
                                              NestedCallClosureDepthRule.identifier))
         #expect(violations(Example(code: source), config: config).isEmpty)
     }
-
 }
