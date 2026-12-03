@@ -9,13 +9,16 @@ struct InlineStatementCommentRule: Rule {
     static let description = RuleDescription(
         identifier: "inline_statement_comment",
         name: "Inline Statement Comment",
-        description: "Prefer a separate line for a comment after a complete statement",
+        description: "Prefer a separate line for a comment after a complete statement or member declaration",
         rationale: """
             This optional project style reports ordinary line comments immediately following the last token of a
-            syntactically complete code-block item on the same line. It does not infer what the comment describes.
+            syntactically complete code-block item or member declaration on the same line. It does not infer what
+            the comment describes.
             Comments on their own lines and comments immediately following arguments before a call is complete are
             outside this check. Statements inside closure arguments are checked independently. Documentation and
-            block comments, compiler directives, and malformed items are also outside this check.
+            block comments, compiler directives, member macro expansions, and malformed items are also outside this
+            check. Comments after control-flow opening braces are not checked. There is no option to require comments
+            beside code instead of on separate lines.
 
             Known tool-directive prefixes and comments whose first word contains a colon are conservatively skipped;
             this may also skip ordinary prose. This is not a complete list of directives. This rule checks
@@ -33,21 +36,40 @@ struct InlineStatementCommentRule: Rule {
             "let value = 1  // swift-format-ignore:next",
             "let value = 1  // NOTE: deliberately preserved",
             "let value = 1 /* explanation */ // another comment",
+            "struct S {\n    let value = 1 // swiftlint:disable:this identifier_name\n}",
         ]),
         triggeringExamples: #examples([
             "let value = 1  ↓// explanation",
             "work()↓// explanation",
             "work(); ↓// explanation",
             "func work() {\n    return 1 ↓// explanation\n}",
+            "struct S {\n    let value = 1 ↓// explanation\n}",
         ])
     )
 }
 
 private extension InlineStatementCommentRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
+        private var reportedPositions = Set<AbsolutePosition>()
+
         override func visitPost(_ node: CodeBlockItemSyntax) {
-            guard !node.hasError, !isCompilerDirective(node),
-                  let token = node.lastToken(viewMode: .sourceAccurate), token.presence == .present else {
+            guard !node.hasError, !isCompilerDirective(node) else {
+                return
+            }
+            checkLastToken(of: node)
+        }
+
+        override func visitPost(_ node: MemberBlockItemSyntax) {
+            guard !node.hasError, !node.decl.is(IfConfigDeclSyntax.self),
+                  !node.decl.is(PoundSourceLocationSyntax.self),
+                  !node.decl.is(MacroExpansionDeclSyntax.self) else {
+                return
+            }
+            checkLastToken(of: node)
+        }
+
+        private func checkLastToken(of node: some SyntaxProtocol) {
+            guard let token = node.lastToken(viewMode: .sourceAccurate), token.presence == .present else {
                 return
             }
             var position = token.endPositionBeforeTrailingTrivia
@@ -56,7 +78,7 @@ private extension InlineStatementCommentRule {
                 case .spaces, .tabs:
                     position += piece.sourceLength
                 case .lineComment(let comment):
-                    if !isDirective(comment) {
+                    if !isDirective(comment), reportedPositions.insert(position).inserted {
                         violations.append(position)
                     }
                     return

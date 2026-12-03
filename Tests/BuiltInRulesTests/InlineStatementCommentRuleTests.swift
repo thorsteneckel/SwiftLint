@@ -78,6 +78,123 @@ struct InlineStatementCommentRuleTests {
         #expect(result.count == 2)
     }
 
+    @Test(arguments: [
+        "struct S {\n    let value = 1  // property\n}",
+        "protocol P {\n    var value: Int { get }  // requirement\n}",
+        "enum E {\n    case value  // case\n}",
+        "struct S {\n    func work() {}  // method\n}",
+        "struct S {\n    let value = 1;  // semicolon\n}",
+        "struct Outer {\n    struct Inner {}  // nested type\n}",
+        "struct S {\n    var value = if flag { 1 } else { 2 }  // initializer\n}",
+    ])
+    func reportsMemberCommentsOnce(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = InlineStatementCommentRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+    }
+
+    @Test
+    func checksMemberBranchesButNotConditionalDirectives() {
+        let source = """
+        struct S {
+            #if DEBUG // conditional
+            let value = 1 // debug
+            #else // conditional
+            let value = 2 // release
+            #endif // conditional
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = InlineStatementCommentRule().validate(file: file)
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [3, 5])
+    }
+
+    @Test
+    func checksMembersInsideNestedConditionalCompilation() {
+        let source = """
+        struct S {
+            #if DEBUG // outer
+            #if os(macOS) // inner
+            let value = 1 // property
+            #endif // inner
+            #endif // outer
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = InlineStatementCommentRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 4)
+    }
+
+    @Test
+    func checksMemberBetweenSourceLocationDirectives() {
+        let source = """
+        struct S {
+            #sourceLocation(file: "mapped.swift", line: 1)
+            let value = 1 // property
+            #sourceLocation()
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(InlineStatementCommentRule().validate(file: file).count == 1)
+    }
+
+    @Test(arguments: [
+        "struct S {\n    #warning(\"notice\")  // compiler\n}",
+        "struct S {\n    #error(\"notice\")  // compiler\n}",
+        "struct S {\n    #memberMacro()  // macro\n}",
+        "struct S {\n    let value = 1  // swiftlint:disable:this identifier_name\n}",
+        "struct S {\n    let value = 1  // swift-format-ignore:next\n}",
+        "struct S {\n    let value = 1 /* block */\n}",
+        "struct S {\n    let value = 1 /// documentation\n}",
+        "struct S {\n    let value = call(1, // argument\n                     2)\n}",
+    ])
+    func ignoresMemberDirectivesAndUnsupportedComments(source: String) {
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(InlineStatementCommentRule().validate(file: file).isEmpty)
+    }
+
+    @Test
+    func reportsMethodBodyAndMemberSeparately() {
+        let source = """
+        struct S {
+            func work() {
+                perform() // body
+            } // member
+        }
+        """
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = InlineStatementCommentRule().validate(file: file)
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [3, 4])
+    }
+
+    @Test
+    func honorsDisableAndEnableCommandsForMembers() throws {
+        let source = """
+        struct S {
+            let before = 1 // before
+            // swiftlint:disable inline_statement_comment
+            let disabled = 2 // disabled
+            // swiftlint:enable inline_statement_comment
+            let after = 3 // after
+        }
+        """
+        let config = try #require(makeConfig(nil, InlineStatementCommentRule.identifier,
+                                             skipDisableCommandTests: true))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [2, 6])
+    }
+
     @Test
     func severityCanBeConfigured() throws {
         let rule = try InlineStatementCommentRule(configuration: ["severity": "error"])
