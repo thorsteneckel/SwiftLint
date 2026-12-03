@@ -28,6 +28,7 @@ disabled_rules:
   - blank_line_before_return
   # The registry and rule examples intentionally contain large collections.
   - collection_literal_length
+  - commented_out_code
   # Existing code uses extra horizontal spacing after control-flow keywords.
   - condition_keyword_spacing
   - conditional_returns_on_newline

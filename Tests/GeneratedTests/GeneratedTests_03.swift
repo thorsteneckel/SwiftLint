@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscouragedAssertRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscouragedAssertRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitACLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitEmptyClosureParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitEmptyClosureParametersRule.description)
     }
 }

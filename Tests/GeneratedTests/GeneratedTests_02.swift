@@ -58,6 +58,14 @@ struct CommentSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CommentedOutCodeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommentedOutCodeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedNotificationCenterObserverRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedAssertRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedAssertRule.description)
     }
 }
