@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferSelfInStaticReferencesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSelfInStaticReferencesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantSelfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSendableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSendableRule.description)
     }
 }

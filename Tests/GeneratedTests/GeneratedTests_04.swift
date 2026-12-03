@@ -26,6 +26,14 @@ struct ExplicitInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitPublicAnySignatureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitPublicAnySignatureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionDefaultParameterAtEndRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionNameWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionNameWhitespaceRule.description)
     }
 }

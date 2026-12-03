@@ -79,6 +79,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitEmptyClosureParametersRule.self,
     ExplicitEnumRawValueRule.self,
     ExplicitInitRule.self,
+    ExplicitPublicAnySignatureRule.self,
     ExplicitSelfRule.self,
     ExplicitTopLevelACLRule.self,
     ExplicitTypeInterfaceRule.self,
