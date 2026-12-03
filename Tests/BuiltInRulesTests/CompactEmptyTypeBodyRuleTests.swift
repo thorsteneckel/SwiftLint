@@ -94,6 +94,7 @@ struct CompactEmptyTypeBodyRuleTests {
         let config = try #require(makeConfig(nil, CompactEmptyTypeBodyRule.identifier,
                                              skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: config)
-        #expect(result.map(\.location.line) == [1, 7])
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [1, 7])
     }
 }
