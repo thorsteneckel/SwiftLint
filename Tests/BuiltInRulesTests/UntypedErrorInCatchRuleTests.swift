@@ -39,9 +39,13 @@ struct UntypedErrorInCatchRuleTests {
 
     @Test(arguments: ["\n", "\r", "\r\n"])
     func doesNotRemoveLineBreaksFromCatchHeaders(lineBreak: String) {
-        for header in ["catch\(lineBreak)let error", "catch(\(lineBreak)let error)",
-                       "catch let\(lineBreak)error", "catch (let\(lineBreak)error)",
-                       "catch let error\(lineBreak)"] {
+        for header in [
+            "catch\(lineBreak)let error",
+            "catch(\(lineBreak)let error)",
+            "catch let\(lineBreak)error",
+            "catch (let\(lineBreak)error)",
+            "catch let error\(lineBreak)",
+        ] {
             let source = "do { try work() } \(header) {\(lineBreak) print(error)\(lineBreak)}"
             let file = SwiftLintFile(contents: source)
             let rule = UntypedErrorInCatchRule()

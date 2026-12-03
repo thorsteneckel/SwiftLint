@@ -182,7 +182,7 @@ private extension UntypedErrorInCatchRule {
                 if byte == 10 || byte == 13 {
                     return true
                 }
-                if byte != 32 && byte != 9 {
+                if byte != 32, byte != 9 {
                     return false
                 }
             }
