@@ -353,6 +353,12 @@ explicit_type_interface:
   meta:
     opt-in: true
     correctable: false
+exponential_notation_style:
+  severity: warning
+  style: scientific
+  meta:
+    opt-in: true
+    correctable: false
 extension_access_modifier:
   severity: warning
   meta:
