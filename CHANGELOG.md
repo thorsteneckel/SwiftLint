@@ -159,7 +159,9 @@
   check, including selected literal-only setup declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `final_bare_return` advisory for selected function bodies.  
+* Add the opt-in `final_bare_return` advisory for selected function bodies,
+  including explicitly written `Void` and `()` return types and single-item
+  bodies.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `silent_catch_continue` advisory for selected loop error
