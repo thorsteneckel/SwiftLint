@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantSelfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantSelfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantSendableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementAfterOpeningBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementAfterOpeningBraceRule.description)
     }
 }

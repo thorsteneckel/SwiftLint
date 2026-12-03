@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideStringInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferKeyPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferNimbleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferNimbleRule.description)
     }
 }

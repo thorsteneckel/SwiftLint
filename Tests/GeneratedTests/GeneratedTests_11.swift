@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementAfterOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementAfterOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnavailableFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnavailableFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
     }
 }

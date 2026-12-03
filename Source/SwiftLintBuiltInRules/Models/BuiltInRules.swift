@@ -94,6 +94,7 @@ public let builtInRules: [any Rule.Type] = [
     FinalBareReturnRule.self,
     FinalTestCaseRule.self,
     FirstWhereRule.self,
+    FlatConditionComplexityRule.self,
     FlatMapOverMapReduceRule.self,
     ForWhereRule.self,
     ForceCastRule.self,
