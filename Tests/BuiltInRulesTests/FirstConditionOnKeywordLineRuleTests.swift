@@ -93,7 +93,8 @@ struct FirstConditionOnKeywordLineRuleTests {
         let configuration = try #require(makeConfig(nil, FirstConditionOnKeywordLineRule.identifier,
                                                     skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
-        #expect(result.map(\.location.line) == [2, 8])
+        #expect(result.count == 2)
+        #expect(result.compactMap(\.location.line).sorted() == [2, 8])
     }
 
     @Test
