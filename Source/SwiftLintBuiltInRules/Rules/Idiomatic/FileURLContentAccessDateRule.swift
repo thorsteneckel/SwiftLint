@@ -43,7 +43,7 @@ struct FileURLContentAccessDateRule: AnalyzerRule {
             Issue.missingCompilerArguments(path: path, ruleID: Self.identifier).print()
             return []
         }
-        let query = FileURLResourceDate(name: "contentAccessDate")
+        let query = FileURLResourceDate(names: ["contentAccessDate"])
         return query.positions(in: file, compilerArguments: compilerArguments).map { position in
             StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                            location: Location(file: file, position: position))
