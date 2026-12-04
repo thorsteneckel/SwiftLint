@@ -156,6 +156,7 @@ public let builtInRules: [any Rule.Type] = [
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,
     PreferAssetSymbolsRule.self,
+    PreferCompactMapForNilFilterRule.self,
     PreferConditionListRule.self,
     PreferKeyPathRule.self,
     PreferNimbleRule.self,

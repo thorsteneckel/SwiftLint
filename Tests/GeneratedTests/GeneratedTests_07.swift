@@ -42,6 +42,14 @@ struct PreferAssetSymbolsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferCompactMapForNilFilterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferCompactMapForNilFilterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }
