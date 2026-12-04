@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MutableModuleVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MutableModuleVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MutableTaskLocalDefaultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInMethodCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideArrayLiteralRule.description)
     }
 }

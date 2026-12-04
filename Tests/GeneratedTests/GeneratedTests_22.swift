@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TransportDateFormatterTimeZoneRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TransportDateFormatterTimeZoneRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TransportUTCTimeZoneRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnqualifiedPrintCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnqualifiedPrintCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UntypedErrorInCatchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UntypedErrorInCatchRule.description)
     }
 }

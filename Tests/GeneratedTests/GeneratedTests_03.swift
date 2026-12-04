@@ -154,6 +154,14 @@ struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConfusableDocCommentScalarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConfusableDocCommentScalarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConfusableStringScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContainsOverFilterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContainsOverFilterCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverFilterIsEmptyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverFilterIsEmptyRule.description)
     }
 }
