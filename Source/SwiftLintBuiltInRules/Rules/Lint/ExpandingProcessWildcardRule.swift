@@ -77,7 +77,7 @@ struct ExpandingProcessWildcardRule: AnalyzerRule {
         return literal.segments.contains { segment in
             guard segment.is(StringSegmentSyntax.self),
                   let text = literal.with(\.segments, [segment]).representedLiteralValue,
-                  let slash = text.lastIndex(of: "/") else { return false }
+                  let slash = text.lastIndex(of: Character("/")) else { return false }
             return unescapedWildcard(String(text[text.index(after: slash)...]))
         }
     }
