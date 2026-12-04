@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `local_element_self_assignment` analyzer rule to detect a local array or tuple element
+  copied onto itself immediately after initialization.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

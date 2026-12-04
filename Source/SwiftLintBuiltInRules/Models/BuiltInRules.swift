@@ -116,6 +116,7 @@ public let builtInRules: [any Rule.Type] = [
     LineLengthRule.self,
     LiteralExpressionEndIndentationRule.self,
     LocalDocCommentRule.self,
+    LocalElementSelfAssignmentRule.self,
     LowerACLThanParentRule.self,
     MarkRule.self,
     MissingDocsRule.self,
