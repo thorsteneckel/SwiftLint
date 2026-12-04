@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileManagerCreateDirectoryURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerCreateDirectoryURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerMoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FinalBareReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FinalBareReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FinalTestCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FinalTestCaseRule.description)
     }
 }

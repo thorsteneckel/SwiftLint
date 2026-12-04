@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GenericTypeNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericTypeNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GroupedMultilineClosureChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IndentationWidthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InexactIntegerMetricRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InexactIntegerMetricRule.description)
     }
 }

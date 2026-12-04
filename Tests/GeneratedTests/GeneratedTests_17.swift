@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NestedDictionaryChainRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedDictionaryChainRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestedMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NotificationCenterDetachmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NotificationCenterDetachmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NumberSeparatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NumberSeparatorRule.description)
     }
 }

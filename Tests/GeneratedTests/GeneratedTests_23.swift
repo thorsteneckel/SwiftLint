@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegexCaptureIndexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegexCaptureIndexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RegexControlCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReturnCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReturnCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReturnValueFromVoidFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReturnValueFromVoidFunctionRule.description)
     }
 }

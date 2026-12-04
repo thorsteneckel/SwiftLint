@@ -106,6 +106,14 @@ struct DocumentWindowAlertSheetRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocumentedErrorExpectationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocumentedErrorExpectationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DoubleBooleanNegationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateTupleAssignmentTargetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
     }
 }

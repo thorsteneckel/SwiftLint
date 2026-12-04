@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `documented_error_expectation` analyzer rule for public error contracts.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `privileged_executable_lookup` analyzer rule to detect
   inherited executable searches in privileged modules and functions.  
   [thorsteneckel](https://github.com/thorsteneckel)

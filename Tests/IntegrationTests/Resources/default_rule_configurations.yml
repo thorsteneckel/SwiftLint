@@ -875,6 +875,12 @@ document_window_alert_sheet:
   meta:
     opt-in: true
     correctable: false
+documented_error_expectation:
+  severity: warning
+  documented_operations: []
+  meta:
+    opt-in: true
+    correctable: false
 double_boolean_negation:
   severity: warning
   meta:

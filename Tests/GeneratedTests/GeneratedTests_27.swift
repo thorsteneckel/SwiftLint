@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TarExtractionSafeguardsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TarExtractionSafeguardsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypeContentsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypeContentsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeNameRule.description)
     }
 }

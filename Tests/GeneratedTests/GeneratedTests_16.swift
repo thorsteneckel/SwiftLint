@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineCallTrailingCommaRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineCallTrailingCommaRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineCommaPlacementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NestedCallClosureDepthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestedDictionaryChainRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestedDictionaryChainRule.description)
     }
 }
