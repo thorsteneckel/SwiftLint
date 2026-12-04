@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `debug_only_decoding_invariant` analyzer rule to detect a raw-value
+  constraint enforced only by an assertion when decoding an integer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
