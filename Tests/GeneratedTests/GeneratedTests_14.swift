@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatedRegexSpacesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatedRegexSpacesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RequiredDeinitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RequiredDeinitRule.description)
     }
 }

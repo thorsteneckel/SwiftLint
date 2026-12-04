@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyRandomRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyRandomRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineArrayElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineArrayElementsRule.description)
     }
 }

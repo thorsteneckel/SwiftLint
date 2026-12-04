@@ -847,6 +847,12 @@ format_argument_count:
   meta:
     opt-in: true
     correctable: false
+format_argument_positioning:
+  severity: warning
+  style: consistent
+  meta:
+    opt-in: true
+    correctable: false
 format_argument_type:
   severity: warning
   meta:

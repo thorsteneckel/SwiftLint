@@ -161,6 +161,7 @@ public let builtInRules: [any Rule.Type] = [
     ForceUnwrapOptionalChainRule.self,
     ForceUnwrappingRule.self,
     FormatArgumentCountRule.self,
+    FormatArgumentPositioningRule.self,
     FormatArgumentTypeRule.self,
     FunctionBodyLengthRule.self,
     FunctionDefaultParameterAtEndRule.self,

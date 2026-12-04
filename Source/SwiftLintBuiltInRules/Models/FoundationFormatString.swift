@@ -7,12 +7,32 @@ struct FoundationFormatString {
         let length: String
     }
 
+    enum Positioning { case sequential, numbered, mixed }
+
+    struct ArgumentLayout {
+        let positioning: Positioning
+        let positionsAreSequential: Bool
+    }
+
     let arguments: [Argument]
 
     init?(_ literal: String) {
-        var parser = Parser(input: literal.unicodeScalars[...])
-        guard !literal.unicodeScalars.contains("\0"), parser.parse(), parser.canCheckArguments else { return nil }
+        guard let parser = Self.argumentParser(for: literal), parser.positioning != .mixed else { return nil }
         arguments = parser.arguments
+    }
+
+    static func argumentLayout(in literal: String) -> ArgumentLayout? {
+        guard let parser = argumentParser(for: literal), let positioning = parser.positioning else { return nil }
+        return ArgumentLayout(positioning: positioning,
+                              positionsAreSequential: parser.arguments.enumerated().allSatisfy {
+                                  $0.element.position == $0.offset + 1
+                              })
+    }
+
+    private static func argumentParser(for literal: String) -> Parser? {
+        guard !literal.unicodeScalars.contains("\0") else { return nil }
+        var parser = Parser(input: literal.unicodeScalars[...])
+        return parser.parse() && parser.canCheckArguments ? parser : nil
     }
 
     static func unknownConversion(in literal: String) -> Unicode.Scalar? {
@@ -34,7 +54,6 @@ struct FoundationFormatString {
 }
 
 private extension FoundationFormatString {
-    enum Mode { case sequential, positional }
     enum Issue { case conversion(Unicode.Scalar), syntax(String) }
 
     struct Parser {
@@ -42,7 +61,7 @@ private extension FoundationFormatString {
         var arguments = [Argument]()
         var issue: Issue?
         var canCheckArguments = true
-        private var mode: Mode?
+        var positioning: Positioning?
 
         init(input: Substring.UnicodeScalarView) {
             self.input = input
@@ -102,9 +121,8 @@ private extension FoundationFormatString {
         }
 
         private mutating func record(_ index: Int?, conversion: Unicode.Scalar, length: String) -> Bool {
-            let newMode: Mode = index == nil ? .sequential : .positional
-            guard mode == nil || mode == newMode else { return false }
-            mode = newMode
+            let style: Positioning = index == nil ? .sequential : .numbered
+            positioning = positioning == nil || positioning == style ? style : .mixed
             let position = index ?? (arguments.count + 1)
             guard position > 0 else { return false }
             arguments.append(Argument(position: position, conversion: conversion, length: length))

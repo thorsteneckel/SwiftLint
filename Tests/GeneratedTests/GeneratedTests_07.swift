@@ -58,6 +58,14 @@ struct FormatArgumentCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FormatArgumentPositioningRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FormatArgumentPositioningRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FormatArgumentTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitlyUnwrappedOptionalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
     }
 }
