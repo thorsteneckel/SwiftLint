@@ -491,6 +491,8 @@
   to Swift and Foundation regex initializers.  
 * Add the opt-in `prefer_raw_string_for_quotes` rule for ordinary Swift
   strings with repeated quote escapes.  
+* Add the opt-in `reassigned_catch_binding` rule for assignments that replace
+  the error bound by `catch var`.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
