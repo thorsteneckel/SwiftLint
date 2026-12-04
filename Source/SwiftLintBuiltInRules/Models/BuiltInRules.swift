@@ -224,6 +224,7 @@ public let builtInRules: [any Rule.Type] = [
     ExponentialNotationStyleRule.self,
     ExtensionAccessModifierRule.self,
     ExternalProcessArgumentRule.self,
+    ExternalShellCommandRule.self,
     ExternalXMLDocumentEntitiesRule.self,
     ExternalXMLParserPolicyRule.self,
     FallthroughRule.self,

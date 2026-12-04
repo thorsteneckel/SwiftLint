@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferKeyPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferKeyPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferLiteralLookupTableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivilegedExecutableLookupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivilegedExecutableLookupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ProcessNullDeviceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ProcessNullDeviceRule.description)
     }
 }

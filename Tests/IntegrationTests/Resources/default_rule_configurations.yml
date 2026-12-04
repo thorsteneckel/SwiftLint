@@ -1193,6 +1193,12 @@ external_process_argument:
   meta:
     opt-in: true
     correctable: false
+external_shell_command:
+  severity: warning
+  external_parameters: []
+  meta:
+    opt-in: true
+    correctable: false
 external_xml_document_entities:
   severity: warning
   untrusted_inputs: []

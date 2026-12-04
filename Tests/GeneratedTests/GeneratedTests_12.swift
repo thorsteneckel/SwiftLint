@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionParameterCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionParameterCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctorCallStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IncompatibleConcurrencyAnnotationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InconsistentHashableFieldsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InconsistentHashableFieldsRule.description)
     }
 }

@@ -162,6 +162,14 @@ struct ExternalProcessArgumentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalShellCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalShellCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileExistencePreconditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileExistencePreconditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHandleReadingURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHandleReadingURLRule.description)
     }
 }

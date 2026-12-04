@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_shell_command` analyzer rule to detect
+  external Swift input in the command operand of a system shell.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_summary_punctuation` analyzer for sentence endings in rendered public API abstracts.
   [thorsteneckel](https://github.com/thorsteneckel)
 
