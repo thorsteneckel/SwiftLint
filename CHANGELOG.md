@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_standard_swap` analyzer rule to detect three-statement swaps of
+  independent locals or distinct elements of an array.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `double_collection_reversal` analyzer rule for redundant reversal views of arrays and slices.
   [thorsteneckel](https://github.com/thorsteneckel)
 

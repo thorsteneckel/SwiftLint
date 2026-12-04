@@ -18,6 +18,14 @@ struct PreferShortCircuitOrRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferStandardSwapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferStandardSwapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReassignedCatchBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceBooleanRule.description)
     }
 }

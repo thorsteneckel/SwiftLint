@@ -1934,6 +1934,11 @@ prefer_short_circuit_or:
   meta:
     opt-in: true
     correctable: false
+prefer_standard_swap:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_switch_for_literal_comparisons:
   severity: warning
   meta:

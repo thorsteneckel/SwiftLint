@@ -356,6 +356,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferSelfInStaticReferencesRule.self,
     PreferSelfTypeOverTypeOfSelfRule.self,
     PreferShortCircuitOrRule.self,
+    PreferStandardSwapRule.self,
     PreferSwitchForLiteralComparisonsRule.self,
     PreferTupleDestructuringRule.self,
     PreferTypeCheckingRule.self,
