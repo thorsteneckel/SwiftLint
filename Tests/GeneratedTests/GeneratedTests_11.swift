@@ -18,6 +18,14 @@ struct WeakDelegateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WebViewScriptURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WebViewScriptURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

@@ -253,6 +253,7 @@ public let builtInRules: [any Rule.Type] = [
     VoidFunctionInTernaryConditionRule.self,
     VoidReturnRule.self,
     WeakDelegateRule.self,
+    WebViewScriptURLRule.self,
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,
     YodaConditionRule.self,
