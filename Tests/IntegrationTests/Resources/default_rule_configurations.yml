@@ -3211,6 +3211,14 @@ scalar_identity_conversion:
   meta:
     opt-in: true
     correctable: false
+secret_randomness_source:
+  severity: warning
+  secret_inputs: []
+  approved_generator_types: []
+  deterministic_generator_types: []
+  meta:
+    opt-in: true
+    correctable: false
 self_binding:
   severity: warning
   bind_identifier: "self"

@@ -591,6 +591,7 @@ public let builtInRules: [any Rule.Type] = [
     SNMPSessionPrivacyRule.self,
     SSHHostKeyDecisionRule.self,
     ScalarIdentityConversionRule.self,
+    SecretRandomnessSourceRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
     SelfRetainingMethodCacheRule.self,

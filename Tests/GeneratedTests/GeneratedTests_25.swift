@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOperatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOperatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShorthandOptionalBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SourceFileChildPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SourceFileChildPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SourcePathLogGroupRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SourcePathLogGroupRule.description)
     }
 }

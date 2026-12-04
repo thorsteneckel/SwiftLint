@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `secret_randomness_source` analyzer rule for security-sensitive random inputs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_package_source` analyzer rule to detect
   explicitly prohibited SwiftPM dependency sources in a package manifest.  
   [thorsteneckel](https://github.com/thorsteneckel)

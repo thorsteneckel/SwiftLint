@@ -98,6 +98,14 @@ struct ScalarIdentityConversionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SecretRandomnessSourceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SecretRandomnessSourceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
     }
 }
