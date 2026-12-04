@@ -98,7 +98,8 @@ private extension PublicAPIEdgeUnderscoreRule {
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(offset), arguments: arguments
         )
-        guard let symbol = try? request.sendIfNotDisabled(), symbol["key.filepath"] as? String == path.filepath,
+        guard let symbol = try? request.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(symbol["key.filepath"] as? String),
               symbol["key.offset"] as? Int64 == Int64(offset),
               symbol["key.decl_lang"] as? String == "source.lang.swift",
               let kind = symbol["key.kind"] as? String, kind.hasPrefix("source.lang.swift.decl."),
