@@ -25,6 +25,14 @@ struct BidirectionalControlCharacterRuleTests {
         #expect(findings.compactMap(\.location.character) == [6, 8])
     }
 
+    @Test(arguments: ["\u{B}", "\u{C}", "\u{85}", "\u{2028}", "\u{2029}"])
+    func keepsOtherUnicodeSeparatorsOnTheSameSourceLine(_ separator: String) {
+        let source = "// 😀" + separator + "e\u{301}\u{200E}\n// \u{200F}"
+        let findings = BidirectionalControlCharacterRule().validate(file: SwiftLintFile(contents: source))
+        #expect(findings.compactMap(\.location.line) == [1, 2])
+        #expect(findings.compactMap(\.location.character) == [9, 4])
+    }
+
     @Test
     func supportsNamedExceptionsForLiteralFixtures() throws {
         let config = try #require(makeConfig(nil, BidirectionalControlCharacterRule.identifier))

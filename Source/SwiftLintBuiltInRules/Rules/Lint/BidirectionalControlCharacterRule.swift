@@ -29,7 +29,9 @@ struct BidirectionalControlCharacterRule: OptInRule, SourceKitFreeRule {
     func validate(file: SwiftLintFile) -> [StyleViolation] {
         let source = file.contents
         guard source.unicodeScalars.contains(where: \.properties.isBidiControl) else { return [] }
-        let lines = source.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+        let lines = source.split(omittingEmptySubsequences: false) { character in
+            character == "\n" || character == "\r\n" || character == "\r"
+        }
         var violations = [StyleViolation]()
         for (index, line) in lines.enumerated() {
             var column = 1
