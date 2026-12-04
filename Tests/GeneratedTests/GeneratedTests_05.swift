@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DigitsWithoutBasePrefixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DigitsWithoutBasePrefixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectCollectionIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCFieldCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCFieldCapitalizationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCHeadingWithoutBlankLineRule.description)
     }
 }

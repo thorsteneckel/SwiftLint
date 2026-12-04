@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedAPIMemberRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleFormatInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleFormatInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleBareCatchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleBareCatchRule.description)
     }
 }

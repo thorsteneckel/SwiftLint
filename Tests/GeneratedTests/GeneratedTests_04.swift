@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConfusableStringScalarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConfusableStringScalarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConsecutiveArrayAppendsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DictionaryValueTransformationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DictionaryValueTransformationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DigitsWithoutBasePrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DigitsWithoutBasePrefixRule.description)
     }
 }

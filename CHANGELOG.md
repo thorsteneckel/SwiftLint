@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blocking_event_loop_call` analyzer rule to detect
+  blocking waits and synchronous I/O in SwiftNIO handler callbacks and event-loop tasks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unlabeled_boolean_argument` analyzer rule to detect unexplained positional Boolean literals.
   [thorsteneckel](https://github.com/thorsteneckel)
 

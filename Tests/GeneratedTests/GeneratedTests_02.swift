@@ -74,6 +74,14 @@ struct BlockingCooperativeCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlockingEventLoopCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlockingEventLoopCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessCurrentDayCalendarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CollectionAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CollectionAlignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CollectionLiteralLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CollectionLiteralLengthRule.description)
     }
 }

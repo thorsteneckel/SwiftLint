@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitSelfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitSelfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitTopLevelACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLContentAccessDateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLContentAccessDateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLContentModificationDateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLContentModificationDateRule.description)
     }
 }
