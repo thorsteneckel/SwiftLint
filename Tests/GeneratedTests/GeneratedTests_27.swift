@@ -98,6 +98,14 @@ struct WeakDelegateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WebKitCallbackErrorResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WebKitCallbackErrorResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct WebViewScriptURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

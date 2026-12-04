@@ -3649,6 +3649,11 @@ web_view_script_url:
   meta:
     opt-in: true
     correctable: false
+webkit_callback_error_result:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 wrapped_initializer_indentation:
   severity: warning
   indentation_width: 4

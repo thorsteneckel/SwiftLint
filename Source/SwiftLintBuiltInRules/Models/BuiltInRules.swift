@@ -666,6 +666,7 @@ public let builtInRules: [any Rule.Type] = [
     VoidFunctionInTernaryConditionRule.self,
     VoidReturnRule.self,
     WeakDelegateRule.self,
+    WebKitCallbackErrorResultRule.self,
     WebViewScriptURLRule.self,
     WrappedInitializerIndentationRule.self,
     XCTFailMessageRule.self,

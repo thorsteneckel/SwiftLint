@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `webkit_callback_error_result` analyzer rule to detect throwing WebKit wrappers
+  that return a script evaluation error as a successful value.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `unreachable_regex_backreference` analyzer rule to detect
   backreferences whose capture cannot have completed on that matching path.  
   [thorsteneckel](https://github.com/thorsteneckel)
