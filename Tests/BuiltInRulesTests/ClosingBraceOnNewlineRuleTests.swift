@@ -48,7 +48,7 @@ struct ClosingBraceOnNewlineRuleTests {
     }
 
     @Test
-    func commentsBeforeTheBraceAreNotIgnored() throws {
+    func commentsBeforeTheBraceAreNotIgnored() {
         let rule = ClosingBraceOnNewlineRule()
         let source = """
         func first() {
@@ -70,7 +70,7 @@ struct ClosingBraceOnNewlineRuleTests {
     }
 
     @Test
-    func closingBraceLocationUsesSourceCoordinatesWithCRLF() throws {
+    func closingBraceLocationUsesSourceCoordinatesWithCRLF() {
         let rule = ClosingBraceOnNewlineRule()
         let source = "func work() {\r\n    action() }"
         let violations = rule.validate(file: SwiftLintFile(contents: source))
@@ -80,7 +80,7 @@ struct ClosingBraceOnNewlineRuleTests {
     }
 
     @Test
-    func closureAndContainingFunctionAreCheckedSeparately() throws {
+    func closureAndContainingFunctionAreCheckedSeparately() {
         let rule = ClosingBraceOnNewlineRule()
         let source = """
         func work() {
@@ -96,7 +96,7 @@ struct ClosingBraceOnNewlineRuleTests {
         "func work() {\n    action(",
         "let callback = {\n    action()",
     ])
-    func incompleteBodiesAreSkipped(source: String) throws {
+    func incompleteBodiesAreSkipped(source: String) {
         let rule = ClosingBraceOnNewlineRule()
         #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
