@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantDecimalLiteralConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantDecimalLiteralConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantDiscardableLetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexControlCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexControlCharacterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatWhileTrueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatWhileTrueRule.description)
     }
 }

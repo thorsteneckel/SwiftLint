@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `offset_random_range` analyzer rule for constant offsets on random integer ranges.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `shipping_debug_trap` analyzer rule to detect
   active breakpoint signals in configured shipping builds.  
   [thorsteneckel](https://github.com/thorsteneckel)

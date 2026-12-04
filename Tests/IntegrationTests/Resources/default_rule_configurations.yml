@@ -1787,6 +1787,11 @@ octal_file_permissions:
   meta:
     opt-in: true
     correctable: false
+offset_random_range:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 one_declaration_per_file:
   severity: warning
   meta:

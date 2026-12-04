@@ -330,6 +330,7 @@ public let builtInRules: [any Rule.Type] = [
     ObjectLiteralRule.self,
     ObsoleteTLSMinimumRule.self,
     OctalFilePermissionsRule.self,
+    OffsetRandomRangeRule.self,
     OneDeclarationPerFileRule.self,
     OneSidedRangeLineBreakRule.self,
     OneVariablePerDeclarationRule.self,
