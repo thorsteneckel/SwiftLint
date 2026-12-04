@@ -1616,6 +1616,11 @@ invalid_regex_pattern:
   meta:
     opt-in: true
     correctable: false
+invalid_stored_regex_bracket:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invalid_swiftlint_command:
   severity: warning
   meta:

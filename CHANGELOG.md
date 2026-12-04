@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `invalid_stored_regex_bracket` analyzer rule to detect
+  misplaced closing brackets in rejected, compiler-resolved stored regex patterns.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `contains_over_equality_map` analyzer rule to suggest direct array membership
   for a pure integer or Bool comparison followed by a search for true.  
   [thorsteneckel](https://github.com/thorsteneckel)

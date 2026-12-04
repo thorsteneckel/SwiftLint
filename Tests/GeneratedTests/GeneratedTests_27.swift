@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnderlyingErrorKeyLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnderlyingErrorKeyLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UndifferentiatedThrownErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedOptionalBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedOptionalBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedParameterRule.description)
     }
 }

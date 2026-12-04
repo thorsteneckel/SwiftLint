@@ -154,6 +154,14 @@ struct InvalidRegexPatternRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvalidStoredRegexBracketRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidStoredRegexBracketRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IsolatedMinorVersionAvailabilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct JoinedDefaultParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(JoinedDefaultParameterRule.description)
     }
 }

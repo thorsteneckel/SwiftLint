@@ -40,8 +40,12 @@ struct StandardRegexConstruction {
     }
 
     func usesStandardInitializer(in path: URL, arguments: [String]) -> Bool {
-        let ids = Self.symbols(at: name.positionAfterSkippingLeadingTrivia.utf8Offset, in: path, arguments: arguments)
-        return ids.contains(Self.dynamic) || ids.contains(Self.typed)
+        Self.usesStandardInitializer(at: name, in: path, arguments: arguments)
+    }
+
+    static func usesStandardInitializer(at name: TokenSyntax, in path: URL, arguments: [String]) -> Bool {
+        let ids = symbols(at: name.positionAfterSkippingLeadingTrivia.utf8Offset, in: path, arguments: arguments)
+        return ids.contains(dynamic) || ids.contains(typed)
     }
 
     func literal(in path: URL, arguments: [String]) -> String? {
