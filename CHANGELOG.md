@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `inconsistent_hashable_fields` analyzer rule to detect hashing of an independent
+  field or raw spelling that a custom equality operator ignores.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `invalid_fopen_mode` analyzer rule to detect unsupported access modes
   and modifiers in calls to Darwin or glibc fopen.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProcessNullDeviceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProcessNullDeviceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProhibitedInterfaceBuilderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFullArraySliceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFullArraySliceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantISOUTCNormalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantISOUTCNormalizationRule.description)
     }
 }

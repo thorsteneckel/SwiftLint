@@ -255,6 +255,7 @@ public let builtInRules: [any Rule.Type] = [
     InPlaceArrayReverseRule.self,
     InclusiveLanguageRule.self,
     IncompatibleConcurrencyAnnotationRule.self,
+    InconsistentHashableFieldsRule.self,
     IndentationWidthRule.self,
     InlineStatementCommentRule.self,
     InlineSwiftLintCommandRule.self,
