@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CyclomaticComplexityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CyclomaticComplexityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DebugOnlyZipLengthCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedLoopVariableAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedNotificationCenterObserverRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedNotificationCenterObserverRule.description)
     }
 }

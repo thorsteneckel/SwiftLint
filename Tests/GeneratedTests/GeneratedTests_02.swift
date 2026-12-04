@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterConditionalImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterConditionalImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterFileDirectiveRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureBodyLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureEndIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureEndIndentationRule.description)
     }
 }

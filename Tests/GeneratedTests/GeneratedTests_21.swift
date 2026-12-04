@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantFullArraySliceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantFullArraySliceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantISOUTCNormalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexCaptureIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexCaptureIndexRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegexControlCharacterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegexControlCharacterRule.description)
     }
 }

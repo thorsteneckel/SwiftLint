@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionalIntegerMinMaxRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalIntegerMinMaxRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalLiteralReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CurrentHomeTildeExpansionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CurrentHomeTildeExpansionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CyclomaticComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CyclomaticComplexityRule.description)
     }
 }

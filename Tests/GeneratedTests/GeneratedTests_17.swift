@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NonAtomicTemporaryNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonAtomicTemporaryNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalTryForIgnoredErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalTryForIgnoredErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OrderIndependentSetIterationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OrderIndependentSetIterationRule.description)
     }
 }

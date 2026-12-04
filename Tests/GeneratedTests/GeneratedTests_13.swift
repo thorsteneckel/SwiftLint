@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IsDisjointRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IsDisjointRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LineLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralExpressionEndIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralExpressionEndIndentationRule.description)
     }
 }

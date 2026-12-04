@@ -14,6 +14,7 @@ public let builtInRules: [any Rule.Type] = [
     AmbiguousMultilineClosureCallRule.self,
     AmbiguousNegativeAssignmentRule.self,
     AnonymousArgumentInMultilineClosureRule.self,
+    ArgumentlessMacroParenthesesRule.self,
     ArrayClearRangeRule.self,
     ArrayFirstAccessRule.self,
     ArrayInitRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedControlFlowLabelRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedControlFlowLabelRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(XCTFailMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct XCTSpecificMatcherRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(XCTSpecificMatcherRule.description)
     }
 }

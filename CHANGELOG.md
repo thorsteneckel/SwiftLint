@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `argumentless_macro_parentheses` analyzer rule for Swift Testing and Observation macros.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `delegate_completion_count` analyzer rule to check single-response Apple delegate callbacks.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

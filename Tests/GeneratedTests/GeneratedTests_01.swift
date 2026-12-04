@@ -82,6 +82,14 @@ struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ArgumentlessMacroParenthesesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ArgumentlessMacroParenthesesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ArrayClearRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BinaryOptionalPredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BinaryOptionalPredicateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineAfterConditionalImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineAfterConditionalImportsRule.description)
     }
 }

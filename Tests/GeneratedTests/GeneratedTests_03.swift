@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosureEndIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureEndIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureParameterInSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalIntegerMinMaxRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalIntegerMinMaxRule.description)
     }
 }

@@ -38,6 +38,12 @@ anonymous_argument_in_multiline_closure:
   meta:
     opt-in: true
     correctable: false
+argumentless_macro_parentheses:
+  severity: warning
+  prefer_parentheses: false
+  meta:
+    opt-in: true
+    correctable: false
 array_clear_range:
   severity: warning
   meta:
