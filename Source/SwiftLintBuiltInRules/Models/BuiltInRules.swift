@@ -235,6 +235,7 @@ public let builtInRules: [any Rule.Type] = [
     NSNumberInitAsFunctionReferenceRule.self,
     NSObjectPreferIsEqualRule.self,
     NegatedIdentifierIfElseRule.self,
+    NegatedStandardComparisonRule.self,
     NestedCallClosureDepthRule.self,
     NestingRule.self,
     NimbleOperatorRule.self,

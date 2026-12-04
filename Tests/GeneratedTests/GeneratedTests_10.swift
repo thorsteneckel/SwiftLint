@@ -50,6 +50,14 @@ struct NegatedIdentifierIfElseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NegatedStandardComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NegatedStandardComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonTriggeringExampleMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonTriggeringExampleMarkerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NotificationCenterDetachmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NotificationCenterDetachmentRule.description)
     }
 }
