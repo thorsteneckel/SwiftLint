@@ -113,7 +113,7 @@ private extension PredicateMethodNameRule {
                   let symbol = function.name.predicateSymbol(path: path, arguments: arguments),
                   symbol.kind == "source.lang.swift.decl.function.method.instance",
                   symbol.value["key.overrides"] == nil,
-                  let usr = symbol.usr, let module = symbol.moduleName,
+                  let usr = symbol.symbolIdentifier, let module = symbol.moduleName,
                   let preferred = names[module + "." + key] ?? names[key] ?? fallback,
                   !preferred.utf8.elementsEqual(name.utf8) else { return nil }
             self.function = function
