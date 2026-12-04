@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleTestClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleTestClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestCaseAccessibilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TodoRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TodoRule.description)
     }
 }

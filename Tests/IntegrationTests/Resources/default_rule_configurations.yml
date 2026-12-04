@@ -1835,6 +1835,13 @@ restricted_control_flow_labels:
   meta:
     opt-in: true
     correctable: false
+restricted_global_symbol:
+  severity: warning
+  symbols: {}
+  consumer_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_imports:
   severity: warning
   restricted_modules: []
