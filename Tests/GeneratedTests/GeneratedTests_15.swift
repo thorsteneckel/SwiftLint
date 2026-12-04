@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicMethodCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicMethodCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct QuickDiscouragedCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantSendableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantSendableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSetAccessControlRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSetAccessControlRule.description)
     }
 }

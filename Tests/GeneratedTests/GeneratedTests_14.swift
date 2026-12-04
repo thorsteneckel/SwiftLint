@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferInfixOperatorCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferInfixOperatorCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProtocolPropertyAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicMethodCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicMethodCountRule.description)
     }
 }

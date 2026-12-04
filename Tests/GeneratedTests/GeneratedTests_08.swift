@@ -194,17 +194,17 @@ struct InlineSwiftLintCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct InterpolatedStringLiteralRuleGeneratedTests {
+struct InsecurePackageDependencyTransportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InterpolatedStringLiteralRule.description)
+        verifyRule(InsecurePackageDependencyTransportRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct InvalidFormatConversionRuleGeneratedTests {
+struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InvalidFormatConversionRule.description)
+        verifyRule(InterpolatedStringLiteralRule.description)
     }
 }

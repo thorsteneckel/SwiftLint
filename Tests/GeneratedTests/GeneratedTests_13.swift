@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorLinebreakRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferFloatingPointIsZeroRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferFloatingPointIsZeroRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferInfixOperatorCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferInfixOperatorCallRule.description)
     }
 }
