@@ -307,13 +307,7 @@ enum_case_associated_values_count:
   meta:
     opt-in: true
     correctable: false
-expiring_test_only_package_product:
-  severity: warning
-  test_only_products: []
-  meta:
-    opt-in: true
-    correctable: false
-todo:
+expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error
   bad_formatting_severity: error
@@ -1223,6 +1217,12 @@ test_case_accessibility:
   meta:
     opt-in: true
     correctable: true
+test_only_package_product:
+  severity: warning
+  test_only_products: []
+  meta:
+    opt-in: true
+    correctable: false
 todo:
   severity: warning
   only: [TODO, FIXME]
