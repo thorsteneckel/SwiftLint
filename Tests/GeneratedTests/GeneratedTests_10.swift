@@ -106,6 +106,14 @@ struct NeutralIntegerOperationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NewerVersionBranchFirstRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NewerVersionBranchFirstRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NimbleOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideParensRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideStringInterpolationRule.description)
     }
 }

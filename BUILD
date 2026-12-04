@@ -116,6 +116,7 @@ swift_library(
     visibility = ["//visibility:public"],
     deps = [
         ":SwiftLintCore",
+        "@SwiftSyntax//:SwiftIfConfig_opt",
         "@SwiftSyntax//:SwiftLexicalLookup_opt",
         "@SwiftSyntax//:SwiftParser_opt",
     ],

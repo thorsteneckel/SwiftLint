@@ -587,6 +587,8 @@
 
 * Add the opt-in analyzer rule `neutral_integer_operation` to detect integer
   arithmetic that preserves the evaluated operand.  
+* Add the opt-in `newer_version_branch_first` rule for conditional compilation
+  with a language-mode or compiler-version fallback.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

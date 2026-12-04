@@ -122,6 +122,7 @@ let package = Package(
         .target(
             name: "SwiftLintBuiltInRules",
             dependencies: [
+                .product(name: "SwiftIfConfig", package: "swift-syntax"),
                 .product(name: "SwiftLexicalLookup", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 "SwiftLintCore",

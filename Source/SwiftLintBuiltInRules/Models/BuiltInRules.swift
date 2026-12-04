@@ -242,6 +242,7 @@ public let builtInRules: [any Rule.Type] = [
     NestedCallClosureDepthRule.self,
     NestingRule.self,
     NeutralIntegerOperationRule.self,
+    NewerVersionBranchFirstRule.self,
     NimbleOperatorRule.self,
     NoEmptyBlockRule.self,
     NoExtensionAccessModifierRule.self,

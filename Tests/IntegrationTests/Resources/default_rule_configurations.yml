@@ -1301,6 +1301,11 @@ neutral_integer_operation:
   meta:
     opt-in: true
     correctable: false
+newer_version_branch_first:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nimble_operator:
   severity: warning
   meta:
