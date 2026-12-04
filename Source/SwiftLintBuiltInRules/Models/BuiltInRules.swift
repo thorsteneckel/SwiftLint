@@ -481,6 +481,7 @@ public let builtInRules: [any Rule.Type] = [
     RepeatWhileTrueRule.self,
     RepeatedDictionaryLookupRule.self,
     RepeatedRegexSpacesRule.self,
+    RepeatedStringAffixChecksRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
     RequiredEnvironmentValueRule.self,

@@ -2603,6 +2603,11 @@ repeated_regex_spaces:
   meta:
     opt-in: true
     correctable: false
+repeated_string_affix_checks:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 required_deinit:
   severity: warning
   meta:

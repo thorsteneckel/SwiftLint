@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `repeated_string_affix_checks` analyzer rule to detect long alternatives
+  of literal prefixes or suffixes checked on the same Swift string.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `cooperative_descriptor_wait` analyzer rule to detect
   potentially blocking POSIX readiness waits in tasks, main actors and SwiftNIO event loops.  
   [thorsteneckel](https://github.com/thorsteneckel)
