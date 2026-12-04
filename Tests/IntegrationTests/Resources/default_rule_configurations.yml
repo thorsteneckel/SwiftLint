@@ -888,6 +888,12 @@ override_in_extension:
   meta:
     opt-in: true
     correctable: false
+package_resource_source_path:
+  severity: warning
+  include_executable_targets: false
+  meta:
+    opt-in: true
+    correctable: false
 pattern_matching_keywords:
   severity: warning
   meta:
