@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `tuple_map_forwarding` analyzer rule for closures that forward the tuple elements of an array.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `shared_test_date_provider` analyzer rule to detect overlapping fixed-date
   overrides in parallel Swift Testing tests.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -580,6 +580,7 @@ public let builtInRules: [any Rule.Type] = [
     TransportDateFormatterTimeZoneRule.self,
     TransportUTCTimeZoneRule.self,
     TrivialPrivateAccessorMethodsRule.self,
+    TupleMapForwardingRule.self,
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,

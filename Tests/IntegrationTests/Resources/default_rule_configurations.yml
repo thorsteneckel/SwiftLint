@@ -3172,6 +3172,11 @@ trivial_private_accessor_methods:
   meta:
     opt-in: true
     correctable: false
+tuple_map_forwarding:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 type_body_length:
   warning: 250
   error: 350
