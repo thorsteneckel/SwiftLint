@@ -42,7 +42,8 @@ struct FileLocalConstants {
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: file.filepath, offset: ByteCount(reference.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
-        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == file.filepath,
+        guard let info = try? request.sendIfNotDisabled(),
+              file.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64, let expression = initializers[Int(offset)] else { return nil }
         return (Int(offset), expression)
     }
