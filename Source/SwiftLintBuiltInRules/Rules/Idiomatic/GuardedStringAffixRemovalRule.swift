@@ -119,7 +119,8 @@ private extension GuardedStringAffixRemovalRule {
         func preservesSemantics(in file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
             let usr = prefix ? "s:SS9hasPrefixySbSSF" : "s:SS9hasSuffixySbSSF"
             guard path.affixSymbol(at: method.positionAfterSkippingLeadingTrivia.utf8Offset, arguments: arguments)?
-                    .usr == usr, source.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments),
+                    .symbolIdentifier == usr,
+                  source.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments),
                   variable?.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments) != false,
                   symbols.allSatisfy({ token, name in
                       token.refersToStandardLibrarySymbol(named: name, in: path, compilerArguments: arguments)
