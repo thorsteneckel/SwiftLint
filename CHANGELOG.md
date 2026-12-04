@@ -438,8 +438,12 @@
 
 * Add an opt-in `operator_linebreak` style rule with separate positions for
   binary and assignment operators.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `multiline_comma_placement` rule for separator placement
   in wrapped argument, parameter and element lists.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `parameter_member_mutation` opt-in rule to report writes through
   parameters in APIs that treat inputs as read-only.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -453,10 +457,16 @@
 
 * Add the opt-in `redundant_jump_label` rule to report `break` and `continue`
   labels that name the implicit jump target.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_method_count` metric for public class methods
   declared in a file, including its unconditional extensions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unprotected_lock_release` opt-in rule for lock helpers whose
   throwing callback can bypass `unlock()`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `repeat_while_true` rule to suggest `while true` for
   unconditional `repeat` loops.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -467,10 +477,16 @@
 
 * Add the opt-in `restricted_control_flow_labels` rule with configurable
   exceptions for loops and switches.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `required_imports` rule for target-specific lists of required
   module imports.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `discarded_tuple_pattern` rule for tuple bindings that discard
   every element of an explicitly shaped tuple.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `environment_key_spelling` opt-in rule to check literal reads of
   explicitly configured environment variables.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -485,12 +501,20 @@
 
 * Add the `hardcoded_password_argument` opt-in rule for literal passwords at
   credential APIs and configured project functions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `do_catch_statement_count` metric to measure the number
   of body items protected by a single error handler.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `invalid_regex_pattern` rule for constant patterns passed
   to Swift and Foundation regex initializers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_raw_string_for_quotes` rule for ordinary Swift
   strings with repeated quote escapes.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `reassigned_catch_binding` rule for assignments that replace
   the error bound by `catch var`.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -501,17 +525,33 @@
 
 * Add the `abc_size` opt-in metric to report assignments, calls and conditions
   for callable bodies above a configured size.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `task_comment_separator` opt-in rule for the spelling and punctuation of task markers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `shuffled_first` rule for selecting a single random array
   element without shuffling the entire array.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `docc_redundant_function_introduction` opt-in rule for simple English API summaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `explicit_disable_rule_identifiers` rule to flag blanket
   suppression of every rule, including line-scoped commands.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `conditional_assignment` rule to find branches that assign
   values to the same local variable.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `process_null_device` rule for Foundation process-stream
   redirection to the null device.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an opt-in rule for overwritten package manifest properties.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_switch_for_literal_comparisons` rule for long chains
   of equality tests on the same local value.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -520,6 +560,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Report bidirectional Unicode controls with their code points in an opt-in rule.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `leading_zero_file_mode` rule to flag ambiguous decimal
   file modes in Darwin and Glibc calls.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -529,10 +571,16 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add an opt-in interpreter check for configured Swift script directories.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `discarded_loop_variable_assignment` rule to find final
   assignments to a mutable iteration variable.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_dictionary_pair_iteration` rule for iterations that
   obtain a dictionary's keys and values separately.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_tuple_destructuring` rule for adjacent declarations
   that extract all elements of an unnamed tuple.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -542,23 +590,39 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add an analyzer rule for counting set bits through binary strings.  
-* Add a `duplicate_set_literal_element` analyzer rule to find repeated constants in Swift set literals.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add a `duplicate_set_literal_element` analyzer rule to find repeated constants in Swift set literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an analyzer rule for redundant comparisons to Boolean literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_field_capitalization` rule for the spelling of standard
   documentation fields on callable declarations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `direct_object_identity` analyzer rule for immediate object identifier comparisons.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the `redundant_array_literal_init` analyzer rule to identify redundant array
   constructors around literals where the element type is preserved.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_full_array_slice` analyzer rule to suggest using the original
   array when a full slice is immediately materialized as the same array type.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `duplicate_tool_directive` rule for adjacent copies of
   SwiftLint commands and SwiftPM tools-version headers.  
-* Add a `zero_duration_task_sleep` analyzer rule to suggest yielding when a zero sleep discards cancellation.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add a `zero_duration_task_sleep` analyzer rule to suggest yielding when a zero sleep discards cancellation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an analyzer rule for restricted, module-qualified API members.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `double_boolean_negation` analyzer rule for redundant pairs of Boolean negations.
   [thorsteneckel](https://github.com/thorsteneckel)
 
@@ -567,6 +631,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add a module-scoped analyzer rule for restricted global symbols.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `sorted_dictionary_literal_keys` rule for the written order
   of keys in constant lookup tables.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -575,8 +641,12 @@
   when Foundation has no format processing to perform.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add a `negated_standard_comparison` analyzer rule that checks the selected opposite operator.
+* Add a `negated_standard_comparison` analyzer rule that checks the selected opposite operator.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an analyzer rule for comparisons with floating-point negative zero.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `colliding_dictionary_key_transformation` rule to detect
   case conversions that produce duplicate dictionary keys.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -587,25 +657,43 @@
 
 * Add the opt-in analyzer rule `neutral_integer_operation` to detect integer
   arithmetic that preserves the evaluated operand.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `newer_version_branch_first` rule for conditional compilation
   with a language-mode or compiler-version fallback.  
-* Add a `natural_sorted_order` analyzer rule to suggest the default ascending sort.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add a `natural_sorted_order` analyzer rule to suggest the default ascending sort.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `library_process_exit` analyzer rule to detect
   direct process termination in reusable Swift modules.  
-* Add a `natural_min_max_order` analyzer rule to suggest the default comparison for `min()` and `max()`.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add a `natural_min_max_order` analyzer rule to suggest the default comparison for `min()` and `max()`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `business_process_environment` analyzer rule to detect
   direct process-environment access in business modules.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_comment_slashes` rule for ordinary explanations
   with four or more slashes in executable code.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `single_element_append` analyzer rule to find singleton arrays passed to `append(contentsOf:)`.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the `format_argument_count` analyzer rule to check how many values a literal Foundation format consumes.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add a `direct_string_iteration` analyzer rule for redundant character arrays in `for` loops.
+* Add a `direct_string_iteration` analyzer rule for redundant character arrays in `for` loops.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `decimal_floating_point_literal` analyzer rule to detect
   binary floating-point literals converted to Foundation Decimal.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `asserted_collection_mutation` rule for observable collection
   changes skipped by optimized Swift assertions.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -613,7 +701,9 @@
 * Add the `format_argument_type` analyzer rule to check values supplied to Foundation format directives.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add a `direct_collection_iteration` analyzer rule for redundant array initializers in loops.
+* Add a `direct_collection_iteration` analyzer rule for redundant array initializers in loops.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_decimal_literal_conversion` analyzer rule to detect
   proven redundant string and integer literal wrappers when constructing Decimal.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -630,7 +720,11 @@
 
 * Add the opt-in `computed_floating_point_equality` analyzer rule to detect
   exact equality tests between calculated floating-point values.  
-* Add a `sole_string_interpolation` analyzer rule for assignments that interpolate one string variable.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add a `sole_string_interpolation` analyzer rule for assignments that interpolate one string variable.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_floating_point_is_zero` analyzer rule for zero-equality
   tests on Swift Float and Double values.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -640,12 +734,20 @@
 
 * Add the opt-in `package_dependency_rationale` rule to request comments for
   SwiftPM branch, revision and configured mirror dependencies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `empty_interpolated_string` analyzer rule to detect empty strings interpolated
-  into ordinary string values.
+  into ordinary string values.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `interpolated_string_literal` analyzer rule to detect static text inside
-  a standard string interpolation.
+  a standard string interpolation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `obsolete_tls_minimum` analyzer rule to detect
   explicit TLS minimums below the selected floor on Apple platforms.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_bound_optional_value` analyzer rule for method calls on an
   optional that already has an accessible, unwrapped binding.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -653,9 +755,13 @@
 * Add the `redundant_sorted_array` analyzer rule to avoid redundant work after sorting a sequence.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add the `redundant_print_argument` analyzer rule for redundant literal arguments to `Swift.print`.
+* Add the `redundant_print_argument` analyzer rule for redundant literal arguments to `Swift.print`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `explicit_file_text_encoding` analyzer rule to detect
   file reads that omit encoding for configured UTF-8 formats.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `constant_radix_integer` analyzer rule for constant integer parsing with a radix.
   [thorsteneckel](https://github.com/thorsteneckel)
 
@@ -664,6 +770,8 @@
 
 * Add the `conditional_self_assignment_branch` analyzer rule to detect conditional branches
   that assign an ordinary local scalar its current value.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `dictionary_iteration_projection` analyzer rule for loops that discard a key or value.
   [thorsteneckel](https://github.com/thorsteneckel)
 
@@ -672,11 +780,19 @@
 
 * Add the `local_element_self_assignment` analyzer rule to detect a local array or tuple element
   copied onto itself immediately after initialization.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `package_resource_source_path` analyzer rule to detect
   paths into the source checkout for resources shipped by SwiftPM.  
-* Add the `describing_interpolation` analyzer rule for redundant `String(describing:)` in ordinary text.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the `describing_interpolation` analyzer rule for redundant `String(describing:)` in ordinary text.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `checkout_source_directory` analyzer rule to detect
   ambiguous source directories in checkout-dependent tests and tools.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `literal_metatype` analyzer rule for dynamic type queries on standard literals.
   [thorsteneckel](https://github.com/thorsteneckel)
 
@@ -685,6 +801,8 @@
 
 * Add the `redundant_string_escape` rule to find quote escapes Swift can omit while preserving
   the decoded literal.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `octal_file_permissions` analyzer rule to detect
   non-octal literals passed to POSIX and Foundation file operations.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -692,14 +810,24 @@
 * Add the `current_directory_path` analyzer rule for string working-directory lookups on Apple platforms.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add the `nested_min_max` analyzer rule for nested minimum or maximum calls on standard integers.
+* Add the `nested_min_max` analyzer rule for nested minimum or maximum calls on standard integers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `excessive_file_permissions` analyzer rule to detect
   requested POSIX permissions outside a configured access policy.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_short_circuit_or` analyzer rule to suggest the standard `||` operator when
   a Boolean condition is repeated in its true branch.  
-* Add the `conditional_integer_min_max` analyzer rule for branches that select an integer extremum.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the `conditional_integer_min_max` analyzer rule for branches that select an integer extremum.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `url_session_timeout_budget` analyzer rule to detect
   explicit network timeouts above a configured client budget.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `constant_boolean_operator_result` analyzer rule to detect fixed results from
   standard Boolean operations on constants and immutable local values.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -707,11 +835,17 @@
 * Add the `redundant_mapped_array` analyzer rule to detect extra array construction around an eager map.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add the `single_element_contains` analyzer rule for searching a one-element array of standard values.
+* Add the `single_element_contains` analyzer rule for searching a one-element array of standard values.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `business_current_day_calendar` analyzer rule to detect
   implicit user time zones in business-day calculations for today.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_compact_map_for_nil_filter` analyzer rule to combine pure nil filters and
   unwraps on arrays and dictionaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `business_timestamp_day_calendar` analyzer rule to detect
   implicit user time zones when assigning a Unix timestamp to a business day.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -719,8 +853,12 @@
 * Add the `file_manager_remove_url` analyzer rule to pass known local file URLs directly to removal calls.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add the `redundant_scalar_literal_initializer` analyzer rule for redundant type names around scalar literals.
-* Add the `scalar_identity_conversion` analyzer rule for redundant standard same-type scalar initializers.
+* Add the `redundant_scalar_literal_initializer` analyzer rule for redundant type names around scalar literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the `scalar_identity_conversion` analyzer rule for redundant standard same-type scalar initializers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `source_path_log_group` analyzer rule to detect
   build-dependent source paths in Apple log subsystems and categories.  
   [thorsteneckel](https://github.com/thorsteneckel)
@@ -728,12 +866,20 @@
 * Add the `file_manager_create_directory_url` analyzer rule to pass directory URLs directly to Foundation.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
-* Add the `contextual_collection_literal` analyzer rule for redundant Set and Dictionary initializers.
-* Add the `range_pattern_contains` analyzer rule for direct range membership comparisons.
+* Add the `contextual_collection_literal` analyzer rule for redundant Set and Dictionary initializers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the `range_pattern_contains` analyzer rule for direct range membership comparisons.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `insecure_package_dependency_transport` analyzer rule to detect
   unencrypted source-control URLs in Swift package manifests.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `ambiguous_error_expectation` analyzer rule to detect throwing preparation inside
   a broad Swift Testing or XCTest error expectation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `package_release_requirement` analyzer rule to detect
   branch and revision requirements in release package manifests.  
   [thorsteneckel](https://github.com/thorsteneckel)
