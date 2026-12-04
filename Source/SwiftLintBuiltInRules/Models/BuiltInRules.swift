@@ -193,6 +193,7 @@ public let builtInRules: [any Rule.Type] = [
     RequiredEnumCaseRule.self,
     ReturnArrowWhitespaceRule.self,
     ReturnValueFromVoidFunctionRule.self,
+    SecretRandomnessSourceRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
     ShorthandArgumentRule.self,
