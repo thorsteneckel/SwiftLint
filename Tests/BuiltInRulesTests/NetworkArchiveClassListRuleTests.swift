@@ -1,3 +1,4 @@
+#if canImport(Darwin)
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
 import TestHelpers
@@ -21,3 +22,4 @@ struct NetworkArchiveClassListRuleTests {
         #expect(violations(file, config: config, requiresFileOnDisk: true).count == 1)
     }
 }
+#endif
