@@ -712,6 +712,7 @@ multiline_call_arguments:
     correctable: true
 multiline_function_chains:
   severity: warning
+  only_after_multiline_closures: false
   meta:
     opt-in: true
     correctable: false
