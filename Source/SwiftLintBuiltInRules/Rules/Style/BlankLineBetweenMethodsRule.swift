@@ -123,32 +123,11 @@ private extension BlankLineBetweenMethodsRule {
             for (previous, next) in zip(members, members.dropFirst()) {
                 guard previous.decl.is(FunctionDeclSyntax.self), next.decl.is(FunctionDeclSyntax.self),
                       !previous.hasError, !next.hasError,
-                      !hasSeparatingBlankLine(previous.trailingTrivia + next.leadingTrivia) else {
+                      !(previous.trailingTrivia + next.leadingTrivia).hasBlankLineBeforeDocumentation else {
                     continue
                 }
                 violations.append(next.decl.positionAfterSkippingLeadingTrivia)
             }
-        }
-
-        private func hasSeparatingBlankLine(_ trivia: Trivia) -> Bool {
-            var consecutiveNewlines = 0
-            var foundBlankLine = false
-            for piece in trivia {
-                switch piece {
-                case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
-                    consecutiveNewlines += count
-                    foundBlankLine = foundBlankLine || consecutiveNewlines >= 2
-                case .spaces, .tabs:
-                    break
-                case .docLineComment, .docBlockComment:
-                    // The blank line must precede the documentation block for the next method.
-                    return foundBlankLine
-                default:
-                    // Comment text, including newlines inside a block comment, is not a blank line.
-                    consecutiveNewlines = 0
-                }
-            }
-            return foundBlankLine
         }
     }
 }
