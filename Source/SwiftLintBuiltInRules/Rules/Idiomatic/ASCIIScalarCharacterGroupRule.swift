@@ -16,6 +16,22 @@ struct ASCIIScalarCharacterGroupRule: AnalyzerRule {
             before suggesting an ASCII predicate. Evaluate the original scalar expression once.
             """,
         kind: .idiomatic,
+        nonTriggeringExamples: #examples([
+            """
+            import Foundation
+            func isSeparator(_ scalar: Unicode.Scalar) -> Bool {
+                CharacterSet(charactersIn: ",;").contains(scalar)
+            }
+            """,
+        ]),
+        triggeringExamples: #examples([
+            """
+            import Foundation
+            func isDigit(_ scalar: Unicode.Scalar) -> Bool {
+                CharacterSet(charactersIn: "0123456789").↓contains(scalar)
+            }
+            """,
+        ]),
         requiresFileOnDisk: true
     )
 
