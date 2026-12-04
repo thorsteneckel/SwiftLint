@@ -203,7 +203,7 @@ private extension TokenSyntax {
         )
         guard let info = try? request.sendIfNotDisabled(),
               info["key.kind"]?.isEqualTo("source.lang.swift.ref.var." + kind) == true,
-              info["key.filepath"]?.isEqualTo(path.filepath) == true, let offset = info["key.offset"] as? Int64
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String), let offset = info["key.offset"] as? Int64
         else { return nil }
         return Int(offset)
     }
