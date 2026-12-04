@@ -24,7 +24,7 @@ struct DirectForwardedFunctionRuleTests {
     }
 
     @Test
-    func checksDestructuredAndProjectedTupleMembersInOrder() throws {
+    func leavesTupleMapsToTheirDedicatedRule() throws {
         let config = try #require(makeConfig(nil, DirectForwardedFunctionRule.identifier))
         let file = Example(code: """
             func sum(_ lhs: Int, plus rhs: Int) -> Int { lhs + rhs }
@@ -40,6 +40,6 @@ struct DirectForwardedFunctionRuleTests {
             }
             """)
         let findings = violations(file, config: config, requiresFileOnDisk: true)
-        #expect(findings.compactMap(\.location.line).sorted() == [4, 5, 6, 10])
+        #expect(findings.isEmpty)
     }
 }

@@ -251,6 +251,7 @@
 * Add the `direct_forwarded_function` analyzer rule for closures that just forward their arguments.
 * Add the `direct_forwarded_function` analyzer rule for closures that forward their arguments,
   including ordered tuple elements in array maps.
+* Add the `direct_forwarded_function` analyzer rule for closures that just forward their arguments.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `docc_indented_section_heading` analyzer rule to detect
