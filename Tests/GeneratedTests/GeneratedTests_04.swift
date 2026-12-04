@@ -74,6 +74,14 @@ struct DocCReturnBeforeParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCThrowsContractRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCThrowsContractRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCUnmatchedSingleParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyMultilineStringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyMultilineStringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyParametersRule.description)
     }
 }
