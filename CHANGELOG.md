@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `snmp_session_privacy` analyzer rule for macOS Net-SNMP clients requiring privacy.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `xml_tree_reader_policy` analyzer rule for trees built from external XML events.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

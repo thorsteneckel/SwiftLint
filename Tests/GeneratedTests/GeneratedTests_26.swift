@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaticStringSplitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticStringSplitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StreamedFileLineResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestCaseAccessibilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestOnlyPackageProductRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestOnlyPackageProductRule.description)
     }
 }

@@ -194,17 +194,17 @@ struct SIMDClampRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
+struct SNMPSessionPrivacyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
+        verifyRule(SNMPSessionPrivacyRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SelfBindingRuleGeneratedTests {
+struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SelfBindingRule.description)
+        verifyRule(ScalarIdentityConversionRule.description)
     }
 }

@@ -3310,6 +3310,12 @@ small_file_complete_read:
   meta:
     opt-in: true
     correctable: false
+snmp_session_privacy:
+  severity: warning
+  client_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 sole_nested_if:
   severity: warning
   meta:

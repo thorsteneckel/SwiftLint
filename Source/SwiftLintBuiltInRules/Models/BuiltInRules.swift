@@ -578,6 +578,7 @@ public let builtInRules: [any Rule.Type] = [
     ReuseIterationElementRule.self,
     ReusedAnyIteratorRule.self,
     SIMDClampRule.self,
+    SNMPSessionPrivacyRule.self,
     ScalarIdentityConversionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
