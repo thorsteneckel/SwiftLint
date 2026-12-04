@@ -601,6 +601,7 @@ public let builtInRules: [any Rule.Type] = [
     SwitchForTypeChecksRule.self,
     SymbolicLinkDestinationRule.self,
     SyntacticSugarRule.self,
+    SyntaxNodeRangeRule.self,
     SyntaxNodeTypePredicateRule.self,
     TaskCommentAuthorRule.self,
     TaskCommentMarkerRule.self,

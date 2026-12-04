@@ -3271,6 +3271,11 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+syntax_node_range:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 syntax_node_type_predicate:
   severity: warning
   meta:

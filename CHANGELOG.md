@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `syntax_node_range` analyzer rule to detect
+  manually reconstructed source ranges for the same SwiftSyntax node.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `typed_local_kvc_property` analyzer rule for fixed Objective-C property accesses.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

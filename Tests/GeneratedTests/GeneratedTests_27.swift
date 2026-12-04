@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnreachableRegexBackreferenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnreachableRegexBackreferenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WebKitCallbackErrorResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WebKitCallbackErrorResultRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WebViewScriptURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WebViewScriptURLRule.description)
     }
 }

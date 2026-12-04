@@ -178,6 +178,14 @@ struct SyntacticSugarRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SyntaxNodeRangeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntaxNodeRangeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SyntaxNodeTypePredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentMarkerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentSeparatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentSeparatorRule.description)
     }
 }
