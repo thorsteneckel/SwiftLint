@@ -595,6 +595,8 @@
 * Add a `natural_min_max_order` analyzer rule to suggest the default comparison for `min()` and `max()`.
 * Add the opt-in `business_process_environment` analyzer rule to detect
   direct process-environment access in business modules.  
+* Add the opt-in `redundant_comment_slashes` rule for ordinary explanations
+  with four or more slashes in executable code.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

@@ -162,6 +162,14 @@ struct RedundantBooleanComparisonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantCommentSlashesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantCommentSlashesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantDiscardableLetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantNilCoalescingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantObjcAttributeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantObjcAttributeRule.description)
     }
 }
