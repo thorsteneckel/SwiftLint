@@ -452,6 +452,7 @@ public let builtInRules: [any Rule.Type] = [
     TaskCommentTicketRule.self,
     TernaryConditionParensRule.self,
     TestCaseAccessibilityRule.self,
+    TestOnlyPackageProductRule.self,
     TodoRule.self,
     ToggleBoolRule.self,
     TrailingClosureRule.self,

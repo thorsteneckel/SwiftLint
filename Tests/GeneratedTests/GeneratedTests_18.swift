@@ -186,6 +186,14 @@ struct TestCaseAccessibilityRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TestOnlyPackageProductRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TestOnlyPackageProductRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
     }
 }
