@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `external_web_navigation` analyzer rule for registered WebKit decision methods.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_signature_summary` analyzer rule to identify repeated signatures in public summaries.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleIterationLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleIterationLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticRegexLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticRegexLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaticStringSplitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaticStringSplitRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaticStringSplitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticStringSplitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StreamedFileLineResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TelnetTransportPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TelnetTransportPolicyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TernaryConditionParensRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TernaryConditionParensRule.description)
     }
 }

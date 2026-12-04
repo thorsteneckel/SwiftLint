@@ -229,6 +229,7 @@ public let builtInRules: [any Rule.Type] = [
     ExtensionAccessModifierRule.self,
     ExternalProcessArgumentRule.self,
     ExternalShellCommandRule.self,
+    ExternalWebNavigationRule.self,
     ExternalXMLDocumentEntitiesRule.self,
     ExternalXMLParserPolicyRule.self,
     FTPTransportPolicyRule.self,

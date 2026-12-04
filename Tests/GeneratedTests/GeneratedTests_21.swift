@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateActionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateActionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RangePatternContainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RangePatternContainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawQueryFragmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawQueryFragmentRule.description)
     }
 }

@@ -202,9 +202,9 @@ struct ExternalShellCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
+struct ExternalWebNavigationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ExternalXMLDocumentEntitiesRule.description)
+        verifyRule(ExternalWebNavigationRule.description)
     }
 }

@@ -1222,6 +1222,12 @@ external_shell_command:
   meta:
     opt-in: true
     correctable: false
+external_web_navigation:
+  severity: warning
+  restricted_decider_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 external_xml_document_entities:
   severity: warning
   untrusted_inputs: []
