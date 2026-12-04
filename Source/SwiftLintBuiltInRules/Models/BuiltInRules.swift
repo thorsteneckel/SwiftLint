@@ -84,6 +84,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionDefaultParameterAtEndRule.self,
     FunctionNameWhitespaceRule.self,
     FunctionParameterCountRule.self,
+    GenericSelfReturnRule.self,
     GenericTypeNameRule.self,
     IBInspectableInExtensionRule.self,
     IdenticalOperandsRule.self,

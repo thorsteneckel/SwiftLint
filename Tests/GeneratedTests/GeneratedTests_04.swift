@@ -66,6 +66,14 @@ struct FunctionParameterCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct GenericSelfReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericSelfReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
