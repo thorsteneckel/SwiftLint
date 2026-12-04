@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantStringFormatRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantStringFormatRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantTypeAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ScalarIdentityConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfBindingRule.description)
     }
 }

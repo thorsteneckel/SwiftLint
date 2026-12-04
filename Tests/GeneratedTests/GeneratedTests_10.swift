@@ -178,6 +178,14 @@ struct IdentityModuleAliasRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ImmediateRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediateRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitGetterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitOptionalInitializationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitOptionalInitializationRule.description)
     }
 }

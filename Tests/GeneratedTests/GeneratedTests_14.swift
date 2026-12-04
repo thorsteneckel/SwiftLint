@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineCommaPlacementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineCommaPlacementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NeutralIntegerOperationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NeutralIntegerOperationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NewerVersionBranchFirstRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NewerVersionBranchFirstRule.description)
     }
 }

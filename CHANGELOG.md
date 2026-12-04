@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `immediate_regex_literal` analyzer rule to detect
+  a fixed regex constructed only for a Swift string matching call.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `directory_listing_order_assertion` analyzer rule to detect test expectations
   that depend on the order of a Foundation directory listing.  
   [thorsteneckel](https://github.com/thorsteneckel)
