@@ -202,9 +202,9 @@ struct PreferNimbleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct PreferRawStringForQuotesRuleGeneratedTests {
+struct PreferNonzeroBitCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferRawStringForQuotesRule.description)
+        verifyRule(PreferNonzeroBitCountRule.description)
     }
 }

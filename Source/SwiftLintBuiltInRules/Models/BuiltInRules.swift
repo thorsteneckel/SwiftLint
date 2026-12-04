@@ -279,6 +279,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferKeyPathRule.self,
     PreferModuleImportRule.self,
     PreferNimbleRule.self,
+    PreferNonzeroBitCountRule.self,
     PreferRawStringForQuotesRule.self,
     PreferSelfInStaticReferencesRule.self,
     PreferSelfTypeOverTypeOfSelfRule.self,
