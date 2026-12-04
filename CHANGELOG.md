@@ -457,6 +457,8 @@
   declared in a file, including its unconditional extensions.  
 * Add the `unprotected_lock_release` opt-in rule for lock helpers whose
   throwing callback can bypass `unlock()`.  
+* Add the opt-in `repeat_while_true` rule to suggest `while true` for
+  unconditional `repeat` loops.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
