@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `foundation_raw_regex_pattern` analyzer rule to detect
+  unnecessary layers of escaping in a static Foundation regex.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `binary_optional_predicate` analyzer rule to suggest Bool for a private predicate
   returning true or nil when every caller already treats nil as false.  
   [thorsteneckel](https://github.com/thorsteneckel)

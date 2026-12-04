@@ -257,6 +257,7 @@ public let builtInRules: [any Rule.Type] = [
     FormatArgumentTypeRule.self,
     ForwardedLogSourceLocationRule.self,
     ForwardedOptionalSelectorRule.self,
+    FoundationRawRegexPatternRule.self,
     FreshLockForSharedStateRule.self,
     FunctionBodyLengthRule.self,
     FunctionDefaultParameterAtEndRule.self,

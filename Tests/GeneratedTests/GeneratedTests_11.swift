@@ -26,6 +26,14 @@ struct ForwardedOptionalSelectorRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FoundationRawRegexPatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FoundationRawRegexPatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FreshLockForSharedStateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitlyUnwrappedOptionalRule.description)
     }
 }

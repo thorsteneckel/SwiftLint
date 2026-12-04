@@ -1371,6 +1371,11 @@ forwarded_optional_selector:
   meta:
     opt-in: true
     correctable: false
+foundation_raw_regex_pattern:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 fresh_lock_for_shared_state:
   severity: warning
   meta:
