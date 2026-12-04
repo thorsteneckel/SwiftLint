@@ -1,3 +1,4 @@
+import Foundation
 import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
@@ -13,7 +14,8 @@ struct DirectObjectIdentityRule: AnalyzerRule {
             Comparing two freshly constructed `ObjectIdentifier` values can obscure an object identity check.
             The analyzer recognizes the Swift standard library initializer for class instances, including actors,
             and the standard equality or inequality operator. It checks direct references to parameters and
-            immutable bindings so both objects are already available at the comparison.
+            immutable bindings so both objects are already available. It verifies the proposed identity operator
+            in a private SourceKit editor to account for overloads from the project.
             """,
         kind: .idiomatic,
         nonTriggeringExamples: #examples([
@@ -36,6 +38,8 @@ struct DirectObjectIdentityRule: AnalyzerRule {
         }
         let visitor = Visitor(viewMode: .sourceAccurate)
         visitor.walk(tree)
+        guard visitor.comparisons.isNotEmpty else { return [] }
+        let contents = Array(file.contents.utf8)
         func symbol(_ token: TokenSyntax) -> SourceKittenDictionary? {
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia.utf8Offset),
@@ -52,7 +56,9 @@ struct DirectObjectIdentityRule: AnalyzerRule {
                             reference.value["key.filepath"]?.isEqualTo(path.filepath) == true,
                             let offset = reference.offset else { return false }
                       return visitor.stableDeclarations.contains(offset.value)
-                  }) else { return nil }
+                  }), comparison.hasStandardIdentityOperator(
+                      in: contents, path: path, compilerArguments: compilerArguments
+                  ) else { return nil }
             let position = comparison.operatorToken.positionAfterSkippingLeadingTrivia
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: position))
@@ -63,7 +69,7 @@ struct DirectObjectIdentityRule: AnalyzerRule {
 private extension DirectObjectIdentityRule {
     final class Visitor: SyntaxVisitor {
         var stableDeclarations = Set<Int>()
-        var comparisons = [(left: Operand, operatorToken: TokenSyntax, right: Operand)]()
+        var comparisons = [Comparison]()
 
         override func visitPost(_ node: FunctionParameterSyntax) {
             guard node.attributes.isEmpty, node.modifiers.isEmpty else { return }
@@ -84,13 +90,40 @@ private extension DirectObjectIdentityRule {
             guard let token = node.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                   token.text == "==" || token.text == "!=", let left = Operand(node.leftOperand),
                   let right = Operand(node.rightOperand) else { return }
-            comparisons.append((left, token, right))
+            comparisons.append(Comparison(left: left, operatorToken: token, right: right))
+        }
+    }
+
+    struct Comparison {
+        let left: Operand
+        let operatorToken: TokenSyntax
+        let right: Operand
+
+        func hasStandardIdentityOperator(in contents: [UInt8], path: URL, compilerArguments: [String]) -> Bool {
+            let range = left.sourceRange.lowerBound..<right.sourceRange.upperBound
+            guard range.upperBound <= contents.count else { return false }
+            let identity = operatorToken.text == "==" ? "===" : "!=="
+            let prefix = "(\(left.reference.text) "
+            let replacement = "\(prefix)\(identity) \(right.reference.text))"
+            var bytes = contents
+            bytes.replaceSubrange(range, with: replacement.utf8)
+            guard let source = String(bytes: bytes, encoding: .utf8) else { return false }
+            return SourceKitEditorPreview.verify(
+                source, replacing: path, compilerArguments: compilerArguments
+            ) { file, args in
+                let offset = ByteCount(range.lowerBound + prefix.utf8.count)
+                let request = Request.cursorInfoWithoutSymbolGraph(file: file.filepath, offset: offset, arguments: args)
+                guard let response = try? request.sendIfNotDisabled() else { return false }
+                let symbol = SourceKittenDictionary(response)
+                return symbol.isSwiftStandardLibrary && symbol.name == "\(identity)(_:_:)"
+            }
         }
     }
 
     struct Operand {
         let constructor: TokenSyntax
         let reference: TokenSyntax
+        let sourceRange: Range<Int>
 
         init?(_ expression: ExprSyntax) {
             guard let call = expression.as(FunctionCallExprSyntax.self), !call.hasError,
@@ -99,6 +132,8 @@ private extension DirectObjectIdentityRule {
             let token = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName ??
                 call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName
             guard let token, token.text == "ObjectIdentifier" else { return nil }
+            let start = call.positionAfterSkippingLeadingTrivia.utf8Offset
+            sourceRange = start..<call.endPositionBeforeTrailingTrivia.utf8Offset
             constructor = token
             self.reference = reference
         }
