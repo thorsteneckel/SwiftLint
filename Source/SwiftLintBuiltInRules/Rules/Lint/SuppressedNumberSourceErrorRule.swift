@@ -78,7 +78,7 @@ private extension SuppressedNumberSourceErrorRule {
                   !declaration.contains("rethrows"), let selected = symbol(constructor, at: path, arguments: arguments)
             else { return false }
             return ([selected] + selected.secondarySymbols).contains { symbol in
-                guard symbol.moduleName == "Swift", let usr = symbol.usr else { return false }
+                guard symbol.moduleName == "Swift", let usr = symbol.symbolIdentifier else { return false }
                 let base = usr.components(separatedBy: "::").first
                 return base == "s:s17FixedWidthIntegerPsEyxSgSScfc" ||
                     base == "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc"
