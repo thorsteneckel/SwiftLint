@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaticRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TodoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToggleBoolRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToggleBoolRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `repeated_localized_error` analyzer rule for stable application errors.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `paired_character_set_trim` analyzer rule to combine equivalent leading and trailing trims.
   [thorsteneckel](https://github.com/thorsteneckel)
 

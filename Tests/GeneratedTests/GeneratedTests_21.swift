@@ -74,6 +74,14 @@ struct RepeatedDictionaryLookupRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RepeatedLocalizedErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedLocalizedErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedRegexSpacesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReuseIterationElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReuseIterationElementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReusedAnyIteratorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReusedAnyIteratorRule.description)
     }
 }

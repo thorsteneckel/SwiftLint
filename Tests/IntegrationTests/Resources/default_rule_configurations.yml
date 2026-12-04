@@ -2778,6 +2778,11 @@ repeated_dictionary_lookup:
   meta:
     opt-in: true
     correctable: false
+repeated_localized_error:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 repeated_regex_spaces:
   severity: warning
   minimum_spaces: 2
