@@ -144,7 +144,7 @@ struct OptionalSelectorProxy {
     }
 
     private func selects(_ token: TokenSyntax, declaration: TokenSyntax) -> Bool {
-        guard let info = cursor(token), info["key.filepath"] as? String == path.filepath,
+        guard let info = cursor(token), path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return false }
         return offset == declaration.positionAfterSkippingLeadingTrivia.utf8Offset
     }
