@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `conflicting_error_log_privacy` analyzer rule to detect public copies of a
+  redacted error description in the same unified log message.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `eager_log_message` analyzer rule to detect
   costly formatting evaluated before a lazy logging call.  
   [thorsteneckel](https://github.com/thorsteneckel)

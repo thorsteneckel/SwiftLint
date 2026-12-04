@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferZeroOverExplicitInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferZeroOverExplicitInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferredStringMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReassignedCatchBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceBooleanRule.description)
     }
 }

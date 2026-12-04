@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLRegularFileCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLRegularFileCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLRegularSizeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionNameWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionNameWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionParameterCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionParameterCountRule.description)
     }
 }

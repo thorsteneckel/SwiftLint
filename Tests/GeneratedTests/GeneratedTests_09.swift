@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FatalErrorMessageRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FatalErrorMessageRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileExistencePreconditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLReachabilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLReachabilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLRegularFileCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLRegularFileCheckRule.description)
     }
 }

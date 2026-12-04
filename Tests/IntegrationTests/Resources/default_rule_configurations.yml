@@ -404,6 +404,11 @@ conditional_self_assignment_branch:
   meta:
     opt-in: true
     correctable: false
+conflicting_error_log_privacy:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 confusable_comment_scalar:
   severity: warning
   allowed_words: []

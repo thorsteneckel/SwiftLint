@@ -18,6 +18,14 @@ struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConflictingErrorLogPrivacyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConflictingErrorLogPrivacyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConfusableCommentScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DecimalFloatingPointLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DecimalFloatingPointLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DependentRuleMessageExpectationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DependentRuleMessageExpectationRule.description)
     }
 }

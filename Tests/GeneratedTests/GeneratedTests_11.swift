@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionParameterCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionParameterCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineStatementCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineStatementCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InlineSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InlineSwiftLintCommandRule.description)
     }
 }
