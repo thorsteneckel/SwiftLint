@@ -130,6 +130,14 @@ struct LetVarWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LexicalDotPathComponentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LexicalDotPathComponentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LexicographicVersionComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalElementSelfAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalElementSelfAssignmentRule.description)
     }
 }

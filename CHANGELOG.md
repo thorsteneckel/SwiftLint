@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `lexical_dot_path_component` analyzer rule for redundant dots in normalized file paths.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `interpolated_format_template` analyzer rule for string parameters inserted into printf-style formats.
   [thorsteneckel](https://github.com/thorsteneckel)
 

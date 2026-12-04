@@ -1317,6 +1317,11 @@ let_var_whitespace:
   meta:
     opt-in: true
     correctable: false
+lexical_dot_path_component:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 lexicographic_version_comparison:
   severity: warning
   meta:
