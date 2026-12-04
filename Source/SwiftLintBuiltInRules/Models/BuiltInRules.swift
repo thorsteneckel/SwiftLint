@@ -388,6 +388,7 @@ public let builtInRules: [any Rule.Type] = [
     ProhibitedSuperRule.self,
     PropertyDocReturnsPrefixRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
+    PublicAPIEdgeUnderscoreRule.self,
     PublicMethodCountRule.self,
     QuickDiscouragedCallRule.self,
     QuickDiscouragedFocusedTestRule.self,

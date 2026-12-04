@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `public_api_edge_underscore` analyzer rule for author-controlled public Swift API names.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `consecutive_array_appends` analyzer rule to group consecutive appends of related literal values.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

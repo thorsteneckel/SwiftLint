@@ -74,6 +74,14 @@ struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicAPIEdgeUnderscoreRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicMethodCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantDoScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantDoScopeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantFinalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantFinalRule.description)
     }
 }

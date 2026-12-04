@@ -2101,6 +2101,11 @@ protocol_property_accessors_order:
   meta:
     opt-in: false
     correctable: true
+public_api_edge_underscore:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 public_method_count:
   warning: 20
   meta:
