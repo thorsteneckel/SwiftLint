@@ -34,6 +34,7 @@ struct FormatArgumentCountRuleTests {
                 _ = String(format: "%0$d", arguments: [])
                 _ = String(format: "%999999999999999999999999$d", arguments: [])
                 _ = String(format: "%{public}d", arguments: [])
+                _ = String(format: "%#@items@", arguments: [])
                 _ = String(format: "%d", arguments: values)
                 _ = String(format: "\(literal)", arguments: [])
                 _ = String(format: literal, arguments: [])
