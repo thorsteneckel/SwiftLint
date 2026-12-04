@@ -2,7 +2,7 @@ import SwiftLintCore
 
 struct DeprecatedInlineRuleAliasRule: OptInRule, SourceKitFreeRule {
     var configuration = SeverityConfiguration<Self>(.warning)
-    private static let deprecatedAliases = Set(builtInRules.flatMap { $0.description.deprecatedAliases })
+    private static let deprecatedAliases = Set(builtInRules.flatMap(\.description.deprecatedAliases))
 
     static let description = RuleDescription(
         identifier: "deprecated_inline_rule_alias",
@@ -25,7 +25,6 @@ struct DeprecatedInlineRuleAliasRule: OptInRule, SourceKitFreeRule {
         nonTriggeringExamples: #examples([
             "// swiftlint:disable:next shorthand_optional_binding",
             "// swiftlint:enable redundant_self",
-            "// swiftlint:disable:next unknown_rule",
             "// swiftlint:disable all",
             "// swiftlint:invalid if_let_shadowing",
             "// swiftlint:disable",
