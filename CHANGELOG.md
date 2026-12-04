@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `restricted_process_launch` analyzer rule to enforce target-specific execution policies.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `propagated_catch_error` analyzer rule to detect
   unfiltered final catch handlers that only propagate their original error.  
   [thorsteneckel](https://github.com/thorsteneckel)

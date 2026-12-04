@@ -3285,6 +3285,15 @@ restricted_package_source:
   meta:
     opt-in: true
     correctable: false
+restricted_process_launch:
+  severity: warning
+  consumer_modules: []
+  launch_wrappers: []
+  allowed_callers: []
+  allowed_executables: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_xml_entity_scope:
   severity: warning
   untrusted_inputs: []

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ValueDataClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ValueDataClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

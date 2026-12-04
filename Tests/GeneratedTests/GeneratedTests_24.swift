@@ -162,6 +162,14 @@ struct RestrictedPackageSourceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedProcessLaunchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedProcessLaunchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedXMLEntityScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReuseIterationElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReuseIterationElementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReusedAnyIteratorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReusedAnyIteratorRule.description)
     }
 }

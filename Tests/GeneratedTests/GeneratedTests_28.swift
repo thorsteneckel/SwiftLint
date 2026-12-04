@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SyntaxNodeTypePredicateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntaxNodeTypePredicateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TarExtractionSafeguardsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TupleMapForwardingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TupleMapForwardingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
     }
 }
