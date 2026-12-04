@@ -597,6 +597,7 @@
   direct process-environment access in business modules.  
 * Add the opt-in `redundant_comment_slashes` rule for ordinary explanations
   with four or more slashes in executable code.  
+* Add a `single_element_append` analyzer rule to find singleton arrays passed to `append(contentsOf:)`.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

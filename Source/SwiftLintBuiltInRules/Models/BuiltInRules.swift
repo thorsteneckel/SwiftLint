@@ -366,6 +366,7 @@ public let builtInRules: [any Rule.Type] = [
     SimpleExtendedRegexDelimiterRule.self,
     SingleBareCatchRule.self,
     SingleCharacterRegexClassRule.self,
+    SingleElementAppendRule.self,
     SingleOccurrenceRegexQuantifierRule.self,
     SingleTestClassRule.self,
     SoleNestedIfRule.self,
