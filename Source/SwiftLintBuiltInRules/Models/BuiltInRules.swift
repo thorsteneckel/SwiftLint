@@ -398,6 +398,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantDoScopeRule.self,
     RedundantFinalRule.self,
     RedundantFullArraySliceRule.self,
+    RedundantISOUTCNormalizationRule.self,
     RedundantJoinedStringMapRule.self,
     RedundantJumpLabelRule.self,
     RedundantMappedArrayRule.self,

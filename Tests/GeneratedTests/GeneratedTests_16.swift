@@ -154,6 +154,14 @@ struct RedundantFullArraySliceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantISOUTCNormalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantISOUTCNormalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantPrintArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantPrintArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantScalarLiteralInitializerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantScalarLiteralInitializerRule.description)
     }
 }

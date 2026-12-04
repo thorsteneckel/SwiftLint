@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `redundant_iso_utc_normalization` analyzer rule to detect
+  redundant Z-to-offset substitutions before parsing RFC 3339 timestamps.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `lexical_dot_path_component` analyzer rule for redundant dots in normalized file paths.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
