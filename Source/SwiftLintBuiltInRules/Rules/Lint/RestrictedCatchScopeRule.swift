@@ -145,7 +145,8 @@ private struct CatchDomainContext {
             file: path.filepath, offset: ByteCount(name.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
         guard let info = try? request.sendIfNotDisabled() else { return false }
-        return info["key.filepath"] as? String == path.filepath && info["key.offset"] as? Int64 == Int64(offset)
+        return path.matchesSourceKitFilePath(info["key.filepath"] as? String) &&
+            info["key.offset"] as? Int64 == Int64(offset)
     }
 
     func propagates(_ block: CodeBlockSyntax, binding: Binding) -> Bool {
