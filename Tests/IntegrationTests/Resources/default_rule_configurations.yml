@@ -1220,6 +1220,7 @@ test_case_accessibility:
 test_only_package_product:
   severity: warning
   test_only_products: []
+  root_package_paths: ["."]
   meta:
     opt-in: true
     correctable: false
