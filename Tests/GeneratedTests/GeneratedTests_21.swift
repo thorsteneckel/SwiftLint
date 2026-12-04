@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReuseIterationElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReuseIterationElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReusedAnyIteratorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleElementContainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleElementContainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleIterationLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleIterationLoopRule.description)
     }
 }

@@ -407,6 +407,7 @@ public let builtInRules: [any Rule.Type] = [
     ParameterMemberMutationRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,
+    PlainStringRegexTestRule.self,
     PossibleRawStringInterpolationRule.self,
     PreferAssetSymbolsRule.self,
     PreferBoundOptionalValueRule.self,

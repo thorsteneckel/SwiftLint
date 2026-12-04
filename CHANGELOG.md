@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `plain_string_regex_test` analyzer rule to detect
+  literal regex searches with an equivalent standard string comparison.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `property_getter_method_name` analyzer rule for getters that only read a stored property.
   [thorsteneckel](https://github.com/thorsteneckel)
 
