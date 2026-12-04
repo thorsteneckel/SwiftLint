@@ -307,6 +307,14 @@ enum_case_associated_values_count:
   meta:
     opt-in: true
     correctable: false
+error_type_suffix:
+  severity: warning
+  suffixes: ["Error"]
+  excluded_names: []
+  include_public: false
+  meta:
+    opt-in: true
+    correctable: false
 expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error
