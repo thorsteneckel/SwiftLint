@@ -163,6 +163,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferSelfTypeOverTypeOfSelfRule.self,
     PreferTypeCheckingRule.self,
     PreferZeroOverExplicitInitRule.self,
+    PreferredStringMethodRule.self,
     PrefixedTopLevelConstantRule.self,
     PrivateActionRule.self,
     PrivateOutletRule.self,
