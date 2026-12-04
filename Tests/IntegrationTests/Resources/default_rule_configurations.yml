@@ -2803,6 +2803,11 @@ redundant_sorted_array:
   meta:
     opt-in: true
     correctable: false
+redundant_split_defaults:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_string_enum_value:
   severity: warning
   meta:

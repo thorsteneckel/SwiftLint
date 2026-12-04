@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `redundant_split_defaults` analyzer rule to detect explicit split defaults
+  when removing them preserves the resolved standard library overload and result type.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `invalid_stored_regex_bracket` analyzer rule to detect
   misplaced closing brackets in rejected, compiler-resolved stored regex patterns.  
   [thorsteneckel](https://github.com/thorsteneckel)

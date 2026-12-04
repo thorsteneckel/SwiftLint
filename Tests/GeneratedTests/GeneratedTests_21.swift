@@ -114,6 +114,14 @@ struct RedundantSortedArrayRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantSplitDefaultsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantSplitDefaultsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantStringEnumValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RelativeFileURLBaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RelativeFileURLBaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatWhileTrueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatWhileTrueRule.description)
     }
 }
