@@ -2488,6 +2488,11 @@ return_value_from_void_function:
   meta:
     opt-in: true
     correctable: true
+reuse_iteration_element:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 scalar_identity_conversion:
   severity: warning
   meta:

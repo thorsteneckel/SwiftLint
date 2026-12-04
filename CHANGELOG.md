@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `reuse_iteration_element` analyzer rule for redundant reads within array and dictionary loops.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `ascii_scalar_character_group` analyzer rule to detect
   literal character groups with an identical ASCII scalar predicate.  
   [thorsteneckel](https://github.com/thorsteneckel)

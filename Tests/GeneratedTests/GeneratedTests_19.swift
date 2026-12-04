@@ -42,6 +42,14 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ReuseIterationElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReuseIterationElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleIterationLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleIterationLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }
