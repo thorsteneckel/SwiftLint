@@ -642,6 +642,7 @@ public let builtInRules: [any Rule.Type] = [
     UncheckedProcessOutcomeRule.self,
     UnclosedLocalFileHandleRule.self,
     UnderlyingErrorKeyLiteralRule.self,
+    UndifferentiatedThrownErrorRule.self,
     UndocumentedStreamElementsRule.self,
     UnhandledThrowingTaskRule.self,
     UninformativeRuleDescriptionRule.self,

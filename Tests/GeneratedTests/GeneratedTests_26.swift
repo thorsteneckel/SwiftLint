@@ -106,6 +106,14 @@ struct UnderlyingErrorKeyLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UndifferentiatedThrownErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UndifferentiatedThrownErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UndocumentedStreamElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededThrowsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededThrowsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnownedVariableCaptureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnownedVariableCaptureRule.description)
     }
 }

@@ -3505,6 +3505,12 @@ underlying_error_key_literal:
   meta:
     opt-in: true
     correctable: false
+undifferentiated_thrown_error:
+  severity: warning
+  generic_factory_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 undocumented_stream_elements:
   severity: warning
   meta:

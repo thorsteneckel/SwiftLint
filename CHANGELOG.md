@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add an `undifferentiated_thrown_error` analyzer rule for newly constructed placeholder errors.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `enum_keyed_options` analyzer rule to suggest typed keys for private Bool
   options already documented and used through a string-backed enum.  
   [thorsteneckel](https://github.com/thorsteneckel)
