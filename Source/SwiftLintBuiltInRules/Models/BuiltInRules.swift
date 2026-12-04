@@ -74,6 +74,7 @@ public let builtInRules: [any Rule.Type] = [
     DiscouragedObjectLiteralRule.self,
     DiscouragedOptionalBooleanRule.self,
     DiscouragedOptionalCollectionRule.self,
+    DoCatchStatementCountRule.self,
     DocBlockClosingNewlineRule.self,
     DocCEmptyFunctionSignatureSummaryRule.self,
     DocCEmptyHeadingRule.self,

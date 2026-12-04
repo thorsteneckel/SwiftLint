@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInMethodCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInMethodCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverriddenSuperCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverriddenSuperCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverrideInExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverrideInExtensionRule.description)
     }
 }

@@ -389,6 +389,12 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+do_catch_statement_count:
+  warning: 5
+  only_throwing: false
+  meta:
+    opt-in: true
+    correctable: false
 doc_block_closing_newline:
   severity: warning
   meta:

@@ -186,6 +186,14 @@ struct DiscouragedOptionalCollectionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DoCatchStatementCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DoCatchStatementCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocBlockClosingNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCEmptyHeadingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCEmptyHeadingRule.description)
     }
 }
