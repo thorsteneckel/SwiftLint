@@ -677,6 +677,12 @@ mark:
   meta:
     opt-in: false
     correctable: true
+memoized_field_name:
+  severity: warning
+  fields: []
+  meta:
+    opt-in: true
+    correctable: false
 missing_docs:
   warning: [open, public]
   excludes_extensions: true

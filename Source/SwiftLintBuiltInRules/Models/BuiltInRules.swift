@@ -118,6 +118,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalDocCommentRule.self,
     LowerACLThanParentRule.self,
     MarkRule.self,
+    MemoizedFieldNameRule.self,
     MissingDocsRule.self,
     ModifierOrderRule.self,
     MultilineArgumentsBracketsRule.self,
