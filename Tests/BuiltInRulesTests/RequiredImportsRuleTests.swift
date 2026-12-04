@@ -11,7 +11,14 @@ struct RequiredImportsRuleTests {
         let source = "@_exported import Present.Tools\nprotocol API {}"
         let violations = rule.validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
-        #expect(violations.first?.reason == "Missing required imports: Alpha, Zed")
+        #expect(violations.first?.reason == "Missing required imports: Alpha, Zed (configured)")
+    }
+
+    @Test
+    func configuredNameEndingInPeriodDoesNotCrash() throws {
+        let rule = try RequiredImportsRule(configuration: ["modules": ["Example."]])
+        let result = rule.validate(file: SwiftLintFile(contents: "struct Example {}"))
+        #expect(result.first?.reason == "Missing required imports: Example. (configured)")
     }
 
     @Test

@@ -41,7 +41,7 @@ private extension RequiredImportsRule {
                 let names = missing.values.sorted().joined(separator: ", ")
                 violations.append(.init(
                     position: first.positionAfterSkippingLeadingTrivia,
-                    reason: "Missing required imports: " + names
+                    reason: "Missing required imports: " + names + " (configured)"
                 ))
             }
             return .skipChildren
