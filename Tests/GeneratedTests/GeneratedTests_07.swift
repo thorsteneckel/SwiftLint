@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitEnumRawValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitEnumRawValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitFileTextEncodingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLLastPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLLastPathComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLParentDirectoryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLParentDirectoryRule.description)
     }
 }

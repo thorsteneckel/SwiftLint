@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ObsoleteTLSMinimumRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ObsoleteTLSMinimumRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OctalFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PeriodSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PeriodSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PossibleRawStringInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PossibleRawStringInterpolationRule.description)
     }
 }

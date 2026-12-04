@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateTupleAssignmentTargetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitEmptyClosureParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitEmptyClosureParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitEnumRawValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitEnumRawValueRule.description)
     }
 }

@@ -106,6 +106,14 @@ struct DocCReturnBeforeParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCSummaryCapitalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCSummaryCapitalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCThrowsContractRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateToolDirectiveRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateToolDirectiveRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateTupleAssignmentTargetRule.description)
     }
 }

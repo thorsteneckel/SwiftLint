@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_summary_capitalization` rule to detect
+  lowercase openings of plain English or German documentation summaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `ambiguous_negative_assignment` analyzer rule to flag assignments of a
   negative step opposite an arithmetic update to the same local.  
   [thorsteneckel](https://github.com/thorsteneckel)

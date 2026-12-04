@@ -595,6 +595,13 @@ docc_return_before_parameter:
   meta:
     opt-in: true
     correctable: false
+docc_summary_capitalization:
+  severity: warning
+  language: en
+  allowed_starts: []
+  meta:
+    opt-in: true
+    correctable: false
 docc_throws_contract:
   severity: warning
   meta:
