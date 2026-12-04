@@ -1749,6 +1749,11 @@ prefer_bound_optional_value:
   meta:
     opt-in: true
     correctable: false
+prefer_compact_map_for_nil_filter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_condition_list:
   severity: warning
   meta:

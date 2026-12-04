@@ -130,6 +130,14 @@ struct PreferBoundOptionalValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferCompactMapForNilFilterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferCompactMapForNilFilterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferNonzeroBitCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferNonzeroBitCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferRawStringForQuotesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferRawStringForQuotesRule.description)
     }
 }

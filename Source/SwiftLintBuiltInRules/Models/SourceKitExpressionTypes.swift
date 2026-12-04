@@ -30,7 +30,10 @@ struct SourceKitExpressionTypes {
 
     subscript(expression: some ExprSyntaxProtocol) -> String? {
         let start = expression.positionAfterSkippingLeadingTrivia.utf8Offset
-        let range = start..<expression.endPositionBeforeTrailingTrivia.utf8Offset
+        return self[start..<expression.endPositionBeforeTrailingTrivia.utf8Offset]
+    }
+
+    subscript(range: Range<Int>) -> String? {
         guard let matches = types[range], matches.count == 1 else { return nil }
         return matches.first
     }

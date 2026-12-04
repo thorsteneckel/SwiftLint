@@ -710,6 +710,8 @@
 * Add the `single_element_contains` analyzer rule for searching a one-element array of standard values.
 * Add the opt-in `business_current_day_calendar` analyzer rule to detect
   implicit user time zones in business-day calculations for today.  
+* Add the `prefer_compact_map_for_nil_filter` analyzer rule to combine pure nil filters and
+  unwraps on arrays and dictionaries.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

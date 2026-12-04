@@ -320,6 +320,7 @@ public let builtInRules: [any Rule.Type] = [
     PossibleRawStringInterpolationRule.self,
     PreferAssetSymbolsRule.self,
     PreferBoundOptionalValueRule.self,
+    PreferCompactMapForNilFilterRule.self,
     PreferConditionListRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferElseIfRule.self,
