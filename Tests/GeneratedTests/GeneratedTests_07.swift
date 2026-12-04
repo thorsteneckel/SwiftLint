@@ -122,6 +122,14 @@ struct FileNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FilePathIsAbsoluteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FilePathIsAbsoluteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }

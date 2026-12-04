@@ -169,6 +169,7 @@ public let builtInRules: [any Rule.Type] = [
     FileManagerRemoveURLRule.self,
     FileNameNoSpaceRule.self,
     FileNameRule.self,
+    FilePathIsAbsoluteRule.self,
     FileTypesOrderRule.self,
     FileURLLastPathComponentRule.self,
     FileURLPathExtensionRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantBooleanComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantBooleanComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantCommentSlashesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatWhileTrueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedRegexSpacesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedRegexSpacesRule.description)
     }
 }

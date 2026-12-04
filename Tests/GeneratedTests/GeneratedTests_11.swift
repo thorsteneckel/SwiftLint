@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MixedCaseRegexRangeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedCaseRegexRangeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MixedLogicalOperatorsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NSObjectPreferIsEqualRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NaturalMinMaxOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NaturalMinMaxOrderRule.description)
     }
 }

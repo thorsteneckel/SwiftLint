@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NonOverridableClassDeclarationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonOverridableClassDeclarationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonTriggeringExampleMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageDependencyRationaleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageDependencyRationaleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PackageReleaseRequirementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PackageReleaseRequirementRule.description)
     }
 }

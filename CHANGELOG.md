@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_path_is_absolute` analyzer rule for manual slash-root checks on Apple FilePath values.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `file_existence_precondition` analyzer rule to detect a FileManager operation
   guarded by an immediate existence check for the same path.  
   [thorsteneckel](https://github.com/thorsteneckel)
