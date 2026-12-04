@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedLocalVariableNamesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedLocalVariableNamesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedPackageSourceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShortLiteralRangeLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShortLiteralRangeLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandArgumentRule.description)
     }
 }

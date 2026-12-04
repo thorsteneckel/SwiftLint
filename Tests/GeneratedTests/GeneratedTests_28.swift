@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingSemicolonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingSemicolonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UndifferentiatedThrownErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UndifferentiatedThrownErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UndocumentedStreamElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UndocumentedStreamElementsRule.description)
     }
 }

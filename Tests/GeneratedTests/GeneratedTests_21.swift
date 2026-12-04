@@ -130,6 +130,14 @@ struct RangePatternContainsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RawQueryFragmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RawQueryFragmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantDecimalLiteralConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantDecimalLiteralConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDiscardableLetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDiscardableLetRule.description)
     }
 }

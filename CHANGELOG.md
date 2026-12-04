@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `raw_query_fragment` analyzer rule to detect
+  external filter and sort inputs forwarded into raw SQL text.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `url_consumer_scheme` analyzer rule to detect
   URL schemes outside the receiving API’s configured allowlist.  
   [thorsteneckel](https://github.com/thorsteneckel)
