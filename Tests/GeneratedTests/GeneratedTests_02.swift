@@ -170,6 +170,14 @@ struct DuplicateEnumCasesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DuplicateGuardedCatchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateGuardedCatchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }

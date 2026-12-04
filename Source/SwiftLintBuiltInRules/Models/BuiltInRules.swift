@@ -47,6 +47,7 @@ public let builtInRules: [any Rule.Type] = [
     DiscouragedOptionalCollectionRule.self,
     DuplicateConditionsRule.self,
     DuplicateEnumCasesRule.self,
+    DuplicateGuardedCatchRule.self,
     DuplicateImportsRule.self,
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicInlineRule.self,
