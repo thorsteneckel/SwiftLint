@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `comment_sentence_capitalization` rule to detect
+  lowercase openings of plain English or German comment sentences.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `filter_over_identity_compact_map` analyzer rule for filtering an array with `compactMap`.
   [thorsteneckel](https://github.com/thorsteneckel)
 

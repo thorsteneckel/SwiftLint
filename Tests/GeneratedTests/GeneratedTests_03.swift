@@ -18,6 +18,14 @@ struct CommaRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CommentSentenceCapitalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommentSentenceCapitalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContainsOverRangeNilComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContainsOverRangeNilComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContextualCollectionLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContextualCollectionLiteralRule.description)
     }
 }

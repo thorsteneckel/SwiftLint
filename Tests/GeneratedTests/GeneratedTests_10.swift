@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidFormatConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidFormatConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LetVarWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LetVarWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LexicalDotPathComponentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LexicalDotPathComponentRule.description)
     }
 }

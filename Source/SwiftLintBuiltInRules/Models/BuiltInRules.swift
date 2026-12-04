@@ -56,6 +56,7 @@ public let builtInRules: [any Rule.Type] = [
     ColonRule.self,
     CommaInheritanceRule.self,
     CommaRule.self,
+    CommentSentenceCapitalizationRule.self,
     CommentSpacingRule.self,
     CommentedOutCodeRule.self,
     CompactEmptyTypeBodyRule.self,
