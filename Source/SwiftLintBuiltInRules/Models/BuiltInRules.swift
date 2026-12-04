@@ -300,6 +300,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferConditionListRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferElseIfRule.self,
+    PreferFloatingPointIsZeroRule.self,
     PreferInfixOperatorCallRule.self,
     PreferKeyPathRule.self,
     PreferModuleImportRule.self,

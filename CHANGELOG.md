@@ -631,6 +631,8 @@
 * Add the opt-in `computed_floating_point_equality` analyzer rule to detect
   exact equality tests between calculated floating-point values.  
 * Add a `sole_string_interpolation` analyzer rule for assignments that interpolate one string variable.
+* Add the `prefer_floating_point_is_zero` analyzer rule for zero-equality
+  tests on Swift Float and Double values.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

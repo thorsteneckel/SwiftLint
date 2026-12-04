@@ -170,6 +170,14 @@ struct PreferElseIfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferFloatingPointIsZeroRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferFloatingPointIsZeroRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferInfixOperatorCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferNimbleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferNonzeroBitCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferNonzeroBitCountRule.description)
     }
 }
