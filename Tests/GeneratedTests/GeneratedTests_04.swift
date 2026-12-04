@@ -34,6 +34,14 @@ struct ForceUnwrappingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FoundationRawRegexPatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FoundationRawRegexPatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
