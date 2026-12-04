@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedArrayMembershipRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedArrayMembershipRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedDictionaryLookupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SNMPSessionPrivacyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SNMPSessionPrivacyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
     }
 }

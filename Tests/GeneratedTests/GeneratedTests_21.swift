@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicDefaultLiteralLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDefaultLiteralLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicDocCSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantJoinedStringMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantJumpLabelRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantJumpLabelRule.description)
     }
 }

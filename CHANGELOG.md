@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `legacy_snmp_version` analyzer rule for macOS clients requiring SNMPv3.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `tar_extraction_safeguards` analyzer rule to detect
   missing libarchive path protections in an untrusted TAR importer.  
   [thorsteneckel](https://github.com/thorsteneckel)

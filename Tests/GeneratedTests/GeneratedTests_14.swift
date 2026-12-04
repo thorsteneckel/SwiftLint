@@ -58,6 +58,14 @@ struct LegacyRandomRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LegacySNMPVersionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacySNMPVersionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LoopCounterDirectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LoopCounterDirectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LoopGuardBindingsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LoopGuardBindingsRule.description)
     }
 }
