@@ -243,6 +243,7 @@ public let builtInRules: [any Rule.Type] = [
     UnusedParameterRule.self,
     UnusedSetterValueRule.self,
     ValidIBInspectableRule.self,
+    ValueDataClassRule.self,
     VariableShadowingRule.self,
     VerticalParameterAlignmentOnCallRule.self,
     VerticalParameterAlignmentRule.self,
