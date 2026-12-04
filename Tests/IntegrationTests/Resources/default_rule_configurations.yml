@@ -1653,6 +1653,12 @@ package_dependency_rationale:
   meta:
     opt-in: true
     correctable: false
+package_resource_source_path:
+  severity: warning
+  include_executable_targets: false
+  meta:
+    opt-in: true
+    correctable: false
 parameter_member_mutation:
   severity: warning
   meta:

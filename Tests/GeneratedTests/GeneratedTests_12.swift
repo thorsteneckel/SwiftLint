@@ -186,6 +186,14 @@ struct PackageDependencyRationaleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PackageResourceSourcePathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageResourceSourcePathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ParameterMemberMutationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PatternMatchingKeywordsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PatternMatchingKeywordsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PeriodSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PeriodSpacingRule.description)
     }
 }

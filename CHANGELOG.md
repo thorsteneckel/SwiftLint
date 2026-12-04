@@ -672,6 +672,8 @@
 
 * Add the `local_element_self_assignment` analyzer rule to detect a local array or tuple element
   copied onto itself immediately after initialization.  
+* Add the opt-in `package_resource_source_path` analyzer rule to detect
+  paths into the source checkout for resources shipped by SwiftPM.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
