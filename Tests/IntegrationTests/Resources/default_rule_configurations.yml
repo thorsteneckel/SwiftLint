@@ -2761,6 +2761,13 @@ repeat_while_true:
   meta:
     opt-in: true
     correctable: false
+repeated_array_membership:
+  severity: warning
+  minimum_elements: 8
+  minimum_uses: 3
+  meta:
+    opt-in: true
+    correctable: false
 repeated_dictionary_lookup:
   severity: warning
   meta:

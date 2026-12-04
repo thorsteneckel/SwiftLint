@@ -510,6 +510,7 @@ public let builtInRules: [any Rule.Type] = [
     RegularFileEmptinessReadRule.self,
     RelativeFileURLBaseRule.self,
     RepeatWhileTrueRule.self,
+    RepeatedArrayMembershipRule.self,
     RepeatedDictionaryLookupRule.self,
     RepeatedRegexSpacesRule.self,
     RepeatedStringAffixChecksRule.self,

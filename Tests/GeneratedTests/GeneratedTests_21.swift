@@ -50,6 +50,14 @@ struct RepeatWhileTrueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RepeatedArrayMembershipRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedArrayMembershipRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedDictionaryLookupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ScalarIdentityConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfBindingRule.description)
     }
 }

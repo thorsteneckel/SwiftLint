@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `repeated_array_membership` analyzer rule to review reused private selections for Set membership.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `split_regex_grapheme_class` analyzer rule to detect
   character classes that match individual scalars of a single displayed character.  
   [thorsteneckel](https://github.com/thorsteneckel)
