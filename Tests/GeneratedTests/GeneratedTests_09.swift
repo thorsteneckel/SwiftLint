@@ -26,6 +26,14 @@ struct InsecurePackageDependencyTransportRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IntegerRangeConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IntegerRangeConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacySwiftUIAspectRatioRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyUIGraphicsFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyUIGraphicsFunctionRule.description)
     }
 }

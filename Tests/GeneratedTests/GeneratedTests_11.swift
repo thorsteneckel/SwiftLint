@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineArrayElementsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineArrayElementsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineBlockCommentStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NestedMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NestedMinMaxRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestingRule.description)
     }
 }

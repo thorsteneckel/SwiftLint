@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NestingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NeutralIntegerOperationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ObsoleteTLSMinimumRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ObsoleteTLSMinimumRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OctalFilePermissionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OctalFilePermissionsRule.description)
     }
 }

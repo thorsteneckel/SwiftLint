@@ -1123,6 +1123,11 @@ insecure_package_dependency_transport:
   meta:
     opt-in: true
     correctable: false
+integer_range_condition:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 interpolated_string_literal:
   severity: warning
   meta:

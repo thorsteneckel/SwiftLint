@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `integer_range_condition` analyzer rule for paired fixed integer bounds.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `test_only_package_product` analyzer rule to detect
   configured test products reachable from shipped Swift package targets.  
   [thorsteneckel](https://github.com/thorsteneckel)
