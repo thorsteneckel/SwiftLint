@@ -82,6 +82,14 @@ struct SyntacticSugarRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SyntaxNodeTypePredicateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntaxNodeTypePredicateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }
