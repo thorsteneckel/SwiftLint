@@ -721,6 +721,11 @@ docc_field_capitalization:
   meta:
     opt-in: true
     correctable: false
+docc_field_separator:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 docc_heading_without_blank_line:
   severity: warning
   meta:

@@ -74,6 +74,14 @@ struct DocCFieldCapitalizationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCFieldSeparatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCFieldSeparatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateRegexCharacterClassElementRule.description)
     }
 }

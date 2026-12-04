@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateRegexCharacterClassElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateSetLiteralElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EnumCaseAssociatedValuesLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EnvironmentKeySpellingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EnvironmentKeySpellingRule.description)
     }
 }

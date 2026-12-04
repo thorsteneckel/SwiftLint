@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_field_separator` analyzer rule to detect
+  misplaced DocC field separators verified against compiler-rendered documentation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `current_home_tilde_expansion` analyzer rule for Foundation home-directory paths.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

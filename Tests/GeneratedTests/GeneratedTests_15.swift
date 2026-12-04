@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSObjectPreferIsEqualRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSObjectPreferIsEqualRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NamedRegexMatchCapturesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideParensRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideStringInterpolationRule.description)
     }
 }

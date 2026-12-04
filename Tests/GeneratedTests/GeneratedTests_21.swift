@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatWhileTrueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatWhileTrueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedDictionaryLookupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SetInsertLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SharedTestDateProviderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SharedTestDateProviderRule.description)
     }
 }

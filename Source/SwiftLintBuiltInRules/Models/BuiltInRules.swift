@@ -138,6 +138,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCEmptyFunctionSignatureSummaryRule.self,
     DocCEmptyHeadingRule.self,
     DocCFieldCapitalizationRule.self,
+    DocCFieldSeparatorRule.self,
     DocCHeadingWithoutBlankLineRule.self,
     DocCImplicitVoidReturnsRule.self,
     DocCIndentedSectionHeadingRule.self,
