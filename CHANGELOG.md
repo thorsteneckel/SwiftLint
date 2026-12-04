@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `dependent_rule_message_expectation` analyzer rule to detect
+  assertions that take their expected diagnostic text from a configured production message.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
