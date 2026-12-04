@@ -96,7 +96,7 @@ struct LocalKVCProperty {
         let req = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(ref.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
-        guard let info = try? req.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+        guard let info = try? req.sendIfNotDisabled(), path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let selected = info["key.offset"] as? Int64 else { return false }
         return selected == offset
     }
