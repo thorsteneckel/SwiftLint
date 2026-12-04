@@ -66,6 +66,14 @@ struct ConvenienceTypeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CurrentHomeTildeExpansionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CurrentHomeTildeExpansionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CyclomaticComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }
