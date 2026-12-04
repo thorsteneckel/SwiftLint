@@ -20,6 +20,26 @@ struct DocCIndentedSectionHeadingRule: AnalyzerRule {
             The rule leaves the final formatting decision to the documentation author.
             """,
         kind: .style,
+        nonTriggeringExamples: [
+            """
+            /// Returns the cached item.
+            ///
+            /// ## Discussion
+            ///
+            /// The result is cached.
+            public func item() {}
+            """.asExample(configuration: ["expected_sections": ["Discussion"]]),
+        ],
+        triggeringExamples: [
+            """
+            /// Returns the cached item.
+            ///
+            ///     ↓## Discussion
+            ///
+            /// The result is cached.
+            public func item() {}
+            """.asExample(configuration: ["expected_sections": ["Discussion"]]),
+        ],
         requiresFileOnDisk: true
     )
 
