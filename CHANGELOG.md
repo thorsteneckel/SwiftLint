@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `xml_resolver_resource_policy` analyzer rule for XML resource selections and resolver delegates.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_default_literal_length` analyzer rule for published library API defaults.
   [thorsteneckel](https://github.com/thorsteneckel)
 
