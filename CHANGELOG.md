@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an `only_after_multiline_closures` option to `multiline_function_chains`
+  for a line break before the next method after a multiline closure argument.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `swiftlint_file_source_path` analyzer rule to detect
   indirect source path access through SourceKitten or a newly constructed diagnostic location.  
   [thorsteneckel](https://github.com/thorsteneckel)

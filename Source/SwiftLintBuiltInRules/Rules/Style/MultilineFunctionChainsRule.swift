@@ -1,15 +1,21 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftSyntax
 
 @DisabledWithoutSourceKit
 struct MultilineFunctionChainsRule: ASTRule, OptInRule {
-    var configuration = SeverityConfiguration<Self>(.warning)
+    var configuration = MultilineFunctionChainsConfiguration()
 
     static let description = RuleDescription(
         identifier: "multiline_function_chains",
         name: "Multiline Function Chains",
         description: "Chained function calls should be either on the same line, or one per line",
+        rationale: """
+            Enable `only_after_multiline_closures` to require a line break before a chained method when the
+            preceding call ends with a multiline closure argument. This mode also recognizes free functions and
+            grouped call results. It allows standalone property access, subscripts and other multiline arguments.
+            """,
         kind: .style,
         nonTriggeringExamples: #examples([
             "let evenSquaresSum = [20, 17, 35, 4].filter { $0 % 2 == 0 }.map { $0 * $0 }.reduce(0, +)",
@@ -93,6 +99,19 @@ struct MultilineFunctionChainsRule: ASTRule, OptInRule {
             """,
         ])
     )
+
+    func validate(file: SwiftLintFile) -> [StyleViolation] {
+        guard configuration.onlyAfterMultilineClosures else {
+            return validate(file: file, dictionary: file.structureDictionary)
+        }
+        let visitor = ClosureChainVisitor(locationConverter: file.locationConverter)
+        visitor.walk(file.syntaxTree)
+        return visitor.positions.map { position in
+            StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
+                           location: Location(file: file, position: position),
+                           reason: "Start the chained method on a new line after the multiline closure")
+        }
+    }
 
     func validate(file: SwiftLintFile,
                   kind: SwiftExpressionKind,
@@ -219,5 +238,49 @@ private extension SourceKittenDictionary {
             }
             return dictionary
         }
+    }
+}
+
+private final class ClosureChainVisitor: SyntaxVisitor {
+    let locationConverter: SourceLocationConverter
+    var positions = [AbsolutePosition]()
+
+    init(locationConverter: SourceLocationConverter) {
+        self.locationConverter = locationConverter
+        super.init(viewMode: .sourceAccurate)
+    }
+
+    override func visitPost(_ node: FunctionCallExprSyntax) {
+        guard let member = node.calledExpression.as(MemberAccessExprSyntax.self), let receiver = member.base,
+              let previous = receiver.closureChainCall, let closure = previous.lastClosureArgument,
+              line(at: closure.leftBrace.positionAfterSkippingLeadingTrivia) <
+                line(at: closure.rightBrace.positionAfterSkippingLeadingTrivia),
+              line(at: receiver.endPositionBeforeTrailingTrivia) ==
+                line(at: member.period.positionAfterSkippingLeadingTrivia),
+              !receiver.trailingTrivia.containsComments, !member.period.leadingTrivia.containsComments else { return }
+        positions.append(member.period.positionAfterSkippingLeadingTrivia)
+    }
+
+    private func line(at position: AbsolutePosition) -> Int {
+        locationConverter.location(for: position).line
+    }
+}
+
+private extension ExprSyntax {
+    var closureChainCall: FunctionCallExprSyntax? {
+        if let optional = `as`(OptionalChainingExprSyntax.self) { return optional.expression.closureChainCall }
+        if let force = `as`(ForceUnwrapExprSyntax.self) { return force.expression.closureChainCall }
+        if let tuple = `as`(TupleExprSyntax.self) {
+            guard let element = tuple.elements.onlyElement, element.label == nil else { return nil }
+            return element.expression.closureChainCall
+        }
+        return `as`(FunctionCallExprSyntax.self)
+    }
+}
+
+private extension FunctionCallExprSyntax {
+    var lastClosureArgument: ClosureExprSyntax? {
+        additionalTrailingClosures.last?.closure ?? trailingClosure ??
+            arguments.last?.expression.as(ClosureExprSyntax.self)
     }
 }

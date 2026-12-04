@@ -1983,6 +1983,7 @@ multiline_dictionary_elements:
     correctable: false
 multiline_function_chains:
   severity: warning
+  only_after_multiline_closures: false
   meta:
     opt-in: true
     correctable: false
