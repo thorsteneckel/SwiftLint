@@ -106,6 +106,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLLastPathComponentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLLastPathComponentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLPathExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceUnwrapOptionalChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceUnwrapOptionalChainRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceUnwrappingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceUnwrappingRule.description)
     }
 }

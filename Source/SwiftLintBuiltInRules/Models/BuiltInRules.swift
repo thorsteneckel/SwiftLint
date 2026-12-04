@@ -167,6 +167,7 @@ public let builtInRules: [any Rule.Type] = [
     FileNameNoSpaceRule.self,
     FileNameRule.self,
     FileTypesOrderRule.self,
+    FileURLLastPathComponentRule.self,
     FileURLPathExtensionRule.self,
     FinalBareReturnRule.self,
     FinalTestCaseRule.self,

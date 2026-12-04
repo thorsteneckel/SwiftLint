@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_url_last_path_component` analyzer rule for equivalent filename extraction.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `unchanged_inout_reduction` analyzer rule for reductions that leave their inout seed unchanged.
   [thorsteneckel](https://github.com/thorsteneckel)
 

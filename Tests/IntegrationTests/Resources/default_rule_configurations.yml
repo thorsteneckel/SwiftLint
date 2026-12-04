@@ -878,6 +878,11 @@ file_types_order:
   meta:
     opt-in: true
     correctable: false
+file_url_last_path_component:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_url_path_extension:
   severity: warning
   meta:
