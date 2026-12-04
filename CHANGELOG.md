@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `shipping_debug_trap` analyzer rule to detect
+  active breakpoint signals in configured shipping builds.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `immediately_caught_enum_error` analyzer rule to detect throws that only
   dispatch to a local catch that ignores the error.  
   [thorsteneckel](https://github.com/thorsteneckel)

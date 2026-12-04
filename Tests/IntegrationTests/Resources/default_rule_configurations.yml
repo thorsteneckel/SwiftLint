@@ -2424,6 +2424,13 @@ semicolon_spacing:
   meta:
     opt-in: true
     correctable: false
+shipping_debug_trap:
+  severity: warning
+  shipping_modules: []
+  shipping_conditions: []
+  meta:
+    opt-in: true
+    correctable: false
 short_literal_range_loop:
   severity: warning
   meta:

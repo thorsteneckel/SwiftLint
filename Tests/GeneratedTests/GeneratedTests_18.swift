@@ -146,6 +146,14 @@ struct SemicolonSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ShippingDebugTrapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShippingDebugTrapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShortLiteralRangeLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleBinaryContinuationIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleExtendedRegexDelimiterRule.description)
     }
 }
