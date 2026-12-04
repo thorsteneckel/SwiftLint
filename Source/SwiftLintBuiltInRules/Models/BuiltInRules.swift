@@ -189,6 +189,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantStringEnumValueRule.self,
     RedundantTypeAnnotationRule.self,
     RedundantVoidReturnRule.self,
+    RepeatedLocalizedErrorRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
     ReturnArrowWhitespaceRule.self,
