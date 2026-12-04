@@ -380,6 +380,11 @@ file_length:
   meta:
     opt-in: false
     correctable: false
+file_manager_remove_url:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_name:
   severity: warning
   excluded: ["LinuxMain.swift", "main.swift"]
