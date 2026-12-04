@@ -496,6 +496,7 @@ public let builtInRules: [any Rule.Type] = [
     ReturnCountRule.self,
     ReturnValueFromVoidFunctionRule.self,
     ReuseIterationElementRule.self,
+    ReusedAnyIteratorRule.self,
     ScalarIdentityConversionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,

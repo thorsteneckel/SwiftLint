@@ -138,6 +138,14 @@ struct ReuseIterationElementRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ReusedAnyIteratorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReusedAnyIteratorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
     }
 }

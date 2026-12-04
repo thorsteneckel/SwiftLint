@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `reused_any_iterator` analyzer rule to detect adjacent array constructions
+  that consume the same single-pass Swift iterator.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `document_replacement_policy` analyzer rule for explicit Foundation document replacement policies.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

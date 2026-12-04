@@ -2694,6 +2694,11 @@ reuse_iteration_element:
   meta:
     opt-in: true
     correctable: false
+reused_any_iterator:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 scalar_identity_conversion:
   severity: warning
   meta:
