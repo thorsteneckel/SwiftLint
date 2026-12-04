@@ -5,7 +5,7 @@ import SwiftSyntax
 struct URLConsumerSchemeRule: AnalyzerRule {
     var configuration = URLConsumerSchemeConfiguration()
 
-    private static var exampleSettings: [String: Any] {
+    private static var exampleSettings: [String: any Sendable] {
         ["data_schemes": ["file"]]
     }
 
