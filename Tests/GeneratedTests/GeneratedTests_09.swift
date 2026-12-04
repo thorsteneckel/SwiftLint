@@ -106,6 +106,14 @@ struct ToggleBoolRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TolerantFoundationIntegerParsingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TolerantFoundationIntegerParsingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }
