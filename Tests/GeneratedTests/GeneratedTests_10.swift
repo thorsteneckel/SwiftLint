@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSLocalizedStringRequireBundleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSLocalizedStringRequireBundleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NumberSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NumberSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NumberedIdentifierStyleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NumberedIdentifierStyleRule.description)
     }
 }

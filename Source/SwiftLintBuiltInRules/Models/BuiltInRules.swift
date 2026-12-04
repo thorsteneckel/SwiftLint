@@ -100,6 +100,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicateRegexCharacterClassElementRule.self,
     DuplicateSetLiteralElementRule.self,
     DuplicateTestLiteralArgumentRule.self,
+    DuplicateToolDirectiveRule.self,
     DuplicateTupleAssignmentTargetRule.self,
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicInlineRule.self,

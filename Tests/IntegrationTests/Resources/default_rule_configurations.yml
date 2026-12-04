@@ -505,6 +505,11 @@ duplicate_test_literal_argument:
   meta:
     opt-in: true
     correctable: false
+duplicate_tool_directive:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_tuple_assignment_target:
   severity: warning
   meta:

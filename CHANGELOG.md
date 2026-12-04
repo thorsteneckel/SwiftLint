@@ -555,6 +555,10 @@
   array when a full slice is immediately materialized as the same array type.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the opt-in `duplicate_tool_directive` rule for adjacent copies of
+  SwiftLint commands and SwiftPM tools-version headers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
