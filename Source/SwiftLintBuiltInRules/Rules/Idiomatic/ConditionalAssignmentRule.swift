@@ -9,7 +9,7 @@ struct ConditionalAssignmentRule: Rule {
     static let description = RuleDescription(
         identifier: "conditional_assignment",
         name: "Conditional Assignment",
-        description: "Use an `if` or `switch` expression when every branch assigns a value to the same local variable.",
+        description: "Use an `if` or `switch` expression when every branch assigns a value to the same local variable",
         rationale: """
             A single assignment makes the common destination visible before the condition. Each branch must contain
             one assignment, so the existing local variable supplies the contextual type for the resulting expression.
