@@ -368,6 +368,11 @@ fatal_error_message:
   meta:
     opt-in: true
     correctable: false
+file_handle_reading_url:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_header:
   severity: warning
   meta:
