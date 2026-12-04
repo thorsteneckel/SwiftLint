@@ -1956,6 +1956,13 @@ superfluous_else:
   meta:
     opt-in: true
     correctable: true
+swift_script_shebang:
+  severity: warning
+  script_directories: []
+  allowed_launchers: ["/usr/bin/env swift", "/usr/bin/swift"]
+  meta:
+    opt-in: true
+    correctable: false
 switch_case_alignment:
   severity: warning
   indented_cases: false

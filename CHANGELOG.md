@@ -528,6 +528,9 @@
   can throw and flag contradictory local concrete error types.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add an opt-in interpreter check for configured Swift script directories.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

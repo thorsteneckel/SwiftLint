@@ -202,9 +202,9 @@ struct SuperfluousElseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct SwitchCaseAlignmentRuleGeneratedTests {
+struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SwitchCaseAlignmentRule.description)
+        verifyRule(SwiftScriptShebangRule.description)
     }
 }
