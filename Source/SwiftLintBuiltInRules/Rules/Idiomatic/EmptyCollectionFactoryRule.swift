@@ -102,7 +102,7 @@ private extension EmptyCollectionFactoryRule {
             if let call {
                 guard let callee = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName,
                       let info = symbolInfo(callee.positionAfterSkippingLeadingTrivia, in: path, arguments: arguments),
-                      info.value["key.filepath"] as? String == path.filepath, let usr = info.usr,
+                      info.value["key.filepath"] as? String == path.filepath, let usr = info.symbolIdentifier,
                       let offset = info.value["key.offset"] as? Int64, let label = labels[Int(offset)]
                 else { return false }
                 symbol = (callee, usr)
@@ -124,12 +124,15 @@ private extension EmptyCollectionFactoryRule {
                 let revised = SourceKitExpressionTypes(file: url, compilerArguments: args)
                 let expected = constructor == "Array" ? "s:S2ayxGycfc" : "s:S2Dyxq_Gycfc"
                 guard revised[offset..<offset + reference.utf8.count] == factory,
-                      symbolInfo(initPosition, in: url, arguments: args)?.usr == expected else { return false }
+                      symbolInfo(initPosition, in: url, arguments: args)?.symbolIdentifier == expected else {
+                    return false
+                }
                 guard let call, let (token, original) = symbol else { return true }
                 let callStart = call.positionAfterSkippingLeadingTrivia.utf8Offset
                 let callEnd = call.endPositionBeforeTrailingTrivia.utf8Offset + replacement.utf8.count - (end - start)
                 guard let result = types[call], revised[callStart..<callEnd] == result else { return false }
-                return symbolInfo(token.positionAfterSkippingLeadingTrivia, in: url, arguments: args)?.usr == original
+                let updatedSymbol = symbolInfo(token.positionAfterSkippingLeadingTrivia, in: url, arguments: args)
+                return updatedSymbol?.symbolIdentifier == original
             }
         }
 
