@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `reuse_iteration_element` analyzer rule for redundant reads within array and dictionary loops.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
