@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `array_interpolation_in_regex` analyzer rule for collection descriptions used as regex patterns.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `small_file_complete_read` analyzer rule for bounded whole-file reads.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

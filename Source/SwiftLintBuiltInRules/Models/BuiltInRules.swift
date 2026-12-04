@@ -16,6 +16,7 @@ public let builtInRules: [any Rule.Type] = [
     ArrayClearRangeRule.self,
     ArrayFirstAccessRule.self,
     ArrayInitRule.self,
+    ArrayInterpolationInRegexRule.self,
     ArrayTailAccessRule.self,
     AsciiDeclarationIdentifiersRule.self,
     AssertedCollectionMutationRule.self,

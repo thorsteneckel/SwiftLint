@@ -48,6 +48,11 @@ array_init:
   meta:
     opt-in: true
     correctable: false
+array_interpolation_in_regex:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 array_tail_access:
   severity: warning
   meta:

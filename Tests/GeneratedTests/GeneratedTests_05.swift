@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DetachedTaskSharedFieldWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DetachedTaskSharedFieldWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DictionaryIterationProjectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedOptionalCollectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedOptionalCollectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DoCatchStatementCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DoCatchStatementCountRule.description)
     }
 }

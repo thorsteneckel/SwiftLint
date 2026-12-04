@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentTicketRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentTicketRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TernaryConditionParensRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TernaryConditionParensRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CollectionAlignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollectionAlignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CollectionLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConfusableCommentScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConfusableCommentScalarRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConfusableDocCommentScalarRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConfusableDocCommentScalarRule.description)
     }
 }

@@ -33,13 +33,21 @@ struct StandardStringInterpolation {
 
     /// The compiler indexes implicit interpolation calls even inside variable initializers.
     static func standardAppends(in file: SwiftLintFile, path: URL, compilerArguments: [String]) -> Set<ByteCount> {
+        let standardStringAppend = "s:s26DefaultStringInterpolationV06appendC0yyxs06CustomB11Convertible" +
+            "Rzs20TextOutputStreamableRzlF"
+        return standardAppends(
+            matching: standardStringAppend, in: file, path: path, compilerArguments: compilerArguments
+        )
+    }
+
+    static func standardAppends(
+        matching usr: String, in file: SwiftLintFile, path: URL, compilerArguments: [String]
+    ) -> Set<ByteCount> {
         guard let response = try? Request.index(file: path.filepath, arguments: compilerArguments).sendIfNotDisabled()
         else { return [] }
         let index = SourceKittenDictionary(response)
-        let standardStringAppend = "s:s26DefaultStringInterpolationV06appendC0yyxs06CustomB11Convertible" +
-            "Rzs20TextOutputStreamableRzlF"
         return Set(index.traverseEntitiesDepthFirst { _, entity -> ByteCount? in
-            guard entity.usr == standardStringAppend,
+            guard entity.usr == usr,
                   let line = entity.line, let column = entity.column else { return nil }
             return file.stringView.byteOffset(forLine: line, bytePosition: column)
         })

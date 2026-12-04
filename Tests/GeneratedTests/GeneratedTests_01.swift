@@ -98,6 +98,14 @@ struct ArrayInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ArrayInterpolationInRegexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ArrayInterpolationInRegexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ArrayTailAccessRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineAfterGuardRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineAfterGuardRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineAfterMultilineConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineAfterMultilineConditionRule.description)
     }
 }

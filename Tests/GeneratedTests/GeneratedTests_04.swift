@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConfusableDocCommentScalarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConfusableDocCommentScalarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConfusableStringScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DescribingInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DescribingInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DetachedTaskSharedFieldWriteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DetachedTaskSharedFieldWriteRule.description)
     }
 }

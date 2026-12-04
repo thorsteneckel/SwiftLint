@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterMultilineConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterMultilineConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBeforeCommentGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CollectionAlignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CollectionAlignmentRule.description)
     }
 }

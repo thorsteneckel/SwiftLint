@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedAPIMemberRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedAPIMemberRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SilentCatchContinueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleBinaryContinuationIndentationRule.description)
     }
 }
