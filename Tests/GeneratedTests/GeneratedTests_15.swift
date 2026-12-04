@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferShortCircuitOrRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferShortCircuitOrRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReduceBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReduceBooleanRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceIntoRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceIntoRule.description)
     }
 }

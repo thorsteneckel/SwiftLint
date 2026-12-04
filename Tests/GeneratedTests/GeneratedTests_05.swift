@@ -98,6 +98,14 @@ struct DoubleBooleanNegationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DoubleCollectionReversalRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DoubleCollectionReversalRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateCharacterSetScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }

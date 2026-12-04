@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyDocLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitSelfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitTopLevelACLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitTopLevelACLRule.description)
     }
 }

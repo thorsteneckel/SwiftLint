@@ -590,6 +590,11 @@ double_boolean_negation:
   meta:
     opt-in: true
     correctable: false
+double_collection_reversal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_character_set_scalar:
   severity: warning
   meta:

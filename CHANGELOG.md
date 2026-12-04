@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `double_collection_reversal` analyzer rule for redundant reversal views of arrays and slices.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `lexicographic_version_comparison` analyzer rule to detect
   lexicographic ordering of known package, app, or system versions.  
   [thorsteneckel](https://github.com/thorsteneckel)
