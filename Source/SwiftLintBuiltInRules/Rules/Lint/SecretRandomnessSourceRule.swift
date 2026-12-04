@@ -16,6 +16,22 @@ struct SecretRandomnessSourceRule: AnalyzerRule {
             review when an integer draw reaches a secret input. SecRandomCopyBytes requires a checked success
             status before its output buffer is consumed. Random draws used only by tests, games and
             simulations have no secret consumer.
+
+            This profile treats `observe(_:)` in module `main` as a secret input, identifies `Simulation` as
+            deterministic, and records the system generator as reviewed for this target. Replace each symbol
+            with the declaration used by the target. For a registered input, use its SourceKit USR (`key.usr`).
+
+            ```yaml
+            analyzer_rules:
+              - secret_randomness_source
+            secret_randomness_source:
+              secret_inputs:
+                - '1|s:4main7observeyys5UInt8VF'
+              deterministic_generator_types:
+                - 'main.Simulation'
+              approved_generator_types:
+                - 'Swift.SystemRandomNumberGenerator'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
