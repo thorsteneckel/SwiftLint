@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlockBasedKVORuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlockBasedKVORule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessProcessEnvironmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompactShortFunctionSignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompactShortFunctionSignatureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompilerProtocolInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompilerProtocolInitRule.description)
     }
 }

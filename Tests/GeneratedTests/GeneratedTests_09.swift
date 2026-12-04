@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LeadingWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingZeroFileModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MalformedFormatSpecifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MalformedFormatSpecifierRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MarkRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MarkRule.description)
     }
 }

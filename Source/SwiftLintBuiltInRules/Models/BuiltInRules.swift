@@ -11,6 +11,7 @@ public let builtInRules: [any Rule.Type] = [
     AdjacentStringLiteralPlusRule.self,
     AnonymousArgumentInMultilineClosureRule.self,
     ArrayInitRule.self,
+    ArrayTailAccessRule.self,
     AsciiDeclarationIdentifiersRule.self,
     AssertedCollectionMutationRule.self,
     AsyncWithoutAwaitRule.self,

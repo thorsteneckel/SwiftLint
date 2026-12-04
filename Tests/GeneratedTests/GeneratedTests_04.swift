@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DictionaryIterationProjectionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DictionaryIterationProjectionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectCollectionIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCReturnBeforeParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCReturnBeforeParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCThrowsContractRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCThrowsContractRule.description)
     }
 }

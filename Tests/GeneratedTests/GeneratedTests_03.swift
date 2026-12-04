@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CompilerProtocolInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompilerProtocolInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompoundExpectConjunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DescribingInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DescribingInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DictionaryIterationProjectionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DictionaryIterationProjectionRule.description)
     }
 }

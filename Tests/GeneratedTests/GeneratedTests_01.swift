@@ -58,6 +58,14 @@ struct ArrayInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ArrayTailAccessRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ArrayTailAccessRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AsciiDeclarationIdentifiersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlanketDisableCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlanketDisableCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlockBasedKVORuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlockBasedKVORule.description)
     }
 }

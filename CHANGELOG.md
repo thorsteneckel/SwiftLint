@@ -680,6 +680,9 @@
 * Add the `literal_metatype` analyzer rule for dynamic type queries on standard literals.
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `array_tail_access` analyzer rule for checked last elements and clamped array suffixes.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
