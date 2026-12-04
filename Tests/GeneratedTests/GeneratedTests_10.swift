@@ -114,6 +114,14 @@ struct NonOverridableClassDeclarationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NonTriggeringExampleMarkerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonTriggeringExampleMarkerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NotificationCenterDetachmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OppositeBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OppositeBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalChainLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalChainLengthRule.description)
     }
 }

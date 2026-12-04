@@ -240,6 +240,7 @@ public let builtInRules: [any Rule.Type] = [
     NoSpaceInsideSubscriptsRule.self,
     NonOptionalStringDataConversionRule.self,
     NonOverridableClassDeclarationRule.self,
+    NonTriggeringExampleMarkerRule.self,
     NotificationCenterDetachmentRule.self,
     NumberSeparatorRule.self,
     NumberedIdentifierStyleRule.self,

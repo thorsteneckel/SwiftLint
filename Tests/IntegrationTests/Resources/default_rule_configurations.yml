@@ -1312,6 +1312,11 @@ non_overridable_class_declaration:
   meta:
     opt-in: true
     correctable: true
+non_triggering_example_marker:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 notification_center_detachment:
   severity: warning
   meta:
