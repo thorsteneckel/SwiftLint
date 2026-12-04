@@ -1096,6 +1096,14 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_kvc_key:
+  severity: warning
+  restricted_keys: []
+  permitted_keys: []
+  check_private_properties: false
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
