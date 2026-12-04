@@ -46,7 +46,7 @@ struct FileURLParentDirectoryRule: AnalyzerRule {
         let bytes = Array(file.contents.utf8)
         return finder.candidates.compactMap { candidate in
             guard types[candidate.expression] == "Swift.String", candidate.resolvesOriginal(using: symbols),
-                  let sources = candidate.absoluteFileURLs(using: symbols, constants: finder.constants),
+                  let sources = symbols.absoluteFileURLs(for: candidate.url, constants: finder.constants),
                   sources.allSatisfy({ candidate.preservesParent($0, asURL: false) }) else { return nil }
             let rebuilt = candidate.directoryInitializer(using: symbols).flatMap { call in
                 sources.allSatisfy { candidate.preservesParent($0, asURL: true) } ? call : nil
@@ -65,23 +65,6 @@ struct FileURLParentDirectoryRule: AnalyzerRule {
 }
 
 private extension FileURLStringExtraction {
-    func absoluteFileURLs(using file: FoundationFileSymbols, constants: FileLocalConstants) -> [URL]? {
-        guard file.isLocalURL(url, constants: constants) else { return nil }
-        var bindings = Set<Int>()
-        guard let source = constants.value(of: url, in: file.path, arguments: file.arguments, visited: &bindings),
-              let first = source.as(FunctionCallExprSyntax.self)?.arguments.first, let label = first.label?.text,
-              ["filePath", "fileURLWithPath"].contains(label) else { return nil }
-        var names = Set<Int>()
-        let value = constants.value(of: first.expression, in: file.path, arguments: file.arguments, visited: &names)
-        guard let literal = value?.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
-              literal.utf8.first == 47 else { return nil }
-        // Avoid filesystem lookups while considering either outcome of a directory hint.
-        if label == "filePath" {
-            return [URL.DirectoryHint.isDirectory, .notDirectory].map { URL(filePath: literal, directoryHint: $0) }
-        }
-        return [URL(fileURLWithPath: literal, isDirectory: true), URL(fileURLWithPath: literal, isDirectory: false)]
-    }
-
     func preservesParent(_ url: URL, asURL: Bool) -> Bool {
         // Compare the exact Cocoa string operation in the source.
         // swiftlint:disable:next legacy_objc_type
