@@ -8,7 +8,7 @@ struct NonTriggeringExampleMarkerRule: Rule {
     static let description = RuleDescription(
         identifier: "non_triggering_example_marker",
         name: "Non-Triggering Example Marker",
-        description: "Non-triggering SwiftLint rule examples should omit violation markers from the example's code.",
+        description: "Non-triggering SwiftLint rule examples should omit violation markers from the example's code",
         kind: .lint,
         nonTriggeringExamples: #examples([
             #"SwiftLintCore.RuleDescription(nonTriggeringExamples: #examples(["let value = 1"]))"#,
