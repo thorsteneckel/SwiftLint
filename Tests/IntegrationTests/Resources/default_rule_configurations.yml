@@ -1663,6 +1663,11 @@ redundant_void_return:
   meta:
     opt-in: false
     correctable: true
+regex_capture_index:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 regex_control_character:
   severity: warning
   meta:

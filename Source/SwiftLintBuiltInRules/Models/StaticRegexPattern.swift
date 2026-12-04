@@ -77,13 +77,19 @@ struct StaticRegexPattern {
         return result
     }
 
+    /// Number of capture groups in a valid Foundation pattern, excluding the match itself.
+    var foundationCaptureCount: Int? {
+        guard dialect == .icu else { return nil }
+        return try? NSRegularExpression(pattern: text, options: icuOptions).numberOfCaptureGroups
+    }
+
     /// Validate candidate patterns in their own engine. No pattern is matched against input.
     var isValid: Bool {
         switch dialect {
         case .swift:
             return (try? Regex<AnyRegexOutput>(text)) != nil
         case .icu:
-            return (try? NSRegularExpression(pattern: text, options: icuOptions)) != nil
+            return foundationCaptureCount != nil
         }
     }
 }

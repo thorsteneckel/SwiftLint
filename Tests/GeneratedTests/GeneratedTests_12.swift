@@ -186,6 +186,14 @@ struct RedundantVoidReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RegexCaptureIndexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegexCaptureIndexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RegexControlCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatWhileTrueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedRegexSpacesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedRegexSpacesRule.description)
     }
 }

@@ -494,6 +494,10 @@
 * Add the opt-in `reassigned_catch_binding` rule for assignments that replace
   the error bound by `catch var`.  
   [thorsteneckel](https://github.com/thorsteneckel)
+* Add the opt-in `regex_capture_index` rule for statically out-of-bounds
+  Foundation regex capture indices.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#101](https://github.com/thorsteneckel/SwiftLint/issues/101)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
