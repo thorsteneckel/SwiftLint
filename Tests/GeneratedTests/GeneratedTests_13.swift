@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferTupleDestructuringRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferTupleDestructuringRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantBooleanComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantBooleanComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantCommentSlashesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantCommentSlashesRule.description)
     }
 }

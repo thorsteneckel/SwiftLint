@@ -371,6 +371,11 @@ deprecated_inline_rule_alias:
   meta:
     opt-in: true
     correctable: false
+direct_collection_iteration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_object_identity:
   severity: warning
   meta:

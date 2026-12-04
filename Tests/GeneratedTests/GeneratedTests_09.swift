@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LetVarWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LetVarWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LibraryProcessExitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineCallTrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineCallTrailingCommaRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCommaPlacementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCommaPlacementRule.description)
     }
 }

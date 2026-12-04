@@ -162,6 +162,14 @@ struct DeprecatedInlineRuleAliasRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectCollectionIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectCollectionIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedNotificationCenterObserverRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedTuplePatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedTuplePatternRule.description)
     }
 }

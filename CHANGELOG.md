@@ -613,6 +613,9 @@
 * Add the `format_argument_type` analyzer rule to check values supplied to Foundation format directives.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add a `direct_collection_iteration` analyzer rule for redundant array initializers in loops.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
