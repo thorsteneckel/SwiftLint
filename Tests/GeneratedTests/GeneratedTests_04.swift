@@ -178,6 +178,14 @@ struct IsDisjointRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IsolatedMinorVersionAvailabilityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
