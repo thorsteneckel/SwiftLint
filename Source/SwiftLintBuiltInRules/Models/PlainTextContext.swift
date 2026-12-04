@@ -21,6 +21,10 @@ struct PlainTextContext {
         return (try? request.sendIfNotDisabled()).map(SourceKittenDictionary.init)
     }
 
+    func identifier(at offset: Int) -> String? {
+        symbol(at: offset)?.value["key.usr"] as? String
+    }
+
     func systemIdentifiers(at offset: Int) -> Set<String> {
         guard let info = symbol(at: offset)?.value else { return [] }
         let secondary = info["key.secondary_symbols"] as? [[String: any SourceKitRepresentable]] ?? []
