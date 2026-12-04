@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LabelVariableCollisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LabelVariableCollisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralExpressionEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralExpressionEndIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralIdentifierConcatenationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralIdentifierConcatenationRule.description)
     }
 }

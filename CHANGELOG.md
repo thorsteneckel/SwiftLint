@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `ftp_transport_policy` analyzer rule for identified FTP control and data connections.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `telnet_transport_policy` analyzer rule for identified Telnet clients.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

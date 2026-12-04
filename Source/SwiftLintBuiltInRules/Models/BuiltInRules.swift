@@ -229,6 +229,7 @@ public let builtInRules: [any Rule.Type] = [
     ExternalShellCommandRule.self,
     ExternalXMLDocumentEntitiesRule.self,
     ExternalXMLParserPolicyRule.self,
+    FTPTransportPolicyRule.self,
     FallthroughRule.self,
     FatalErrorMessageRule.self,
     FileExistencePreconditionRule.self,

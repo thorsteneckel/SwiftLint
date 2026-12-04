@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NaturalMinMaxOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NaturalMinMaxOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalSortedOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideSubscriptsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideSubscriptsRule.description)
     }
 }

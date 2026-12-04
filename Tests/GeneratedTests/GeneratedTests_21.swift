@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateSwiftUIStatePropertyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateUnitTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantArrayLiteralInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantArrayLiteralInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantBooleanComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantBooleanComparisonRule.description)
     }
 }

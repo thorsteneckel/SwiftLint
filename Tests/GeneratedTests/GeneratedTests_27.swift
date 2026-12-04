@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwiftLintFileSourcePathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwiftLintFileSourcePathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToolchainPackageGraphRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToolchainPackageGraphRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
     }
 }

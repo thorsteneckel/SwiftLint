@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImportsAtTopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImportsAtTopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InPlaceArrayReverseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InPlaceArrayReverseRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ModuleAliasConventionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ModuleAliasConventionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineArgumentsBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NamedSyntaxChildRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NamedSyntaxChildRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NaturalMinMaxOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NaturalMinMaxOrderRule.description)
     }
 }

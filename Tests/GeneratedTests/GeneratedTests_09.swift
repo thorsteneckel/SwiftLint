@@ -202,9 +202,9 @@ struct ExternalXMLParserPolicyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct FallthroughRuleGeneratedTests {
+struct FTPTransportPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FallthroughRule.description)
+        verifyRule(FTPTransportPolicyRule.description)
     }
 }

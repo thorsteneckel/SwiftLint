@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InPlaceArrayReverseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InPlaceArrayReverseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InclusiveLanguageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct KeyGenerationProfileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(KeyGenerationProfileRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LabelVariableCollisionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LabelVariableCollisionRule.description)
     }
 }
