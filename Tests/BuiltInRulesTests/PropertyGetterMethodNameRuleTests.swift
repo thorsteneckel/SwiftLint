@@ -46,13 +46,10 @@ struct PropertyGetterMethodNameRuleTests {
         #expect(findings.compactMap(\.location.line) == [7])
     }
 
-    @Test
+    @Test(.temporaryDirectory)
     func respectsWitnessesAndMethodValuesInAnotherInput() throws {
-        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let model = directory.appending(path: "Entry.swift")
-        let other = directory.appending(path: "Conformance.swift")
+        let model = URL.cwd.appending(path: "Entry.swift")
+        let other = URL.cwd.appending(path: "Conformance.swift")
         try """
             struct Entry {
                 let value = 2
@@ -69,7 +66,9 @@ struct PropertyGetterMethodNameRuleTests {
 
         let file = try #require(SwiftLintFile(path: model))
         let arguments = [model.filepath, other.filepath, "-module-name", "Fixture", "-sdk", sdkPath()]
-        let findings = PropertyGetterMethodNameRule().validate(file: file, compilerArguments: arguments)
+        let findings = CurrentRule.$identifier.withValue(PropertyGetterMethodNameRule.identifier) {
+            PropertyGetterMethodNameRule().validate(file: file, compilerArguments: arguments)
+        }
         #expect(findings.compactMap(\.location.line) == [4])
     }
 }
