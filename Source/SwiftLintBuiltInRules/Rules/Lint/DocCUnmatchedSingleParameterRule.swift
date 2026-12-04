@@ -70,8 +70,11 @@ private extension DocCUnmatchedSingleParameterRule {
                 }
         }
 
-        private func unmatchedComment(in trivia: Trivia, startingAt start: AbsolutePosition,
-                                      parameterName: String) -> AbsolutePosition? {
+        private func unmatchedComment(
+            in trivia: Trivia,
+            startingAt start: AbsolutePosition,
+            parameterName: String
+        ) -> AbsolutePosition? {
             var offset = start
             var candidate: AbsolutePosition?
             var docCount = 0
