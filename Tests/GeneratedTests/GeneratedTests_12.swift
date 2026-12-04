@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyObjcTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyObjcTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyRandomRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MemberAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MemberAfterOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MissingDocsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MissingDocsRule.description)
     }
 }

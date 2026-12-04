@@ -18,6 +18,14 @@ struct ColonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CombinableCountingLoopsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CombinableCountingLoopsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommaInheritanceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConsecutiveArrayAppendsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConsecutiveArrayAppendsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConstantBooleanConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConstantBooleanConditionRule.description)
     }
 }

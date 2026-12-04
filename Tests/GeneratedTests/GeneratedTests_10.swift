@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionDefaultParameterAtEndRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionDefaultParameterAtEndRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionNameWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineSwiftLintCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InsecurePackageDependencyTransportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InsecurePackageDependencyTransportRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectForwardedFunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectForwardedFunctionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCImplicitVoidReturnsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCImplicitVoidReturnsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCIndentedSectionHeadingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCIndentedSectionHeadingRule.description)
     }
 }

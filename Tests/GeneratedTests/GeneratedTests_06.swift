@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCIndentedSectionHeadingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCIndentedSectionHeadingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCOuterWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyDocLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyDocLineCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyEnumArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyEnumArgumentsRule.description)
     }
 }

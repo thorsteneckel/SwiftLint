@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `combinable_counting_loops` analyzer rule to detect independent counts
+  that can share a single pass over the same array of integers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_resource_identifier_comparison` analyzer rule to compare available file identifiers by value.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
