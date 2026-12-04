@@ -1084,6 +1084,11 @@ redundant_void_return:
   meta:
     opt-in: false
     correctable: true
+repeated_scalar_conversion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 required_deinit:
   severity: warning
   meta:

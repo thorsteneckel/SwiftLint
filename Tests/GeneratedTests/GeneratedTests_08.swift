@@ -106,6 +106,14 @@ struct RedundantVoidReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RepeatedScalarConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedScalarConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
