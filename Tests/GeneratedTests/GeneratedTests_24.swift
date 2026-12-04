@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ToggleBoolRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ToggleBoolRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TolerantFoundationIntegerParsingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UndocumentedStreamElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UndocumentedStreamElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImmediatelyInvokedClosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediatelyInvokedClosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IsDisjointRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IsDisjointRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IsolatedMinorVersionAvailabilityRule.description)
     }
 }

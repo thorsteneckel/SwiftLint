@@ -82,6 +82,14 @@ struct FormatArgumentTypeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FreshLockForSharedStateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FreshLockForSharedStateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImmediatelyCaughtEnumErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImmediatelyInvokedClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImmediatelyInvokedClosureRule.description)
     }
 }
