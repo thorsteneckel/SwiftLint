@@ -41,6 +41,8 @@ disabled_rules:
   - no_grouping_extension
   - no_magic_numbers
   - one_declaration_per_file
+  # The proposed operator line-break positions are not calibrated for this project.
+  - operator_linebreak
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
