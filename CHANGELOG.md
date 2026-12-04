@@ -630,6 +630,7 @@
 
 * Add the opt-in `computed_floating_point_equality` analyzer rule to detect
   exact equality tests between calculated floating-point values.  
+* Add a `sole_string_interpolation` analyzer rule for assignments that interpolate one string variable.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
