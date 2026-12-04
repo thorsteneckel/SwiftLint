@@ -1,6 +1,6 @@
 import SwiftLintCore
 
-@AutoConfigParser
+@AutoConfigParser // swiftlint:disable:next type_name
 struct BinaryOperatorParameterNamesConfiguration: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>(.warning)
