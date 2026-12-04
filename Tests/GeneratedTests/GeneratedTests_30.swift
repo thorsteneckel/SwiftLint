@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededParenthesesInClosureArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededSynthesizedInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalParameterAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalParameterAlignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceBetweenCasesRule.description)
     }
 }

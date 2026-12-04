@@ -98,6 +98,14 @@ struct RestrictedGlobalSymbolRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedIdentifierComponentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedIdentifierComponentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SSHHostKeyDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SSHHostKeyDecisionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
     }
 }

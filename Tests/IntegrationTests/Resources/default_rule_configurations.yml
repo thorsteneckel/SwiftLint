@@ -3228,6 +3228,14 @@ restricted_global_symbol:
   meta:
     opt-in: true
     correctable: false
+restricted_identifier_component:
+  severity: warning
+  terms: []
+  case_sensitive: false
+  migrating_symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_imports:
   severity: warning
   restricted_modules: []

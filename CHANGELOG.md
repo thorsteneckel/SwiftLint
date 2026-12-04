@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `restricted_identifier_component` analyzer rule to match complete naming components.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `business_calendar_components_zone` analyzer rule to detect
   use of device time zones for business calendar components.  
   [thorsteneckel](https://github.com/thorsteneckel)

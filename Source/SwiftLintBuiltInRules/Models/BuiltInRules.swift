@@ -591,6 +591,7 @@ public let builtInRules: [any Rule.Type] = [
     RestrictedControlFlowLabelsRule.self,
     RestrictedExportNameRule.self,
     RestrictedGlobalSymbolRule.self,
+    RestrictedIdentifierComponentRule.self,
     RestrictedImportsRule.self,
     RestrictedKVCKeyRule.self,
     RestrictedLocalVariableNamesRule.self,
