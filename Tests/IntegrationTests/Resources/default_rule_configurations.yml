@@ -1117,6 +1117,12 @@ self_in_property_initialization:
   meta:
     opt-in: false
     correctable: false
+serial_independent_jobs:
+  severity: warning
+  independent_batches: {}
+  meta:
+    opt-in: true
+    correctable: false
 shorthand_argument:
   severity: warning
   allow_until_line_after_opening_brace: 4
