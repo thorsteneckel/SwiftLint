@@ -130,6 +130,14 @@ struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConsecutiveArrayAppendsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConsecutiveArrayAppendsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConstantBooleanConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContrastedOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContrastedOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ControlFlowBodyDepthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ControlFlowBodyDepthRule.description)
     }
 }

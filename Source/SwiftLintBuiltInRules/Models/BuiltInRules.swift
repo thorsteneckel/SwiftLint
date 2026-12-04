@@ -70,6 +70,7 @@ public let builtInRules: [any Rule.Type] = [
     ConditionalLiteralReturnRule.self,
     ConditionalReturnsOnNewlineRule.self,
     ConditionalSelfAssignmentBranchRule.self,
+    ConsecutiveArrayAppendsRule.self,
     ConstantBooleanConditionRule.self,
     ConstantBooleanOperatorResultRule.self,
     ConstantRadixIntegerRule.self,

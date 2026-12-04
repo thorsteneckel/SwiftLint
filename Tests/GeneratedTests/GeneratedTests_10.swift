@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IsolatedMinorVersionAvailabilityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralIdentifierConcatenationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralIdentifierConcatenationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralMetatypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralMetatypeRule.description)
     }
 }

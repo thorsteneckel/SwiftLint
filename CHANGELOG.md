@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `consecutive_array_appends` analyzer rule to group consecutive appends of related literal values.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `transport_utc_time_zone` analyzer rule to detect
   alternate fixed UTC time zone constructors in configured wire formatters.  
   [thorsteneckel](https://github.com/thorsteneckel)

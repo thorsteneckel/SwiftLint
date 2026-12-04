@@ -342,6 +342,11 @@ conditional_self_assignment_branch:
   meta:
     opt-in: true
     correctable: false
+consecutive_array_appends:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 constant_boolean_condition:
   severity: warning
   checks_while_false: false
