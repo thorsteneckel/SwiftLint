@@ -6,7 +6,7 @@ import Testing
 struct RedundantArrayLiteralInitRuleTests {
     @Test
     func preservesLiteralInferenceAndOverloadResolution() throws {
-        let config = try #require(makeConfig(nil, "redundant_array_literal_init"))
+        let config = try #require(makeConfig(["severity": "error"], "redundant_array_literal_init"))
         let source = #"""
             extension Array where Element == String {
                 init(_ strings: [String]) { self = strings + ["added"] }
@@ -28,5 +28,6 @@ struct RedundantArrayLiteralInitRuleTests {
             """#
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         #expect(results.compactMap(\.location.line).sorted() == [4, 5, 6, 7, 14])
+        #expect(results.allSatisfy { $0.severity == .error })
     }
 }

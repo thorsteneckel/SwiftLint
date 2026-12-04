@@ -46,7 +46,8 @@ struct RedundantArrayLiteralInitRule: AnalyzerRule {
             guard initializers.contains(candidate.position), let type = types[candidate.literal],
                   type.hasPrefix("Swift.Array<"), type == types[candidate.call] else { return nil }
             return StyleViolation(
-                ruleDescription: Self.description, location: Location(file: file, position: candidate.position)
+                ruleDescription: Self.description, severity: configuration.severity,
+                location: Location(file: file, position: candidate.position)
             )
         }
     }
