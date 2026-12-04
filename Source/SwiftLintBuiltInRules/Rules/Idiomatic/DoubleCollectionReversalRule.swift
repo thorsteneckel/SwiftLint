@@ -102,7 +102,7 @@ private extension DoubleCollectionReversalRule {
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: args
             )
-            return (try? request.sendIfNotDisabled()).flatMap { SourceKittenDictionary($0).usr }
+            return (try? request.sendIfNotDisabled()).flatMap { $0["key.usr"] as? String }
         }
 
         func standardReversals(in path: URL, args: [String]) -> Bool {
