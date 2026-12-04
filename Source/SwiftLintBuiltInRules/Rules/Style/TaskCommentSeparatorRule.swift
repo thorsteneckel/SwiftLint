@@ -8,7 +8,7 @@ struct TaskCommentSeparatorRule: Rule {
     static let description = RuleDescription(
         identifier: "task_comment_separator",
         name: "Task Comment Separator",
-        description: "Use an uppercase task marker, a colon, and a space before its description.",
+        description: "Use an uppercase task marker, a colon, and a space before its description",
         rationale: """
             A consistent prefix makes TODO and FIXME comments easier to search. This rule checks the start of \
             ordinary line comments. An optional parenthesized author can appear between the marker and the colon. \
