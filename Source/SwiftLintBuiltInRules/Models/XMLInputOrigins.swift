@@ -30,7 +30,8 @@ struct XMLInputOrigins {
                 file: path.filepath, offset: ByteCount(reference.positionAfterSkippingLeadingTrivia),
                 arguments: arguments
             )
-            guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+            guard let info = try? request.sendIfNotDisabled(),
+                  path.matchesSourceKitFilePath(info["key.filepath"] as? String),
                   let offset = info["key.offset"] as? Int64, parameters.contains(Int(offset)),
                   let name = ResolvedSymbolPath(at: reference, in: path, compilerArguments: arguments)
             else { return false }
