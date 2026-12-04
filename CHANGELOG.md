@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the opt-in `label_variable_collision` rule to report jumps whose label
+  matches a visible local variable or parameter.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#122](https://github.com/thorsteneckel/SwiftLint/issues/122)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
