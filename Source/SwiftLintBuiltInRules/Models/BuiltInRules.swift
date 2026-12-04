@@ -314,6 +314,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantBooleanComparisonRule.self,
     RedundantDiscardableLetRule.self,
     RedundantFinalRule.self,
+    RedundantFullArraySliceRule.self,
     RedundantJumpLabelRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,

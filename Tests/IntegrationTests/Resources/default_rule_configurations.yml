@@ -1716,6 +1716,11 @@ redundant_final:
   meta:
     opt-in: true
     correctable: true
+redundant_full_array_slice:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_jump_label:
   severity: warning
   meta:

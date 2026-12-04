@@ -551,6 +551,8 @@
 
 * Add the `redundant_array_literal_init` analyzer rule to identify redundant array
   constructors around literals where the element type is preserved.  
+* Add the `redundant_full_array_slice` analyzer rule to suggest using the original
+  array when a full slice is immediately materialized as the same array type.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
