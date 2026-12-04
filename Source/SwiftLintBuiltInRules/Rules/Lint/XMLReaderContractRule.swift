@@ -19,6 +19,20 @@ struct XMLReaderContractRule: AnalyzerRule {
             Leave state-dependent APIs unclassified unless every accepted option obeys the documented contract.
             Native Foundation readers have separate option and resolver checks. Local XML literals and imports
             alone do not describe an external input flow.
+
+            This `.swiftlint.yml` checks the first argument of `xmlRead(_:flags:)` in module `main` when it
+            receives `decode(_:)`'s source parameter. For a different module or overload, substitute the
+            reader's SourceKit USR (`key.usr`) and its caller's qualified parameter path.
+
+            ```yaml
+            analyzer_rules:
+              - xml_reader_contract
+            xml_reader_contract:
+              reader_inputs:
+                - '1|s:4main7xmlRead_5flagsySS_SitF'
+              untrusted_inputs:
+                - 'main.decode(_:).source'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
