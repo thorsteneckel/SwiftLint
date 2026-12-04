@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwitchCaseAlignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchCaseAlignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwitchCaseOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrivialPrivateAccessorMethodsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLPathExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLPathExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLRegularFileCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(GenericTypeNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct HardcodedPasswordArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(HardcodedPasswordArgumentRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `end_index_subscript` analyzer rule for element access with a collection’s own end index.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `trivial_private_accessor_methods` analyzer rule to detect private getter
   and setter methods that only forward to their plain stored field.  
   [thorsteneckel](https://github.com/thorsteneckel)

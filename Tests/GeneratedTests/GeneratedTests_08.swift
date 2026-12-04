@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExtensionAccessModifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExtensionAccessModifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLParentDirectoryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLParentDirectoryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLPathExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLPathExtensionRule.description)
     }
 }

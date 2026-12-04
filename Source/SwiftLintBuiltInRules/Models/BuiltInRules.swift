@@ -164,6 +164,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyStringRule.self,
     EmptyTaskCommentDescriptionRule.self,
     EmptyXCTestMethodRule.self,
+    EndIndexSubscriptRule.self,
     EnumCaseAssociatedValuesLengthRule.self,
     EnvironmentKeySpellingRule.self,
     ExcessiveFilePermissionsRule.self,
