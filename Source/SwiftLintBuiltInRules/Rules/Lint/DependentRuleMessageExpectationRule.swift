@@ -3,7 +3,7 @@ import SwiftLintCore
 import SwiftSyntax
 
 struct DependentRuleMessageExpectationRule: AnalyzerRule {
-    var configuration = RuleMessageExpectationConfiguration()
+    var configuration = DependentRuleMessageExpectationConfiguration()
 
     static let description = RuleDescription(
         identifier: "dependent_rule_message_expectation",
