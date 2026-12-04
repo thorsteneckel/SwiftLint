@@ -581,6 +581,10 @@
   case conversions that produce duplicate dictionary keys.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `file_handle_reading_url` analyzer rule to suggest opening a known local
+  file URL directly while preserving optional failure handling.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

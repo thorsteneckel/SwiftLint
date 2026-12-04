@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IsDisjointRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IsDisjointRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalTypedClosureBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalTypedClosureBindingRule.description)
     }
 }

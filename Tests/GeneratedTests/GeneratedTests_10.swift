@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultipleStatementsOnOneLineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultipleStatementsOnOneLineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MutableModuleVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideSubscriptsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonOptionalStringDataConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonOptionalStringDataConversionRule.description)
     }
 }

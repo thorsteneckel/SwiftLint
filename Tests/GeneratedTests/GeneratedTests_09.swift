@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LocalTypedClosureBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LocalTypedClosureBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultipleClosuresWithTrailingClosureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultipleStatementsOnOneLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultipleStatementsOnOneLineRule.description)
     }
 }

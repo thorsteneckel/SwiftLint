@@ -136,6 +136,7 @@ public let builtInRules: [any Rule.Type] = [
     ExtensionAccessModifierRule.self,
     FallthroughRule.self,
     FatalErrorMessageRule.self,
+    FileHandleReadingURLRule.self,
     FileHeaderRule.self,
     FileLengthRule.self,
     FileNameNoSpaceRule.self,

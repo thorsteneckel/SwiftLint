@@ -58,6 +58,14 @@ struct FatalErrorMessageRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileHandleReadingURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileHandleReadingURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionBodyLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionDefaultParameterAtEndRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionDefaultParameterAtEndRule.description)
     }
 }
