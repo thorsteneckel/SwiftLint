@@ -92,7 +92,8 @@ struct CooperativeDescriptorWaitRule: AnalyzerRule {
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(pointer.positionAfterSkippingLeadingTrivia), arguments: arguments
             )
-            guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+            guard let info = try? request.sendIfNotDisabled(),
+                  path.matchesSourceKitFilePath(info["key.filepath"] as? String),
                   info["key.offset"] as? Int64 == Int64(name.positionAfterSkippingLeadingTrivia.utf8Offset)
             else { return nil }
             return value
