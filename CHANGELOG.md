@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_compact_map_for_nil_filter` analyzer rule to combine pure nil filters and
+  unwraps on arrays and dictionaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
