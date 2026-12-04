@@ -369,6 +369,11 @@ empty_line_comment:
   meta:
     opt-in: true
     correctable: false
+empty_multiline_string:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_parameters:
   severity: warning
   meta:

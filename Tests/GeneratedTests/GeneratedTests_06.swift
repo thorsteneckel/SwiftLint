@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidSwiftLintCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidSwiftLintCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MissingDocsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedLogicalOperatorsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedLogicalOperatorsRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FlatMapOverMapReduceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FlatMapOverMapReduceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineStatementCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineStatementCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }
