@@ -27,6 +27,7 @@ public let builtInRules: [any Rule.Type] = [
     CompilerProtocolInitRule.self,
     ComputedAccessorsOrderRule.self,
     ConditionalReturnsOnNewlineRule.self,
+    ConflictingErrorLogPrivacyRule.self,
     ContainsOverFilterCountRule.self,
     ContainsOverFilterIsEmptyRule.self,
     ContainsOverFirstNotNilRule.self,
