@@ -18,7 +18,7 @@ struct PlainTextInputs {
         var current = reference
         var visited = Set<Int>()
         while let symbol = context.symbol(at: current.positionAfterSkippingLeadingTrivia.utf8Offset),
-              symbol.value["key.filepath"] as? String == context.path.filepath,
+              context.path.matchesSourceKitFilePath(symbol.value["key.filepath"] as? String),
               let offset = symbol.value["key.offset"] as? Int64, visited.insert(Int(offset)).inserted {
             if parameters.contains(Int(offset)) { return true }
             guard let binding = constants.initializer(for: current, in: context.path, arguments: context.arguments),

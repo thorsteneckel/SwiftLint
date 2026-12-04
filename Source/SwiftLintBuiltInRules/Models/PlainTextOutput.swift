@@ -72,7 +72,7 @@ struct PlainTextOutput {
     func symbol(in context: PlainTextContext, functions: Set<String>, shift: Int = 0) -> String? {
         if let alias {
             guard let reference = context.symbol(at: alias.use + shift),
-                  reference.value["key.filepath"] as? String == context.path.filepath,
+                  context.path.matchesSourceKitFilePath(reference.value["key.filepath"] as? String),
                   reference.value["key.offset"] as? Int64 == Int64(alias.declaration) else { return nil }
         }
         if let expected {
