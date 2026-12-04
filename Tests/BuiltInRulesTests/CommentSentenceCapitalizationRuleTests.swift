@@ -1,4 +1,5 @@
 @testable import SwiftLintBuiltInRules
+import SwiftLintCore
 import TestHelpers
 import Testing
 
@@ -20,5 +21,20 @@ struct CommentSentenceCapitalizationRuleTests {
             // das Lesen ist abgeschlossen.
             """)
         #expect(violations(example, config: config).compactMap(\.location.line) == [1, 5, 9])
+    }
+    @Test
+    func directivesSeparateProseAndDoNotMaskDisableCommands() throws {
+        let source = "// swiftlint:disable:next comment_sentence_capitalization\n// this reads the value."
+        let file = SwiftLintFile(contents: source)
+        #expect(CommentSentenceCapitalizationRule().validate(file: file).compactMap(\.location.line) == [2])
+        let config = try #require(makeConfig(nil, CommentSentenceCapitalizationRule.identifier))
+        #expect(violations(Example(code: source), config: config).isEmpty)
+    }
+
+    @Test
+    func unrelatedDirectiveDoesNotHideTheFollowingSentence() {
+        let source = "// swiftlint:disable force_cast\n// this reads the value."
+        let result = CommentSentenceCapitalizationRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line) == [2])
     }
 }
