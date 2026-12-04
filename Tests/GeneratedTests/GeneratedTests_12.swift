@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ParameterMemberMutationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ParameterMemberMutationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PatternMatchingKeywordsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateSwiftUIStatePropertyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateUnitTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateUnitTestRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideParensRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideParensRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverwrittenPackagePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverwrittenPackagePropertyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ParameterMemberMutationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ParameterMemberMutationRule.description)
     }
 }

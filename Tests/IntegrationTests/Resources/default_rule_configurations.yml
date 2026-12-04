@@ -1262,6 +1262,11 @@ mutable_module_variable:
   meta:
     opt-in: true
     correctable: false
+natural_sorted_order:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 negated_identifier_if_else:
   severity: warning
   meta:

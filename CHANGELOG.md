@@ -589,6 +589,7 @@
   arithmetic that preserves the evaluated operand.  
 * Add the opt-in `newer_version_branch_first` rule for conditional compilation
   with a language-mode or compiler-version fallback.  
+* Add a `natural_sorted_order` analyzer rule to suggest the default ascending sort.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
