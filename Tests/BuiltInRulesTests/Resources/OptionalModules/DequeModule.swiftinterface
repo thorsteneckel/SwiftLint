@@ -1,0 +1,10 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 6.0
+// swift-module-flags: -module-name DequeModule
+// Type-checking fixture matching the public initializer overloads in apple/swift-collections 1.1.4.
+import Swift
+public struct Deque<Element> {
+  public init()
+  public init(_ elements: some Swift.Sequence<Element>)
+  public init(_ elements: some Swift.Collection<Element>)
+}

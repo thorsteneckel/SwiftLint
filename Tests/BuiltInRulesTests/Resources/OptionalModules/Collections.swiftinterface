@@ -1,0 +1,5 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 6.0
+// swift-module-flags: -module-name Collections
+// The umbrella module in apple/swift-collections re-exports DequeModule.
+@_exported import DequeModule
