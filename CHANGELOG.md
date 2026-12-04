@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_regular_file_check` analyzer rule to read regular-file resource values from file URLs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_symbolic_link_check` analyzer rule to read symbolic-link resource values from file URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

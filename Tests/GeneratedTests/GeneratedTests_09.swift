@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FixedPositionVersionCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FixedPositionVersionCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImmediatelyCaughtEnumErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImmediatelyInvokedClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImmediatelyInvokedClosureRule.description)
     }
 }

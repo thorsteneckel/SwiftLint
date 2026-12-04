@@ -44,9 +44,8 @@ private struct AttributeComparison {
 
     var resultType: String { preservesError ? "Swift.Optional<Swift.Bool>" : "Swift.Bool" }
 
-    init?(_ node: ReturnStmtSyntax) {
-        guard let result = node.expression, !result.hasError,
-              let item = node.parent?.as(CodeBlockItemSyntax.self) else { return nil }
+    init?(_ result: ExprSyntax, in item: CodeBlockItemSyntax) {
+        guard !result.hasError else { return nil }
         let outer = Self.unwrap(result)
         let optional = Self.tryOptional(outer)
         guard let check = (optional ?? outer).as(InfixOperatorExprSyntax.self),
@@ -54,7 +53,8 @@ private struct AttributeComparison {
               let type = check.rightOperand.as(MemberAccessExprSyntax.self), type.base == nil else { return nil }
         var lhs = Self.unwrap(check.leftOperand)
         if let reference = lhs.as(DeclReferenceExprSyntax.self) {
-            guard let binding = item.precedingUnsharedConstant(named: reference.baseName) else { return nil }
+            guard item.item.as(ReturnStmtSyntax.self)?.expression?.id == result.id,
+                  let binding = item.precedingUnsharedConstant(named: reference.baseName) else { return nil }
             statement = binding.item
             lhs = Self.unwrap(binding.value)
             hasBinding = true
@@ -162,8 +162,23 @@ private final class AttributeVisitor: SyntaxVisitor {
     var candidates = [AttributeComparison]()
     var constants = FileLocalConstants()
 
-    override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
-    override func visitPost(_ node: ReturnStmtSyntax) {
-        if let candidate = AttributeComparison(node) { candidates.append(candidate) }
+    override func visitPost(_ node: VariableDeclSyntax) {
+        constants.record(node)
+        record(node.bindings.onlyElement?.initializer?.value)
+    }
+
+    override func visitPost(_ node: ReturnStmtSyntax) { record(node.expression) }
+    override func visitPost(_ node: ConditionElementSyntax) { record(node.condition.as(ExprSyntax.self)) }
+
+    private func record(_ expression: ExprSyntax?) {
+        guard let expression else { return }
+        var ancestor = expression.parent
+        while let node = ancestor {
+            if let item = node.as(CodeBlockItemSyntax.self) {
+                if let candidate = AttributeComparison(expression, in: item) { candidates.append(candidate) }
+                return
+            }
+            ancestor = node.parent
+        }
     }
 }

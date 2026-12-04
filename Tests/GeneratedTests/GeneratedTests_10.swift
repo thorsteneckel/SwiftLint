@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImmediatelyInvokedClosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediatelyInvokedClosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LabelVariableCollisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LabelVariableCollisionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LargeTupleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LargeTupleRule.description)
     }
 }

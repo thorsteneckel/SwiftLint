@@ -146,6 +146,14 @@ struct FileURLPathExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLRegularFileCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLRegularFileCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLSymbolicLinkCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FixedPositionVersionCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FixedPositionVersionCheckRule.description)
     }
 }

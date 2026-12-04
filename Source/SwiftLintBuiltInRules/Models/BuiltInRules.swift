@@ -197,6 +197,7 @@ public let builtInRules: [any Rule.Type] = [
     FileURLLastPathComponentRule.self,
     FileURLParentDirectoryRule.self,
     FileURLPathExtensionRule.self,
+    FileURLRegularFileCheckRule.self,
     FileURLSymbolicLinkCheckRule.self,
     FilterOverIdentityCompactMapRule.self,
     FinalBareReturnRule.self,
