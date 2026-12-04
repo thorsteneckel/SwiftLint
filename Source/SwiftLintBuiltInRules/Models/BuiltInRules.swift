@@ -427,4 +427,5 @@ public let builtInRules: [any Rule.Type] = [
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,
     YodaConditionRule.self,
+    ZeroDurationTaskSleepRule.self,
 ]
