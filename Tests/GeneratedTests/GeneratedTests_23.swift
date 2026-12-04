@@ -66,6 +66,14 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UninformativeRuleDescriptionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UninformativeRuleDescriptionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UninitializedLocalVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedImportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedOptionalBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedOptionalBindingRule.description)
     }
 }

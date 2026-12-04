@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `uninformative_rule_description` analyzer rule to detect
+  empty, placeholder or repeated-title SwiftLint rule summaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_content_access_date` analyzer rule to read access dates using typed URL resource values.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

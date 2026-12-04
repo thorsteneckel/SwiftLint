@@ -3075,6 +3075,12 @@ unhandled_throwing_task:
   meta:
     opt-in: true
     correctable: false
+uninformative_rule_description:
+  severity: warning
+  maximum_summary_words: 0
+  meta:
+    opt-in: true
+    correctable: false
 uninitialized_local_variable:
   severity: warning
   meta:
