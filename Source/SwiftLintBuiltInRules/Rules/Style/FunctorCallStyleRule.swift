@@ -87,7 +87,7 @@ private extension FunctorCallStyleRule {
             else { return nil }
             let entries = SourceKittenDictionary(raw).traverseEntitiesDepthFirst { _, entity -> (Position, Method)? in
                 guard entity.kind == "source.lang.swift.ref.function.method.instance",
-                      let name = entity.name, name.hasPrefix("callAsFunction("), let usr = entity.usr,
+                      let name = entity.name, name.hasPrefix("callAsFunction("), let usr = entity.symbolIdentifier,
                       let line = entity.line, let column = entity.column else { return nil }
                 return (Position(line: line, column: column), Method(name: name, usr: usr))
             }
@@ -204,7 +204,7 @@ private extension TokenSyntax {
         guard let raw = try? request.sendIfNotDisabled() else { return nil }
         let symbol = SourceKittenDictionary(raw)
         guard symbol.kind == "source.lang.swift.ref.var.local" else { return nil }
-        return symbol.usr
+        return symbol.symbolIdentifier
     }
 }
 
