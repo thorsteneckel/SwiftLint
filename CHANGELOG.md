@@ -502,6 +502,8 @@
 * Add the `abc_size` opt-in metric to report assignments, calls and conditions
   for callable bodies above a configured size.  
 * Add the `task_comment_separator` opt-in rule for the spelling and punctuation of task markers.  
+* Add the opt-in `shuffled_first` rule for selecting a single random array
+  element without shuffling the entire array.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

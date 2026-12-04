@@ -320,6 +320,7 @@ public let builtInRules: [any Rule.Type] = [
     ShorthandArgumentRule.self,
     ShorthandOperatorRule.self,
     ShorthandOptionalBindingRule.self,
+    ShuffledFirstRule.self,
     SilentCatchContinueRule.self,
     SimpleBinaryContinuationIndentationRule.self,
     SimpleExtendedRegexDelimiterRule.self,
