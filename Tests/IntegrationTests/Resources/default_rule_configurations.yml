@@ -2381,6 +2381,11 @@ repeat_while_true:
   meta:
     opt-in: true
     correctable: false
+repeated_dictionary_lookup:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 repeated_regex_spaces:
   severity: warning
   minimum_spaces: 2

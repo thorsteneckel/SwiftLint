@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `repeated_dictionary_lookup` analyzer rule to bind a value once after a dictionary membership test.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `direct_forwarded_function` analyzer rule for closures that just forward their arguments.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -98,6 +98,14 @@ struct RepeatWhileTrueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RepeatedDictionaryLookupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedDictionaryLookupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedRegexSpacesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReturnValueFromVoidFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
     }
 }

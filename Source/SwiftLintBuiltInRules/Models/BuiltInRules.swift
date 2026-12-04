@@ -441,6 +441,7 @@ public let builtInRules: [any Rule.Type] = [
     RegexCaptureIndexRule.self,
     RegexControlCharacterRule.self,
     RepeatWhileTrueRule.self,
+    RepeatedDictionaryLookupRule.self,
     RepeatedRegexSpacesRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
