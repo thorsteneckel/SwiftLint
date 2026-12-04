@@ -503,6 +503,7 @@ public let builtInRules: [any Rule.Type] = [
     SimpleFormatInterpolationRule.self,
     SingleBareCatchRule.self,
     SingleCharacterRegexClassRule.self,
+    SingleDistinctCollectionValueRule.self,
     SingleElementAppendRule.self,
     SingleElementContainsRule.self,
     SingleIterationLoopRule.self,

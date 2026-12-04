@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `single_distinct_collection_value` analyzer rule to detect arrays converted
+  to sets only to test whether they contain exactly one distinct element.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unused_url_resource_key` analyzer rule to detect unnecessary metadata keys
   for a single property read on a fresh, unshared file URL.  
   [thorsteneckel](https://github.com/thorsteneckel)

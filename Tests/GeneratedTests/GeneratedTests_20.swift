@@ -194,17 +194,17 @@ struct SingleCharacterRegexClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct SingleElementAppendRuleGeneratedTests {
+struct SingleDistinctCollectionValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleElementAppendRule.description)
+        verifyRule(SingleDistinctCollectionValueRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SingleElementContainsRuleGeneratedTests {
+struct SingleElementAppendRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleElementContainsRule.description)
+        verifyRule(SingleElementAppendRule.description)
     }
 }

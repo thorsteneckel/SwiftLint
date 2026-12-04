@@ -2731,6 +2731,11 @@ single_character_regex_class:
   meta:
     opt-in: true
     correctable: false
+single_distinct_collection_value:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_element_append:
   severity: warning
   meta:
