@@ -1301,6 +1301,11 @@ unavailable_function:
   meta:
     opt-in: true
     correctable: false
+unclosed_local_file_handle:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unhandled_throwing_task:
   severity: error
   meta:
