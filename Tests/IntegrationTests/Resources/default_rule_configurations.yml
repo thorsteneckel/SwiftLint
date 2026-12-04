@@ -4029,6 +4029,13 @@ xml_resolver_resource_policy:
   meta:
     opt-in: true
     correctable: false
+xml_tree_reader_policy:
+  severity: warning
+  untrusted_inputs: []
+  tree_writer_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 yoda_condition:
   severity: warning
   meta:

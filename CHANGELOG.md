@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `xml_tree_reader_policy` analyzer rule for trees built from external XML events.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `concatenated_tar_reader` analyzer rule to detect
   explicit TAR concatenation without a verified bounded importer.  
   [thorsteneckel](https://github.com/thorsteneckel)

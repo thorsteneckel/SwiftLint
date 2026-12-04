@@ -735,6 +735,7 @@ public let builtInRules: [any Rule.Type] = [
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,
     XMLResolverResourcePolicyRule.self,
+    XMLTreeReaderPolicyRule.self,
     YodaConditionRule.self,
     ZeroDurationTaskSleepRule.self,
 ]
