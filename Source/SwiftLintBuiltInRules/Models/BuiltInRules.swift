@@ -27,6 +27,7 @@ public let builtInRules: [any Rule.Type] = [
     BidirectionalControlCharacterRule.self,
     BinaryOperatorParameterNamesRule.self,
     BlankLineAfterConditionalImportsRule.self,
+    BlankLineAfterFileDirectiveRule.self,
     BlankLineAfterGuardRule.self,
     BlankLineAfterMultilineConditionRule.self,
     BlankLineBeforeCommentGroupRule.self,

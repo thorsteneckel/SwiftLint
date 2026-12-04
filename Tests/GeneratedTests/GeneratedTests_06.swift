@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCReturnBeforeParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCReturnBeforeParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCSummaryCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyLineCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyMultilineStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyMultilineStringRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `blank_line_after_file_directive` rule for SwiftPM manifest headers and Swift script shebangs.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_content_modification_date` analyzer rule to read the modification date from file URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

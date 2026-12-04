@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineBeforeCommentGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBeforeCommentGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBeforeReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CollidingDictionaryKeyTransformationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CollidingDictionaryKeyTransformationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ColonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ColonRule.description)
     }
 }

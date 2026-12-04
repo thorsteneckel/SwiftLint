@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyMultilineStringRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyMultilineStringRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExternalXMLDocumentEntitiesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FallthroughRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FallthroughRule.description)
     }
 }

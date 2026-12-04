@@ -115,6 +115,11 @@ blank_line_after_conditional_imports:
   meta:
     opt-in: true
     correctable: false
+blank_line_after_file_directive:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_after_guard:
   severity: warning
   meta:

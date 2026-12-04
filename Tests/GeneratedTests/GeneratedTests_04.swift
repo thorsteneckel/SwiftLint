@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConstantBooleanOperatorResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConstantBooleanOperatorResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConstantRadixIntegerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectObjectIdentityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectReturnRule.description)
     }
 }

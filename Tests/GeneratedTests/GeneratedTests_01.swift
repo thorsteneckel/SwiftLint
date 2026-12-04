@@ -186,6 +186,14 @@ struct BlankLineAfterConditionalImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterFileDirectiveRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterFileDirectiveRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterGuardRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineAfterMultilineConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineAfterMultilineConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineBeforeCommentGroupRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineBeforeCommentGroupRule.description)
     }
 }
