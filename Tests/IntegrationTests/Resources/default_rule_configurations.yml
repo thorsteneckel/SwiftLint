@@ -1974,6 +1974,11 @@ sorted_package_dependency_urls:
   meta:
     opt-in: true
     correctable: false
+standard_file_handles:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 statement_after_opening_brace:
   severity: warning
   check_conditionals: true

@@ -21,7 +21,8 @@ GENERATED_TEST_TARGETS = [
     "//Tests:GeneratedTests_14",
     "//Tests:GeneratedTests_15",
     "//Tests:GeneratedTests_16",
-    "//Tests:GeneratedTests_17"
+    "//Tests:GeneratedTests_17",
+    "//Tests:GeneratedTests_18"
 ]
 
 def generated_tests():
@@ -43,6 +44,7 @@ def generated_tests():
     generated_test_shard("15")
     generated_test_shard("16")
     generated_test_shard("17")
+    generated_test_shard("18")
 
     native.test_suite(
         name = "GeneratedTests",

@@ -562,6 +562,10 @@
 * Add a `double_boolean_negation` analyzer rule for redundant pairs of Boolean negations.
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `standard_file_handles` analyzer rule to suggest named Foundation
+  handles for immediate reads and writes on standard streams.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

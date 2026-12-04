@@ -360,6 +360,7 @@ public let builtInRules: [any Rule.Type] = [
     SortedFirstLastRule.self,
     SortedImportsRule.self,
     SortedPackageDependencyURLsRule.self,
+    StandardFileHandlesRule.self,
     StatementAfterOpeningBraceRule.self,
     StatementCountRule.self,
     StatementPositionRule.self,
