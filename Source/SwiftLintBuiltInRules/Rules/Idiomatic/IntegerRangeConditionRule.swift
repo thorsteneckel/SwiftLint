@@ -75,11 +75,11 @@ private extension IntegerRangeConditionRule {
             guard let node = expression.as(InfixOperatorExprSyntax.self),
                   let token = node.operator.as(BinaryOperatorExprSyntax.self)?.operator else { return nil }
             if let ref = node.leftOperand.as(DeclReferenceExprSyntax.self),
-               let number = Self.number(node.rightOperand) {
+               let number = node.rightOperand.signedIntegerLiteralValue {
                 (value, name, bound) = (node.leftOperand, ref.baseName, node.rightOperand)
                 (self.number, relation) = (number, token.text)
             } else if let ref = node.rightOperand.as(DeclReferenceExprSyntax.self),
-                      let number = Self.number(node.leftOperand),
+                      let number = node.leftOperand.signedIntegerLiteralValue,
                       let inverse = ["<": ">", "<=": ">=", ">": "<", ">=": "<="][token.text] {
                 (value, name, bound) = (node.rightOperand, ref.baseName, node.leftOperand)
                 (self.number, relation) = (number, inverse)
@@ -87,16 +87,6 @@ private extension IntegerRangeConditionRule {
                 return nil
             }
             comparison = token
-        }
-
-        private static func number(_ expression: ExprSyntax) -> Int64? {
-            let negative = expression.as(PrefixOperatorExprSyntax.self)
-            guard negative == nil || negative?.operator.text == "-",
-                  let literal = (negative?.expression ?? expression).as(IntegerLiteralExprSyntax.self)
-            else { return nil }
-            let text = literal.literal.text.replacingOccurrences(of: "_", with: "")
-            let (prefix, radix) = [("0x", 16), ("0b", 2), ("0o", 8)].first { text.hasPrefix($0.0) } ?? ("", 10)
-            return Int64((negative == nil ? "" : "-") + text.dropFirst(prefix.count), radix: radix)
         }
     }
 
