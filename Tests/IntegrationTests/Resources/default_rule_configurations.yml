@@ -1396,6 +1396,11 @@ unused_setter_value:
   meta:
     opt-in: false
     correctable: false
+unused_url_resource_key:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 valid_ibinspectable:
   severity: warning
   meta:
