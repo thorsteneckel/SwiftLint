@@ -1141,6 +1141,12 @@ single_test_class:
   meta:
     opt-in: true
     correctable: false
+small_file_complete_read:
+  severity: warning
+  maximum_file_size: 65536
+  meta:
+    opt-in: true
+    correctable: false
 sorted_enum_cases:
   severity: warning
   meta:
