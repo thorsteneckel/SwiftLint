@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `conditional_return_expression` analyzer rule that checks whether
+  two value-returning branches can use a ternary or an `if` expression.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
