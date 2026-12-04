@@ -1301,6 +1301,11 @@ unavailable_function:
   meta:
     opt-in: true
     correctable: false
+unchanged_reduce_accumulator:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unhandled_throwing_task:
   severity: error
   meta:
