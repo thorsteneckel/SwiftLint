@@ -8,7 +8,7 @@ struct DiscardedTuplePatternRule: Rule {
     static let description = RuleDescription(
         identifier: "discarded_tuple_pattern",
         name: "Discarded Tuple Pattern",
-        description: "Use one wildcard when all tuple elements are discarded and the tuple shape is already explicit.",
+        description: "Use one wildcard when all tuple elements are discarded and the tuple shape is already explicit",
         rationale: """
             When a binding discards every element of a tuple, a single wildcard can express the intent. Keep \
             any explicit type and evaluate the initializer exactly once. An unannotated call may depend on \
