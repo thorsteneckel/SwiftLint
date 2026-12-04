@@ -670,6 +670,7 @@ public let builtInRules: [any Rule.Type] = [
     TaskCommentMarkerRule.self,
     TaskCommentSeparatorRule.self,
     TaskCommentTicketRule.self,
+    TelnetTransportPolicyRule.self,
     TernaryConditionParensRule.self,
     TestCaseAccessibilityRule.self,
     TestOnlyPackageProductRule.self,

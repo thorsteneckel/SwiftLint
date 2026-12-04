@@ -3668,6 +3668,15 @@ task_comment_ticket:
   meta:
     opt-in: true
     correctable: false
+telnet_transport_policy:
+  severity: warning
+  required_protection_hosts: []
+  external_tunnel_hosts: []
+  test_hosts: []
+  plaintext_client_inputs: []
+  meta:
+    opt-in: true
+    correctable: false
 ternary_condition_parens:
   severity: warning
   meta:

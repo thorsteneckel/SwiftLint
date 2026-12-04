@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `telnet_transport_policy` analyzer rule for identified Telnet clients.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add a `deeply_immutable_constant` analyzer rule to check explicitly selected
   public constants for exposed mutable reference state.  
   [thorsteneckel](https://github.com/thorsteneckel)
