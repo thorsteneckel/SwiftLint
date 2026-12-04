@@ -855,6 +855,11 @@ file_manager_create_directory_url:
   meta:
     opt-in: true
     correctable: false
+file_manager_move_url:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_manager_remove_url:
   severity: warning
   meta:

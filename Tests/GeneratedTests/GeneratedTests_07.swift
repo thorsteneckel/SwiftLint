@@ -82,6 +82,14 @@ struct FileManagerCreateDirectoryURLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileManagerMoveURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerMoveURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerRemoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceCastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceCastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceTryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceTryRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_manager_move_url` analyzer rule for file moves between known local URLs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `duplicate_character_set_scalar` analyzer rule to detect
   repeated Unicode scalar values in Foundation character sets.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -164,6 +164,7 @@ public let builtInRules: [any Rule.Type] = [
     FileHeaderRule.self,
     FileLengthRule.self,
     FileManagerCreateDirectoryURLRule.self,
+    FileManagerMoveURLRule.self,
     FileManagerRemoveURLRule.self,
     FileNameNoSpaceRule.self,
     FileNameRule.self,
