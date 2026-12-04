@@ -45,6 +45,26 @@ private let info: PlatformInfo = {
 
 // swiftlint:disable file_length
 
+#if os(macOS)
+private let swiftTestingPluginArguments: [String] = {
+    // Xcode places the Swift Testing plugin in a separate directory from its built-in macros.
+    let compiler = Process()
+    compiler.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+    compiler.arguments = ["--find", "swiftc"]
+    let output = Pipe()
+    compiler.standardOutput = output
+    guard (try? compiler.run()) != nil else { return [] }
+    compiler.waitUntilExit()
+    guard compiler.terminationStatus == 0,
+          let path = String(data: output.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8)?
+              .trimmingCharacters(in: .whitespacesAndNewlines), !path.isEmpty else { return [] }
+    let directory = URL(fileURLWithPath: path).deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("lib/swift/host/plugins/testing", isDirectory: true)
+    let plugin = directory.appendingPathComponent("libTestingMacros.dylib")
+    return FileManager.default.fileExists(atPath: plugin.path) ? ["-plugin-path", directory.path] : []
+}()
+#endif
+
 private let violationMarker = "↓"
 private let violationMarkerChar = violationMarker.first!
 
@@ -88,6 +108,8 @@ private extension SwiftLintFile {
             .appending(path: "windows", directoryHint: .isDirectory)
             .path
         return ["-I", XCTestPath] + arguments
+#elseif os(macOS)
+        return contents.contains("import Testing") ? arguments + swiftTestingPluginArguments : arguments
 #else
         return arguments
 #endif
