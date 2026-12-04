@@ -34,8 +34,6 @@ struct DocCSummaryCapitalizationRule: Rule {
 }
 
 private extension DocCSummaryCapitalizationRule {
-    typealias Line = (text: Substring, position: AbsolutePosition)
-
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ token: TokenSyntax) {
             let ancestors = sequence(first: Syntax(token), next: \.parent)
@@ -55,7 +53,7 @@ private extension DocCSummaryCapitalizationRule {
         }
 
         private func firstParagraph(before token: TokenSyntax) -> (text: String, position: AbsolutePosition)? {
-            var groups = [[Line]]()
+            var groups = [[CommentProseLine]]()
             var position = token.positionAfterSkippingLeadingTrivia
             var newlines = 0
             scan: for piece in token.leadingTrivia.reversed() {
@@ -66,15 +64,10 @@ private extension DocCSummaryCapitalizationRule {
                     newlines += count
                     if newlines > 1 { break scan }
                 case let .docLineComment(text) where !text.hasPrefix("////"):
-                    groups.append([line(text.dropFirst(3), start: position)])
+                    groups.append([CommentProseLine(text.dropFirst(3), start: position)])
                     newlines = 0
                 case let .docBlockComment(text) where !text.hasPrefix("/***"):
-                    let content = text.dropFirst(3).dropLast(2)
-                    let lines = content.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-                    groups.append(lines.map { raw in
-                        let stripped = raw.drop(while: { $0 == " " || $0 == "\t" })
-                        return line(stripped.first == "*" ? stripped.dropFirst() : raw, start: position)
-                    })
+                    groups.append(CommentProseLine.block(text, prefixLength: 3, start: position))
                     newlines = 0
                 default: break scan
                 }
@@ -82,15 +75,8 @@ private extension DocCSummaryCapitalizationRule {
             let paragraph = groups.reversed().joined().drop(while: { $0.text.allSatisfy(\.isWhitespace) })
                 .prefix(while: { !$0.text.allSatisfy(\.isWhitespace) })
             guard let first = paragraph.first else { return nil }
-            let text = paragraph.map { $0.text.reversed().drop(while: \.isWhitespace).reversed() }
-                .map(String.init).joined(separator: " ")
+            let text = paragraph.map(\.content).joined(separator: " ")
             return (text, first.position)
-        }
-
-        private func line(_ raw: Substring, start: AbsolutePosition) -> Line {
-            let text = raw.first == " " ? raw.dropFirst() : raw
-            let offset = raw.base[..<text.startIndex].utf8.count
-            return (text, start.advanced(by: offset))
         }
     }
 }
