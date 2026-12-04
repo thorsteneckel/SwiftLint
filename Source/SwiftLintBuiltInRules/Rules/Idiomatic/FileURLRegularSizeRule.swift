@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct FileURLRegularSizeRule: AnalyzerRule {
     var configuration = SeverityConfiguration<Self>(.warning)
