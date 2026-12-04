@@ -1117,6 +1117,13 @@ self_in_property_initialization:
   meta:
     opt-in: false
     correctable: false
+shipping_debug_trap:
+  severity: warning
+  shipping_modules: []
+  shipping_conditions: []
+  meta:
+    opt-in: true
+    correctable: false
 shorthand_argument:
   severity: warning
   allow_until_line_after_opening_brace: 4
