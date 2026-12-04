@@ -98,6 +98,14 @@ struct RegularFileEmptinessReadRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RelativeFileURLBaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RelativeFileURLBaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedLocalVariableNamesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReturnArrowWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReturnArrowWhitespaceRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReturnArrowWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReturnArrowWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReturnCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleCharacterRegexClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleCharacterRegexClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleDistinctCollectionValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleDistinctCollectionValueRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `relative_file_url_base` analyzer rule for file URL resolvers that ignore their supplied base.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `named_regex_match_captures` analyzer rule to detect
   multiple positional capture groups read from one Swift or Foundation regex match.  
   [thorsteneckel](https://github.com/thorsteneckel)

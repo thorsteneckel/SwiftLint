@@ -2660,6 +2660,11 @@ regular_file_emptiness_read:
   meta:
     opt-in: true
     correctable: false
+relative_file_url_base:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 repeat_while_true:
   severity: warning
   meta:
