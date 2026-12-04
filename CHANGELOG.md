@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_literal_lookup_table` analyzer rule to suggest a dictionary for switches
+  that map fixed literal keys to constant results with a defined fallback.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
