@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InterpolatedFormatTemplateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InterpolatedFormatTemplateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacySwiftUIAspectRatioRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyUIGraphicsFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyUIGraphicsFunctionRule.description)
     }
 }

@@ -597,6 +597,11 @@ docc_implicit_void_returns:
   meta:
     opt-in: true
     correctable: false
+docc_outer_whitespace:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 docc_redundant_function_introduction:
   severity: warning
   meta:

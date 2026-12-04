@@ -106,6 +106,14 @@ struct DocCImplicitVoidReturnsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCOuterWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCOuterWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCRedundantFunctionIntroductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateRegexCharacterClassElementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateSetLiteralElementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateSetLiteralElementRule.description)
     }
 }

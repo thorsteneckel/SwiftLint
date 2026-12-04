@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_outer_whitespace` analyzer rule to detect
+  surplus documentation padding with identical compiler-rendered markup.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `string_split_end_field` analyzer rule for consuming only the first or last field of a split.
   [thorsteneckel](https://github.com/thorsteneckel)
 

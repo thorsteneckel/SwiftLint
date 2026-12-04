@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NotificationCenterDetachmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NotificationCenterDetachmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NumberSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageReleaseRequirementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageReleaseRequirementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PackageResourceSourcePathRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PackageResourceSourcePathRule.description)
     }
 }
