@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `memoized_field_name` analyzer rule for explicitly configured private cache fields.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `business_bitwise_operation` analyzer rule to detect
   standard integer bit operations in configured business functions.  
   [thorsteneckel](https://github.com/thorsteneckel)

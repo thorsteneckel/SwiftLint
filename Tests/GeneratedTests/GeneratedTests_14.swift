@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MixedOperatorRangeBoundaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedOperatorRangeBoundaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ModifierOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NaturalMinMaxOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NaturalSortedOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NaturalSortedOrderRule.description)
     }
 }

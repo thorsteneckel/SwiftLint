@@ -325,6 +325,7 @@ public let builtInRules: [any Rule.Type] = [
     MarkRule.self,
     MemberAccessDotPositionRule.self,
     MemberAfterOpeningBraceRule.self,
+    MemoizedFieldNameRule.self,
     MissingDocsRule.self,
     MixedCaseRegexRangeRule.self,
     MixedLogicalOperatorsRule.self,

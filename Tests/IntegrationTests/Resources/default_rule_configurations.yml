@@ -1762,6 +1762,12 @@ member_after_opening_brace:
   meta:
     opt-in: true
     correctable: false
+memoized_field_name:
+  severity: warning
+  fields: []
+  meta:
+    opt-in: true
+    correctable: false
 missing_docs:
   warning: [open, public]
   excludes_extensions: true

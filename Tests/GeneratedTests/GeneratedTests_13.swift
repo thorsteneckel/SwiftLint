@@ -170,6 +170,14 @@ struct MemberAfterOpeningBraceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MemoizedFieldNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemoizedFieldNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedNumberedLocalNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedNumberedLocalNamesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedOperatorRangeBoundaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedOperatorRangeBoundaryRule.description)
     }
 }
