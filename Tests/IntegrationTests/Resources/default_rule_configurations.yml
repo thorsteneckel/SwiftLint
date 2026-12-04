@@ -571,6 +571,14 @@ joined_default_parameter:
   meta:
     opt-in: true
     correctable: true
+key_generation_profile:
+  severity: warning
+  minimum_rsa_bits: 2048
+  minimum_ec_bits: 256
+  minimum_symmetric_bits: 128
+  meta:
+    opt-in: true
+    correctable: false
 large_tuple:
   warning: 2
   error: 3
