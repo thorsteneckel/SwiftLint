@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PeriodSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PeriodSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PossibleRawStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedFocusedTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedFocusedTestRule.description)
     }
 }

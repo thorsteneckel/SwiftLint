@@ -26,6 +26,14 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EnvironmentKeySpellingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnvironmentKeySpellingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstMultilineElementIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstMultilineElementIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FirstWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FirstWhereRule.description)
     }
 }

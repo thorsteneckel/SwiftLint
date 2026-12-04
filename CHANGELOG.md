@@ -471,6 +471,8 @@
   module imports.  
 * Add the opt-in `discarded_tuple_pattern` rule for tuple bindings that discard
   every element of an explicitly shaped tuple.  
+* Add the `environment_key_spelling` opt-in rule to check literal reads of
+  explicitly configured environment variables.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

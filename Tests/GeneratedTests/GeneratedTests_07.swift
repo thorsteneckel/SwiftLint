@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InclusiveLanguageRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InclusiveLanguageRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LetVarWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LetVarWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LineLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LineLengthRule.description)
     }
 }
