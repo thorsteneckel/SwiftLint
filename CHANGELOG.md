@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blocking_cooperative_call` analyzer rule to detect
+  blocking waits and synchronous I/O on the main actor or in a cooperative task.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
