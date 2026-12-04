@@ -8,7 +8,7 @@ struct RepeatWhileTrueRule: Rule {
     static let description = RuleDescription(
         identifier: "repeat_while_true",
         name: "Repeat While True",
-        description: "Use `while true` to express a loop with a literal, always-true condition.",
+        description: "Use `while true` to express a loop with a literal, always-true condition",
         rationale: """
             A reader normally chooses `repeat` when the condition needs to be evaluated after the first \
             iteration. If that condition is the literal `true`, the loop has no conditional exit and \
