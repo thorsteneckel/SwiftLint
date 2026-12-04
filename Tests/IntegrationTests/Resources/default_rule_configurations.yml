@@ -2043,6 +2043,11 @@ named_regex_match_captures:
   meta:
     opt-in: true
     correctable: false
+named_syntax_child:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 natural_min_max_order:
   severity: warning
   meta:

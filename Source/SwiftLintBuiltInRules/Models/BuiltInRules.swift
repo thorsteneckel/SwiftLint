@@ -381,6 +381,7 @@ public let builtInRules: [any Rule.Type] = [
     NSNumberInitAsFunctionReferenceRule.self,
     NSObjectPreferIsEqualRule.self,
     NamedRegexMatchCapturesRule.self,
+    NamedSyntaxChildRule.self,
     NaturalMinMaxOrderRule.self,
     NaturalSortedOrderRule.self,
     NegatedIdentifierIfElseRule.self,

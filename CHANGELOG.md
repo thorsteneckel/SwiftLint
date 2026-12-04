@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `named_syntax_child` analyzer rule to detect
+  a child-type search equivalent to a named property of a concrete SwiftSyntax node.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `timeout_checkpoint` analyzer rule for registered cooperative timeout wrappers.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

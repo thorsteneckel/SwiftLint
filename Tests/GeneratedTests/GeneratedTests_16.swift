@@ -18,6 +18,14 @@ struct NamedRegexMatchCapturesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NamedSyntaxChildRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NamedSyntaxChildRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideParensRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideParensRule.description)
     }
 }
