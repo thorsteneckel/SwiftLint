@@ -91,7 +91,7 @@ private extension RestrictedIdentifierComponentRule {
             file: path.filepath, offset: ByteCount(offset), arguments: arguments
         )
         guard let result = try? request.sendIfNotDisabled(), result["key.offset"] as? Int64 == Int64(offset),
-              result["key.filepath"] as? String == path.filepath,
+              path.matchesSourceKitFilePath(result["key.filepath"] as? String),
               result["key.decl_lang"] as? String == "source.lang.swift",
               result["key.overrides"] == nil, result["key.usr"] is String,
               let kind = result["key.kind"] as? String, kind.hasPrefix("source.lang.swift.decl.") else { return nil }
