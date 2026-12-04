@@ -22,6 +22,18 @@ struct RequiredEnvironmentValueRule: AnalyzerRule {
             Diagnostics contain the configured key name only.
             """,
         kind: .lint,
+        nonTriggeringExamples: [
+            """
+            import Foundation
+            let host = ProcessInfo.processInfo.environment["APP_HOST"]
+            """.asExample(configuration: ["required_keys": ["APP_HOST"]]),
+        ],
+        triggeringExamples: [
+            """
+            import Foundation
+            let host = ProcessInfo.processInfo.environment["APP_HOST"]↓!
+            """.asExample(configuration: ["required_keys": ["APP_HOST"]]),
+        ],
         requiresFileOnDisk: true
     )
 
