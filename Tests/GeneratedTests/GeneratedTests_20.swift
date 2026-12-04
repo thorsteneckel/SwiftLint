@@ -58,6 +58,14 @@ struct SourcePathLogGroupRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StaleStreamResultDocumentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaleStreamResultDocumentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StandardFileHandlesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntacticSugarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntacticSugarRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentAuthorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentAuthorRule.description)
     }
 }

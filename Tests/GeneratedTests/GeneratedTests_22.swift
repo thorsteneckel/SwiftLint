@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnavailableFunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnavailableFunctionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnchangedInoutReductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedSetterValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedSetterValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedVoidExpressionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedVoidExpressionRule.description)
     }
 }

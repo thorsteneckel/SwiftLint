@@ -2632,6 +2632,11 @@ source_path_log_group:
   meta:
     opt-in: true
     correctable: false
+stale_stream_result_documentation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 standard_file_handles:
   severity: warning
   meta:

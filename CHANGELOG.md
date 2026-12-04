@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `stale_stream_result_documentation` analyzer rule to detect
+  documented stream results on functions returning standard scalars or Void.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `option_set_bit_test` analyzer rule to express raw bit comparisons with
   the corresponding OptionSet membership or intersection check.  
   [thorsteneckel](https://github.com/thorsteneckel)
