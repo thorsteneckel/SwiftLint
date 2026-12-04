@@ -206,6 +206,7 @@ public let builtInRules: [any Rule.Type] = [
     StaticOperatorRule.self,
     StaticOverFinalClassRule.self,
     StrictFilePrivateRule.self,
+    StringSplitEndFieldRule.self,
     StrongIBOutletRule.self,
     SuperfluousElseRule.self,
     SwitchCaseAlignmentRule.self,
