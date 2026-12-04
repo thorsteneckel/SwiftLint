@@ -25,6 +25,10 @@ struct RedundantArrayLiteralInitRuleTests {
             func use(_ list: [Int]) {}
             func use(_ set: Set<Int>) {}
             func run() { use(Array([1])) }
+            func make() -> [Int] {
+                var Array: [Int].Type { print("getter"); return [Int].self }
+                return Array.init([1, 2])
+            }
             """#
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         #expect(results.compactMap(\.location.line).sorted() == [4, 5, 6, 7, 14])
