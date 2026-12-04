@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -66,7 +67,7 @@ private extension CompactEmptyTypeBodyRule {
             guard start >= 0, start < end, end <= bytes.count else { return }
             let interior = bytes[start..<end]
             guard interior.contains(where: { $0 == 10 || $0 == 13 }),
-                  String(decoding: interior, as: UTF8.self).allSatisfy(\.isWhitespace) else { return }
+                  let text = String(bytes: interior, encoding: .utf8), text.allSatisfy(\.isWhitespace) else { return }
             violations.append(node.leftBrace.positionAfterSkippingLeadingTrivia)
         }
 
