@@ -200,6 +200,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyParametersRule.self,
     EmptyParenthesesWithTrailingClosureRule.self,
     EmptyPrivateFinalClassRule.self,
+    EmptyPublicDocBlockRule.self,
     EmptySourceFileRule.self,
     EmptyStringRule.self,
     EmptyTaskCommentDescriptionRule.self,

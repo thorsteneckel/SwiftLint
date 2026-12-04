@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SuppressedNumberSourceErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SuppressedNumberSourceErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SuspiciousCharacterSetTrimRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TolerantFoundationIntegerParsingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TolerantFoundationIntegerParsingRule.description)
     }
 }

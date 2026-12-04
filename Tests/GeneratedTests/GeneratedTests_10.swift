@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FTPTransportPolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FTPTransportPolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLParentDirectoryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLParentDirectoryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLPathExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLPathExtensionRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EndIndexSubscriptRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EndIndexSubscriptRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExternalXMLParserPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExternalXMLParserPolicyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FTPTransportPolicyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FTPTransportPolicyRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NamedRegexMatchCapturesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NamedRegexMatchCapturesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NamedSyntaxChildRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideParensRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideParensRule.description)
     }
 }

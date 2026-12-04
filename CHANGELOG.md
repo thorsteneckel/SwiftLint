@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `empty_public_doc_block` analyzer for empty documentation on public APIs.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `identical_conditional_body` analyzer rule to detect
   adjacent branches with equivalent bodies and compatible bindings.  
   [thorsteneckel](https://github.com/thorsteneckel)

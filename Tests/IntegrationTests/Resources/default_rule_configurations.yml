@@ -1046,6 +1046,12 @@ empty_private_final_class:
   meta:
     opt-in: true
     correctable: false
+empty_public_doc_block:
+  severity: warning
+  external_symbol_pages: []
+  meta:
+    opt-in: true
+    correctable: false
 empty_source_file:
   severity: warning
   allow_comment_only: true

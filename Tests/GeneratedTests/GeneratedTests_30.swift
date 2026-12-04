@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedClosureParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedClosureParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedControlFlowLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WebViewScriptURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WebViewScriptURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WildcardListenerAddressRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WildcardListenerAddressRule.description)
     }
 }

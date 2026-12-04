@@ -170,6 +170,14 @@ struct EmptyPrivateFinalClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyPublicDocBlockRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyPublicDocBlockRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptySourceFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyXCTestMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyXCTestMethodRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EndIndexSubscriptRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EndIndexSubscriptRule.description)
     }
 }

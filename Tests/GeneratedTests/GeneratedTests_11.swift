@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLPathExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLPathExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLReachabilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FoundationRawRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FoundationRawRegexPatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FreshLockForSharedStateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FreshLockForSharedStateRule.description)
     }
 }

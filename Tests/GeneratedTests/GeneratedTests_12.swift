@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FreshLockForSharedStateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FreshLockForSharedStateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitlyUnwrappedOptionalRule.description)
     }
 }
