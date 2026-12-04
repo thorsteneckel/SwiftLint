@@ -122,7 +122,8 @@ struct ConfiguredInputOrigins {
             file: path.filepath, offset: ByteCount(name.positionAfterSkippingLeadingTrivia),
             arguments: arguments
         )
-        guard let info = try? cursor.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+        guard let info = try? cursor.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return nil }
         return Int(offset)
     }
