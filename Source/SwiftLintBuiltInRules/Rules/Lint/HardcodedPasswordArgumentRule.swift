@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLexicalLookup
 import SwiftLintCore
 import SwiftParser
