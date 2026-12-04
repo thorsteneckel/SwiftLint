@@ -1096,6 +1096,13 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_export_name:
+  severity: warning
+  names: {}
+  released_symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
