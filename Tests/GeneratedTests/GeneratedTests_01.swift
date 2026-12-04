@@ -202,9 +202,9 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
+struct ComputedFloatingPointEqualityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
+        verifyRule(ComputedFloatingPointEqualityRule.description)
     }
 }

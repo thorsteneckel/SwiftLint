@@ -129,6 +129,12 @@ computed_accessors_order:
   meta:
     opt-in: false
     correctable: false
+computed_floating_point_equality:
+  severity: warning
+  check_fractional_literals: false
+  meta:
+    opt-in: true
+    correctable: false
 conditional_returns_on_newline:
   severity: warning
   if_only: false
