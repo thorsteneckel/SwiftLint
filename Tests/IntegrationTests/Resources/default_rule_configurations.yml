@@ -399,6 +399,7 @@ empty_string:
     correctable: false
 empty_task_comment_description:
   severity: warning
+  checks_empty_author_marker: false
   meta:
     opt-in: true
     correctable: false
