@@ -107,12 +107,13 @@ private extension InexactIntegerMetricRule {
             of call: FunctionCallExprSyntax, selected: SourceKittenDictionary, input: ExprSyntax
         ) -> Int? {
             let nominal = ["s:Sf": "Swift.Float", "s:Sd": "Swift.Double"]
-            let result = types[call] ?? selected.usr.flatMap { nominal[$0] }
+            let result = types[call] ?? selected.symbolIdentifier.flatMap { nominal[$0] }
             guard let result, ["Swift.Float", "Swift.Double"].contains(result) else { return nil }
             let standard = ([selected] + selected.secondarySymbols).contains {
                 $0.moduleName == "Swift" && $0.name == "init(_:)"
             }
-            let literalConversion = selected.usr.flatMap { nominal[$0] } == result && types[input] == result
+            let literalConversion = selected.symbolIdentifier.flatMap { nominal[$0] } == result
+                && types[input] == result
             guard literalConversion || (standard && (isInteger(types[input]) || isIntegerInput(input)))
             else { return nil }
             return result == "Swift.Float" ? 24 : 53
