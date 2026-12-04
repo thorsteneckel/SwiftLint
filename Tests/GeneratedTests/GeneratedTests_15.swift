@@ -26,6 +26,14 @@ struct SoleNestedIfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SortedDictionaryLiteralKeysRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SortedDictionaryLiteralKeysRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TernaryConditionParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TernaryConditionParensRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestCaseAccessibilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestCaseAccessibilityRule.description)
     }
 }

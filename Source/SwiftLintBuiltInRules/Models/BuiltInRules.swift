@@ -357,6 +357,7 @@ public let builtInRules: [any Rule.Type] = [
     SingleOccurrenceRegexQuantifierRule.self,
     SingleTestClassRule.self,
     SoleNestedIfRule.self,
+    SortedDictionaryLiteralKeysRule.self,
     SortedEnumCasesRule.self,
     SortedFirstLastRule.self,
     SortedImportsRule.self,

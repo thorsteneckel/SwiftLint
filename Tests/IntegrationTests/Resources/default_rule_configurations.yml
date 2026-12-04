@@ -1960,6 +1960,11 @@ sole_nested_if:
   meta:
     opt-in: true
     correctable: false
+sorted_dictionary_literal_keys:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 sorted_enum_cases:
   severity: warning
   meta:

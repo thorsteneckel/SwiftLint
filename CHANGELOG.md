@@ -567,6 +567,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add a module-scoped analyzer rule for restricted global symbols.  
+* Add the opt-in `sorted_dictionary_literal_keys` rule for the written order
+  of keys in constant lookup tables.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
