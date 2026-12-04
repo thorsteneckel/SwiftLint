@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct CatalogFormatArgumentsRule: AnalyzerRule {
     var configuration = CatalogFormatArgumentsConfiguration()
