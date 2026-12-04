@@ -103,7 +103,7 @@ private extension SingleElementContainsRule {
                 let info = SourceKittenDictionary(response)
                 if info.kind == "source.lang.swift.ref.module", let name = info.moduleName { return [name] }
                 let resolved = [info] + info.secondarySymbols
-                let identities = resolved.compactMap(\.usr)
+                let identities = resolved.compactMap(\.symbolIdentifier)
                 return identities.count == resolved.count ? identities.sorted() : nil
             }
             return symbols.count == names.count ? symbols : nil
