@@ -1,3 +1,4 @@
+import SwiftLexicalLookup
 import SwiftLintCore
 import SwiftSyntax
 
@@ -9,6 +10,11 @@ struct VariableShadowingRule: Rule {
         identifier: "variable_shadowing",
         name: "Variable Shadowing",
         description: "Do not shadow variables declared in outer scopes",
+        rationale: """
+            Scoped names should make it clear which value an expression uses. When `ignore_parameters` is false,
+            also check bindings inside compound case patterns that hide an enclosing function or closure parameter.
+            Optional-binding shorthand can still use the same name as its input.
+            """,
         kind: .lint,
         nonTriggeringExamples: #examples([
             """
@@ -205,7 +211,20 @@ private extension VariableShadowingRule {
             return super.visit(node)
         }
 
+        override func visitPost(_ node: SwitchCaseLabelSyntax) {
+            for item in node.caseItems {
+                checkParameterBindings(in: item.pattern, from: node.caseKeyword)
+            }
+        }
+
+        override func visitPost(_ node: MatchingPatternConditionSyntax) {
+            checkParameterBindings(in: node.pattern, from: node.caseKeyword)
+        }
+
         override func visit(_ node: ForStmtSyntax) -> SyntaxVisitorContinueKind {
+            if node.caseKeyword != nil {
+                checkParameterBindings(in: node.pattern, from: node.sequence)
+            }
             checkForShadowing(in: node.pattern)
             return super.visit(node)
         }
@@ -235,6 +254,22 @@ private extension VariableShadowingRule {
                 }
             }
             return super.visit(node)
+        }
+
+        private func checkParameterBindings(in pattern: PatternSyntax, from anchor: some SyntaxProtocol) {
+            guard !configuration.ignoreParameters else { return }
+            let unwrapped = pattern.as(ValueBindingPatternSyntax.self)?.pattern ?? pattern
+            let tokens = pattern.tokens(viewMode: .sourceAccurate)
+            // Closures inside an expression pattern have their own bindings.
+            guard unwrapped.is(ExpressionPatternSyntax.self), !tokens.contains(where: { $0.tokenKind == .leftBrace })
+            else { return }
+            for token in tokens {
+                guard let binding = token.parent?.as(IdentifierPatternSyntax.self),
+                      binding.parent?.is(PatternExprSyntax.self) == true ||
+                        binding.parent?.is(ValueBindingPatternSyntax.self) == true,
+                      let name = Identifier(token), anchor.shadowsParameter(named: name) else { continue }
+                violations.append(token.positionAfterSkippingLeadingTrivia)
+            }
         }
 
         // Checking shadowing in both variable declarations and optional bindings.
@@ -277,6 +312,23 @@ private extension InitializerClauseSyntax {
            let baseName = memberAccessExpr.base?.as(DeclReferenceExprSyntax.self)?.baseName.text,
            ["self", "Self"].contains(baseName) {
             return memberAccessExpr.declName.baseName.text == name
+        }
+        return false
+    }
+}
+
+private extension SyntaxProtocol {
+    func shadowsParameter(named name: Identifier) -> Bool {
+        for result in lookup(name) {
+            switch result {
+            case let .fromScope(_, names):
+                guard let closest = names.first else { return false }
+                let declaration = Syntax(closest.syntax)
+                return declaration.is(FunctionParameterSyntax.self) || declaration.is(ClosureParameterSyntax.self) ||
+                    declaration.is(ClosureShorthandParameterSyntax.self)
+            case .lookForImplicitClosureParameters: continue
+            default: return false
+            }
         }
         return false
     }
