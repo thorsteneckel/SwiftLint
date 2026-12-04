@@ -186,6 +186,14 @@ struct TypedErrorExpectationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TypedLocalKVCPropertyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypedLocalKVCPropertyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypedPathComponentAppendRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypesafeArrayInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct URLSessionTimeoutBudgetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(URLSessionTimeoutBudgetRule.description)
     }
 }

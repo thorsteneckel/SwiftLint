@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `typed_local_kvc_property` analyzer rule for fixed Objective-C property accesses.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `typed_error_expectation` analyzer rule to review assertions against public typed-throws contracts.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -627,6 +627,7 @@ public let builtInRules: [any Rule.Type] = [
     TypeContentsOrderRule.self,
     TypeNameRule.self,
     TypedErrorExpectationRule.self,
+    TypedLocalKVCPropertyRule.self,
     TypedPathComponentAppendRule.self,
     TypesafeArrayInitRule.self,
     URLSessionTimeoutBudgetRule.self,

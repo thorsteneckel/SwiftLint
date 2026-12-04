@@ -3435,6 +3435,11 @@ typed_error_expectation:
   meta:
     opt-in: true
     correctable: false
+typed_local_kvc_property:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 typed_path_component_append:
   severity: warning
   meta:
