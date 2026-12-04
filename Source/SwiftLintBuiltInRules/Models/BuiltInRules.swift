@@ -216,6 +216,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalDocCommentRule.self,
     LocalTypedClosureBindingRule.self,
     LowerACLThanParentRule.self,
+    MalformedFormatSpecifierRule.self,
     MarkRule.self,
     MemberAccessDotPositionRule.self,
     MemberAfterOpeningBraceRule.self,

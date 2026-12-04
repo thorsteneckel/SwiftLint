@@ -16,20 +16,31 @@ struct FoundationFormatString {
     }
 
     static func unknownConversion(in literal: String) -> Unicode.Scalar? {
+        guard case let .conversion(scalar) = issue(in: literal) else { return nil }
+        return scalar
+    }
+
+    static func malformedSpecifier(in literal: String) -> String? {
+        guard case let .syntax(reason) = issue(in: literal) else { return nil }
+        return reason
+    }
+
+    private static func issue(in literal: String) -> Issue? {
         guard !literal.unicodeScalars.contains("\0") else { return nil }
         var parser = Parser(input: literal.unicodeScalars[...])
         _ = parser.parse()
-        return parser.unknownConversion
+        return parser.issue
     }
 }
 
 private extension FoundationFormatString {
     enum Mode { case sequential, positional }
+    enum Issue { case conversion(Unicode.Scalar), syntax(String) }
 
     struct Parser {
         var input: Substring.UnicodeScalarView
         var arguments = [Argument]()
-        var unknownConversion: Unicode.Scalar?
+        var issue: Issue?
         var canCheckArguments = true
         private var mode: Mode?
 
@@ -46,6 +57,7 @@ private extension FoundationFormatString {
 
         private mutating func consumeDirective() -> Bool {
             let valuePosition = consumePosition()
+            guard valuePosition != 0 else { return false }
             let flags = input.prefix { "-+ #0".unicodeScalars.contains($0) }
             input = input[flags.endIndex...]
             guard consumeField() else { return false }
@@ -55,7 +67,10 @@ private extension FoundationFormatString {
                 length = String(input.removeFirst())
                 if ["h", "l"].contains(modifier), consume(modifier) { length += String(modifier) }
             }
-            guard let conversion = input.popFirst() else { return false }
+            guard let conversion = input.popFirst() else {
+                issue = .syntax("Complete the format directive or use '%%' for a literal percent sign")
+                return false
+            }
             guard isSupported(conversion, length: length) else { return handleOtherConversion(conversion) }
             // Foundation uses %#@name@ for a stringsdict substitution with its own value type.
             guard conversion != "@" || !flags.contains("#") else { return false }
@@ -64,7 +79,11 @@ private extension FoundationFormatString {
 
         private mutating func consumeField() -> Bool {
             if consume("*") { return record(consumePosition(), conversion: "*", length: "") }
-            _ = consumeDigits()
+            let digits = consumeDigits()
+            guard digits.isEmpty || Int32(String(digits)) != nil else {
+                issue = .syntax("A literal format width or precision must fit in a signed 32-bit integer")
+                return false
+            }
             return true
         }
 
@@ -75,8 +94,11 @@ private extension FoundationFormatString {
                 input = saved
                 return nil
             }
-            guard digits.first != "0", let index = Int(String(digits)) else { return 0 }
-            return index
+            guard let index = Int8(String(digits)), index > 0 else {
+                issue = .syntax("Numbered Foundation format positions must be between 1 and 127")
+                return 0
+            }
+            return Int(index)
         }
 
         private mutating func record(_ index: Int?, conversion: Unicode.Scalar, length: String) -> Bool {
@@ -109,7 +131,7 @@ private extension FoundationFormatString {
             }
             if (33...126).contains(conversion.value),
                !"%#-+.*0123456789$[]hlLqztj".unicodeScalars.contains(conversion) {
-                unknownConversion = conversion
+                issue = .conversion(conversion)
             }
             return false
         }

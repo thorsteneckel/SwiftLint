@@ -98,6 +98,14 @@ struct LowerACLThanParentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MalformedFormatSpecifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MalformedFormatSpecifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineBlockCommentStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineBlockCommentStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCallArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCallArgumentsRule.description)
     }
 }
