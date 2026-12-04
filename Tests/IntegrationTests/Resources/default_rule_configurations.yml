@@ -1455,6 +1455,13 @@ weak_delegate:
   meta:
     opt-in: true
     correctable: false
+weak_protection_digest:
+  severity: warning
+  integrity_creation_usrs: []
+  compatibility_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 xct_specific_matcher:
   severity: warning
   matchers: [one-argument-asserts, two-argument-asserts]
