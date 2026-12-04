@@ -82,7 +82,8 @@ struct ErrorTypeSuffixRule: AnalyzerRule {
             "key.name": path.filepath, "key.sourcefile": path.filepath, "key.offset": offset,
             "key.compilerargs": arguments, "key.cancel_on_subsequent_request": 0, "key.retrieve_symbol_graph": 1,
         ])
-        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+        guard let info = try? request.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               info["key.offset"] as? Int64 == offset, let usr = info["key.usr"] as? String, usr.hasPrefix("s:"),
               let data = info["key.symbol_graph"] as? String,
               let graph = try? JSONDecoder().decode(ErrorTypeGraph.self, from: Data(data.utf8)),
