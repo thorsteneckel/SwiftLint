@@ -440,6 +440,8 @@
   binary and assignment operators.  
 * Add the opt-in `multiline_comma_placement` rule for separator placement
   in wrapped argument, parameter and element lists.  
+* Add the `parameter_member_mutation` opt-in rule to report writes through
+  parameters in APIs that treat inputs as read-only.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

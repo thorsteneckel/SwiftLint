@@ -162,6 +162,14 @@ struct OverrideInExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ParameterMemberMutationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ParameterMemberMutationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PatternMatchingKeywordsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferElseIfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferElseIfRule.description)
     }
 }

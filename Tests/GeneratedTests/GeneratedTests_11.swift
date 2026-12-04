@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferElseIfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferElseIfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReduceIntoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReduceIntoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDiscardableLetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDiscardableLetRule.description)
     }
 }

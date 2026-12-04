@@ -1,0 +1,54 @@
+@testable import SwiftLintBuiltInRules
+import SwiftLintCore
+import TestHelpers
+import Testing
+
+@Suite(.rulesRegistered)
+struct ParameterMemberMutationRuleTests {
+    @Test
+    func resolvesTheNearestBindingAtEachWrite() {
+        let source = """
+        func update(_ person: Person) {
+            person.name = first
+            do {
+                let person = Person()
+                person.name = second
+            }
+            for person in people { person.name = third }
+            run { [person = Person()] in person.name = fourth }
+            run { person.name = fifth }
+            person.name = last
+        }
+        """
+        let result = ParameterMemberMutationRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line).sorted() == [2, 8, 9])
+    }
+
+    @Test
+    func excludesExplicitInOutAndReadsInsideWriteTargets() {
+        let source = """
+        func update(_ key: Key, store: inout Store) {
+            store[key.value] = key.name
+            mutate(&store[key.value])
+            apply { (value: inout Store) in value[key.value] = key.name }
+        }
+        """
+        #expect(ParameterMemberMutationRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
+    @Test
+    func usesConfiguredSeverityAndLocalDisable() throws {
+        let source = """
+        func edit(_ person: Person) {
+            // swiftlint:disable:next parameter_member_mutation
+            person.name = first
+            person.name = last
+        }
+        """
+        let config = try #require(makeConfig(["severity": "error"], ParameterMemberMutationRule.identifier,
+                                             skipDisableCommandTests: true))
+        let result = violations(Example(code: source), config: config)
+        #expect(result.map(\.location.line) == [4])
+        #expect(result.map(\.severity) == [.error])
+    }
+}

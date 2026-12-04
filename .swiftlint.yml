@@ -97,6 +97,8 @@ disabled_rules:
   - operator_linebreak
   # The proposed chain threshold is not calibrated for this project.
   - optional_chain_length
+  # The visitor and rewriter APIs intentionally mutate supplied reference objects.
+  - parameter_member_mutation
   # Rule examples intentionally contain interpolation-like text in raw strings.
   - possible_raw_string_interpolation
   - prefer_nimble

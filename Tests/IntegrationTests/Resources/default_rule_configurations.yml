@@ -1376,6 +1376,11 @@ override_in_extension:
   meta:
     opt-in: true
     correctable: false
+parameter_member_mutation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 pattern_matching_keywords:
   severity: warning
   meta:
