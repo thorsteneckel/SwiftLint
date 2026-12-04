@@ -25,7 +25,8 @@ struct AttributesRule: Rule {
         See https://ericasadun.com/2016/10/02/quick-style-survey/ for discussion.
 
         SwiftLint's rule requires attributes to be on their own lines for functions and types, but on the same line \
-        for variables and imports.
+        for variables and imports. Blank lines should not separate directly attached attributes from actors, \
+        type aliases, subscripts or macro declarations.
         """,
         kind: .style,
         nonTriggeringExamples: AttributesRuleExamples.nonTriggeringExamples,
@@ -37,6 +38,13 @@ private extension AttributesRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: AttributeListSyntax) {
             guard let helper = node.makeHelper(locationConverter: locationConverter) else {
+                for gap in node.declarationAttributeGaps(locationConverter: locationConverter) {
+                    violations.append(ReasonedRuleViolation(
+                        position: gap,
+                        reason: "Remove the blank line after the declaration attribute",
+                        severity: configuration.severityConfiguration.severity
+                    ))
+                }
                 return
             }
 
@@ -174,6 +182,21 @@ private struct RuleHelper {
 }
 
 private extension AttributeListSyntax {
+    func declarationAttributeGaps(locationConverter: SourceLocationConverter) -> [AbsolutePosition] {
+        guard let parent, [.actorDecl, .typeAliasDecl, .subscriptDecl, .macroDecl].contains(parent.kind) else {
+            return []
+        }
+        return compactMap { element in
+            guard let attribute = element.as(AttributeSyntax.self),
+                  let next = attribute.nextToken(viewMode: .sourceAccurate), !next.text.hasPrefix("#"),
+                  let endLine = attribute.endLine(locationConverter: locationConverter),
+                  let nextLine = next.startLine(locationConverter: locationConverter), nextLine > endLine + 1,
+                  (attribute.trailingTrivia + next.leadingTrivia).allSatisfy({ $0.isWhitespace || $0.isNewline })
+            else { return nil }
+            return next.positionAfterSkippingLeadingTrivia
+        }
+    }
+
     func attributesAndPlacements(configuration: AttributesConfiguration, shouldBeOnSameLine: Bool)
         -> [(AttributeSyntax, AttributePlacement)] {
         children(viewMode: .sourceAccurate)
