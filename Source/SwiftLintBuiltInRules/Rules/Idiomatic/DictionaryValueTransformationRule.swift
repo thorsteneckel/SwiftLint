@@ -173,9 +173,9 @@ private extension DictionaryValueTransformationRule {
 
         func isStandard(path: URL, args: [String]) -> Bool {
             let location = constructor.positionAfterSkippingLeadingTrivia.utf8Offset
-            guard let type = symbol(location, path: path, args: args), type.usr == "s:SD",
+            guard let type = symbol(location, path: path, args: args), type.symbolIdentifier == "s:SD",
                   type.secondarySymbols.contains(where: {
-                      $0.usr == "s:SD20uniqueKeysWithValuesSDyxq_Gqd__n_tcSTRd__x_q_t7ElementRtd__lufc"
+                      $0.symbolIdentifier == "s:SD20uniqueKeysWithValuesSDyxq_Gqd__n_tcSTRd__x_q_t7ElementRtd__lufc"
                   }) else { return false }
             return map.refersToStandardLibrarySymbol(named: "map(_:)", in: path, compilerArguments: args) &&
                 transform.token.refersToStandardLibrarySymbol(named: transform.name, in: path, compilerArguments: args)
@@ -186,18 +186,18 @@ private extension DictionaryValueTransformationRule {
                 guard let subscriptCall = expression.parent?.as(SubscriptCallExprSyntax.self),
                       subscriptCall.calledExpression.id == expression.id else { return false }
                 return symbol(subscriptCall.leftSquare.positionAfterSkippingLeadingTrivia.utf8Offset,
-                              path: path, args: args)?.usr == "s:SDyq_Sgxcip"
+                              path: path, args: args)?.symbolIdentifier == "s:SDyq_Sgxcip"
             }
             if lookup(ExprSyntax(call)) { return true }
             guard let binding = call.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                   let token = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
                   let declared = symbol(token.positionAfterSkippingLeadingTrivia.utf8Offset, path: path, args: args),
-                  declared.kind == "source.lang.swift.decl.var.local", let usr = declared.usr,
+                  declared.kind == "source.lang.swift.decl.var.local", let usr = declared.symbolIdentifier,
                   let uses = reads[token.text] else { return false }
             var consumed = false
             for use in uses {
                 let offset = use.baseName.positionAfterSkippingLeadingTrivia.utf8Offset
-                guard let selected = symbol(offset, path: path, args: args)?.usr else { return false }
+                guard let selected = symbol(offset, path: path, args: args)?.symbolIdentifier else { return false }
                 if selected == usr {
                     guard lookup(ExprSyntax(use)) else { return false }
                     consumed = true
@@ -209,8 +209,8 @@ private extension DictionaryValueTransformationRule {
         func verifies(result: String, bytes: [UInt8], path: URL, args: [String]) -> Bool {
             let basePosition = base.positionAfterSkippingLeadingTrivia.utf8Offset
             let opPosition = transform.token.positionAfterSkippingLeadingTrivia.utf8Offset
-            guard let inputUSR = symbol(basePosition, path: path, args: args)?.usr,
-                  let operation = symbol(opPosition, path: path, args: args)?.usr else { return false }
+            guard let inputUSR = symbol(basePosition, path: path, args: args)?.symbolIdentifier,
+                  let operation = symbol(opPosition, path: path, args: args)?.symbolIdentifier else { return false }
             let start = call.positionAfterSkippingLeadingTrivia.utf8Offset
             let extent = start..<call.endPositionBeforeTrailingTrivia.utf8Offset
             guard extent.upperBound <= bytes.count else { return false }
@@ -228,8 +228,8 @@ private extension DictionaryValueTransformationRule {
                       chosen.name == "mapValues(_:)", chosen.value["key.is_system"]?.isEqualTo(true) == true
                 else { return false }
                 return types[start..<(start + replacement.utf8.count)] == result &&
-                    symbol(start, path: file, args: args)?.usr == inputUSR &&
-                    symbol(offset, path: file, args: args)?.usr == operation
+                    symbol(start, path: file, args: args)?.symbolIdentifier == inputUSR &&
+                    symbol(offset, path: file, args: args)?.symbolIdentifier == operation
             }
         }
     }
