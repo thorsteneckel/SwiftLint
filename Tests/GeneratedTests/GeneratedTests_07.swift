@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImportsAtTopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImportsAtTopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InclusiveLanguageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyUIGraphicsFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyUIGraphicsFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LetVarWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LetVarWhitespaceRule.description)
     }
 }

@@ -483,6 +483,10 @@
   [thorsteneckel](https://github.com/thorsteneckel)
   [#132](https://github.com/thorsteneckel/SwiftLint/issues/132)
 
+* Add the `hardcoded_password_argument` opt-in rule for literal passwords at
+  credential APIs and configured project functions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

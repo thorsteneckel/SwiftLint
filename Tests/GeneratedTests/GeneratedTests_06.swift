@@ -114,6 +114,14 @@ struct GenericTypeNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct HardcodedPasswordArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(HardcodedPasswordArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitlyUnwrappedOptionalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
     }
 }
