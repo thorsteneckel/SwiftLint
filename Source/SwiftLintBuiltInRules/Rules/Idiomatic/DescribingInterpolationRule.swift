@@ -84,7 +84,7 @@ private extension DescribingInterpolationRule {
             guard let constructor = symbol(name), let variable = symbol(value.baseName),
                   variable.kind?.hasPrefix("source.lang.swift.ref.var.") == true else { return nil }
             return ([constructor] + constructor.secondarySymbols).compactMap { symbol in
-                guard let usr = symbol.usr else { return nil }
+                guard let usr = symbol.symbolIdentifier else { return nil }
                 return Self.conversions[usr]
             }.onlyElement
         }
