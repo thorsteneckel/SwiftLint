@@ -1,4 +1,3 @@
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
@@ -63,6 +62,7 @@ struct OperatorLinebreakRule: Rule {
 
 private extension OperatorLinebreakRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
+        private lazy var sourceLines = locationConverter.sourceLines
         private var lineLengths: [Int: Int] = [:]
         private var reportedOperatorPositions: Set<AbsolutePosition> = []
 
@@ -165,8 +165,10 @@ private extension OperatorLinebreakRule {
                   value.presence == .present, equal.nextToken(viewMode: .sourceAccurate)?.id == value.id else { return }
             let line = locationConverter.location(for: equal.positionAfterSkippingLeadingTrivia).line
             guard line == locationConverter.location(for: value.positionAfterSkippingLeadingTrivia).line,
-                  line > 0, line <= file.lines.count else { return }
-            let length = lineLengths[line] ?? file.lines[line - 1].content.count
+                  line > 0, line <= sourceLines.count else { return }
+            let content = sourceLines[line - 1]
+            let endsInLineBreak = content.hasSuffix("\r\n") || content.hasSuffix("\n") || content.hasSuffix("\r")
+            let length = lineLengths[line] ?? (endsInLineBreak ? content.dropLast().count : content.count)
             lineLengths[line] = length
             let position = equal.positionAfterSkippingLeadingTrivia
             guard length > limit, !reportedOperatorPositions.contains(position) else { return }
