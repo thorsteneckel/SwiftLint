@@ -58,6 +58,14 @@ struct NestingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NewerVersionBranchFirstRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NewerVersionBranchFirstRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NimbleOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }
