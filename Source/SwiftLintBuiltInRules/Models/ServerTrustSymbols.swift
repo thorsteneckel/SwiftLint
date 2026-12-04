@@ -89,7 +89,7 @@ struct ServerTrustSymbols {
 
     private func refers(_ token: TokenSyntax, to declaration: TokenSyntax) -> Bool {
         guard token.text == declaration.text, let info = cursor(token),
-              info["key.filepath"] as? String == path.filepath else { return false }
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String) else { return false }
         return info["key.offset"] as? Int64 == Int64(declaration.positionAfterSkippingLeadingTrivia.utf8Offset)
     }
 
