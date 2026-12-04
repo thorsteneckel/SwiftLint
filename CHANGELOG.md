@@ -1117,6 +1117,8 @@
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in advisory for selected local typed closure bindings.  
+* Add an opt-in advisory for local typed closure bindings that use their own inputs
+  and are used independently of stored callbacks.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `member_after_opening_brace` rule for multiline type and
