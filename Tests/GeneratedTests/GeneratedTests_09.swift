@@ -178,6 +178,14 @@ struct TypesafeArrayInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct URLConsumerSchemeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(URLConsumerSchemeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnavailableConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }

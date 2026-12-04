@@ -223,6 +223,7 @@ public let builtInRules: [any Rule.Type] = [
     TypeContentsOrderRule.self,
     TypeNameRule.self,
     TypesafeArrayInitRule.self,
+    URLConsumerSchemeRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
     UnhandledThrowingTaskRule.self,
