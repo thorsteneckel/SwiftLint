@@ -74,6 +74,7 @@ public let builtInRules: [any Rule.Type] = [
     ContainsOverFilterIsEmptyRule.self,
     ContainsOverFirstNotNilRule.self,
     ContainsOverRangeNilComparisonRule.self,
+    ContextualCollectionLiteralRule.self,
     ContrastedOpeningBraceRule.self,
     ControlFlowBodyDepthRule.self,
     ControlStatementRule.self,

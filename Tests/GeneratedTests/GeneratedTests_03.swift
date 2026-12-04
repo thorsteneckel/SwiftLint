@@ -162,6 +162,14 @@ struct ContainsOverRangeNilComparisonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ContextualCollectionLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContextualCollectionLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContrastedOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CurrentDirectoryPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CyclomaticComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CyclomaticComplexityRule.description)
     }
 }

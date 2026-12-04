@@ -728,6 +728,9 @@
 * Add the `file_manager_create_directory_url` analyzer rule to pass directory URLs directly to Foundation.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the `contextual_collection_literal` analyzer rule for redundant Set and Dictionary initializers.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

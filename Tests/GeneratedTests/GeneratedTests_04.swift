@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CyclomaticComplexityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CyclomaticComplexityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DecimalExponentCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCEmptyHeadingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCEmptyHeadingRule.description)
     }
 }
