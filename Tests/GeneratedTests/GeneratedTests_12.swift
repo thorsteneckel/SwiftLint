@@ -114,6 +114,14 @@ struct OverwrittenPackagePropertyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PackageDependencyRationaleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageDependencyRationaleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ParameterMemberMutationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferKeyPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferModuleImportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferModuleImportRule.description)
     }
 }

@@ -1605,6 +1605,12 @@ overwritten_package_property:
   meta:
     opt-in: true
     correctable: false
+package_dependency_rationale:
+  severity: warning
+  review_urls: []
+  meta:
+    opt-in: true
+    correctable: false
 parameter_member_mutation:
   severity: warning
   meta:

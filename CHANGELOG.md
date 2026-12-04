@@ -638,6 +638,10 @@
 * Add the `format_argument_positioning` analyzer rule with configurable positioning for Foundation format slots.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the opt-in `package_dependency_rationale` rule to request comments for
+  SwiftPM branch, revision and configured mirror dependencies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
