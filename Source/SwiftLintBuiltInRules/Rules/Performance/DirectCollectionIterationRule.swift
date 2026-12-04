@@ -91,7 +91,7 @@ private extension DirectCollectionIterationRule {
                 call.calledExpression
             let name = callee.as(DeclReferenceExprSyntax.self)?.baseName ??
                 callee.as(MemberAccessExprSyntax.self)?.declName.baseName
-            guard let name, name.text == "Array" else { return }
+            guard let name, name.text == "Array" || name.text == "init" else { return }
             candidates.append(Candidate(call: call, constructor: name.positionAfterSkippingLeadingTrivia,
                                         source: argument.expression))
         }
