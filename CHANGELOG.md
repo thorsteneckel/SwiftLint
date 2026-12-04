@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `plain_string_concatenation` analyzer rule that checks whether ordinary
+  text output can use Swift string interpolation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_process_launch` analyzer rule to enforce target-specific execution policies.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -2609,6 +2609,12 @@ period_spacing:
   meta:
     opt-in: true
     correctable: true
+plain_string_concatenation:
+  severity: warning
+  plain_text_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 plain_string_regex_test:
   severity: warning
   meta:

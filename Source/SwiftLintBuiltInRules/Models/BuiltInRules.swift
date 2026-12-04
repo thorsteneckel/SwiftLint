@@ -477,6 +477,7 @@ public let builtInRules: [any Rule.Type] = [
     ParameterizedTestDefaultRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,
+    PlainStringConcatenationRule.self,
     PlainStringRegexTestRule.self,
     PossibleRawStringInterpolationRule.self,
     PredicateMethodNameRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SyntaxNodeRangeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntaxNodeRangeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SyntaxNodeTypePredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrivialPrivateAccessorMethodsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TupleMapForwardingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TupleMapForwardingRule.description)
     }
 }

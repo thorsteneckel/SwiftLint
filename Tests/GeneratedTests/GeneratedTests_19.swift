@@ -186,6 +186,14 @@ struct PeriodSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PlainStringConcatenationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PlainStringConcatenationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PlainStringRegexTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PossibleRawStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PossibleRawStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PredicateMethodNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PredicateMethodNameRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferZeroOverExplicitInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferZeroOverExplicitInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferredStringMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicResultDocumentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicSignatureSummaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicSignatureSummaryRule.description)
     }
 }
