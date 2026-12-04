@@ -5,6 +5,13 @@ import SwiftSyntax
 struct ExternalProcessArgumentRule: AnalyzerRule {
     var configuration = ExternalProcessArgumentConfiguration()
 
+    private static var exampleSettings: [String: Any] {
+        [
+            "external_parameters": [["function": "main.forward(_:)", "parameter": "value"]],
+            "allowed_arguments": [["executable": "/usr/bin/printf", "index": 1]],
+        ]
+    }
+
     static let description = RuleDescription(
         identifier: "external_process_argument",
         name: "External Process Argument",
@@ -21,6 +28,24 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
             tools that interpret separate arguments as options.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            import Foundation
+            func forward(_ value: String) throws {
+                let program = URL(fileURLWithPath: "/usr/bin/printf")
+                _ = try Process.run(program, arguments: ["%s", value])
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
+        triggeringExamples: #examples([
+            """
+            import Foundation
+            func forward(_ value: String) throws {
+                let program = URL(fileURLWithPath: "/usr/bin/printf")
+                _ = try Process.run(program, arguments: [↓value])
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
         requiresFileOnDisk: true
     )
 
