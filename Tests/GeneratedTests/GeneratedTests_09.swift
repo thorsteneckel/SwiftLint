@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyHashingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyHashingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedNumberedLocalNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedNumberedLocalNamesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedOperatorRangeBoundaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedOperatorRangeBoundaryRule.description)
     }
 }

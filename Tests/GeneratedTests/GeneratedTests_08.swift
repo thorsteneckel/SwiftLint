@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImplicitOptionalInitializationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImplicitOptionalInitializationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyConstructorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyConstructorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyHashingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyHashingRule.description)
     }
 }

@@ -66,6 +66,14 @@ struct ConstantBooleanConditionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConstantRadixIntegerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConstantRadixIntegerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContainsOverFilterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectStringIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectStringIterationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedLoopVariableAssignmentRule.description)
     }
 }

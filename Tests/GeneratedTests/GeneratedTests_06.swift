@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExpiringTodoRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExpiringTodoRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstMultilineElementIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstMultilineElementIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FirstWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FirstWhereRule.description)
     }
 }
