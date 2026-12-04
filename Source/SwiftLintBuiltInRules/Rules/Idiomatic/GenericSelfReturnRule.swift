@@ -87,7 +87,7 @@ private extension GenericSelfReturnRule {
         let types: SourceKitExpressionTypes
 
         func usr(_ token: TokenSyntax) -> String? {
-            path.genericSymbol(at: token.genericOffset, arguments: arguments)?.usr
+            path.genericSymbol(at: token.genericOffset, arguments: arguments)?.symbolIdentifier
         }
     }
 
@@ -164,7 +164,8 @@ private extension GenericSelfReturnRule {
             guard let declaration = context.path.genericSymbol(at: declarationOffset, arguments: context.arguments),
                   declaration.kind == "source.lang.swift.decl.function.method.instance",
                   declaration.value["key.overrides"] == nil,
-                  let method = declaration.usr, !witnesses.contains(method), let module = declaration.moduleName,
+                  let method = declaration.symbolIdentifier, !witnesses.contains(method),
+                  let module = declaration.moduleName,
                   let type = context.usr(owner), context.usr(bound) == type else { return false }
             let expected = module + "." + owner.text
             var calls = [FunctionCallExprSyntax]()
@@ -197,7 +198,9 @@ private extension GenericSelfReturnRule {
             guard let revised = String(bytes: bytes, encoding: .utf8) else { return false }
             let args = context.arguments
             return context.path.withTypeCheckedBuffer(contents: revised, compilerArguments: args) { path, inputs in
-                func checked(_ offset: Int) -> String? { path.genericSymbol(at: moved(offset), arguments: inputs)?.usr }
+                func checked(_ offset: Int) -> String? {
+                    path.genericSymbol(at: moved(offset), arguments: inputs)?.symbolIdentifier
+                }
                 guard let newMethod = checked(function.name.genericOffset), newMethod != method,
                       others.allSatisfy({ checked($0.0) == $0.1 }),
                       constructor.map({ checked($0.genericOffset) == ctor }) != false else { return false }
