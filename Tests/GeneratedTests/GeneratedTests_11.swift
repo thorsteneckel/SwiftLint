@@ -18,6 +18,14 @@ struct WeakDelegateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WebKitCallbackErrorResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WebKitCallbackErrorResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
