@@ -106,6 +106,14 @@ struct SuspiciousCharacterSetTrimRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SwiftLintFileSourcePathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwiftLintFileSourcePathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentTicketRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentTicketRule.description)
     }
 }

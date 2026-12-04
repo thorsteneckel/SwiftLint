@@ -3362,6 +3362,11 @@ swift_script_shebang:
   meta:
     opt-in: true
     correctable: false
+swiftlint_file_source_path:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 switch_case_alignment:
   severity: warning
   indented_cases: false

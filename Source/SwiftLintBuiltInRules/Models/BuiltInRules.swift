@@ -617,6 +617,7 @@ public let builtInRules: [any Rule.Type] = [
     SuperfluousElseRule.self,
     SuppressedNumberSourceErrorRule.self,
     SuspiciousCharacterSetTrimRule.self,
+    SwiftLintFileSourcePathRule.self,
     SwiftScriptShebangRule.self,
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,

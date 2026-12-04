@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `swiftlint_file_source_path` analyzer rule to detect
+  indirect source path access through SourceKitten or a newly constructed diagnostic location.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `network_archive_class_list` analyzer rule to detect an NSObject class
   allowance when Foundation decodes an archive loaded from an HTTPS endpoint.  
   [thorsteneckel](https://github.com/thorsteneckel)
