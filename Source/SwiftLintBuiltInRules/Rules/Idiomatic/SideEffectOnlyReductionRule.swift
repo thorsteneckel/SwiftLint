@@ -138,7 +138,7 @@ private extension SideEffectOnlyReductionRule {
             } else if symbol.kind != "source.lang.swift.ref.var.local" {
                 return nil
             }
-            return symbol.usr
+            return symbol.compilerSymbolIdentifier
         }
 
         private static let scalars = Set(["Int", "UInt", "UInt8", "Bool", "String", "Double", "Float"].map {
@@ -175,7 +175,7 @@ private extension SideEffectOnlyReductionRule {
 
 private extension URL {
     func reductionUSR(at offset: Int, arguments: [String]) -> String? {
-        reductionSymbol(at: offset, arguments: arguments)?.usr
+        reductionSymbol(at: offset, arguments: arguments)?.compilerSymbolIdentifier
     }
 
     func reductionSymbol(at offset: Int, arguments: [String]) -> SourceKittenDictionary? {
