@@ -119,7 +119,7 @@ private extension IntegerRangeConditionRule {
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: file.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: args
             )
-            return (try? request.sendIfNotDisabled()).flatMap { SourceKittenDictionary($0).usr }
+            return (try? request.sendIfNotDisabled()).flatMap { $0["key.usr"] as? String }
         }
 
         func verifies(bound: String, symbol: String, contents: [UInt8], path: URL, args: [String]) -> Bool {
