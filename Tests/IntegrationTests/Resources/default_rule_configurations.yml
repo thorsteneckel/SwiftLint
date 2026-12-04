@@ -1205,6 +1205,11 @@ switch_case_on_newline:
   meta:
     opt-in: true
     correctable: false
+switch_for_type_checks:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 syntactic_sugar:
   severity: warning
   meta:

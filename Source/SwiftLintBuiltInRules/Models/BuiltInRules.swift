@@ -210,6 +210,7 @@ public let builtInRules: [any Rule.Type] = [
     SuperfluousElseRule.self,
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,
+    SwitchForTypeChecksRule.self,
     SyntacticSugarRule.self,
     TestCaseAccessibilityRule.self,
     TodoRule.self,
