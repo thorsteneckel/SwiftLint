@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantPrintArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantPrintArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfInPropertyInitializationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfInPropertyInitializationRule.description)
     }
 }

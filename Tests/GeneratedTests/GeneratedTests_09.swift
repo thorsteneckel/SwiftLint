@@ -146,6 +146,14 @@ struct LocalDocCommentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LocalElementSelfAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LocalElementSelfAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LocalTypedClosureBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MissingDocsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedCaseRegexRangeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedCaseRegexRangeRule.description)
     }
 }

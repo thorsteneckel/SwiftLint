@@ -1206,6 +1206,11 @@ local_doc_comment:
   meta:
     opt-in: true
     correctable: false
+local_element_self_assignment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 local_typed_closure_binding:
   severity: warning
   meta:

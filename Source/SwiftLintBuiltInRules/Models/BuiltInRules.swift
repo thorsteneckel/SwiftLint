@@ -222,6 +222,7 @@ public let builtInRules: [any Rule.Type] = [
     LiteralPairTupleAssignmentRule.self,
     LocalBindingCountRule.self,
     LocalDocCommentRule.self,
+    LocalElementSelfAssignmentRule.self,
     LocalTypedClosureBindingRule.self,
     LowerACLThanParentRule.self,
     MalformedFormatSpecifierRule.self,
