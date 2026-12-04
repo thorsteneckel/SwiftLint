@@ -155,6 +155,11 @@ contains_over_range_nil_comparison:
   meta:
     opt-in: true
     correctable: false
+contextual_collection_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 contrasted_opening_brace:
   severity: warning
   meta:
