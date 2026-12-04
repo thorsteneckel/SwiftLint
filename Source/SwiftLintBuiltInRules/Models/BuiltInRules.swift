@@ -158,6 +158,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferAssetSymbolsRule.self,
     PreferConditionListRule.self,
     PreferKeyPathRule.self,
+    PreferLiteralLookupTableRule.self,
     PreferNimbleRule.self,
     PreferSelfInStaticReferencesRule.self,
     PreferSelfTypeOverTypeOfSelfRule.self,
