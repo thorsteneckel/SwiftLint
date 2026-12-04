@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `redundant_removal_check` analyzer rule for membership checks that only guard removal.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `offset_random_range` analyzer rule for constant offsets on random integer ranges.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -114,6 +114,14 @@ struct RedundantPrintArgumentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantRemovalCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantRemovalCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantScalarLiteralInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexCaptureIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexCaptureIndexRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegexControlCharacterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegexControlCharacterRule.description)
     }
 }

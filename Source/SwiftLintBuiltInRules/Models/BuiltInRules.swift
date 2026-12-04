@@ -418,6 +418,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
     RedundantPrintArgumentRule.self,
+    RedundantRemovalCheckRule.self,
     RedundantScalarLiteralInitializerRule.self,
     RedundantSelfRule.self,
     RedundantSendableRule.self,
