@@ -621,6 +621,10 @@
 * Add the `invalid_format_conversion` analyzer rule to detect unknown conversions in Foundation format literals.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the `prefer_infix_operator_call` analyzer rule to suggest infix notation
+  for directly applied standard binary operators.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

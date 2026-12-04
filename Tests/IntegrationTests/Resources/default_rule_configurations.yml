@@ -1628,6 +1628,11 @@ prefer_else_if:
   meta:
     opt-in: true
     correctable: false
+prefer_infix_operator_call:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_key_path:
   severity: warning
   restrict_to_standard_functions: true

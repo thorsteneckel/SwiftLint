@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantArrayLiteralInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantArrayLiteralInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantBooleanComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedAPIMemberRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedAPIMemberRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedControlFlowLabelsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedControlFlowLabelsRule.description)
     }
 }
