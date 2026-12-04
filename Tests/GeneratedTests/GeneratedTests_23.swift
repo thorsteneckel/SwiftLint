@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementAfterOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementAfterOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentTicketRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentTicketRule.description)
     }
 }

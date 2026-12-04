@@ -384,6 +384,7 @@ public let builtInRules: [any Rule.Type] = [
     NotificationCenterDetachmentRule.self,
     NumberSeparatorRule.self,
     NumberedIdentifierStyleRule.self,
+    ObjectIdentifierTableKeyRule.self,
     ObjectLiteralRule.self,
     ObsoleteTLSMinimumRule.self,
     OctalFilePermissionsRule.self,

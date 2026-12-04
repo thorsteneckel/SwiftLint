@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `object_identifier_table_key` analyzer rule to prefer ObjectIdentifier for
+  the identity keys of local sets and frequency dictionaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `array_interpolation_in_regex` analyzer rule for collection descriptions used as regex patterns.
   [thorsteneckel](https://github.com/thorsteneckel)
 

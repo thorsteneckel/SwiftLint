@@ -42,6 +42,14 @@ struct NumberedIdentifierStyleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ObjectIdentifierTableKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ObjectIdentifierTableKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OuterLoopContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OuterLoopContinueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }

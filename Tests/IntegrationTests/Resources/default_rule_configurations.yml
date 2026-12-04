@@ -2087,6 +2087,11 @@ numbered_identifier_style:
   meta:
     opt-in: true
     correctable: false
+object_identifier_table_key:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 object_literal:
   severity: warning
   image_literal: true
