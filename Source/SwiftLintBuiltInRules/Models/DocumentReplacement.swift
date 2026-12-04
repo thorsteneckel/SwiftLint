@@ -163,7 +163,8 @@ private struct CoordinatedReplacement {
             file: file.path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia),
             arguments: file.arguments
         )
-        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == file.path.filepath,
+        guard let info = try? request.sendIfNotDisabled(),
+              file.path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return nil }
         return token.root.token(at: AbsolutePosition(utf8Offset: Int(offset)))
     }
