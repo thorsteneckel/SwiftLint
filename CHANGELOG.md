@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `document_window_alert_sheet` analyzer rule to suggest an AppKit sheet when
+  a document action already has its window and handles the alert response there.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
