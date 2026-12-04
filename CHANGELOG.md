@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_map_for_append_loop` analyzer rule to suggest map for a loop that fills
+  and immediately returns a fresh array using a pure element transformation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_iso_utc_normalization` analyzer rule to detect
   redundant Z-to-offset substitutions before parsing RFC 3339 timestamps.  
   [thorsteneckel](https://github.com/thorsteneckel)

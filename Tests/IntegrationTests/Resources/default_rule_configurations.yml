@@ -1938,6 +1938,11 @@ prefer_literal_lookup_table:
   meta:
     opt-in: true
     correctable: false
+prefer_map_for_append_loop:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_module_import:
   severity: warning
   modules: []

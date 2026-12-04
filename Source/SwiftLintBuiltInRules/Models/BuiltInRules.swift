@@ -357,6 +357,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferInfixOperatorCallRule.self,
     PreferKeyPathRule.self,
     PreferLiteralLookupTableRule.self,
+    PreferMapForAppendLoopRule.self,
     PreferModuleImportRule.self,
     PreferNimbleRule.self,
     PreferNonzeroBitCountRule.self,

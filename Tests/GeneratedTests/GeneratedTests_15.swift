@@ -26,6 +26,14 @@ struct PreferLiteralLookupTableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferMapForAppendLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferMapForAppendLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferModuleImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProhibitedSuperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProhibitedSuperRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PropertyDocReturnsPrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PropertyDocReturnsPrefixRule.description)
     }
 }
