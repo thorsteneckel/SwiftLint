@@ -467,6 +467,8 @@
 
 * Add the opt-in `restricted_control_flow_labels` rule with configurable
   exceptions for loops and switches.  
+* Add the opt-in `required_imports` rule for target-specific lists of required
+  module imports.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

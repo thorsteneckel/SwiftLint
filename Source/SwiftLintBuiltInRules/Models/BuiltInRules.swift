@@ -295,6 +295,7 @@ public let builtInRules: [any Rule.Type] = [
     RepeatedRegexSpacesRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
+    RequiredImportsRule.self,
     RestrictedControlFlowLabelsRule.self,
     RestrictedImportsRule.self,
     RestrictedLocalVariableNamesRule.self,

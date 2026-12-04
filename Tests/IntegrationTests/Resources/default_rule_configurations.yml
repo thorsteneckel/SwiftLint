@@ -1641,6 +1641,12 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+required_imports:
+  severity: warning
+  modules: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_control_flow_labels:
   severity: warning
   allow_loop_labels: false

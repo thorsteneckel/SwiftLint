@@ -154,6 +154,14 @@ struct RequiredEnumCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RequiredImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReturnValueFromVoidFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfBindingRule.description)
     }
 }
