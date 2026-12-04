@@ -162,6 +162,14 @@ struct LetVarWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LibraryProcessExitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LibraryProcessExitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalBindingCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalBindingCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalDocCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalDocCommentRule.description)
     }
 }

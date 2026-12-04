@@ -199,6 +199,7 @@ public let builtInRules: [any Rule.Type] = [
     LegacySwiftUIAspectRatioRule.self,
     LegacyUIGraphicsFunctionRule.self,
     LetVarWhitespaceRule.self,
+    LibraryProcessExitRule.self,
     LineLengthRule.self,
     LiteralExpressionEndIndentationRule.self,
     LiteralIdentifierConcatenationRule.self,

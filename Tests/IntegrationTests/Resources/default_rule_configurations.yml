@@ -1077,6 +1077,12 @@ let_var_whitespace:
   meta:
     opt-in: true
     correctable: false
+library_process_exit:
+  severity: warning
+  consumer_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 line_length:
   warning: 120
   error: 200
