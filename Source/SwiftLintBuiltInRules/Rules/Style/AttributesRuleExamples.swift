@@ -2,6 +2,10 @@ import SwiftLintCore
 
 internal struct AttributesRuleExamples {
     static let nonTriggeringExamples = #examples([
+        "@available(macOS 14, *) actor Worker {}",
+        "@available(macOS 14, *)\npublic typealias ID = Int",
+        "@available(macOS 14, *)\n// Compatibility alias\npublic typealias ID = Int",
+        "struct Store { @available(macOS 14, *)\nsubscript(_ key: Int) -> Int { key } }",
         "@objc var x: String",
         "@objc private var x: String",
         "@nonobjc var x: String",
@@ -105,6 +109,9 @@ internal struct AttributesRuleExamples {
     ])
 
     static let triggeringExamples = #examples([
+        "@available(macOS 14, *)\n\n↓actor Worker {}",
+        "@available(macOS 14, *)\n\n↓public typealias ID = Int",
+        "struct Store { @available(macOS 14, *)\n\n↓subscript(_ key: Int) -> Int { key } }",
         "@objc\n ↓var x: String",
         "@objc\n\n ↓var x: String",
         "@objc\n private ↓var x: String",

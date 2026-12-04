@@ -7,6 +7,29 @@ import Testing
 @Suite(.rulesRegistered)
 struct AttributesRuleTests {
     @Test
+    func attributeGapsOnMacroDeclarations() {
+        let examples = AttributesRule.description
+            .with(triggeringExamples: #examples([
+                """
+                @freestanding(expression)
+
+                ↓@available(macOS 14, *)
+                macro identity<T>(_ input: T) -> T = #externalMacro(module: "Macros", type: "Identity")
+                """,
+            ]))
+            .with(nonTriggeringExamples: #examples([
+                """
+                #if os(macOS)
+                @available(macOS 14, *)
+                #endif
+                @freestanding(expression)
+                macro identity<T>(_ input: T) -> T = #externalMacro(module: "Macros", type: "Identity")
+                """,
+            ]))
+        verifyRule(examples)
+    }
+
+    @Test
     func attributesWithAlwaysOnSameLine() {
         // Test with custom `always_on_same_line`
         let nonTriggeringExamples = #examples([

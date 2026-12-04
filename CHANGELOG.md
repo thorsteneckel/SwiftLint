@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Extend `attributes` to detect blank lines after attached attributes on actors,
+  type aliases, subscripts and macro declarations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `module_alias_convention` analyzer rule to detect
   module aliases outside a configured set for a specific SwiftPM product dependency.  
   [thorsteneckel](https://github.com/thorsteneckel)
