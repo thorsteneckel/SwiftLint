@@ -4,7 +4,7 @@ import SwiftParser
 import SwiftSyntax
 
 struct UninformativeRuleDescriptionRule: AnalyzerRule {
-    var configuration = RuleSummaryConfiguration()
+    var configuration = UninformativeRuleDescriptionConfiguration()
 
     static let description = RuleDescription(
         identifier: "uninformative_rule_description",
