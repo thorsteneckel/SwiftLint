@@ -15,7 +15,8 @@
 * Add the opt-in `blank_line_after_guard` rule for spacing after guard clauses.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `constant_boolean_condition` rule for literal conditions.  
+* Add the opt-in `constant_boolean_condition` rule for literal conditions, with
+  an optional check for `while false`.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `return_count` metric for explicit returns in callable bodies.  

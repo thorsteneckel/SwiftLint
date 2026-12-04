@@ -3,7 +3,7 @@ import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
 struct ConstantBooleanConditionRule: Rule {
-    var configuration = SeverityConfiguration<Self>(.warning)
+    var configuration = ConstantBooleanConditionConfiguration()
 
     static let description = RuleDescription(
         identifier: "constant_boolean_condition",
@@ -15,9 +15,12 @@ struct ConstantBooleanConditionRule: Rule {
             parentheses. It can also evaluate nested ternary expressions when every selected condition and result
             is known. A constant component does not imply that the entire comma-separated condition is constant.
             Unknown ternary selectors remain unreported even when both branches look the same. The rule does not
-            evaluate operators, bindings, variables, macros, calls, casts, or other expressions. Loop conditions
-            and conditional-compilation directives are outside its scope; an `if` or `guard` inside a compilation
-            branch is still checked syntactically. Constructs with syntax errors are skipped.
+            evaluate operators, bindings, variables, macros, calls, casts, or other expressions. The optional
+            `checks_while_false` setting also reports a `while` whose only condition is the literal `false`,
+            including parentheses. It defaults to `false` and leaves `while true`, comma-separated conditions,
+            ternary conditions, and `repeat` loops unchanged. Conditional-compilation directives themselves are
+            outside the rule's scope; runtime conditions within their branches are still checked syntactically.
+            Constructs with syntax errors are skipped.
 
             Intentional constant conditions in tests or other files are not identified automatically. Use a
             SwiftLint disable command or file exclusions where appropriate. This rule does not correct code.
@@ -43,7 +46,9 @@ struct ConstantBooleanConditionRule: Rule {
             "if let value = optional, value.isEmpty {}",
             "guard let value = optional, value.isEmpty else { return }",
             "while true { break }",
-            "repeat {} while false",
+            "while false {}",
+            "while true { break }".asExample(configuration: ["checks_while_false": true]),
+            "repeat {} while false".asExample(configuration: ["checks_while_false": true]),
             "#if DEBUG\nlet value = true\n#endif",
             "let text = \"if true {}\"",
             "// if false {}",
@@ -69,6 +74,8 @@ struct ConstantBooleanConditionRule: Rule {
             "guard (↓true ? false : true) else { return }",
             "#if DEBUG\nif ↓true {}\n#endif",
             "if enabled {} else if ↓false {}",
+            "while ↓false {}".asExample(configuration: ["checks_while_false": true]),
+            "while ((↓false)) {}".asExample(configuration: ["checks_while_false": true]),
         ])
     )
 }
@@ -83,6 +90,14 @@ private extension ConstantBooleanConditionRule {
         override func visitPost(_ node: GuardStmtSyntax) {
             guard !node.hasError else { return }
             check(node.conditions)
+        }
+
+        override func visitPost(_ node: WhileStmtSyntax) {
+            guard configuration.checksWhileFalse, !node.hasError, let condition = node.conditions.onlyElement,
+                  let expression = condition.condition.as(ExprSyntax.self),
+                  let literal = ungroup(expression).as(BooleanLiteralExprSyntax.self),
+                  literal.literal.tokenKind == .keyword(.false) else { return }
+            violations.append(literal.positionAfterSkippingLeadingTrivia)
         }
 
         private func check(_ conditions: ConditionElementListSyntax) {

@@ -194,6 +194,7 @@ conditional_returns_on_newline:
     correctable: false
 constant_boolean_condition:
   severity: warning
+  checks_while_false: false
   meta:
     opt-in: true
     correctable: false
