@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnneededEscapingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededEscapingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededExtendedStringDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalWhitespaceClosingBracesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalWhitespaceClosingBracesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceOpeningBracesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceOpeningBracesRule.description)
     }
 }

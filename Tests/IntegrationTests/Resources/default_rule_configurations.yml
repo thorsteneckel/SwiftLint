@@ -2221,6 +2221,11 @@ single_element_append:
   meta:
     opt-in: true
     correctable: false
+single_element_contains:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_occurrence_regex_quantifier:
   severity: warning
   meta:

@@ -407,6 +407,7 @@ public let builtInRules: [any Rule.Type] = [
     SingleBareCatchRule.self,
     SingleCharacterRegexClassRule.self,
     SingleElementAppendRule.self,
+    SingleElementContainsRule.self,
     SingleOccurrenceRegexQuantifierRule.self,
     SingleTestClassRule.self,
     SoleNestedIfRule.self,
