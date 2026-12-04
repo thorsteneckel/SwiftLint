@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `combinable_counting_loops` analyzer rule to detect independent counts
+  that can share a single pass over the same array of integers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
