@@ -330,6 +330,12 @@ explicit_enum_raw_value:
   meta:
     opt-in: true
     correctable: false
+explicit_file_text_encoding:
+  severity: warning
+  utf8_extensions: []
+  meta:
+    opt-in: true
+    correctable: false
 explicit_init:
   severity: warning
   include_bare_init: false

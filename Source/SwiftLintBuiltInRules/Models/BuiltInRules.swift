@@ -61,6 +61,7 @@ public let builtInRules: [any Rule.Type] = [
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
     ExplicitEnumRawValueRule.self,
+    ExplicitFileTextEncodingRule.self,
     ExplicitInitRule.self,
     ExplicitSelfRule.self,
     ExplicitTopLevelACLRule.self,
