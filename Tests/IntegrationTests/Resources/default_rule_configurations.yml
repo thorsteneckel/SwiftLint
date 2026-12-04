@@ -2996,6 +2996,11 @@ unchanged_reduce_accumulator:
   meta:
     opt-in: true
     correctable: false
+unchanged_while_condition:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 undocumented_stream_elements:
   severity: warning
   meta:

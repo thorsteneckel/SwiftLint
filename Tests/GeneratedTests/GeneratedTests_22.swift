@@ -146,6 +146,14 @@ struct UnchangedReduceAccumulatorRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnchangedWhileConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnchangedWhileConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UndocumentedStreamElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededOverrideRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededOverrideRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededParenthesesInClosureArgumentRule.description)
     }
 }

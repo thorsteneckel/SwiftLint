@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unchanged_while_condition` analyzer rule for loops controlled by an immutable Boolean.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `detached_task_shared_field_write` analyzer rule to detect adjacent
   detached tasks writing the same unsynchronized static storage.  
   [thorsteneckel](https://github.com/thorsteneckel)
