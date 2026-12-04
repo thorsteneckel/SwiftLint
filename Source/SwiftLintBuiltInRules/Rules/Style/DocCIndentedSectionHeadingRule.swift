@@ -3,7 +3,7 @@ import SwiftLintCore
 import SwiftSyntax
 
 struct DocCIndentedSectionHeadingRule: AnalyzerRule {
-    var configuration = DocCHeadingConfiguration()
+    var configuration = DocCIndentedSectionHeadingConfiguration()
 
     static let description = RuleDescription(
         identifier: "docc_indented_section_heading",
