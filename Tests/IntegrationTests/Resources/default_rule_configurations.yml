@@ -595,6 +595,11 @@ directory_listing_order_assertion:
   meta:
     opt-in: true
     correctable: false
+directory_path_prefix:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 directory_resource_listing:
   severity: warning
   meta:

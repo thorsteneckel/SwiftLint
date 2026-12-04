@@ -82,6 +82,14 @@ struct DirectoryListingOrderAssertionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectoryPathPrefixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryPathPrefixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectoryResourceListingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocBlockClosingNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocBlockClosingNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
     }
 }

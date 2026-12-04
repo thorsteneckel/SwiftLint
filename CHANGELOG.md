@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `directory_path_prefix` analyzer rule for string-based directory containment checks.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `immediate_regex_literal` analyzer rule to detect
   a fixed regex constructed only for a Swift string matching call.  
   [thorsteneckel](https://github.com/thorsteneckel)

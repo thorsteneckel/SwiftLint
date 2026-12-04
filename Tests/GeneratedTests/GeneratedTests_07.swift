@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DynamicInlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DynamicInlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyCatchHandlerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitACLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitDisableRuleIdentifiersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitDisableRuleIdentifiersRule.description)
     }
 }
