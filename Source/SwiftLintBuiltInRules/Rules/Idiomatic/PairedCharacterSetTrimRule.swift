@@ -154,7 +154,7 @@ private extension PairedCharacterSetTrimRule {
                 default: continue
                 }
             }
-            return function.usr
+            return function.symbolIdentifier
         }
     }
 
@@ -186,8 +186,10 @@ private extension PairedCharacterSetTrimRule {
         }
 
         func preserves(directions: [String: Direction], file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
-            guard let outer = path.symbol(at: outerName, arguments: arguments)?.usr.flatMap({ directions[$0] }),
-                  let inner = path.symbol(at: innerName, arguments: arguments)?.usr.flatMap({ directions[$0] }),
+            guard let outer = path.symbol(at: outerName, arguments: arguments)?
+                    .symbolIdentifier.flatMap({ directions[$0] }),
+                  let inner = path.symbol(at: innerName, arguments: arguments)?
+                    .symbolIdentifier.flatMap({ directions[$0] }),
                   outer != inner, text.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments),
                   let first = setIdentity(firstSet, file: file, path: path, arguments: arguments),
                   first == setIdentity(secondSet, file: file, path: path, arguments: arguments) else { return false }
@@ -204,7 +206,7 @@ private extension PairedCharacterSetTrimRule {
         private func setIdentity(_ value: ExprSyntax, file: SwiftLintFile, path: URL, arguments: [String]) -> String? {
             if let ref = value.as(DeclReferenceExprSyntax.self),
                ref.baseName.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments) {
-                return path.symbol(at: ref.baseName, arguments: arguments)?.usr
+                return path.symbol(at: ref.baseName, arguments: arguments)?.symbolIdentifier
             }
             guard let member = value.as(MemberAccessExprSyntax.self),
                   ["whitespaces", "whitespacesAndNewlines", "newlines"].contains(member.declName.baseName.text),
@@ -215,7 +217,7 @@ private extension PairedCharacterSetTrimRule {
                       path.symbol(at: token, arguments: arguments)?.isSystemTrimOperation("CharacterSet") == true
                 else { return nil }
             }
-            return symbol.usr
+            return symbol.symbolIdentifier
         }
     }
 }
@@ -228,13 +230,14 @@ private extension SourceKittenDictionary {
                 "String": "s:SS", "UnicodeScalarView": "s:SS17UnicodeScalarViewV",
                 "unicodeScalars": "s:SS14unicodeScalarsSS17UnicodeScalarViewVvp",
             ]
-            if let expected = identifiers[spelling] { return usr == expected }
+            if let expected = identifiers[spelling] { return symbolIdentifier == expected }
             return ["drop": "drop(while:)", "reversed": "reversed()"][spelling] == name && name != nil
         }
         guard ["Foundation", "FoundationEssentials"].contains(moduleName ?? "") else { return false }
         switch spelling {
-        case "CharacterSet": return kind?.hasSuffix(".struct") == true && usr?.hasSuffix("12CharacterSetV") == true
-        case "contains": return usr?.hasSuffix("12CharacterSetV8containsySbs7UnicodeO6ScalarVF") == true
+        case "CharacterSet": return kind?.hasSuffix(".struct") == true &&
+            symbolIdentifier?.hasSuffix("12CharacterSetV") == true
+        case "contains": return symbolIdentifier?.hasSuffix("12CharacterSetV8containsySbs7UnicodeO6ScalarVF") == true
         case "trimmingCharacters": return name == "trimmingCharacters(in:)"
         default: return name == spelling
         }
