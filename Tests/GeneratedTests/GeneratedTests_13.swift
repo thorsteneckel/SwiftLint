@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateActionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateActionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFullArraySliceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFullArraySliceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantJumpLabelRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantJumpLabelRule.description)
     }
 }

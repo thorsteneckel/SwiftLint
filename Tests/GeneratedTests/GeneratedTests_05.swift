@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateTupleAssignmentTargetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitPublicAnySignatureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitPublicAnySignatureRule.description)
     }
 }

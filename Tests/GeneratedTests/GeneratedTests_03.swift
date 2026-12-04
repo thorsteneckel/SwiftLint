@@ -162,6 +162,14 @@ struct DirectReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectStringIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectStringIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedAssertRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDefaultParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDefaultParameterRule.description)
     }
 }

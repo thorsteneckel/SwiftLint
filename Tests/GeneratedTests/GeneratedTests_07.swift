@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceUnwrappingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceUnwrappingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineSwiftLintCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidRegexPatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidRegexPatternRule.description)
     }
 }

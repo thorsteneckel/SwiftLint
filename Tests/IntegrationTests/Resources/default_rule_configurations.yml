@@ -371,6 +371,11 @@ direct_return:
   meta:
     opt-in: true
     correctable: true
+direct_string_iteration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 discarded_loop_variable_assignment:
   severity: warning
   meta:
