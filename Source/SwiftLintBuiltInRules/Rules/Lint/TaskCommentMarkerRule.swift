@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -110,7 +111,7 @@ private extension TaskCommentMarkerRule {
                     (block && bytes[index] == 42) {
                     index += 1
                 }
-                let text = String(decoding: bytes[index..<end], as: UTF8.self)
+                guard let text = String(bytes: bytes[index..<end], encoding: .utf8) else { return }
                 let word = String(text.prefix { $0.isLetter || $0.isNumber || $0 == "_" }).uppercased()
                 check(word: word, offset: offset.advanced(by: index))
 
