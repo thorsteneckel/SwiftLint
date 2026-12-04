@@ -103,6 +103,11 @@ colon:
   meta:
     opt-in: false
     correctable: true
+combinable_counting_loops:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 comma:
   severity: warning
   meta:
