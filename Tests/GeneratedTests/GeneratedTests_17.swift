@@ -106,6 +106,14 @@ struct NetworkArchiveClassListRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NetworkJSONClassSelectionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NetworkJSONClassSelectionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NeutralIntegerOperationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideArrayLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
     }
 }

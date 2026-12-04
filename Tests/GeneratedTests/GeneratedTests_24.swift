@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedAPIMemberRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedAPIMemberRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedCatchScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SerialIndependentJobsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SerialIndependentJobsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ServerTrustDecisionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ServerTrustDecisionRule.description)
     }
 }

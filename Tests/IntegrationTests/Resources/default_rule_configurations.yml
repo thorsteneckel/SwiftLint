@@ -2256,6 +2256,11 @@ network_archive_class_list:
   meta:
     opt-in: true
     correctable: false
+network_json_class_selection:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 neutral_integer_operation:
   severity: warning
   meta:

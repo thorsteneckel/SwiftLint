@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `network_json_class_selection` analyzer rule to detect constructing
+  runtime classes selected by a string in a network JSON dictionary.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unrestricted_archive_decoder` analyzer rule for external archive data.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

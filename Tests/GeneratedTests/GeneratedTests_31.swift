@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct WeakProtectionDigestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WeakProtectionDigestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct WebKitCallbackErrorResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

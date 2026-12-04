@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ServerTrustDecisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ServerTrustDecisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SmallFileCompleteReadRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SmallFileCompleteReadRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SoleNestedIfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SoleNestedIfRule.description)
     }
 }
