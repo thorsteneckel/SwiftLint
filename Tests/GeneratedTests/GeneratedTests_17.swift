@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OrderIndependentSetIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OrderIndependentSetIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferKeyPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferKeyPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferLiteralLookupTableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferLiteralLookupTableRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EventSourcePollingLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EventSourcePollingLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExcessiveFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerMoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerMoveURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileManagerRemoveURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileManagerRemoveURLRule.description)
     }
 }

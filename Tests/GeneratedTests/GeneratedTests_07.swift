@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateTestLiteralArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateTestLiteralArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateToolDirectiveRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ErrorTypeSuffixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ErrorTypeSuffixRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EventSourcePollingLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EventSourcePollingLoopRule.description)
     }
 }

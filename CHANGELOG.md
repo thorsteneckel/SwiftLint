@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `direct_data_file_write` analyzer rule for complete Foundation data writes.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `memoized_field_name` analyzer rule for explicitly configured private cache fields.
   [thorsteneckel](https://github.com/thorsteneckel)
 

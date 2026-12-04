@@ -581,6 +581,11 @@ direct_collection_iteration:
   meta:
     opt-in: true
     correctable: false
+direct_data_file_write:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_forwarded_function:
   severity: warning
   meta:

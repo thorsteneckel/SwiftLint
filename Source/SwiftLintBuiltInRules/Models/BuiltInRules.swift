@@ -111,6 +111,7 @@ public let builtInRules: [any Rule.Type] = [
     DictionaryValueTransformationRule.self,
     DigitsWithoutBasePrefixRule.self,
     DirectCollectionIterationRule.self,
+    DirectDataFileWriteRule.self,
     DirectForwardedFunctionRule.self,
     DirectObjectIdentityRule.self,
     DirectReturnRule.self,

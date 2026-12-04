@@ -58,6 +58,14 @@ struct DirectCollectionIterationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectDataFileWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectDataFileWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectForwardedFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedObjectLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedOptionalBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedOptionalBooleanRule.description)
     }
 }
