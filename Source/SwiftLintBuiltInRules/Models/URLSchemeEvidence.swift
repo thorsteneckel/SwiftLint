@@ -78,7 +78,8 @@ final class URLSchemeEvidence: SyntaxVisitor {
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
-        guard let entry = try? request.sendIfNotDisabled(), entry["key.filepath"] as? String == path.filepath,
+        guard let entry = try? request.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(entry["key.filepath"] as? String),
               let offset = entry["key.offset"] as? Int64, parameters.contains(Int(offset)) else { return nil }
         return Int(offset)
     }
