@@ -136,6 +136,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyXCTestMethodRule.self,
     EnumCaseAssociatedValuesLengthRule.self,
     EnvironmentKeySpellingRule.self,
+    ExcessiveFilePermissionsRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
     ExplicitDisableRuleIdentifiersRule.self,

@@ -58,6 +58,14 @@ struct EnvironmentKeySpellingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExcessiveFilePermissionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExcessiveFilePermissionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileNameNoSpaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileNameNoSpaceRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OuterLoopContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OuterLoopContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverriddenSuperCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferSwitchForLiteralComparisonsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferTupleDestructuringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferTupleDestructuringRule.description)
     }
 }

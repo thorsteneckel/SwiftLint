@@ -22,16 +22,21 @@ struct FileLocalConstants {
     ) -> ExprSyntax? {
         var current = expression
         while let identifier = current.as(DeclReferenceExprSyntax.self)?.baseName {
-            let referenceOffset = ByteCount(identifier.positionAfterSkippingLeadingTrivia)
-            let request = Request.cursorInfoWithoutSymbolGraph(
-                file: file.filepath, offset: referenceOffset, arguments: arguments
-            )
-            guard let reference = try? request.sendIfNotDisabled(),
-                  reference["key.filepath"] as? String == file.filepath,
-                  let offset = reference["key.offset"] as? Int64,
-                  visited.insert(Int(offset)).inserted, let value = initializers[Int(offset)] else { return nil }
-            current = value
+            guard let binding = initializer(for: identifier, in: file, arguments: arguments),
+                  visited.insert(binding.offset).inserted else { return nil }
+            current = binding.expression
         }
         return current
+    }
+
+    func initializer(
+        for reference: TokenSyntax, in file: URL, arguments: [String]
+    ) -> (offset: Int, expression: ExprSyntax)? {
+        let request = Request.cursorInfoWithoutSymbolGraph(
+            file: file.filepath, offset: ByteCount(reference.positionAfterSkippingLeadingTrivia), arguments: arguments
+        )
+        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == file.filepath,
+              let offset = info["key.offset"] as? Int64, let expression = initializers[Int(offset)] else { return nil }
+        return (Int(offset), expression)
     }
 }

@@ -693,6 +693,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the `nested_min_max` analyzer rule for nested minimum or maximum calls on standard integers.
+* Add the opt-in `excessive_file_permissions` analyzer rule to detect
+  requested POSIX permissions outside a configured access policy.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
