@@ -10,7 +10,7 @@ struct ParameterMemberMutationRule: Rule {
     static let description = RuleDescription(
         identifier: "parameter_member_mutation",
         name: "Parameter Member Mutation",
-        description: "Avoid writes through a parameter unless it is declared `inout`.",
+        description: "Avoid writes through a parameter unless it is declared `inout`",
         rationale: """
             Assigning to a property or subscript of a reference received as a parameter can change state visible to
             the caller. Enable this rule for APIs that treat inputs as read-only. It checks assignment, standard
