@@ -1193,6 +1193,12 @@ superfluous_else:
   meta:
     opt-in: true
     correctable: true
+suppressed_number_source_error:
+  severity: warning
+  parser_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 switch_case_alignment:
   severity: warning
   indented_cases: false
