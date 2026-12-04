@@ -34,10 +34,11 @@ struct FormatArgumentCountRule: AnalyzerRule {
         return FoundationFormatCall.candidates(in: file).compactMap { call in
             let required = call.format.arguments.map(\.position).max() ?? 0
             guard required != call.values.count,
-                  call.resolvesToFoundation(in: file, compilerArguments: compilerArguments) else { return nil }
+                  call.initializer.resolvesToFoundation(in: file, compilerArguments: compilerArguments)
+            else { return nil }
             return StyleViolation(
                 ruleDescription: Self.description, severity: configuration.severity,
-                location: Location(file: file, position: call.position),
+                location: Location(file: file, position: call.initializer.calleePosition),
                 reason: "The format requires \(required) arguments, but this call supplies \(call.values.count)"
             )
         }
