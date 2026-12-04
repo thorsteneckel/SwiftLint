@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `network_archive_class_list` analyzer rule to detect an NSObject class
+  allowance when Foundation decodes an archive loaded from an HTTPS endpoint.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

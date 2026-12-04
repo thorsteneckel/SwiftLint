@@ -133,6 +133,7 @@ public let builtInRules: [any Rule.Type] = [
     NSNumberInitAsFunctionReferenceRule.self,
     NSObjectPreferIsEqualRule.self,
     NestingRule.self,
+    NetworkArchiveClassListRule.self,
     NimbleOperatorRule.self,
     NoEmptyBlockRule.self,
     NoExtensionAccessModifierRule.self,
