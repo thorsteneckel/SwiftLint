@@ -101,14 +101,14 @@ private extension SwitchForTypeChecksRule {
         func matches(file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
             guard let first = tests.first?.subject,
                   first.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments),
-                  let subject = symbol(first, path, arguments), let usr = subject.usr,
+                  let subject = symbol(first, path, arguments), let usr = subject.symbolIdentifier,
                   ["$sypD", "$syXlD"].contains(subject.value["key.typeusr"] as? String),
                   disjunctions.allSatisfy({
                       $0.refersToStandardLibrarySymbol(named: "||(_:_:)", in: path, compilerArguments: arguments)
                   }) else { return false }
             var types = Set<String>()
             for test in tests {
-                guard symbol(test.subject, path, arguments)?.usr == usr,
+                guard symbol(test.subject, path, arguments)?.symbolIdentifier == usr,
                       let type = symbol(test.typeName, path, arguments)?.value["key.typeusr"] as? String,
                       !["$sypmD", "$syXlmD"].contains(type), types.insert(type).inserted else { return false }
             }
