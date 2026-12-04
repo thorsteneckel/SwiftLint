@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ABCSizeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ABCSizeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AccessibilityLabelForImageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CatchOnlyTestAssertionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CatchOnlyTestAssertionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClassDelegateProtocolRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClassDelegateProtocolRule.description)
     }
 }

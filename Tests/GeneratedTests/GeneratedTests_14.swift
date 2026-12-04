@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SoleNestedIfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SoleNestedIfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingCommaRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingCommentSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingCommentSpacingRule.description)
     }
 }

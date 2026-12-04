@@ -499,6 +499,10 @@
   [thorsteneckel](https://github.com/thorsteneckel)
   [#101](https://github.com/thorsteneckel/SwiftLint/issues/101)
 
+* Add the `abc_size` opt-in metric to report assignments, calls and conditions
+  for callable bodies above a configured size.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
