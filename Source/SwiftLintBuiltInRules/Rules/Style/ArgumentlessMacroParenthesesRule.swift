@@ -3,7 +3,7 @@ import SwiftLintCore
 import SwiftSyntax
 
 struct ArgumentlessMacroParenthesesRule: AnalyzerRule {
-    var configuration = MacroParenthesesConfiguration()
+    var configuration = ArgumentlessMacroParenthesesConfiguration()
 
     static let description = RuleDescription(
         identifier: "argumentless_macro_parentheses",
