@@ -64,7 +64,7 @@ struct PublicFunctionDocumentation {
               let symbol = graph.symbols.first(where: { $0.identifier.precise == usr }),
               ["public", "open"].contains(symbol.accessLevel) else { return nil }
         if declaration {
-            guard response["key.filepath"] as? String == path.filepath,
+            guard path.matchesSourceKitFilePath(response["key.filepath"] as? String),
                   response["key.offset"] as? Int64 == Int64(token.positionAfterSkippingLeadingTrivia.utf8Offset) else {
                 return nil
             }
