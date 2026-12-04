@@ -177,6 +177,7 @@ public let builtInRules: [any Rule.Type] = [
     QuickDiscouragedFocusedTestRule.self,
     QuickDiscouragedPendingTestRule.self,
     RawValueForCamelCasedCodableEnumRule.self,
+    ReassignedCatchBindingRule.self,
     ReduceBooleanRule.self,
     ReduceIntoRule.self,
     RedundantDiscardableLetRule.self,
