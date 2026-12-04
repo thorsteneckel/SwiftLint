@@ -26,6 +26,14 @@ struct RequiredImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedAPIMemberRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedAPIMemberRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SoleNestedIfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedEnumCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedEnumCasesRule.description)
     }
 }

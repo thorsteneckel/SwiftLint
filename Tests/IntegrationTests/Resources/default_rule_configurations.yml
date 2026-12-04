@@ -1817,6 +1817,12 @@ required_imports:
   meta:
     opt-in: true
     correctable: false
+restricted_api_member:
+  severity: warning
+  members: {}
+  meta:
+    opt-in: true
+    correctable: false
 restricted_control_flow_labels:
   severity: warning
   allow_loop_labels: false

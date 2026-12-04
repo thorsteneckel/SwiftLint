@@ -332,6 +332,7 @@ public let builtInRules: [any Rule.Type] = [
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
     RequiredImportsRule.self,
+    RestrictedAPIMemberRule.self,
     RestrictedControlFlowLabelsRule.self,
     RestrictedImportsRule.self,
     RestrictedLocalVariableNamesRule.self,
