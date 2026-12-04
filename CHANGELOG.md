@@ -1203,6 +1203,7 @@
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in advisory for empty multiline string literals.  
+* Add an opt-in advisory for empty multiline string literals, including empty line continuations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in `operator_linebreak` style rule with separate positions for

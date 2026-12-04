@@ -11,14 +11,17 @@ struct EmptyMultilineStringRule: Rule {
         description: "Review empty multiline string literals",
         rationale: """
             A multiline string with no text may be less clear than an ordinary empty string. This optional rule
-            checks ordinary multiline string literals with no content or one empty text segment after indentation
-            is removed. It does not report literals with interpolation, escapes, remaining whitespace or a newline.
+            checks ordinary multiline string literals whose text segments are all empty after indentation and line
+            continuations are removed. A retained space, newline, character escape or interpolation is preserved.
             Extended delimiters, literals within macros or attributes, and literals inside attributed enclosing
             declarations or closure signatures are skipped. The rule does not infer a target type or offer an
             automatic correction; source spelling or a custom literal type may matter.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
+            "let text = \"\"\"\n \\\n\n\"\"\"",
+            "let text = \"\"\"\n\\\n\n\n\"\"\"",
+            "let text = \"\"\"\n\\(\"\")\n\"\"\"",
             "let text = \"\"",
             "let text = \"\"\"\nhello\n\"\"\"",
             "let text = \"\"\"\n\n\n\"\"\"",
@@ -32,6 +35,7 @@ struct EmptyMultilineStringRule: Rule {
             "let text = \"\"\"\n\"\"".asExample(excludeFromDocumentation: true),
         ]),
         triggeringExamples: #examples([
+            "let text = ↓\"\"\"\n\\\n\n\"\"\"".asExample(testWrappingInString: false),
             "let text = ↓\"\"\"\n\"\"\"".asExample(testWrappingInString: false),
             "let text = ↓\"\"\"\n    \"\"\"".asExample(testWrappingInString: false),
             "let text = ↓\"\"\"\n    \n    \"\"\"".asExample(testWrappingInString: false),
@@ -53,12 +57,11 @@ private extension EmptyMultilineStringRule {
         }
 
         private func isEmpty(_ node: StringLiteralExprSyntax) -> Bool {
-            if node.segments.isEmpty {
-                return true
+            node.segments.allSatisfy { element in
+                guard let segment = element.as(StringSegmentSyntax.self), segment.content.presence == .present
+                else { return false }
+                return segment.content.text.isEmpty
             }
-            guard node.segments.count == 1, let segment = node.segments.first?.as(StringSegmentSyntax.self),
-                  !segment.hasError, segment.content.presence == .present else { return false }
-            return segment.content.text.isEmpty
         }
 
         private func isInsideMacroOrAttribute(_ node: some SyntaxProtocol) -> Bool {
