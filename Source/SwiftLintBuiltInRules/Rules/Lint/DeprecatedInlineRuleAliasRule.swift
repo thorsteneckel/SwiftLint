@@ -2,7 +2,7 @@ import SwiftLintCore
 
 struct DeprecatedInlineRuleAliasRule: OptInRule, SourceKitFreeRule {
     var configuration = SeverityConfiguration<Self>(.warning)
-    private static let deprecatedAliases = Set(builtInRules.flatMap { $0.description.deprecatedAliases })
+    private static let deprecatedAliases = Set(builtInRules.flatMap(\.description.deprecatedAliases))
 
     static let description = RuleDescription(
         identifier: "deprecated_inline_rule_alias",
@@ -48,7 +48,7 @@ struct DeprecatedInlineRuleAliasRule: OptInRule, SourceKitFreeRule {
 
     func validate(file: SwiftLintFile) -> [StyleViolation] {
         file.commands.compactMap { command in
-            guard (command.action == .disable || command.action == .enable),
+            guard command.action == .disable || command.action == .enable,
                   command.ruleIdentifiers.contains(where: {
                       Self.deprecatedAliases.contains($0.stringRepresentation)
                   }) else { return nil }
