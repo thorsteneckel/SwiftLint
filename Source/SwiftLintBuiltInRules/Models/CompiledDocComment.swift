@@ -45,6 +45,10 @@ struct CompiledDocComment {
         }
     }
 
+    func markup(in path: URL, arguments: [String]) -> String? {
+        Self.rendered(at: name.positionAfterSkippingLeadingTrivia.utf8Offset, in: path, arguments: arguments)?.markup
+    }
+
     func verify(
         replacing piece: Piece,
         with replacement: String,

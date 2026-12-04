@@ -66,6 +66,14 @@ struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PublicDocCSummaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDocCSummaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicMethodCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFinalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFinalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantFloatingPointRoundingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantFloatingPointRoundingRule.description)
     }
 }

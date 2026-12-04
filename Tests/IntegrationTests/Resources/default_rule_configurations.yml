@@ -2642,6 +2642,11 @@ public_api_edge_underscore:
   meta:
     opt-in: true
     correctable: false
+public_docc_summary:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 public_method_count:
   warning: 20
   meta:

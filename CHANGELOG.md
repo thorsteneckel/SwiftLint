@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `public_docc_summary` analyzer rule to detect
+  public API documentation that renders fields or discussion without a summary paragraph.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `argumentless_macro_parentheses` analyzer rule for Swift Testing and Observation macros.
   [thorsteneckel](https://github.com/thorsteneckel)
 

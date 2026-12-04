@@ -487,6 +487,7 @@ public let builtInRules: [any Rule.Type] = [
     PropertyGetterMethodNameRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
     PublicAPIEdgeUnderscoreRule.self,
+    PublicDocCSummaryRule.self,
     PublicMethodCountRule.self,
     QuickDiscouragedCallRule.self,
     QuickDiscouragedFocusedTestRule.self,
