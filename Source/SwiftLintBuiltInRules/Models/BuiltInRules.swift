@@ -660,6 +660,7 @@ public let builtInRules: [any Rule.Type] = [
     UnusedURLResourceKeyRule.self,
     UnusedVoidExpressionRule.self,
     ValidIBInspectableRule.self,
+    ValueDataClassRule.self,
     VariableShadowingRule.self,
     VerticalParameterAlignmentOnCallRule.self,
     VerticalParameterAlignmentRule.self,

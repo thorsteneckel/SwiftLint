@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `value_data_class` analyzer rule to review private immutable models for value semantics.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `mutable_foundation_array_enumeration` analyzer rule to detect removals while
   the same NSMutableArray is being enumerated.  
   [thorsteneckel](https://github.com/thorsteneckel)
