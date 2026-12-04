@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalBooleanReturnBranchesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LeadingByteOrderMarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LeadingByteOrderMarkRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }

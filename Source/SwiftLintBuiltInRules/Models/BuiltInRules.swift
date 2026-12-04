@@ -96,6 +96,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicateEnumCasesRule.self,
     DuplicateImportsRule.self,
     DuplicateRegexCharacterClassElementRule.self,
+    DuplicateSetLiteralElementRule.self,
     DuplicateTestLiteralArgumentRule.self,
     DuplicateTupleAssignmentTargetRule.self,
     DuplicatedKeyInDictionaryLiteralRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FatalErrorMessageRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FatalErrorMessageRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IBInspectableInExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalBooleanReturnBranchesRule.description)
     }
 }

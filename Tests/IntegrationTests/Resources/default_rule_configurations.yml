@@ -485,6 +485,11 @@ duplicate_regex_character_class_element:
   meta:
     opt-in: true
     correctable: false
+duplicate_set_literal_element:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_test_literal_argument:
   severity: warning
   meta:

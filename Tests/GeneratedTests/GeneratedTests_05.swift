@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyEnumArgumentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyEnumArgumentsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FallthroughRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FatalErrorMessageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FatalErrorMessageRule.description)
     }
 }

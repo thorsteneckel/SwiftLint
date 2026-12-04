@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LeadingWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingZeroFileModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MissingDocsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedCaseRegexRangeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedCaseRegexRangeRule.description)
     }
 }

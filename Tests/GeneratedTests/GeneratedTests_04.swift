@@ -138,6 +138,14 @@ struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DuplicateSetLiteralElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateSetLiteralElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateTestLiteralArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyDocLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyDocLineCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyEnumArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyEnumArgumentsRule.description)
     }
 }
