@@ -66,6 +66,14 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NaturalMinMaxOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NaturalMinMaxOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalSortedOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInMethodCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideArrayLiteralRule.description)
     }
 }

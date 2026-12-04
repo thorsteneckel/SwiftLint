@@ -592,6 +592,7 @@
 * Add a `natural_sorted_order` analyzer rule to suggest the default ascending sort.
 * Add the opt-in `library_process_exit` analyzer rule to detect
   direct process termination in reusable Swift modules.  
+* Add a `natural_min_max_order` analyzer rule to suggest the default comparison for `min()` and `max()`.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

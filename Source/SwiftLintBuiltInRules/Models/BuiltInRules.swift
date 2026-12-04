@@ -237,6 +237,7 @@ public let builtInRules: [any Rule.Type] = [
     NSLocalizedStringRequireBundleRule.self,
     NSNumberInitAsFunctionReferenceRule.self,
     NSObjectPreferIsEqualRule.self,
+    NaturalMinMaxOrderRule.self,
     NaturalSortedOrderRule.self,
     NegatedIdentifierIfElseRule.self,
     NegatedStandardComparisonRule.self,

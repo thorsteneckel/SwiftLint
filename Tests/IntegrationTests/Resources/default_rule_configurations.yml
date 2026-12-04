@@ -1268,6 +1268,11 @@ mutable_module_variable:
   meta:
     opt-in: true
     correctable: false
+natural_min_max_order:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 natural_sorted_order:
   severity: warning
   meta:
