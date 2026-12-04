@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SilentCatchContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SilentCatchContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentMarkerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentSeparatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentSeparatorRule.description)
     }
 }

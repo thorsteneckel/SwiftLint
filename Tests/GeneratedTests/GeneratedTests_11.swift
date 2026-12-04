@@ -170,6 +170,14 @@ struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateActionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateOutletRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateOutletRule.description)
     }
 }
