@@ -1893,6 +1893,11 @@ redundant_full_array_slice:
   meta:
     opt-in: true
     correctable: false
+redundant_joined_string_map:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_jump_label:
   severity: warning
   meta:

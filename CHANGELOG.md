@@ -659,6 +659,9 @@
 * Add the `constant_radix_integer` analyzer rule for constant integer parsing with a radix.
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `redundant_joined_string_map` analyzer rule to detect identity string conversions before a join.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
