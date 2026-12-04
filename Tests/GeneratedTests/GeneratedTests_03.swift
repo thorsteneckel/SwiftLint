@@ -138,6 +138,14 @@ struct FatalErrorMessageRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileExistencePreconditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileExistencePreconditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
