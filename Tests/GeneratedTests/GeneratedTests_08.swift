@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileExistencePreconditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileExistencePreconditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHandleReadingURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatConditionComplexityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatMapOverMapReduceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatMapOverMapReduceRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OperatorLinebreakRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OperatorLinebreakRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferDateNowRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferDateNowRule.description)
     }
 }

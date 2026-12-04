@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectStringIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectStringIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectoryResourceListingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCReturnBeforeParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCReturnBeforeParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCSummaryCapitalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCSummaryCapitalizationRule.description)
     }
 }

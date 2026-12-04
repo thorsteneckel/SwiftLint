@@ -300,6 +300,11 @@ compact_literal_range_spacing:
   meta:
     opt-in: true
     correctable: false
+compact_map_class_cast:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compact_short_function_signature:
   severity: warning
   max_line_length: 120

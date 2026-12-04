@@ -66,6 +66,14 @@ struct CompactLiteralRangeSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CompactMapClassCastRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactMapClassCastRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompactShortFunctionSignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConstantBooleanOperatorResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConstantBooleanOperatorResultRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConstantRadixIntegerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConstantRadixIntegerRule.description)
     }
 }

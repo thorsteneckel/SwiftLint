@@ -62,6 +62,7 @@ public let builtInRules: [any Rule.Type] = [
     CommentedOutCodeRule.self,
     CompactEmptyTypeBodyRule.self,
     CompactLiteralRangeSpacingRule.self,
+    CompactMapClassCastRule.self,
     CompactShortFunctionSignatureRule.self,
     CompilerProtocolInitRule.self,
     CompoundExpectConjunctionRule.self,

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `compact_map_class_cast` analyzer rule to combine an Array type filter
+  followed by a forced cast to the same Swift subclass.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `tolerant_foundation_integer_parsing` analyzer rule to detect
   tolerant NSString conversion in configured strict integer parsers.  
   [thorsteneckel](https://github.com/thorsteneckel)
