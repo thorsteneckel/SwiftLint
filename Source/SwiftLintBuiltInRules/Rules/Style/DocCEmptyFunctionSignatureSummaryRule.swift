@@ -78,8 +78,11 @@ private extension DocCEmptyFunctionSignatureSummaryRule {
             }
         }
 
-        private func matchingComment(in trivia: Trivia, startingAt start: AbsolutePosition,
-                                     name: String) -> AbsolutePosition? {
+        private func matchingComment(
+            in trivia: Trivia,
+            startingAt start: AbsolutePosition,
+            name: String
+        ) -> AbsolutePosition? {
             var offset = start
             var candidate: AbsolutePosition?
             var docCount = 0
