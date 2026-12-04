@@ -138,6 +138,14 @@ struct DescribingInterpolationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DetachedTaskSharedFieldWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DetachedTaskSharedFieldWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DictionaryIterationProjectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectStringIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectStringIterationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectoryResourceListingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectoryResourceListingRule.description)
     }
 }

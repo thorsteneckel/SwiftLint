@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LeadingWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingZeroFileModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalTypedClosureBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalTypedClosureBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LoopClosureCapturesChangingValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LoopClosureCapturesChangingValueRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `detached_task_shared_field_write` analyzer rule to detect adjacent
+  detached tasks writing the same unsynchronized static storage.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `suppressed_number_source_error` analyzer rule to detect
   configured integer parsers that conflate loading errors with invalid digits.  
   [thorsteneckel](https://github.com/thorsteneckel)

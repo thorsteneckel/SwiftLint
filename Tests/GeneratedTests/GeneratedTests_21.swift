@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaticOverFinalClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticOverFinalClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaticPackageMetadataRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingClosureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingCommaRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingCommaRule.description)
     }
 }

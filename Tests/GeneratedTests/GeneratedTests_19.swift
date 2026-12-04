@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedRegexSpacesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedRegexSpacesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShuffledFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShuffledFirstRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SilentCatchContinueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SilentCatchContinueRule.description)
     }
 }

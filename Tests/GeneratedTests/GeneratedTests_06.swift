@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCThrowsContractRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCThrowsContractRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCUnmatchedSingleParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyParenthesesWithTrailingClosureRule.description)
     }
 }

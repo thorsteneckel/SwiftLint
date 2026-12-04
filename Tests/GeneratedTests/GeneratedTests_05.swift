@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectoryResourceListingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryResourceListingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedLocalFieldWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCSummaryCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCSummaryCapitalizationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCThrowsContractRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCThrowsContractRule.description)
     }
 }

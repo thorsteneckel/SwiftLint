@@ -499,6 +499,11 @@ describing_interpolation:
   meta:
     opt-in: true
     correctable: false
+detached_task_shared_field_write:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 dictionary_iteration_projection:
   severity: warning
   meta:

@@ -96,6 +96,7 @@ public let builtInRules: [any Rule.Type] = [
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
     DescribingInterpolationRule.self,
+    DetachedTaskSharedFieldWriteRule.self,
     DictionaryIterationProjectionRule.self,
     DictionaryValueTransformationRule.self,
     DigitsWithoutBasePrefixRule.self,
