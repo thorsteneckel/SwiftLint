@@ -27,7 +27,7 @@ struct FileLocalConstants {
                 file: file.filepath, offset: referenceOffset, arguments: arguments
             )
             guard let reference = try? request.sendIfNotDisabled(),
-                  reference["key.filepath"] as? String == file.filepath,
+                  file.matchesSourceKitFilePath(reference["key.filepath"] as? String),
                   let offset = reference["key.offset"] as? Int64,
                   visited.insert(Int(offset)).inserted, let value = initializers[Int(offset)] else { return nil }
             current = value
