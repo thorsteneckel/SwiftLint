@@ -1,5 +1,4 @@
 import Foundation
-import SwiftLintCore
 import SwiftParser
 import SwiftSyntax
 
