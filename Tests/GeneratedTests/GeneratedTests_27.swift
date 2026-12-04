@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SuspiciousCharacterSetTrimRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SuspiciousCharacterSetTrimRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwiftLintFileSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TolerantFoundationIntegerParsingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TolerantFoundationIntegerParsingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToolchainPackageGraphRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToolchainPackageGraphRule.description)
     }
 }

@@ -293,6 +293,7 @@ public let builtInRules: [any Rule.Type] = [
     HardcodedTemporaryPathRule.self,
     IBInspectableInExtensionRule.self,
     IdenticalBooleanReturnBranchesRule.self,
+    IdenticalConditionalBodyRule.self,
     IdenticalLiteralRandomBoundsRule.self,
     IdenticalOperandsRule.self,
     IdentifierNameRule.self,

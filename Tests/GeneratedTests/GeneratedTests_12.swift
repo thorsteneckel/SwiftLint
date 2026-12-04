@@ -114,6 +114,14 @@ struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct IdenticalConditionalBodyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalConditionalBodyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitlyUnwrappedOptionalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
     }
 }

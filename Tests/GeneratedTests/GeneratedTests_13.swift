@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImportsAtTopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImportsAtTopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InPlaceArrayReverseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(JoinedDefaultParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct KeyGenerationProfileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(KeyGenerationProfileRule.description)
     }
 }

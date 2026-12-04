@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SharedDictionaryCounterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SharedDictionaryCounterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SharedTestDateProviderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedDictionaryLiteralKeysRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedDictionaryLiteralKeysRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedEnumCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedEnumCasesRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `identical_conditional_body` analyzer rule to detect
+  adjacent branches with equivalent bodies and compatible bindings.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add `include_multiline_chains` to `indentation_width`. Enable it to indent
   line-leading method calls one level past the chain's receiver line, including
   chains in arguments, assignments and return expressions.  

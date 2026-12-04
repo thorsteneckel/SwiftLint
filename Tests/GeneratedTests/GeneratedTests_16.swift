@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ModifierOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ModifierOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ModuleAliasConventionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NamedRegexMatchCapturesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NamedRegexMatchCapturesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NamedSyntaxChildRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NamedSyntaxChildRule.description)
     }
 }

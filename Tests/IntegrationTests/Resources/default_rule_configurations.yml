@@ -1586,6 +1586,11 @@ identical_boolean_return_branches:
   meta:
     opt-in: true
     correctable: false
+identical_conditional_body:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 identical_literal_random_bounds:
   severity: warning
   meta:
