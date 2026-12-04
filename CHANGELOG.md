@@ -628,6 +628,10 @@
 * Add the `malformed_format_specifier` analyzer rule to check incomplete and out-of-range Foundation directives.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the opt-in `computed_floating_point_equality` analyzer rule to detect
+  exact equality tests between calculated floating-point values.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

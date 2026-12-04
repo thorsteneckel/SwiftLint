@@ -267,6 +267,12 @@ computed_accessors_order:
   meta:
     opt-in: false
     correctable: false
+computed_floating_point_equality:
+  severity: warning
+  check_fractional_literals: false
+  meta:
+    opt-in: true
+    correctable: false
 condition_keyword_spacing:
   severity: warning
   meta:

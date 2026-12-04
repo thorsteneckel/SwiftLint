@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateRegexCharacterClassElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateSetLiteralElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitACLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitDisableRuleIdentifiersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitDisableRuleIdentifiersRule.description)
     }
 }

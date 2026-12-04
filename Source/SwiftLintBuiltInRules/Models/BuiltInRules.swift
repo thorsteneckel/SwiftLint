@@ -56,6 +56,7 @@ public let builtInRules: [any Rule.Type] = [
     CompilerProtocolInitRule.self,
     CompoundExpectConjunctionRule.self,
     ComputedAccessorsOrderRule.self,
+    ComputedFloatingPointEqualityRule.self,
     ConditionKeywordSpacingRule.self,
     ConditionalAssignmentRule.self,
     ConditionalLiteralReturnRule.self,

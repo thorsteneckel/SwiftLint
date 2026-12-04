@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedNotificationCenterObserverRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedNotificationCenterObserverRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedTuplePatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateRegexCharacterClassElementRule.description)
     }
 }

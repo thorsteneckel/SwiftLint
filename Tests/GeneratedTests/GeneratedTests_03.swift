@@ -18,6 +18,14 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ComputedFloatingPointEqualityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ComputedFloatingPointEqualityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionKeywordSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedLoopVariableAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedNotificationCenterObserverRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedNotificationCenterObserverRule.description)
     }
 }
