@@ -236,7 +236,8 @@ private extension TokenSyntax {
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(offset), arguments: arguments
         )
-        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"]?.isEqualTo(path.filepath) == true,
+        guard let info = try? request.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return nil }
         return (Int(offset), info)
     }
