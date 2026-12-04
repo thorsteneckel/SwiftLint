@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaleStreamResultDocumentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaleStreamResultDocumentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StandardFileHandlesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentTicketRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentTicketRule.description)
     }
 }

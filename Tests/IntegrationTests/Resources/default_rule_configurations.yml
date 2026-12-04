@@ -905,6 +905,14 @@ environment_key_spelling:
   meta:
     opt-in: true
     correctable: false
+error_type_suffix:
+  severity: warning
+  suffixes: ["Error"]
+  excluded_names: []
+  include_public: false
+  meta:
+    opt-in: true
+    correctable: false
 excessive_file_permissions:
   severity: warning
   file_forbidden_bits: "0o002"

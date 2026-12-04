@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the configurable `error_type_suffix` analyzer rule for projects with a naming convention
+  for error domains.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `reused_any_iterator` analyzer rule to detect adjacent array constructions
   that consume the same single-pass Swift iterator.  
   [thorsteneckel](https://github.com/thorsteneckel)

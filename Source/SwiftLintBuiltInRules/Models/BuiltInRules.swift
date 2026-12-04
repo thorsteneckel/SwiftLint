@@ -173,6 +173,7 @@ public let builtInRules: [any Rule.Type] = [
     EndIndexSubscriptRule.self,
     EnumCaseAssociatedValuesLengthRule.self,
     EnvironmentKeySpellingRule.self,
+    ErrorTypeSuffixRule.self,
     ExcessiveFilePermissionsRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,

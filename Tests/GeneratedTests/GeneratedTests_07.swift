@@ -154,6 +154,14 @@ struct EnvironmentKeySpellingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ErrorTypeSuffixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ErrorTypeSuffixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExcessiveFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitEnumRawValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitEnumRawValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitFileTextEncodingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitFileTextEncodingRule.description)
     }
 }
