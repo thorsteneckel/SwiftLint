@@ -27,14 +27,9 @@ struct OverwrittenPackagePropertyRule: Rule {
 private extension OverwrittenPackagePropertyRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
-            guard file.path?.lastPathComponent == "Package.swift", !node.hasError,
-                  !node.statements.contains(where: shadowsPackageName) else { return .skipChildren }
-            let imports = node.statements.compactMap { $0.item.as(ImportDeclSyntax.self) }
-            let isManifest = imports.contains { declaration in
-                declaration.importKindSpecifier == nil && declaration.path.trimmedDescription == "PackageDescription"
-            }
-            guard isManifest else { return .skipChildren }
-            let allowUnqualified = imports.allSatisfy { $0.path.trimmedDescription == "PackageDescription" }
+            guard file.path?.lastPathComponent == "Package.swift", let imports = PackageManifestImports(node)
+            else { return .skipChildren }
+            let allowUnqualified = imports.modules == ["PackageDescription"]
             var packages = Set<String>()
             var previous: MemberAccessExprSyntax?
             for item in node.statements {
@@ -48,21 +43,6 @@ private extension OverwrittenPackagePropertyRule {
                 previous = current
             }
             return .skipChildren
-        }
-
-        private func shadowsPackageName(_ item: CodeBlockItemSyntax) -> Bool {
-            let names = ["Package", "PackageDescription"]
-            if let conditional = item.item.as(IfConfigDeclSyntax.self) {
-                return conditional.tokens(viewMode: .sourceAccurate).contains { names.contains($0.text) }
-            }
-            if let declaration = item.item.as(DeclSyntax.self)?.asProtocol((any NamedDeclSyntax).self) {
-                return names.contains(declaration.name.text.trimmingCharacters(in: CharacterSet(charactersIn: "`")))
-            }
-            return item.item.as(VariableDeclSyntax.self)?.bindings.contains { binding in
-                binding.pattern.tokens(viewMode: .sourceAccurate).contains { token in
-                    names.contains(token.text.trimmingCharacters(in: CharacterSet(charactersIn: "`")))
-                }
-            } == true
         }
 
         private func packageBinding(in item: CodeBlockItemSyntax, allowUnqualified: Bool) -> String? {
