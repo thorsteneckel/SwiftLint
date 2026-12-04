@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferAssetSymbolsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferAssetSymbolsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferBoundOptionalValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateSubjectRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateSubjectRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateSwiftUIStatePropertyRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `isolated_minor_version_availability` analyzer rule to detect Apple API availability
+  checks that compare only the current operating system’s minor version.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unchanged_reduce_accumulator` analyzer rule for reductions that only return their accumulator.
   [thorsteneckel](https://github.com/thorsteneckel)
 

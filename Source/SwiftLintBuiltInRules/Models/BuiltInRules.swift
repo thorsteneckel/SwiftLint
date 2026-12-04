@@ -215,6 +215,7 @@ public let builtInRules: [any Rule.Type] = [
     InvalidSwiftLintCommandRule.self,
     InvisibleCharacterRule.self,
     IsDisjointRule.self,
+    IsolatedMinorVersionAvailabilityRule.self,
     JoinedDefaultParameterRule.self,
     LabelVariableCollisionRule.self,
     LargeTupleRule.self,
