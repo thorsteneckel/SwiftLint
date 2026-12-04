@@ -667,6 +667,11 @@ local_doc_comment:
   meta:
     opt-in: true
     correctable: false
+loop_guard_bindings:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 lower_acl_than_parent:
   severity: warning
   meta:
