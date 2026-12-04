@@ -522,6 +522,7 @@ public let builtInRules: [any Rule.Type] = [
     PublicDefaultLiteralLengthRule.self,
     PublicDocCSummaryRule.self,
     PublicMethodCountRule.self,
+    PublicResultDocumentationRule.self,
     QuickDiscouragedCallRule.self,
     QuickDiscouragedFocusedTestRule.self,
     QuickDiscouragedPendingTestRule.self,

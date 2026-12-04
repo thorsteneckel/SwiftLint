@@ -2848,6 +2848,13 @@ public_method_count:
   meta:
     opt-in: true
     correctable: false
+public_result_documentation:
+  severity: warning
+  external_symbol_pages: []
+  shared_overload_families: []
+  meta:
+    opt-in: true
+    correctable: false
 quick_discouraged_call:
   severity: warning
   meta:

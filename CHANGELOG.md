@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `public_result_documentation` analyzer rule to check documented public function results.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `network_json_class_selection` analyzer rule to detect constructing
   runtime classes selected by a string in a network JSON dictionary.  
   [thorsteneckel](https://github.com/thorsteneckel)
