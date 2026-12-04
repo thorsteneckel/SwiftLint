@@ -540,6 +540,7 @@ public let builtInRules: [any Rule.Type] = [
     SingleIterationLoopRule.self,
     SingleOccurrenceRegexQuantifierRule.self,
     SingleTestClassRule.self,
+    SmallFileCompleteReadRule.self,
     SoleNestedIfRule.self,
     SoleStringInterpolationRule.self,
     SortedDictionaryLiteralKeysRule.self,

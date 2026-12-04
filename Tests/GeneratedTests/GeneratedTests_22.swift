@@ -90,6 +90,14 @@ struct SingleTestClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SmallFileCompleteReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SmallFileCompleteReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StatementCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementPositionRule.description)
     }
 }

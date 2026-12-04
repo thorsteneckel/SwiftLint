@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `small_file_complete_read` analyzer rule for bounded whole-file reads.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `debug_only_zip_length_check` analyzer rule to detect equal-length contracts
   guarded only by a debug assertion before zipping arrays.  
   [thorsteneckel](https://github.com/thorsteneckel)
