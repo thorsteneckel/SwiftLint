@@ -313,6 +313,7 @@ public let builtInRules: [any Rule.Type] = [
     IsDisjointRule.self,
     IsolatedMinorVersionAvailabilityRule.self,
     JoinedDefaultParameterRule.self,
+    KeyGenerationProfileRule.self,
     LabelVariableCollisionRule.self,
     LargeTupleRule.self,
     LastWhereRule.self,

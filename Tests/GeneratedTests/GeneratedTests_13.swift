@@ -74,6 +74,14 @@ struct JoinedDefaultParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct KeyGenerationProfileRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(KeyGenerationProfileRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LabelVariableCollisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacySwiftUIAspectRatioRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyUIGraphicsFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyUIGraphicsFunctionRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `key_generation_profile` analyzer rule for Apple key generation.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `grouped_multiline_closure_chain` analyzer rule to suggest a line break
   between short methods after grouped multiline array transformations.  
   [thorsteneckel](https://github.com/thorsteneckel)

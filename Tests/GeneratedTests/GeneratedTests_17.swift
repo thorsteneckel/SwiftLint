@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoNestedTernaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoNestedTernaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OperatorLinebreakRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OperatorLinebreakRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OperatorUsageWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OperatorUsageWhitespaceRule.description)
     }
 }
