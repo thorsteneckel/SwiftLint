@@ -591,6 +591,7 @@ public let builtInRules: [any Rule.Type] = [
     SelfRetainingMethodCacheRule.self,
     SemicolonSpacingRule.self,
     SerialIndependentJobsRule.self,
+    ServerTrustDecisionRule.self,
     SetInsertLoopRule.self,
     ShadowedStandardLibraryNameRule.self,
     SharedDictionaryCounterRule.self,

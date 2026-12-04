@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `server_trust_decision` analyzer rule for URLSession authentication delegates.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `documented_error_expectation` analyzer rule for public error contracts.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementAfterOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementAfterOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntaxNodeRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntaxNodeRangeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SyntaxNodeTypePredicateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SyntaxNodeTypePredicateRule.description)
     }
 }

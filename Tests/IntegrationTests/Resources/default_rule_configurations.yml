@@ -3211,6 +3211,12 @@ serial_independent_jobs:
   meta:
     opt-in: true
     correctable: false
+server_trust_decision:
+  severity: warning
+  trusted_validator_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 set_insert_loop:
   severity: warning
   meta:

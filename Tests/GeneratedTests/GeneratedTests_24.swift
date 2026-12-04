@@ -98,6 +98,14 @@ struct SerialIndependentJobsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ServerTrustDecisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ServerTrustDecisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleBinaryContinuationIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleExtendedRegexDelimiterRule.description)
     }
 }
