@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferNimbleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferNimbleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferNonzeroBitCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicMethodCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicMethodCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedCallRule.description)
     }
 }

@@ -18,6 +18,14 @@ struct ABCSizeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ASCIIScalarCharacterGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ASCIIScalarCharacterGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AccessibilityLabelForImageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineBeforeCommentGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineBeforeCommentGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineBeforeReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineBeforeReturnRule.description)
     }
 }

@@ -6,6 +6,7 @@
 /// The rule list containing all available rules built into SwiftLint.
 public let builtInRules: [any Rule.Type] = [
     ABCSizeRule.self,
+    ASCIIScalarCharacterGroupRule.self,
     AccessibilityLabelForImageRule.self,
     AccessibilityTraitForButtonRule.self,
     AdjacentStringLiteralPlusRule.self,

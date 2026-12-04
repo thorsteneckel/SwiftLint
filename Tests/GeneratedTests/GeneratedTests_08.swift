@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileManagerSymbolicLinkURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerSymbolicLinkURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentPositioningRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentPositioningRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentTypeRule.description)
     }
 }

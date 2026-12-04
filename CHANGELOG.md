@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `ascii_scalar_character_group` analyzer rule to detect
+  literal character groups with an identical ASCII scalar predicate.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `optional_binding_single_call` analyzer rule to suggest optional
   chaining for one Void method call on a stable optional binding.  
   [thorsteneckel](https://github.com/thorsteneckel)

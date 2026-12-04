@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContainsOverRangeNilComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverRangeNilComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContextualCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedTuplePatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedTuplePatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedVoidMapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedVoidMapRule.description)
     }
 }

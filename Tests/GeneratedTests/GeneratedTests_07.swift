@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnumCaseAssociatedValuesLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnvironmentKeySpellingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerRemoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerRemoveURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileManagerSymbolicLinkURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileManagerSymbolicLinkURLRule.description)
     }
 }

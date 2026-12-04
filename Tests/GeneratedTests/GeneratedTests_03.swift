@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CommaInheritanceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommaInheritanceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContainsOverFirstNotNilRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContainsOverFirstNotNilRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverRangeNilComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverRangeNilComparisonRule.description)
     }
 }

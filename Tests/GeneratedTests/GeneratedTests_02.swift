@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineBeforeReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBeforeReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBetweenCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ColonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommaInheritanceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommaInheritanceRule.description)
     }
 }

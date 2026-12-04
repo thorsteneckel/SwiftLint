@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSObjectPreferIsEqualRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSObjectPreferIsEqualRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideSubscriptsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonAtomicTemporaryNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonAtomicTemporaryNameRule.description)
     }
 }

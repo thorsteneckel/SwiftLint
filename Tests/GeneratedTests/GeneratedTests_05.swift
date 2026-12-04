@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedVoidMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedVoidMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateCharacterSetScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateCharacterSetScalarRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateConditionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateConditionsRule.description)
     }
 }

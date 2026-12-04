@@ -60,6 +60,11 @@ ascii_declaration_identifiers:
   meta:
     opt-in: true
     correctable: false
+ascii_scalar_character_group:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 asserted_collection_mutation:
   severity: warning
   meta:
