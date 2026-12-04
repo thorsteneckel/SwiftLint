@@ -528,6 +528,7 @@ public let builtInRules: [any Rule.Type] = [
     TestOnlyPackageProductRule.self,
     TodoRule.self,
     ToggleBoolRule.self,
+    TolerantFoundationIntegerParsingRule.self,
     ToolchainPackageGraphRule.self,
     TrailingClosureRule.self,
     TrailingCommaRule.self,

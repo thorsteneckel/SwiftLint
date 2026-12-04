@@ -194,17 +194,17 @@ struct ToggleBoolRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ToolchainPackageGraphRuleGeneratedTests {
+struct TolerantFoundationIntegerParsingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ToolchainPackageGraphRule.description)
+        verifyRule(TolerantFoundationIntegerParsingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
+struct ToolchainPackageGraphRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
+        verifyRule(ToolchainPackageGraphRule.description)
     }
 }

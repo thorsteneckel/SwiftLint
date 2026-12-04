@@ -2885,6 +2885,12 @@ toggle_bool:
   meta:
     opt-in: true
     correctable: true
+tolerant_foundation_integer_parsing:
+  severity: warning
+  parser_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 toolchain_package_graph:
   severity: warning
   meta:

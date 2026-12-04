@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `tolerant_foundation_integer_parsing` analyzer rule to detect
+  tolerant NSString conversion in configured strict integer parsers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `unchanged_while_condition` analyzer rule for loops controlled by an immutable Boolean.
   [thorsteneckel](https://github.com/thorsteneckel)
 
