@@ -1070,6 +1070,11 @@ redundant_string_enum_value:
   meta:
     opt-in: false
     correctable: false
+redundant_syntax_node_conversion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_type_annotation:
   severity: warning
   ignore_attributes: ["IBInspectable"]
