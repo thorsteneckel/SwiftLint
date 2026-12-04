@@ -78,7 +78,7 @@ struct DiscardedVoidMapRule: AnalyzerRule {
         else { return [] }
         return Set(diagnostics.compactMap { diagnostic in
             guard diagnostic["key.id"] as? String == "expression_unused_result_call",
-                  diagnostic["key.filepath"] as? String == path.filepath,
+                  path.matchesSourceKitFilePath(diagnostic["key.filepath"] as? String),
                   let line = diagnostic["key.line"] as? Int64,
                   let column = diagnostic["key.column"] as? Int64 else { return nil }
             return file.locationConverter.position(ofLine: Int(line), column: Int(column))
