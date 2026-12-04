@@ -3823,6 +3823,11 @@ unreachable_regex_backreference:
   meta:
     opt-in: true
     correctable: false
+unread_local_write:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 untyped_error_in_catch:
   severity: warning
   meta:

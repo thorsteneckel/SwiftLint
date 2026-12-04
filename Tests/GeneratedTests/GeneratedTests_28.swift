@@ -170,6 +170,14 @@ struct UnreachableRegexBackreferenceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnreadLocalWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnreadLocalWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedEnumeratedRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedEnumeratedRule.description)
     }
 }

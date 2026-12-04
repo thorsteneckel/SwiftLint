@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an `unread_local_write` analyzer rule to find individual local scalar writes
+  that never reach a reader.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `restricted_xml_entity_scope` analyzer rule for restricted external XML policies.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

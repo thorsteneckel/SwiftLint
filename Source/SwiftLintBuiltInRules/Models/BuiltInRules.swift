@@ -700,6 +700,7 @@ public let builtInRules: [any Rule.Type] = [
     UnprotectedLockReleaseRule.self,
     UnqualifiedPrintCallRule.self,
     UnreachableRegexBackreferenceRule.self,
+    UnreadLocalWriteRule.self,
     UntypedErrorInCatchRule.self,
     UnusedClosureParameterRule.self,
     UnusedControlFlowLabelRule.self,
