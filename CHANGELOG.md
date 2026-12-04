@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `web_view_script_url` analyzer rule to detect
+  literal javascript: navigations in WebKit.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_map_for_append_loop` analyzer rule to suggest map for a loop that fills
   and immediately returns a fresh array using a pure element transformation.  
   [thorsteneckel](https://github.com/thorsteneckel)

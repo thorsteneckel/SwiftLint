@@ -17,6 +17,13 @@ struct FileLocalConstants {
         }
     }
 
+    mutating func record(_ binding: OptionalBindingConditionSyntax) {
+        guard binding.bindingSpecifier.tokenKind == .keyword(.let),
+              let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
+              let value = binding.initializer?.value else { return }
+        initializers[name.positionAfterSkippingLeadingTrivia.utf8Offset] = value
+    }
+
     func value(
         of expression: ExprSyntax, in file: URL, arguments: [String], visited: inout Set<Int>
     ) -> ExprSyntax? {
