@@ -42,6 +42,14 @@ struct FileLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileManagerRemoveURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerRemoveURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionDefaultParameterAtEndRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionNameWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionNameWhitespaceRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoGroupingExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoGroupingExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoMagicNumbersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OperatorUsageWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OppositeBooleanReturnBranchesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OppositeBooleanReturnBranchesRule.description)
     }
 }

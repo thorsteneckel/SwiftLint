@@ -716,6 +716,9 @@
   implicit user time zones when assigning a Unix timestamp to a business day.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `file_manager_remove_url` analyzer rule to pass known local file URLs directly to removal calls.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
