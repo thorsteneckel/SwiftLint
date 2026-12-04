@@ -18,6 +18,11 @@ array_init:
   meta:
     opt-in: true
     correctable: false
+ascii_scalar_character_group:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 async_without_await:
   severity: warning
   meta:
