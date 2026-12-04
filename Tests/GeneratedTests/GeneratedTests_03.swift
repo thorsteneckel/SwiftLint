@@ -178,6 +178,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLRegularSizeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLRegularSizeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
