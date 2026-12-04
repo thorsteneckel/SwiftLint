@@ -80,7 +80,7 @@ struct ConditionalSelfAssignmentBranchRule: AnalyzerRule {
             )
             guard let response = try? request.sendIfNotDisabled(),
                   response["key.kind"] as? String == "source.lang.swift.ref.var.local",
-                  response["key.filepath"] as? String == file.filepath,
+                  file.matchesSourceKitFilePath(response["key.filepath"] as? String),
                   let offset = response["key.offset"] as? Int64,
                   let usr = response["key.usr"] as? String, usr.isNotEmpty else { return nil }
             position = AbsolutePosition(utf8Offset: Int(offset))
