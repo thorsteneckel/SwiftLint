@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSObjectPreferIsEqualRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSObjectPreferIsEqualRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonOptionalStringDataConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonOverridableClassDeclarationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonOverridableClassDeclarationRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DoubleBooleanNegationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DoubleBooleanNegationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateConditionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyTaskCommentDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyTaskCommentDescriptionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyXCTestMethodRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyXCTestMethodRule.description)
     }
 }

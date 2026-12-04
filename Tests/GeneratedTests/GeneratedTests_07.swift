@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FinalTestCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FinalTestCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FirstConditionOnKeywordLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdentifierNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdentifierNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdentityModuleAliasRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdentityModuleAliasRule.description)
     }
 }

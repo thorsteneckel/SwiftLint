@@ -674,6 +674,7 @@
   copied onto itself immediately after initialization.  
 * Add the opt-in `package_resource_source_path` analyzer rule to detect
   paths into the source checkout for resources shipped by SwiftPM.  
+* Add the `describing_interpolation` analyzer rule for redundant `String(describing:)` in ordinary text.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
