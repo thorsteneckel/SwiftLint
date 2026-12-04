@@ -58,6 +58,14 @@ struct TestOnlyPackageProductRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TimeoutCheckpointRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TimeoutCheckpointRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypedErrorExpectationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypedErrorExpectationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypedLocalKVCPropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypedLocalKVCPropertyRule.description)
     }
 }

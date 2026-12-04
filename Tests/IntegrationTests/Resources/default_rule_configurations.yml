@@ -3466,6 +3466,14 @@ test_only_package_product:
   meta:
     opt-in: true
     correctable: false
+timeout_checkpoint:
+  severity: warning
+  timeout_wrapper_usrs: []
+  uninterruptible_call_usrs: []
+  minimum_iterations: 0
+  meta:
+    opt-in: true
+    correctable: false
 todo:
   severity: warning
   only: [TODO, FIXME]

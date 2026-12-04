@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `timeout_checkpoint` analyzer rule for registered cooperative timeout wrappers.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `debug_only_decoding_invariant` analyzer rule to detect a raw-value
   constraint enforced only by an assertion when decoding an integer.  
   [thorsteneckel](https://github.com/thorsteneckel)

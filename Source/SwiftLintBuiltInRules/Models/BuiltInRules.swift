@@ -636,6 +636,7 @@ public let builtInRules: [any Rule.Type] = [
     TernaryConditionParensRule.self,
     TestCaseAccessibilityRule.self,
     TestOnlyPackageProductRule.self,
+    TimeoutCheckpointRule.self,
     TodoRule.self,
     ToggleBoolRule.self,
     TolerantFoundationIntegerParsingRule.self,
