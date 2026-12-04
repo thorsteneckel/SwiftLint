@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `restricted_xml_entity_scope` analyzer rule for restricted external XML policies.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `wildcard_listener_address` analyzer rule to detect
   listeners created with unrestricted parameters or an explicit wildcard host.  
   [thorsteneckel](https://github.com/thorsteneckel)

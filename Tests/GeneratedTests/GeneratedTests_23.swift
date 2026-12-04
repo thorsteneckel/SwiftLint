@@ -114,6 +114,14 @@ struct RestrictedLocalVariableNamesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedXMLEntityScopeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedXMLEntityScopeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReturnArrowWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SemicolonSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SerialIndependentJobsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SerialIndependentJobsRule.description)
     }
 }
