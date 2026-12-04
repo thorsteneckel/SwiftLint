@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct EmptyPublicDocBlockRule: AnalyzerRule {
     var configuration = EmptyPublicDocBlockConfiguration()
