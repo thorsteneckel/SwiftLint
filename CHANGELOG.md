@@ -531,6 +531,8 @@
 * Add an opt-in interpreter check for configured Swift script directories.  
 * Add the opt-in `discarded_loop_variable_assignment` rule to find final
   assignments to a mutable iteration variable.  
+* Add the opt-in `prefer_dictionary_pair_iteration` rule for iterations that
+  obtain a dictionary's keys and values separately.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
