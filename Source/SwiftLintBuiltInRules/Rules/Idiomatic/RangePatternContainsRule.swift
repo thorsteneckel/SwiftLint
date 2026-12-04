@@ -112,7 +112,7 @@ private extension RangePatternContainsRule {
                 let request = Request.cursorInfoWithoutSymbolGraph(
                     file: file.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: args
                 )
-                return (try? request.sendIfNotDisabled()).flatMap { SourceKittenDictionary($0).usr }
+                return (try? request.sendIfNotDisabled()).flatMap { $0["key.usr"] as? String }
             }
             return identities.count == references.count ? identities : nil
         }
