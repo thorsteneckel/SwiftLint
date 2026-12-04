@@ -1,3 +1,4 @@
+import SwiftLintCore
 import SwiftSyntax
 
 /// Work that a cancellation-based timeout cannot interrupt on the current path.
