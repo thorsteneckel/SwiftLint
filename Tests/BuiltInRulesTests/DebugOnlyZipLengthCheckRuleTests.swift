@@ -17,4 +17,17 @@ struct DebugOnlyZipLengthCheckRuleTests {
             """)
         #expect(violations(file, config: config, requiresFileOnDisk: true).count == expectedCount)
     }
+
+    @Test(arguments: [("assert", 1), ("precondition", 0)])
+    func requiresReleaseValidationBeforeMappingPairs(check: String, expectedCount: Int) throws {
+        let config = try #require(makeConfig(nil, DebugOnlyZipLengthCheckRule.identifier))
+        let file = Example(code: """
+            /// - Precondition: lhs.count == rhs.count.
+            public func sum(_ lhs: [Int], _ rhs: [Int]) -> [Int] {
+                \(check)(lhs.count == rhs.count)
+                return zip(lhs, rhs).map { $0 + $1 }
+            }
+            """)
+        #expect(violations(file, config: config, requiresFileOnDisk: true).count == expectedCount)
+    }
 }
