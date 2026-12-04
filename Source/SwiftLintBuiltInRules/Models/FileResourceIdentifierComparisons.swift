@@ -57,7 +57,8 @@ final class FileResourceIdentifierComparisons: SyntaxVisitor {
                     file: file.filepath, offset: ByteCount(ref.baseName.positionAfterSkippingLeadingTrivia),
                     arguments: args
                 )
-                guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == file.filepath,
+                guard let info = try? request.sendIfNotDisabled(),
+                      file.matchesSourceKitFilePath(info["key.filepath"] as? String),
                       let offset = info["key.offset"] as? Int64, visited.insert(Int(offset)).inserted,
                       let value = initializers[Int(offset)] else { return false }
                 current = value
