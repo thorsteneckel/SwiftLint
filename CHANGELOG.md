@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `public_method_count` metric for public class methods
+  declared in a file, including its unconditional extensions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
