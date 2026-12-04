@@ -78,6 +78,6 @@ struct StandardRegexConstruction {
         )
         guard let response = try? request.sendIfNotDisabled() else { return [] }
         let symbol = SourceKittenDictionary(response)
-        return Set(([symbol] + symbol.secondarySymbols).compactMap(\.usr))
+        return Set(([symbol] + symbol.secondarySymbols).compactMap(\.symbolIdentifier))
     }
 }
