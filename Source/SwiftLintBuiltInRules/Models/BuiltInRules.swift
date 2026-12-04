@@ -446,6 +446,7 @@ public let builtInRules: [any Rule.Type] = [
     TypeContentsOrderRule.self,
     TypeNameRule.self,
     TypesafeArrayInitRule.self,
+    URLSessionTimeoutBudgetRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
     UnhandledThrowingTaskRule.self,

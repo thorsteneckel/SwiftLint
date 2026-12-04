@@ -698,6 +698,8 @@
 * Add the `prefer_short_circuit_or` analyzer rule to suggest the standard `||` operator when
   a Boolean condition is repeated in its true branch.  
 * Add the `conditional_integer_min_max` analyzer rule for branches that select an integer extremum.
+* Add the opt-in `url_session_timeout_budget` analyzer rule to detect
+  explicit network timeouts above a configured client budget.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

@@ -2595,6 +2595,12 @@ unused_void_expression:
   meta:
     opt-in: true
     correctable: false
+url_session_timeout_budget:
+  severity: warning
+  client_budgets: []
+  meta:
+    opt-in: true
+    correctable: false
 valid_ibinspectable:
   severity: warning
   meta:
