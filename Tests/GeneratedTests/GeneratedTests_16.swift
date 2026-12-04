@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceBeforeMemberOrSubscriptRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OperatorUsageWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OppositeBooleanReturnBranchesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OppositeBooleanReturnBranchesRule.description)
     }
 }

@@ -146,6 +146,14 @@ struct FormatArgumentTypeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ForwardedLogSourceLocationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForwardedLogSourceLocationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FreshLockForSharedStateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct GuardedStringAffixRemovalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(GuardedStringAffixRemovalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct HardcodedPasswordArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(HardcodedPasswordArgumentRule.description)
     }
 }

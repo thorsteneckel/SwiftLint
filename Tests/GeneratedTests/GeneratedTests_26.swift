@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnchangedWhileConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnchangedWhileConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnclosedLocalFileHandleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedImportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedOptionalBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedOptionalBindingRule.description)
     }
 }

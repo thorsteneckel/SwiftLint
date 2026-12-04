@@ -1316,6 +1316,13 @@ format_argument_type:
   meta:
     opt-in: true
     correctable: false
+forwarded_log_source_location:
+  severity: warning
+  forwarding_wrappers: []
+  logging_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 fresh_lock_for_shared_state:
   severity: warning
   meta:

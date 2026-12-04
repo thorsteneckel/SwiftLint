@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct HardcodedPasswordArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(HardcodedPasswordArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct HardcodedTemporaryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IntegerRangeConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IntegerRangeConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InterpolatedFormatTemplateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InterpolatedFormatTemplateRule.description)
     }
 }

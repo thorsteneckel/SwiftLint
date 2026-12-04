@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `forwarded_log_source_location` analyzer rule to detect
+  logging wrappers that capture their own file or line instead of forwarding the caller location.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `value_data_class` analyzer rule to review private immutable models for value semantics.
   [thorsteneckel](https://github.com/thorsteneckel)
 

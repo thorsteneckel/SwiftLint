@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MemberAccessDotPositionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemberAccessDotPositionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MemberAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MutableFoundationArrayEnumerationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MutableFoundationArrayEnumerationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MutableModuleVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MutableModuleVariableRule.description)
     }
 }
