@@ -37,7 +37,8 @@ private extension FoundationFormatString {
 
         private mutating func consumeDirective() -> Bool {
             let valuePosition = consumePosition()
-            while let flag = input.first, "-+ #0".unicodeScalars.contains(flag) { input.removeFirst() }
+            let flags = input.prefix { "-+ #0".unicodeScalars.contains($0) }
+            input = input[flags.endIndex...]
             guard consumeField() else { return false }
             if consume("."), !consumeField() { return false }
             var length = ""
@@ -46,6 +47,8 @@ private extension FoundationFormatString {
                 if ["h", "l"].contains(modifier), consume(modifier) { length += String(modifier) }
             }
             guard let conversion = input.popFirst(), isSupported(conversion, length: length) else { return false }
+            // Foundation uses %#@name@ for a stringsdict substitution with its own value type.
+            guard conversion != "@" || !flags.contains("#") else { return false }
             return record(valuePosition, conversion: conversion, length: length)
         }
 
