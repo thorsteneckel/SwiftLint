@@ -178,6 +178,14 @@ struct UninitializedLocalVariableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnlabeledBooleanArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnlabeledBooleanArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededBreakInSwitchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededExtendedStringDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededExtendedStringDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededOverrideRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededOverrideRule.description)
     }
 }

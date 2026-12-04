@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unlabeled_boolean_argument` analyzer rule to detect unexplained positional Boolean literals.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `blocking_cooperative_call` analyzer rule to detect
   blocking waits and synchronous I/O on the main actor or in a cooperative task.  
   [thorsteneckel](https://github.com/thorsteneckel)

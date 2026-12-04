@@ -3149,6 +3149,12 @@ uninitialized_local_variable:
   meta:
     opt-in: true
     correctable: false
+unlabeled_boolean_argument:
+  severity: warning
+  allowed_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 unneeded_break_in_switch:
   severity: warning
   meta:
