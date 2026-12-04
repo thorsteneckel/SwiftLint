@@ -154,6 +154,14 @@ struct CollectionAlignmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CollidingDictionaryKeyTransformationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollidingDictionaryKeyTransformationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }
