@@ -1,3 +1,4 @@
+import SourceKittenFramework
 import Foundation
 import SwiftLintCore
 import SwiftSyntax
