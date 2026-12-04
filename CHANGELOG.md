@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `immediately_caught_enum_error` analyzer rule to detect throws that only
+  dispatch to a local catch that ignores the error.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
