@@ -50,6 +50,14 @@ struct ReduceIntoRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantArrayLiteralInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantArrayLiteralInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantBooleanComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedControlFlowLabelsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedControlFlowLabelsRule.description)
     }
 }
