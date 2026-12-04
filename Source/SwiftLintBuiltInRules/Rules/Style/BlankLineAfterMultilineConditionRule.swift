@@ -90,7 +90,7 @@ private extension BlankLineAfterMultilineConditionRule {
             for byte in gap {
                 if byte == 13 {
                     lineBreaks += 1
-                } else if byte == 10 && !precedingCarriageReturn {
+                } else if byte == 10, !precedingCarriageReturn {
                     lineBreaks += 1
                 }
                 precedingCarriageReturn = byte == 13
