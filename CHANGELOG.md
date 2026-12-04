@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `compact_map_class_cast` analyzer rule to combine an Array type filter
+  followed by a forced cast to the same Swift subclass.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
