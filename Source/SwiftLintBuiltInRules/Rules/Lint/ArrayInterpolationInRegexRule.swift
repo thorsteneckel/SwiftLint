@@ -68,7 +68,7 @@ struct ArrayInterpolationInRegexRule: AnalyzerRule {
                       argument.label == nil, let type = types[argument.expression], Self.arrayTypes.contains(type),
                       appends.contains(ByteCount(segment.leftParen.positionAfterSkippingLeadingTrivia)),
                       StandardStringInterpolation.symbol(at: segment.backslash, path: path,
-                                                         compilerArguments: compilerArguments)?.usr ==
+                                                         compilerArguments: compilerArguments)?.symbolIdentifier ==
                           "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc" else { continue }
                 positions.insert(argument.expression.positionAfterSkippingLeadingTrivia)
             }
@@ -119,7 +119,7 @@ private extension ArrayInterpolationInRegexRule {
             guard let info = StandardStringInterpolation.symbol(at: function, path: path, compilerArguments: arguments)
             else { return false }
             return ([info] + info.secondarySymbols).contains { symbol in
-                guard let usr = symbol.usr else { return false }
+                guard let usr = symbol.symbolIdentifier else { return false }
                 if foundation {
                     return usr == "c:objc(cs)NSRegularExpression(im)initWithPattern:options:error:" ||
                         (symbol.kind == "source.lang.swift.ref.function.constructor" &&
