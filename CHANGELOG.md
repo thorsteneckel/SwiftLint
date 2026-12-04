@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `undocumented_stream_elements` analyzer rule to detect
+  public async streams that leave their elements undocumented.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `repeated_dictionary_lookup` analyzer rule to bind a value once after a dictionary membership test.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

@@ -530,6 +530,7 @@ public let builtInRules: [any Rule.Type] = [
     UnavailableFunctionRule.self,
     UnchangedInoutReductionRule.self,
     UnchangedReduceAccumulatorRule.self,
+    UndocumentedStreamElementsRule.self,
     UnhandledThrowingTaskRule.self,
     UninitializedLocalVariableRule.self,
     UnneededBreakInSwitchRule.self,

@@ -2898,6 +2898,11 @@ unchanged_reduce_accumulator:
   meta:
     opt-in: true
     correctable: false
+undocumented_stream_elements:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unhandled_throwing_task:
   severity: error
   meta:
