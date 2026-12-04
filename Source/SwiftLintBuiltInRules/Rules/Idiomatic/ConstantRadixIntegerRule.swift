@@ -96,7 +96,7 @@ private extension ConstantRadixIntegerRule {
                 .as(FunctionCallExprSyntax.self) else { return false }
             return SourceKitEditorPreview.verify(source, replacing: path, compilerArguments: compilerArguments) {
                 let symbol = ConstantRadixIntegerRule.symbol(at: position, in: $0, arguments: $1)
-                guard symbol?.usr == "s:Sq4someyxSgxcABmlF"
+                guard symbol?.symbolIdentifier == "s:Sq4someyxSgxcABmlF"
                 else { return false }
                 return SourceKitExpressionTypes(file: $0, compilerArguments: $1)[proposed] == result
             }
@@ -126,7 +126,8 @@ private extension ConstantRadixIntegerRule {
 private extension SourceKittenDictionary {
     var isStandardRadixInitializer: Bool {
         let standard = "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc"
-        guard moduleName == "Swift", value["key.is_system"]?.isEqualTo(true) == true, let usr else { return false }
-        return usr == standard || usr.hasPrefix(standard + "::SYNTHESIZED::")
+        guard moduleName == "Swift", value["key.is_system"]?.isEqualTo(true) == true,
+              let symbolIdentifier else { return false }
+        return symbolIdentifier == standard || symbolIdentifier.hasPrefix(standard + "::SYNTHESIZED::")
     }
 }
