@@ -18,6 +18,11 @@ adjacent_string_literal_plus:
   meta:
     opt-in: true
     correctable: false
+ambiguous_error_expectation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 anonymous_argument_in_multiline_closure:
   severity: warning
   meta:

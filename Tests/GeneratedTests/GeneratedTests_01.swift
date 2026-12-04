@@ -42,6 +42,14 @@ struct AdjacentStringLiteralPlusRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AmbiguousErrorExpectationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AmbiguousErrorExpectationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineBetweenMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineBetweenMethodsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlanketDisableCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlanketDisableCommandRule.description)
     }
 }

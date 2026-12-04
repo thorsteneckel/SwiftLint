@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OneVariablePerDeclarationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneVariablePerDeclarationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferElseIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferElseIfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferFloatingPointIsZeroRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferFloatingPointIsZeroRule.description)
     }
 }

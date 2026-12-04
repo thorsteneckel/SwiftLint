@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CompactEmptyTypeBodyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactEmptyTypeBodyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompactLiteralRangeSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConvenienceTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConvenienceTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CurrentDirectoryPathRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CurrentDirectoryPathRule.description)
     }
 }

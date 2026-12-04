@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlanketDisableCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlanketDisableCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlockBasedKVORuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommentedOutCodeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommentedOutCodeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompactEmptyTypeBodyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompactEmptyTypeBodyRule.description)
     }
 }

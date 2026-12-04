@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NimbleOperatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NimbleOperatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoEmptyBlockRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OneSidedRangeLineBreakRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OneSidedRangeLineBreakRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneVariablePerDeclarationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneVariablePerDeclarationRule.description)
     }
 }

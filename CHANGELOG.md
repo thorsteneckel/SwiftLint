@@ -732,6 +732,8 @@
 * Add the `range_pattern_contains` analyzer rule for direct range membership comparisons.
 * Add the opt-in `insecure_package_dependency_transport` analyzer rule to detect
   unencrypted source-control URLs in Swift package manifests.  
+* Add the `ambiguous_error_expectation` analyzer rule to detect throwing preparation inside
+  a broad Swift Testing or XCTest error expectation.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

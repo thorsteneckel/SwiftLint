@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyInterpolatedStringRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyInterpolatedStringRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExponentialNotationStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExponentialNotationStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExtensionAccessModifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExtensionAccessModifierRule.description)
     }
 }

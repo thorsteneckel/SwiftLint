@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InterpolatedStringLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InterpolatedStringLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidFormatConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LibraryProcessExitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LibraryProcessExitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LineLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LineLengthRule.description)
     }
 }

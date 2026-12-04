@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCEmptyHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyEnumArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyInterpolatedStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyInterpolatedStringRule.description)
     }
 }

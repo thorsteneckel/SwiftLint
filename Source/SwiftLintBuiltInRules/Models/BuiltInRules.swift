@@ -9,6 +9,7 @@ public let builtInRules: [any Rule.Type] = [
     AccessibilityLabelForImageRule.self,
     AccessibilityTraitForButtonRule.self,
     AdjacentStringLiteralPlusRule.self,
+    AmbiguousErrorExpectationRule.self,
     AnonymousArgumentInMultilineClosureRule.self,
     ArrayInitRule.self,
     ArrayTailAccessRule.self,
