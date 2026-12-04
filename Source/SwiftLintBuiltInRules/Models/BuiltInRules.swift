@@ -101,6 +101,7 @@ public let builtInRules: [any Rule.Type] = [
     JoinedDefaultParameterRule.self,
     LargeTupleRule.self,
     LastWhereRule.self,
+    LazyRangeMapToSetRule.self,
     LeadingWhitespaceRule.self,
     LegacyCGGeometryFunctionsRule.self,
     LegacyConstantRule.self,

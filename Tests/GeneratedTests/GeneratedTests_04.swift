@@ -202,9 +202,9 @@ struct LastWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
+struct LazyRangeMapToSetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
+        verifyRule(LazyRangeMapToSetRule.description)
     }
 }
