@@ -76,7 +76,7 @@ private extension DictionaryIterationProjectionRule {
             return SourceKitEditorPreview.verify(source, replacing: path, compilerArguments: arguments) {
                 let position = AbsolutePosition(utf8Offset: insert + 1)
                 let usr = member == "keys" ? "s:SD4keysSD4KeysVyxq__Gvp" : "s:SD6valuesSD6ValuesVyxq__Gvp"
-                return resolved(at: position, path: $0, arguments: $1)?.usr == usr
+                return resolved(at: position, path: $0, arguments: $1)?.symbolIdentifier == usr
             }
         }
 
