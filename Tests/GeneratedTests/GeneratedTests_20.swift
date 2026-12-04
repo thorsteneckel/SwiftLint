@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StrongIBOutletRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StrongIBOutletRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SuperfluousElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TransportUTCTimeZoneRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TransportUTCTimeZoneRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
     }
 }

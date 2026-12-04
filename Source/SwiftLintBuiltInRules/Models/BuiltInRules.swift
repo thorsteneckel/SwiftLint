@@ -209,6 +209,7 @@ public let builtInRules: [any Rule.Type] = [
     IdenticalOperandsRule.self,
     IdentifierNameRule.self,
     IdentityModuleAliasRule.self,
+    ImmediatelyCaughtEnumErrorRule.self,
     ImmediatelyInvokedClosureRule.self,
     ImplicitGetterRule.self,
     ImplicitOptionalInitializationRule.self,

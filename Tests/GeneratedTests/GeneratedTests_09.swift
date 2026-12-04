@@ -42,6 +42,14 @@ struct IdentityModuleAliasRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediatelyCaughtEnumErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediatelyInvokedClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvariantDictionaryLoopKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvariantDictionaryLoopKeyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvisibleCharacterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvisibleCharacterRule.description)
     }
 }

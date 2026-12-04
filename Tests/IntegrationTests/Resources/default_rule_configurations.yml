@@ -1123,6 +1123,11 @@ identity_module_alias:
   meta:
     opt-in: true
     correctable: false
+immediately_caught_enum_error:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 immediately_invoked_closure:
   severity: warning
   meta:

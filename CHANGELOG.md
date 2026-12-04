@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `immediately_caught_enum_error` analyzer rule to detect throws that only
+  dispatch to a local catch that ignores the error.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `fixed_position_version_check` analyzer rule to detect
   version checks that rely on fixed character offsets.  
   [thorsteneckel](https://github.com/thorsteneckel)
