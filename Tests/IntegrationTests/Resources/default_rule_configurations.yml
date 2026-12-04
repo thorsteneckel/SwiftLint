@@ -888,6 +888,11 @@ inline_swiftlint_command:
   meta:
     opt-in: true
     correctable: false
+invalid_regex_pattern:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invalid_swiftlint_command:
   severity: warning
   meta:

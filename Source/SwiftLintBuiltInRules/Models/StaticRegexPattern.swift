@@ -11,7 +11,8 @@ struct StaticRegexPattern {
 
     let text: String
     let dialect: Dialect
-    let ignoresWhitespace: Bool
+    private let icuOptions: NSRegularExpression.Options
+    var ignoresWhitespace: Bool { icuOptions.contains(.allowCommentsAndWhitespace) }
     let position: AbsolutePosition
 
     init?(_ literal: RegexLiteralExprSyntax) {
@@ -22,11 +23,11 @@ struct StaticRegexPattern {
         if let pounds = literal.openingPounds?.text, pattern.contains("\\" + pounds + "(") { return nil }
         text = pattern
         dialect = .swift
-        ignoresWhitespace = false
+        icuOptions = []
         position = literal.positionAfterSkippingLeadingTrivia
     }
 
-    init?(_ call: FunctionCallExprSyntax) {
+    init?(_ call: FunctionCallExprSyntax, allowedOptions: NSRegularExpression.Options = .allowCommentsAndWhitespace) {
         guard !call.hasError, call.trailingClosure == nil, let first = call.arguments.first,
               let literal = first.expression.as(StringLiteralExprSyntax.self),
               let pattern = literal.representedLiteralValue else { return nil }
@@ -34,12 +35,13 @@ struct StaticRegexPattern {
         case "Regex", "Regex.init", "Regex<AnyRegexOutput>", "Regex<AnyRegexOutput>.init":
             guard call.arguments.count == 1, first.label == nil else { return nil }
             dialect = .swift
-            ignoresWhitespace = false
+            icuOptions = []
         case "NSRegularExpression", "NSRegularExpression.init",
              "Foundation.NSRegularExpression", "Foundation.NSRegularExpression.init":
-            guard first.label?.text == "pattern", let options = Self.icuOptions(for: call.arguments) else { return nil }
+            guard first.label?.text == "pattern", let options = Self.icuOptions(for: call.arguments),
+                  options.isSubset(of: allowedOptions) else { return nil }
             dialect = .icu
-            ignoresWhitespace = options.contains(.allowCommentsAndWhitespace)
+            icuOptions = options
         default:
             return nil
         }
@@ -47,14 +49,32 @@ struct StaticRegexPattern {
         position = literal.positionAfterSkippingLeadingTrivia
     }
 
+    private static let optionNames: [String: NSRegularExpression.Options] = [
+        "allowCommentsAndWhitespace": .allowCommentsAndWhitespace,
+        "anchorsMatchLines": .anchorsMatchLines,
+        "caseInsensitive": .caseInsensitive,
+        "dotMatchesLineSeparators": .dotMatchesLineSeparators,
+        "ignoreMetacharacters": .ignoreMetacharacters,
+        "useUnicodeWordBoundaries": .useUnicodeWordBoundaries,
+        "useUnixLineSeparators": .useUnixLineSeparators,
+    ]
+
+    static let allICUOptions = NSRegularExpression.Options(optionNames.values)
+
     private static func icuOptions(for arguments: LabeledExprListSyntax) -> NSRegularExpression.Options? {
         if arguments.count == 1 { return [] }
         guard arguments.count == 2, let options = arguments.last, options.label?.text == "options" else { return nil }
-        switch options.expression.trimmedDescription {
-        case "[]": return []
-        case ".allowCommentsAndWhitespace", "[.allowCommentsAndWhitespace]": return .allowCommentsAndWhitespace
-        default: return nil
+        let elements = options.expression.as(ArrayExprSyntax.self)?.elements
+        let expressions = elements?.map(\.expression) ?? [options.expression]
+        var result: NSRegularExpression.Options = []
+        for expression in expressions {
+            guard let member = expression.as(MemberAccessExprSyntax.self),
+                  [nil, "NSRegularExpression.Options", "Foundation.NSRegularExpression.Options"]
+                      .contains(member.base?.trimmedDescription),
+                  let option = optionNames[member.declName.baseName.text] else { return nil }
+            result.insert(option)
         }
+        return result
     }
 
     /// Validate candidate patterns in their own engine. No pattern is matched against input.
@@ -63,8 +83,7 @@ struct StaticRegexPattern {
         case .swift:
             return (try? Regex<AnyRegexOutput>(text)) != nil
         case .icu:
-            let options: NSRegularExpression.Options = ignoresWhitespace ? .allowCommentsAndWhitespace : []
-            return (try? NSRegularExpression(pattern: text, options: options)) != nil
+            return (try? NSRegularExpression(pattern: text, options: icuOptions)) != nil
         }
     }
 }

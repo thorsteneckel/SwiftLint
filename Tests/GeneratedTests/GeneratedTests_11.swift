@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OverriddenSuperCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OverriddenSuperCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverrideInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProhibitedSuperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProhibitedSuperRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PropertyDocReturnsPrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PropertyDocReturnsPrefixRule.description)
     }
 }

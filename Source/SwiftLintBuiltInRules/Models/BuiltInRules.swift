@@ -159,6 +159,7 @@ public let builtInRules: [any Rule.Type] = [
     IndentationWidthRule.self,
     InlineStatementCommentRule.self,
     InlineSwiftLintCommandRule.self,
+    InvalidRegexPatternRule.self,
     InvalidSwiftLintCommandRule.self,
     InvisibleCharacterRule.self,
     IsDisjointRule.self,

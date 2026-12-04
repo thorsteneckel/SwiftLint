@@ -487,6 +487,8 @@
   credential APIs and configured project functions.  
 * Add the opt-in `do_catch_statement_count` metric to measure the number
   of body items protected by a single error handler.  
+* Add the opt-in `invalid_regex_pattern` rule for constant patterns passed
+  to Swift and Foundation regex initializers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
