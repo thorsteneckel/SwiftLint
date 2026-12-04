@@ -6,6 +6,13 @@ import Testing
 
 @Suite(.rulesRegistered)
 struct BlankLineAfterFileDirectiveRuleTests {
+    @Test
+    func generatedHarnessRunsFileBackedLintRules() throws {
+        let config = try #require(makeConfig(nil, BlankLineAfterFileDirectiveRule.identifier))
+        let example = Example(code: "#!/usr/bin/env swift\nprint(1)")
+        #expect(violations(example, config: config, requiresFileOnDisk: true).compactMap(\.location.line) == [2])
+    }
+
     @Test(.temporaryDirectory, arguments: [
         ("Package.swift", "// swift-tools-version: 6.0"),
         ("Package@swift-5.9.swift", "//swift-tools-version:5.9; generated manifest"),
