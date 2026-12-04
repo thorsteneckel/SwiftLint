@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SimpleExtendedRegexDelimiterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchCaseOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchCaseOnNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SyntacticSugarRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SyntacticSugarRule.description)
     }
 }

@@ -644,6 +644,8 @@
   into ordinary string values.
 * Add the `interpolated_string_literal` analyzer rule to detect static text inside
   a standard string interpolation.
+* Add the opt-in `obsolete_tls_minimum` analyzer rule to detect
+  explicit TLS minimums below the selected floor on Apple platforms.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

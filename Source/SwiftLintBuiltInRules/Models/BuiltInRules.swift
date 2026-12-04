@@ -280,6 +280,7 @@ public let builtInRules: [any Rule.Type] = [
     NumberSeparatorRule.self,
     NumberedIdentifierStyleRule.self,
     ObjectLiteralRule.self,
+    ObsoleteTLSMinimumRule.self,
     OneDeclarationPerFileRule.self,
     OneSidedRangeLineBreakRule.self,
     OneVariablePerDeclarationRule.self,
