@@ -19,7 +19,7 @@ enum ForwardedFreeFunction {
             let name = candidate.function.baseName
             guard candidate.isTupleMap(types) == (self == .tupleMap),
                   let symbol = candidate.symbol(of: name, in: path, arguments: compilerArguments),
-                  symbol.kind == "source.lang.swift.ref.function.free", let usr = symbol.usr,
+                  symbol.kind == "source.lang.swift.ref.function.free", let usr = symbol.symbolIdentifier,
                   symbol.value["key.filepath"] as? String == path.filepath,
                   let offset = symbol.value["key.offset"] as? Int64,
                   visitor.freeFunctions[Int(offset)] == candidate.arity,
@@ -151,7 +151,7 @@ private extension ForwardedFreeFunction {
             ) { file, args in
                 let types = SourceKitExpressionTypes(file: file, compilerArguments: args)
                 guard types[offset..<(offset + name.utf8.count)] == functionType,
-                      symbol(of: token, in: file, arguments: args)?.usr == usr else { return false }
+                      symbol(of: token, in: file, arguments: args)?.symbolIdentifier == usr else { return false }
                 guard let operation else { return true }
                 let revised = Context(path: file, arguments: args, types: types)
                 let end = start + replacement.utf8.count
@@ -176,9 +176,9 @@ private extension ForwardedFreeFunction {
                   method.refersToStandardLibrarySymbol(named: method.text + "(_:)", in: original.path,
                                                        compilerArguments: original.arguments) else { return false }
             return [method, operation.receiver.baseName].allSatisfy { token in
-                guard let usr = symbol(of: token, in: original.path, arguments: original.arguments)?.usr
+                guard let usr = symbol(of: token, in: original.path, arguments: original.arguments)?.symbolIdentifier
                 else { return false }
-                return symbol(of: token, in: revised.path, arguments: revised.arguments)?.usr == usr
+                return symbol(of: token, in: revised.path, arguments: revised.arguments)?.symbolIdentifier == usr
             }
         }
 
