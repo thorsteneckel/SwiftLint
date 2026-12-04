@@ -66,6 +66,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitTopLevelACLRule.self,
     ExplicitTypeInterfaceRule.self,
     ExtensionAccessModifierRule.self,
+    ExternalXMLParserPolicyRule.self,
     FallthroughRule.self,
     FatalErrorMessageRule.self,
     FileHeaderRule.self,
