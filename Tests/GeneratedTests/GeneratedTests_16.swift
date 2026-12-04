@@ -98,6 +98,14 @@ struct OptionalEnumCaseMatchingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OptionalTryForIgnoredErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalTryForIgnoredErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OrderIndependentSetIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PossibleRawStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PossibleRawStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferAssetSymbolsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferAssetSymbolsRule.description)
     }
 }

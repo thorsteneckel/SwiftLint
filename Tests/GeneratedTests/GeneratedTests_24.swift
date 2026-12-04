@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypedPathComponentAppendRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypedPathComponentAppendRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedClosureParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedClosureParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedControlFlowLabelRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedControlFlowLabelRule.description)
     }
 }

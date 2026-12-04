@@ -391,6 +391,7 @@ public let builtInRules: [any Rule.Type] = [
     OptionalChainLengthRule.self,
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,
+    OptionalTryForIgnoredErrorRule.self,
     OrderIndependentSetIterationRule.self,
     OrphanedDocCommentRule.self,
     OuterLoopContinueRule.self,

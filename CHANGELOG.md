@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `optional_try_for_ignored_error` analyzer rule for single calls with a
+  documented intent to discard a known error domain.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `event_source_polling_loop` analyzer rule to detect
   fixed-delay polling of a configured application event source.  
   [thorsteneckel](https://github.com/thorsteneckel)
