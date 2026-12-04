@@ -39,9 +39,13 @@ struct StandardRegexConstruction {
             expression.parent?.is(ReturnStmtSyntax.self) == true
     }
 
-    func literal(in path: URL, arguments: [String]) -> String? {
+    func usesStandardInitializer(in path: URL, arguments: [String]) -> Bool {
         let ids = Self.symbols(at: name.positionAfterSkippingLeadingTrivia.utf8Offset, in: path, arguments: arguments)
-        guard ids.contains(Self.dynamic) || ids.contains(Self.typed) else { return nil }
+        return ids.contains(Self.dynamic) || ids.contains(Self.typed)
+    }
+
+    func literal(in path: URL, arguments: [String]) -> String? {
+        guard usesStandardInitializer(in: path, arguments: arguments) else { return nil }
         var pounds = "#"
         while pattern.contains("/" + pounds) || pattern.contains("\\" + pounds + "(") { pounds.append("#") }
         let source = pounds + "/" + pattern + "/" + pounds

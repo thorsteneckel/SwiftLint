@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `split_regex_grapheme_class` analyzer rule to detect
+  character classes that match individual scalars of a single displayed character.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `document_window_alert_sheet` analyzer rule to suggest an AppKit sheet when
   a document action already has its window and handles the alert response there.  
   [thorsteneckel](https://github.com/thorsteneckel)

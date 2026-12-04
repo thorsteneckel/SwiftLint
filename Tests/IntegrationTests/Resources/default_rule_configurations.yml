@@ -3072,6 +3072,11 @@ source_path_log_group:
   meta:
     opt-in: true
     correctable: false
+split_regex_grapheme_class:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 stale_actor_state_write:
   severity: warning
   meta:

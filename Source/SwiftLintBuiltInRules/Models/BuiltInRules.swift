@@ -566,6 +566,7 @@ public let builtInRules: [any Rule.Type] = [
     SortedPackageDependencyURLsRule.self,
     SourceFileChildPathRule.self,
     SourcePathLogGroupRule.self,
+    SplitRegexGraphemeClassRule.self,
     StaleActorStateWriteRule.self,
     StaleStreamResultDocumentationRule.self,
     StandardFileHandlesRule.self,

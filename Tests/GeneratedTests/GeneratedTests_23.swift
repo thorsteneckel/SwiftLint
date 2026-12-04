@@ -98,6 +98,14 @@ struct SourcePathLogGroupRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SplitRegexGraphemeClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SplitRegexGraphemeClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaleActorStateWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StrictFilePrivateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StringSplitEndFieldRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StringSplitEndFieldRule.description)
     }
 }
