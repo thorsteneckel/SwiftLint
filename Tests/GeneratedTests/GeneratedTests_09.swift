@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyConstantRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyConstantRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyConstructorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedCaseRegexRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedCaseRegexRangeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedLogicalOperatorsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedLogicalOperatorsRule.description)
     }
 }

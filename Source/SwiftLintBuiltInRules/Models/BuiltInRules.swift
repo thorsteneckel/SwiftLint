@@ -77,6 +77,7 @@ public let builtInRules: [any Rule.Type] = [
     DecimalFloatingPointLiteralRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
+    DictionaryIterationProjectionRule.self,
     DirectCollectionIterationRule.self,
     DirectObjectIdentityRule.self,
     DirectReturnRule.self,

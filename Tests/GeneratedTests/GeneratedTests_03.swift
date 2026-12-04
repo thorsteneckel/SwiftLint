@@ -186,6 +186,14 @@ struct DeprecatedInlineRuleAliasRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DictionaryIterationProjectionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DictionaryIterationProjectionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectCollectionIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectObjectIdentityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectReturnRule.description)
     }
 }

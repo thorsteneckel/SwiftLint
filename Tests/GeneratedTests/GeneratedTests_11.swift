@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NaturalSortedOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NaturalSortedOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NegatedIdentifierIfElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonTriggeringExampleMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonTriggeringExampleMarkerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NotificationCenterDetachmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NotificationCenterDetachmentRule.description)
     }
 }

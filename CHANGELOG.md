@@ -664,6 +664,7 @@
 
 * Add the `conditional_self_assignment_branch` analyzer rule to detect conditional branches
   that assign an ordinary local scalar its current value.  
+* Add the `dictionary_iteration_projection` analyzer rule for loops that discard a key or value.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
