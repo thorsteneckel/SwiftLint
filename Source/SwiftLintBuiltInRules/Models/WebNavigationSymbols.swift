@@ -110,7 +110,8 @@ struct WebNavigationSymbols {
     }
 
     private func refers(_ token: TokenSyntax, to declared: TokenSyntax) -> Bool {
-        guard token.text == declared.text, let info = cursor(token), info["key.filepath"] as? String == path.filepath
+        guard token.text == declared.text,
+        let info = cursor(token), path.matchesSourceKitFilePath(info["key.filepath"] as? String)
         else { return false }
         return info["key.offset"] as? Int64 == Int64(declared.positionAfterSkippingLeadingTrivia.utf8Offset)
     }
