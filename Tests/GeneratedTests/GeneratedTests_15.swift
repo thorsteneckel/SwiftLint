@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LocalDocCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LocalDocCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LocalElementSelfAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineArrayElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineArrayElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineBlockCommentStyleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineBlockCommentStyleRule.description)
     }
 }

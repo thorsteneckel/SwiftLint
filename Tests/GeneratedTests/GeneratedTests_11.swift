@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FilterOverIdentityCompactMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FilterOverIdentityCompactMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalBareReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionParameterCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctorCallStyleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctorCallStyleRule.description)
     }
 }

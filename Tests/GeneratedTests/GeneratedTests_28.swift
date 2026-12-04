@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrivialPrivateAccessorMethodsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TupleMapForwardingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnlabeledBooleanArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnlabeledBooleanArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }

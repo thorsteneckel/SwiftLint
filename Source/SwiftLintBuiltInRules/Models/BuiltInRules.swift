@@ -163,6 +163,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCReturnBeforeParameterRule.self,
     DocCSetextHeadingRule.self,
     DocCSummaryCapitalizationRule.self,
+    DocCSummaryPunctuationRule.self,
     DocCThrowsContractRule.self,
     DocCUnmatchedSingleParameterRule.self,
     DocumentReplacementPolicyRule.self,

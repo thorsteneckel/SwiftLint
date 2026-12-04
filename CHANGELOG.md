@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_summary_punctuation` analyzer for sentence endings in rendered public API abstracts.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `ssh_host_key_decision` analyzer rule for SwiftNIO SSH host-key validators.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

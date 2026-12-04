@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NegativeZeroComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NegativeZeroComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonOverridableClassDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonOverridableClassDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonTriggeringExampleMarkerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonTriggeringExampleMarkerRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EnvironmentKeySpellingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnvironmentKeySpellingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ErrorTypeSuffixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileHandleReadingURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileHandleReadingURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHeaderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHeaderRule.description)
     }
 }

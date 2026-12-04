@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnneededBreakInSwitchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededBreakInSwitchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnneededEscapingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ValueDataClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ValueDataClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VariableShadowingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VariableShadowingRule.description)
     }
 }

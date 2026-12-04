@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctorCallStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctorCallStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericSelfReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InconsistentHashableFieldsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InconsistentHashableFieldsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InconsistentOptionalConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InconsistentOptionalConditionRule.description)
     }
 }

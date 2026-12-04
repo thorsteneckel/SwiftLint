@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InconsistentOptionalConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InconsistentOptionalConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LazyRangeMapToSetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LazyRangeMapToSetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingByteOrderMarkRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingByteOrderMarkRule.description)
     }
 }
