@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `optional_try_for_ignored_error` analyzer rule for single calls with a
+  documented intent to discard a known error domain.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

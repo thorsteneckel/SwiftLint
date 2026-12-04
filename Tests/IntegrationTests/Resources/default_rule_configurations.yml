@@ -871,6 +871,12 @@ optional_enum_case_matching:
   meta:
     opt-in: true
     correctable: true
+optional_try_for_ignored_error:
+  severity: warning
+  intent_comments: ["best effort", "intentionally ignored"]
+  meta:
+    opt-in: true
+    correctable: false
 orphaned_doc_comment:
   severity: warning
   meta:
