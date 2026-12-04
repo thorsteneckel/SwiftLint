@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an `only_after_multiline_closures` option to `multiline_function_chains`
+  for a line break before the next method after a multiline closure argument.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
