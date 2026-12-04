@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add `include_multiline_chains` to `indentation_width`. Enable it to indent
+  line-leading method calls one level past the chain's receiver line, including
+  chains in arguments, assignments and return expressions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `ftp_transport_policy` analyzer rule for identified FTP control and data connections.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

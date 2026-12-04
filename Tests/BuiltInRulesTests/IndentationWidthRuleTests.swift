@@ -320,6 +320,48 @@ struct IndentationWidthRuleTests {
         assertViolations(in: ifThreeMisaligned, equals: 2, includeMultilineConditions: true)
     }
 
+    @Test
+    func chainIndentationUsesTheReceiverLine() throws {
+        let config = try #require(makeConfig(["include_multiline_chains": true], IndentationWidthRule.identifier))
+        let example = Example(code: """
+            func f() {
+                let output =
+                    longReceiverName
+                    .map { $0 }
+                        .filter { $0.valid }
+                consume(
+                    longReceiverName
+                        .map {
+                            $0.value
+                        }
+                    .filter { $0.valid }
+                )
+                return
+                    factory()
+                    .finish()
+            }
+            """)
+        let findings = violations(example, config: config)
+        #expect(findings.compactMap(\.location.line) == [4, 11, 15])
+        #expect(findings.allSatisfy { $0.reason == "Indent chained method calls one level past the receiver line" })
+    }
+
+    @Test
+    func chainIndentationReportsPhysicalLinesAcrossCRLF() throws {
+        let config = try #require(makeConfig(["include_multiline_chains": true], IndentationWidthRule.identifier))
+        let example = Example(code: "αβ\r\n.map { $0 }\r\n    .filter { $0.valid }")
+        #expect(violations(example, config: config).compactMap(\.location.line) == [2])
+    }
+
+    @Test
+    func optionalChainIndentationAcceptsTabsAndLeavesSingleCallsAlone() throws {
+        let enabled = try #require(makeConfig(["include_multiline_chains": true], IndentationWidthRule.identifier))
+        let valid = Example(code: "values\n\t.map { $0 }\n\t.filter { $0.valid }\nvalue\n.method()")
+        #expect(violations(valid, config: enabled).isEmpty)
+        let disabled = try #require(makeConfig(nil, IndentationWidthRule.identifier))
+        #expect(violations(Example(code: "values\n.map { $0 }\n.filter { $0.valid }"), config: disabled).isEmpty)
+    }
+
     // MARK: Helpers
     private func countViolations(
         in example: Example,
