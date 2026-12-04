@@ -42,6 +42,14 @@ struct ContainsOverRangeNilComparisonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ContextualEmptyInitializerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContextualEmptyInitializerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContrastedOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }
