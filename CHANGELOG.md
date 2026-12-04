@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `regular_file_emptiness_read` analyzer rule to detect full-content reads
+  used only to check a regular file for emptiness.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
