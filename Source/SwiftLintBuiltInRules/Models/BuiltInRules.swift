@@ -142,6 +142,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicInlineRule.self,
     EmptyCatchHandlerRule.self,
+    EmptyCollectionFactoryRule.self,
     EmptyCollectionLiteralRule.self,
     EmptyCountRule.self,
     EmptyDocLineCommentRule.self,

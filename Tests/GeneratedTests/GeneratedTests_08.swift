@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileManagerMoveURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerMoveURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerRemoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceUnwrappingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceUnwrappingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentCountRule.description)
     }
 }

@@ -106,6 +106,14 @@ struct EmptyCatchHandlerRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyCollectionFactoryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyCollectionFactoryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyStringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyStringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyTaskCommentDescriptionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyTaskCommentDescriptionRule.description)
     }
 }

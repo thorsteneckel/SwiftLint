@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `empty_collection_factory` analyzer rule for typed factories of empty arrays and dictionaries.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `directory_resource_listing` analyzer rule to list resource URLs in an explicitly resolved directory.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

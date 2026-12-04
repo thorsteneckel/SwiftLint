@@ -725,6 +725,11 @@ empty_catch_handler:
   meta:
     opt-in: true
     correctable: false
+empty_collection_factory:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_collection_literal:
   severity: warning
   meta:
