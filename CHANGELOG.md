@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `propagated_catch_error` analyzer rule to detect
+  unfiltered final catch handlers that only propagate their original error.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_regex_escape` rule to detect
   punctuation escapes that preserve the parsed Swift regex atoms.  
   [thorsteneckel](https://github.com/thorsteneckel)

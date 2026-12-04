@@ -114,6 +114,14 @@ struct ProhibitedSuperRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PropagatedCatchErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropagatedCatchErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicSignatureSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedCallRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SIMDClampRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SIMDClampRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SNMPSessionPrivacyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleExtendedRegexDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleFormatInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleFormatInterpolationRule.description)
     }
 }

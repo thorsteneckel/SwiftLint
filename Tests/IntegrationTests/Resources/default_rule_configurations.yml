@@ -2827,6 +2827,11 @@ prohibited_super_call:
   meta:
     opt-in: true
     correctable: false
+propagated_catch_error:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 property_doc_returns_prefix:
   severity: warning
   meta:

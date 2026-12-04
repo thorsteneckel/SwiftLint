@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedDictionaryLookupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedDictionaryLookupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedLocalizedErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReusedAnyIteratorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReusedAnyIteratorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SIMDClampRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SIMDClampRule.description)
     }
 }

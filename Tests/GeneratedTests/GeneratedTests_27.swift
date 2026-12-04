@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntaxNodeTypePredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntaxNodeTypePredicateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TarExtractionSafeguardsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TarExtractionSafeguardsRule.description)
     }
 }

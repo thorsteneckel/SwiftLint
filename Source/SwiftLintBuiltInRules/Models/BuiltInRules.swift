@@ -518,6 +518,7 @@ public let builtInRules: [any Rule.Type] = [
     ProcessNullDeviceRule.self,
     ProhibitedInterfaceBuilderRule.self,
     ProhibitedSuperRule.self,
+    PropagatedCatchErrorRule.self,
     PropertyDocReturnsPrefixRule.self,
     PropertyGetterMethodNameRule.self,
     ProtectedPackageTargetNameRule.self,
