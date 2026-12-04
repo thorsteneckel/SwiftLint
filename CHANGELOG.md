@@ -537,6 +537,10 @@
   that extract all elements of an unnamed tuple.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `discarded_void_map` analyzer rule to suggest a loop when a standard
+  array map discards its Void results.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

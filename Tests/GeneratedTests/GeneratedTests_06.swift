@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileHeaderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileHeaderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalLiteralRandomBoundsRule.description)
     }
 }

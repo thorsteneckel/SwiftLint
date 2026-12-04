@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyLineCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyLineCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyMultilineStringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FatalErrorMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHeaderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHeaderRule.description)
     }
 }

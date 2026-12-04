@@ -162,6 +162,14 @@ struct DiscardedTuplePatternRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DiscardedVoidMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedVoidMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedObjectLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedOptionalBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedOptionalBooleanRule.description)
     }
 }

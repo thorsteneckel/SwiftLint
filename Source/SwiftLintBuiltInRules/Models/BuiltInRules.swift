@@ -74,6 +74,7 @@ public let builtInRules: [any Rule.Type] = [
     DiscardedLoopVariableAssignmentRule.self,
     DiscardedNotificationCenterObserverRule.self,
     DiscardedTuplePatternRule.self,
+    DiscardedVoidMapRule.self,
     DiscouragedAssertRule.self,
     DiscouragedDefaultParameterRule.self,
     DiscouragedDirectInitRule.self,

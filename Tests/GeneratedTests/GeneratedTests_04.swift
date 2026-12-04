@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscouragedOptionalBooleanRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscouragedOptionalBooleanRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedOptionalCollectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyEnumArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyLineCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyLineCommentRule.description)
     }
 }
