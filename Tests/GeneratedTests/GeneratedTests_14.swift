@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideSubscriptsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideSubscriptsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonAtomicTemporaryNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrderIndependentSetIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrderIndependentSetIterationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OrphanedDocCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OrphanedDocCommentRule.description)
     }
 }

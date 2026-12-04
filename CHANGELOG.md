@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `directory_resource_listing` analyzer rule to list resource URLs in an explicitly resolved directory.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `reuse_iteration_element` analyzer rule for redundant reads within array and dictionary loops.
   [thorsteneckel](https://github.com/thorsteneckel)
 

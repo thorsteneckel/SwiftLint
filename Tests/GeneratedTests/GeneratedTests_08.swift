@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileManagerRemoveURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerRemoveURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerSymbolicLinkURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentPositioningRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentPositioningRule.description)
     }
 }

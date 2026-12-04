@@ -101,6 +101,7 @@ public let builtInRules: [any Rule.Type] = [
     DirectObjectIdentityRule.self,
     DirectReturnRule.self,
     DirectStringIterationRule.self,
+    DirectoryResourceListingRule.self,
     DiscardedLocalFieldWriteRule.self,
     DiscardedLoopVariableAssignmentRule.self,
     DiscardedNotificationCenterObserverRule.self,

@@ -178,6 +178,14 @@ struct DirectStringIterationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectoryResourceListingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryResourceListingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedLocalFieldWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedNotificationCenterObserverRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedTuplePatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedTuplePatternRule.description)
     }
 }
