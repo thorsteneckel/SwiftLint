@@ -81,17 +81,36 @@ struct LocalTypedClosureBindingRuleTests {
         #expect(LocalTypedClosureBindingRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
 
-    @Test
-    func doesNotProveWhetherConversionIsSafe() {
-        let source = """
-        func f(_ offset: Int) {
-            let transform = { (x: Int) -> Int in x + offset }
-            registerCallback(transform)
-        }
-        """
+    @Test(arguments: [
+        "func f(_ offset: Int) { let g = { (x: Int) -> Int in x + offset }; print(g(1)) }",
+        "func f() { let g = { (x: Int) -> Int in x + 1 }; [1].map(g) }",
+        "func f() -> (Int) -> Int { let g = { (x: Int) -> Int in x + 1 }; return g }",
+        "func f() { let g = { (x: Int) -> Int in x + 1 }; let callbacks = [g]; print(callbacks) }",
+        "func f() { let g = { (x: Int) -> Int in x + 1 }; let call = { g(1) }; print(call()) }",
+        "func f() { let g = { (x: Int) -> Int in x + 1 }; let call = { [g] in g(1) }; print(call()) }",
+        "func f(_ x: Int?) { let g = { (y: Int) -> Int in if let x { return x }; return y }; print(g(1)) }",
+        "struct S { var offset: Int; func f() { let g = { (x: Int) -> Int in self.offset + x }; print(g(1)) } }",
+    ])
+    func skipsCapturedValuesAndCallbackUses(source: String) {
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        #expect(LocalTypedClosureBindingRule().validate(file: file).count == 1)
+        #expect(LocalTypedClosureBindingRule().validate(file: file).isEmpty)
+    }
+
+    @Test
+    func distinguishesShadowedBindingsAndParameterNames() {
+        let source = """
+            func f(_ x: Int) {
+                let g = { (x: Int) -> Int in let next = x + 1; return next }
+                do {
+                    let g = { (x: Int) -> Int in x * 2 }
+                    _ = [1].map(g)
+                }
+                print(g(x))
+            }
+            """
+        let file = SwiftLintFile(contents: source)
+        #expect(LocalTypedClosureBindingRule().validate(file: file).compactMap(\.location.line) == [2])
     }
 
     @Test

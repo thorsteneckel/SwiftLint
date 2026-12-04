@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add an opt-in advisory for selected local typed closure bindings.  
+* Add an opt-in advisory for local typed closure bindings that use their own inputs
+  and are used independently of stored callbacks.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

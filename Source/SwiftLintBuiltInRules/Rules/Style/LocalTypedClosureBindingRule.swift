@@ -1,3 +1,4 @@
+import SwiftLexicalLookup
 import SwiftLintCore
 import SwiftSyntax
 
@@ -20,12 +21,15 @@ struct LocalTypedClosureBindingRule: Rule {
             parameters, parameter attributes or declaration modifiers, variadic parameters, macros, conditional
             compilation, source-location directives, or syntax errors are skipped, as are attributed or macro and
             conditional-compilation enclosing contexts. A separate directive elsewhere in an enclosing body does not
-            suppress the check. Effect and capture behavior cannot always be inferred from written syntax; even a
-            closure without a capture list may capture local state or be used as a value.
+            suppress the check.
 
-            This is a review hint, not proof that a named local function is appropriate or equivalent. Type inference,
-            overloads, recursion, escaping, evaluation order, and captures can change behavior. No conversion or
-            automatic correction is provided. `closure_body_length` concerns closure length.
+            The closure's unqualified value references must resolve to declarations inside its own scope.
+            The rule skips implicit captures, unresolved names and shorthand optional bindings. A binding can
+            be called directly in its enclosing callable. Using it as a callback, returning it, storing it or
+            referencing it from another callable suppresses the advisory.
+
+            Review whether the closure represents a standalone algorithm before introducing a local function.
+            The rule provides no automatic correction. `closure_body_length` concerns closure length.
             """,
         kind: .style,
         nonTriggeringExamples: #examples([
@@ -33,6 +37,8 @@ struct LocalTypedClosureBindingRule: Rule {
             "func f() { var transform = { (x: Int) -> Int in x + 1 } }",
             "func f() { let transform: (Int) -> Int = { (x: Int) -> Int in x + 1 } }",
             "func f() { let transform = { [value] (x: Int) -> Int in x + value } }",
+            "func f(_ offset: Int) { let transform = { (x: Int) -> Int in x + offset } }",
+            "func f() { let transform = { (x: Int) -> Int in x + 1 }; [1].map(transform) }",
             "func f() { let transform = { (x: Int) in x + 1 } }",
             "func f() { let value = { (x: Int) -> Int in x + 1 }(1) }",
             "@MainActor func f() { let transform = { (x: Int) -> Int in x + 1 } }",
@@ -47,6 +53,24 @@ struct LocalTypedClosureBindingRule: Rule {
 
 private extension LocalTypedClosureBindingRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
+        private var bindings = [Identifier: [AbsolutePosition: SyntaxIdentifier]]()
+
+        override func visitPost(_ node: SourceFileSyntax) {
+            guard !bindings.isEmpty else { return }
+            for token in node.tokens(viewMode: .sourceAccurate) {
+                guard let name = Identifier(token), bindings[name] != nil,
+                      token.isUnqualifiedValue, let declaration = token.lexicalPosition(of: name),
+                      let scope = bindings[name]?[declaration] else { continue }
+                if token.parent?.parent?.as(FunctionCallExprSyntax.self)?.calledExpression.id != token.parent?.id ||
+                    token.enclosingCallable != scope {
+                    bindings[name]?.removeValue(forKey: declaration)
+                }
+            }
+            for position in bindings.values.flatMap(\.keys).sorted() {
+                violations.append(position)
+            }
+        }
+
         override func visitPost(_ node: VariableDeclSyntax) {
             guard !node.hasError, node.bindingSpecifier.tokenKind == .keyword(.let),
                   node.parent?.is(CodeBlockItemSyntax.self) == true,
@@ -57,13 +81,16 @@ private extension LocalTypedClosureBindingRule {
                   pattern.identifier.presence == .present, pattern.identifier.text != "_",
                   let closure = binding.initializer?.value.as(ClosureExprSyntax.self),
                   let signature = closure.signature, signature.attributes.isEmpty, signature.capture == nil,
-                  signature.effectSpecifiers == nil, signature.yieldClause == nil, signature.returnClause != nil,
+                  let result = signature.returnClause,
                   signature.inKeyword.presence == .present, !closure.statements.isEmpty,
                   let clause = signature.parameterClause?.as(ClosureParameterClauseSyntax.self),
                   clause.leftParen.presence == .present, clause.rightParen.presence == .present,
+                  clause.rightParen.nextToken(viewMode: .sourceAccurate)?.id == result.arrow.id,
                   !clause.parameters.isEmpty, clause.parameters.allSatisfy(isTypedParameter),
-                  !containsExcludedSyntax(Syntax(node)), isEligibleLocalContext(node) else { return }
-            violations.append(pattern.identifier.positionAfterSkippingLeadingTrivia)
+                  !containsExcludedSyntax(Syntax(node)), let scope = eligibleLocalScope(node),
+                  let name = Identifier(pattern.identifier),
+                  closure.usesOnlyItsOwnValues else { return }
+            bindings[name, default: [:]][pattern.identifier.positionAfterSkippingLeadingTrivia] = scope
         }
 
         private func isTypedParameter(_ parameter: ClosureParameterSyntax) -> Bool {
@@ -80,32 +107,88 @@ private extension LocalTypedClosureBindingRule {
             return node.children(viewMode: .sourceAccurate).contains { containsExcludedSyntax($0) }
         }
 
-        private func isEligibleLocalContext(_ node: VariableDeclSyntax) -> Bool {
+        private func eligibleLocalScope(_ node: VariableDeclSyntax) -> SyntaxIdentifier? {
             var ancestor = node.parent
-            var insideCallable = false
+            var scope: SyntaxIdentifier?
             while let current = ancestor {
                 if current.is(IfConfigDeclSyntax.self) || current.is(MacroExpansionExprSyntax.self) ||
                     current.is(MacroExpansionDeclSyntax.self) || current.is(AttributeSyntax.self) {
-                    return false
+                    return nil
                 }
                 if let declaration = current.asProtocol((any WithAttributesSyntax).self),
                    !declaration.attributes.isEmpty {
-                    return false
+                    return nil
                 }
                 if let closure = current.as(ClosureExprSyntax.self),
                    let signature = closure.signature, !signature.attributes.isEmpty {
-                    return false
+                    return nil
                 }
-                if current.is(FunctionDeclSyntax.self) || current.is(InitializerDeclSyntax.self) ||
-                    current.is(DeinitializerDeclSyntax.self) || current.is(AccessorBlockSyntax.self) ||
-                    current.is(ClosureExprSyntax.self) {
-                    insideCallable = true
-                } else if !insideCallable, current.asProtocol((any DeclGroupSyntax).self) != nil {
-                    return false
+                if scope == nil, current.isCallable {
+                    scope = current.id
+                } else if scope == nil, current.asProtocol((any DeclGroupSyntax).self) != nil {
+                    return nil
                 }
                 ancestor = current.parent
             }
-            return insideCallable
+            return scope
+        }
+    }
+}
+
+private extension SyntaxProtocol {
+    var enclosingCallable: SyntaxIdentifier? {
+        var ancestor = parent
+        while let node = ancestor {
+            if node.isCallable { return node.id }
+            ancestor = node.parent
+        }
+        return nil
+    }
+}
+
+private extension Syntax {
+    var isCallable: Bool {
+        `is`(FunctionDeclSyntax.self) || `is`(ClosureExprSyntax.self) || `is`(InitializerDeclSyntax.self) ||
+            `is`(DeinitializerDeclSyntax.self) || `is`(AccessorDeclSyntax.self) || `is`(AccessorBlockSyntax.self)
+    }
+}
+
+private extension TokenSyntax {
+    var isUnqualifiedValue: Bool {
+        if let reference = parent?.as(DeclReferenceExprSyntax.self) {
+            let member = reference.parent?.as(MemberAccessExprSyntax.self)?.declName
+            return reference.baseName.id == id && member?.id != reference.id
+        }
+        if let capture = parent?.as(ClosureCaptureSyntax.self) {
+            return capture.initializer == nil && capture.name.id == id
+        }
+        return false
+    }
+
+    func lexicalPosition(of name: Identifier) -> AbsolutePosition? {
+        for result in lookup(name) {
+            switch result {
+            case let .fromScope(_, names): return names.first?.position
+            case .lookForImplicitClosureParameters: continue
+            default: return nil
+            }
+        }
+        return nil
+    }
+}
+
+private extension ClosureExprSyntax {
+    var usesOnlyItsOwnValues: Bool {
+        let local = positionAfterSkippingLeadingTrivia..<endPositionBeforeTrailingTrivia
+        return !statements.tokens(viewMode: .sourceAccurate).contains { token in
+            if token.parent?.is(SuperExprSyntax.self) == true { return true }
+            if let binding = token.parent?.as(OptionalBindingConditionSyntax.self), binding.initializer == nil {
+                return true
+            }
+            guard token.isUnqualifiedValue else { return false }
+            guard let name = Identifier(token), let declaration = token.lexicalPosition(of: name)
+            else { return true }
+            return !local.contains(declaration)
         }
     }
 }
