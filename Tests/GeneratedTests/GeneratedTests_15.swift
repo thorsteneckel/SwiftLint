@@ -50,6 +50,14 @@ struct UnownedVariableCaptureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnprotectedLockReleaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnprotectedLockReleaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnqualifiedPrintCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidFunctionInTernaryConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidFunctionInTernaryConditionRule.description)
     }
 }

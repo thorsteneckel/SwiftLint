@@ -357,6 +357,7 @@ public let builtInRules: [any Rule.Type] = [
     UnneededSynthesizedInitializerRule.self,
     UnneededThrowsRule.self,
     UnownedVariableCaptureRule.self,
+    UnprotectedLockReleaseRule.self,
     UnqualifiedPrintCallRule.self,
     UntypedErrorInCatchRule.self,
     UnusedClosureParameterRule.self,
