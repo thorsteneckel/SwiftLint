@@ -15,9 +15,9 @@ struct HardcodedPasswordArgumentRule: Rule {
         description: "Supply passwords to credential APIs at runtime instead of embedding them in source",
         rationale: """
             A password compiled into an application can be recovered from its source or binary. This rule checks
-            nonempty literal `password:` arguments passed to Foundation's `URLCredential` initializer. Register
-            project APIs by their exact call spelling in `additional_calls`, for example `Service.login`. Matching
-            function declarations are also checked for a literal default on the `password` parameter.
+            nonempty literal `password:` arguments and immutable local aliases passed to Foundation's
+            `URLCredential` initializer. Register project APIs by their exact call spelling in `additional_calls`,
+            for example `Service.login`. Matching declarations also check for literal `password` defaults.
             Allow specific example values with `allowed_placeholders`, or list test fixture directories in
             `excluded_directories`. The diagnostic omits the literal value.
             """,
@@ -92,7 +92,20 @@ private extension HardcodedPasswordArgumentRule {
         }
 
         private func isHardcoded(_ expression: ExprSyntax) -> Bool {
-            guard let value = expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue else { return false }
+            var source = expression
+            while let name = source.as(DeclReferenceExprSyntax.self)?.baseName {
+                guard let identifier = Identifier(name), let first = name.lookup(identifier).first,
+                      case let .fromScope(_, names) = first, let match = names.onlyElement,
+                      case let .identifier(pattern, _) = match,
+                      let binding = pattern.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
+                      let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self),
+                      declaration.bindingSpecifier.tokenKind == .keyword(.let), declaration.attributes.isEmpty,
+                      let scope = declaration.parent?.parent?.parent,
+                      scope.is(CodeBlockSyntax.self) || scope.is(ClosureExprSyntax.self),
+                      let value = binding.initializer?.value, value.endPosition <= name.position else { return false }
+                source = value
+            }
+            guard let value = source.as(StringLiteralExprSyntax.self)?.representedLiteralValue else { return false }
             return value.isNotEmpty && !configuration.allowedPlaceholders.contains(value)
         }
 

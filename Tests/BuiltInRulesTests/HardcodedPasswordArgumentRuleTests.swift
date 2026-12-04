@@ -42,6 +42,40 @@ struct HardcodedPasswordArgumentRuleTests {
     }
 
     @Test(.temporaryDirectory)
+    func followsOnlyImmutableLocalAliasesAtCredentialCalls() throws {
+        let rule = try HardcodedPasswordArgumentRule(configuration: ["allowed_placeholders": ["<fixture>"]])
+        let source = #"""
+            import Foundation
+            #if canImport(FoundationNetworking)
+            import FoundationNetworking
+            #endif
+            func inspect(_ input: String, _ flag: Bool) {
+                let fixed = "synthetic fixture"
+                let alias = fixed
+                let placeholder = "<fixture>"
+                let empty = ""
+                var mutable = fixed
+                if flag { mutable = input }
+                _ = URLCredential(user: "fixture", password: alias, persistence: .none)
+                _ = URLCredential(user: "fixture", password: placeholder, persistence: .none)
+                _ = URLCredential(user: "fixture", password: empty, persistence: .none)
+                _ = URLCredential(user: "fixture", password: mutable, persistence: .none)
+                if flag {
+                    let fixed = input
+                    _ = URLCredential(user: "fixture", password: fixed, persistence: .none)
+                }
+            }
+            """#
+        let path = URL.cwd.appending(path: "Example.swift")
+        try source.write(to: path, atomically: true, encoding: .utf8)
+        let file = try #require(SwiftLintFile(path: path))
+        let findings = rule.validate(file: file)
+        #expect(findings.compactMap(\.location.line) == [12])
+        #expect(findings.compactMap(\.location.character) == [50])
+        #expect(findings.first?.reason.contains("synthetic fixture") == false)
+    }
+
+    @Test(.temporaryDirectory)
     func excludesOnlyTheConfiguredDirectoryComponent() throws {
         let rule = try HardcodedPasswordArgumentRule(configuration: ["excluded_directories": ["Fixtures"]])
         let source = #"Foundation.URLCredential(user: user, password: "sample", persistence: .none)"#
