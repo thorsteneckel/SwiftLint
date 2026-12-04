@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `discarded_local_field_write` analyzer rule to detect a final stored
+  property assignment to a local struct copy whose new value is discarded.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
