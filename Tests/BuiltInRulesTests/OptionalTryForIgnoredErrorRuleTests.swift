@@ -1,3 +1,6 @@
+import Foundation
+import SourceKittenFramework
+@testable import SwiftLintBuiltInRules
 import SwiftLintCore
 import TestHelpers
 import Testing
@@ -27,6 +30,33 @@ struct OptionalTryForIgnoredErrorRuleTests {
         #expect(findings.compactMap(\.location.line).sorted() == [6, 7])
         #expect(findings.allSatisfy { $0.severity == .error })
     }
+
+    #if os(macOS)
+        @Test(.enabled(if: !Request.disableSourceKit), .temporaryDirectory, .sourceKitRequestsWithoutRule)
+        func followsOnlyCompilerInputsThroughDirectoryAliases() throws {
+            let directory = URL.cwd.appendingPathComponent("real", isDirectory: true)
+            let alias = URL.cwd.appendingPathComponent("alias", isDirectory: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: directory)
+            let library = directory.appendingPathComponent("Library.swift")
+            let client = directory.appendingPathComponent("Client.swift")
+            try "enum Miss: Error { case absent }\nfunc work() throws(Miss) {}\n".write(
+                to: library, atomically: true, encoding: .utf8
+            )
+            try "func update() {\n    do { try work() } catch { /* best effort */ }\n}\n".write(
+                to: client, atomically: true, encoding: .utf8
+            )
+            let aliasClient = alias.appendingPathComponent("Client.swift")
+            let aliasLibrary = alias.appendingPathComponent("Library.swift")
+            let file = try #require(SwiftLintFile(path: aliasClient, isTestFile: true))
+            let rule = try OptionalTryForIgnoredErrorRule(configuration: ["intent_comments": ["best effort"]])
+            let common = ["-module-name", "Fixture", "-sdk", sdkPath()]
+            let included = common + [aliasClient.filepath, aliasLibrary.filepath]
+            #expect(rule.validate(file: file, compilerArguments: included).compactMap(\.location.line) == [2])
+            let excluded = common + [aliasClient.filepath]
+            #expect(rule.validate(file: file, compilerArguments: excluded).isEmpty)
+        }
+    #endif
 
     @Test
     func preservesCancellationResultsCleanupAndOtherThrowingArguments() throws {

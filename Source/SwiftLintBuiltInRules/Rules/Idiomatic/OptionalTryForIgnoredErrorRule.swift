@@ -158,7 +158,8 @@ private extension OptionalTryForIgnoredErrorRule {
                 file: path.filepath, offset: ByteCount(name.positionAfterSkippingLeadingTrivia), arguments: arguments
             )
             guard let info = try? request.sendIfNotDisabled(), let source = info["key.filepath"] as? String,
-                  sourcePaths.contains(source), let offset = info["key.offset"] as? Int64 else { return nil }
+                  sourcePaths.contains(where: { URL(fileURLWithPath: $0).matchesSourceKitFilePath(source) }),
+                  let offset = info["key.offset"] as? Int64 else { return nil }
             let target = URL(fileURLWithPath: source)
             if files[source] == nil { files[source] = SwiftLintFile(path: target) }
             guard let token = files[source]?.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset)))
