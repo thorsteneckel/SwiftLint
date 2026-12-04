@@ -239,6 +239,12 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+documented_error_expectation:
+  severity: warning
+  documented_operations: []
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
