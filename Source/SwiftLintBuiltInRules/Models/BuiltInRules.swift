@@ -85,6 +85,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionNameWhitespaceRule.self,
     FunctionParameterCountRule.self,
     GenericTypeNameRule.self,
+    GroupedMultilineClosureChainRule.self,
     IBInspectableInExtensionRule.self,
     IdenticalOperandsRule.self,
     IdentifierNameRule.self,
