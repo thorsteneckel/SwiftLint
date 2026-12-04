@@ -20,6 +20,23 @@ struct FixedPositionVersionCheckRule: AnalyzerRule {
             conversions. Display-only truncation and parsers for external tools may have other contracts.
             """,
         kind: .lint,
+        nonTriggeringExamples: [
+            Example("""
+            import Foundation
+            func check(_ title: String) {
+                _ = title.prefix(1) == "1"
+            }
+            """),
+        ],
+        triggeringExamples: [
+            Example("""
+            import Foundation
+            func check() {
+                let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+                _ = version.↓prefix(1) == "1"
+            }
+            """),
+        ],
         requiresFileOnDisk: true
     )
 
