@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionNameWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionNameWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InsecurePackageDependencyTransportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InsecurePackageDependencyTransportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IntegerRangeConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IntegerRangeConditionRule.description)
     }
 }

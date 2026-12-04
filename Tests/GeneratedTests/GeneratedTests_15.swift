@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PackageReleaseRequirementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageReleaseRequirementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferShortCircuitOrRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferShortCircuitOrRule.description)
     }
 }

@@ -597,6 +597,12 @@ docc_implicit_void_returns:
   meta:
     opt-in: true
     correctable: false
+docc_indented_section_heading:
+  severity: warning
+  expected_sections: []
+  meta:
+    opt-in: true
+    correctable: false
 docc_outer_whitespace:
   severity: warning
   meta:

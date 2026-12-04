@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IntegerRangeConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IntegerRangeConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InterpolatedFormatTemplateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyRandomRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyRandomRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacySwiftUIAspectRatioRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacySwiftUIAspectRatioRule.description)
     }
 }

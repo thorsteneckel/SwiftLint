@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_indented_section_heading` analyzer rule to detect
+  expected documentation section headings rendered as indented code.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_initializer_nil_check` analyzer rule to detect nil checks on
   stored optionals before their first value is assigned in an initializer.  
   [thorsteneckel](https://github.com/thorsteneckel)

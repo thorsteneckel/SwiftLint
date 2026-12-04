@@ -117,6 +117,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCFieldCapitalizationRule.self,
     DocCHeadingWithoutBlankLineRule.self,
     DocCImplicitVoidReturnsRule.self,
+    DocCIndentedSectionHeadingRule.self,
     DocCOuterWhitespaceRule.self,
     DocCRedundantFunctionIntroductionRule.self,
     DocCReturnBeforeParameterRule.self,
