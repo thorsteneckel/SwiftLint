@@ -353,6 +353,7 @@ public let builtInRules: [any Rule.Type] = [
     MultilineTernaryExpressionRule.self,
     MultipleClosuresWithTrailingClosureRule.self,
     MultipleStatementsOnOneLineRule.self,
+    MutableFoundationArrayEnumerationRule.self,
     MutableModuleVariableRule.self,
     MutableTaskLocalDefaultRule.self,
     NSLocalizedStringKeyRule.self,

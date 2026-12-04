@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `mutable_foundation_array_enumeration` analyzer rule to detect removals while
+  the same NSMutableArray is being enumerated.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `repeated_localized_error` analyzer rule for stable application errors.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

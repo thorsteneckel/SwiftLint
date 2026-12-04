@@ -1914,6 +1914,11 @@ multiple_statements_on_one_line:
   meta:
     opt-in: true
     correctable: true
+mutable_foundation_array_enumeration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 mutable_module_variable:
   severity: warning
   meta:

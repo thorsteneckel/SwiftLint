@@ -194,17 +194,17 @@ struct MultipleStatementsOnOneLineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct MutableModuleVariableRuleGeneratedTests {
+struct MutableFoundationArrayEnumerationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MutableModuleVariableRule.description)
+        verifyRule(MutableFoundationArrayEnumerationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MutableTaskLocalDefaultRuleGeneratedTests {
+struct MutableModuleVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MutableTaskLocalDefaultRule.description)
+        verifyRule(MutableModuleVariableRule.description)
     }
 }
