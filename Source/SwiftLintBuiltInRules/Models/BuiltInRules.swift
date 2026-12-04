@@ -440,6 +440,7 @@ public let builtInRules: [any Rule.Type] = [
     StatementPositionRule.self,
     StaticOperatorRule.self,
     StaticOverFinalClassRule.self,
+    StaticPackageMetadataRule.self,
     StaticStringSplitRule.self,
     StrictFilePrivateRule.self,
     StrongIBOutletRule.self,

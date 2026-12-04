@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `static_package_metadata` analyzer rule to detect
+  static graph assignments immediately after a Swift package initializer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `array_first_access` analyzer rule for checked first-element subscripts.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

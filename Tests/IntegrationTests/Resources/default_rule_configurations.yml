@@ -2399,6 +2399,11 @@ static_over_final_class:
   meta:
     opt-in: false
     correctable: false
+static_package_metadata:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 static_string_split:
   severity: warning
   meta:

@@ -90,6 +90,14 @@ struct StaticOverFinalClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StaticPackageMetadataRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticPackageMetadataRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestCaseAccessibilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestOnlyPackageProductRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestOnlyPackageProductRule.description)
     }
 }
