@@ -6,7 +6,7 @@ import Testing
 struct DiscardedVoidMapRuleTests {
     @Test
     func checksTheResolvedMapAndUseOfItsResult() throws {
-        let config = try #require(makeConfig(nil, "discarded_void_map"))
+        let config = try #require(makeConfig(["severity": "error"], "discarded_void_map"))
         let source = #"""
             struct Custom {
                 func map(_ transform: (Int) -> Void) -> [Void] { [transform(1)] }
@@ -39,6 +39,7 @@ struct DiscardedVoidMapRuleTests {
             """#
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         #expect(results.compactMap(\.location.line).sorted() == [9, 10, 11, 23, 24, 28])
+        #expect(results.allSatisfy { $0.severity == .error })
     }
 
     @Test

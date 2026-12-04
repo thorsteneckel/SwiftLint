@@ -49,7 +49,8 @@ struct DiscardedVoidMapRule: AnalyzerRule {
                 return nil
             }
             return StyleViolation(
-                ruleDescription: Self.description, location: Location(file: file, position: candidate.position)
+                ruleDescription: Self.description, severity: configuration.severity,
+                location: Location(file: file, position: candidate.position)
             )
         }
     }
