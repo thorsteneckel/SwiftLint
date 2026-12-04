@@ -935,6 +935,14 @@ This can be obtained by
 2. Running `xcodebuild -workspace {WORKSPACE}.xcworkspace -scheme {SCHEME} > xcodebuild.log`
 3. Running `swiftlint analyze --compiler-log-path xcodebuild.log`
 
+To analyze a package manifest on macOS or Linux, capture its compiler invocation with SwiftPM.
+From the package root, run:
+
+```shell
+swift package --manifest-cache none -v dump-package > /dev/null 2> manifest-build.log
+swiftlint analyze --compiler-log-path manifest-build.log Package.swift
+```
+
 Analyzer rules tend to be considerably slower than lint rules.
 
 ## Using Multiple Configuration Files
