@@ -292,6 +292,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantTypeAnnotationRule.self,
     RedundantVoidReturnRule.self,
     RepeatWhileTrueRule.self,
+    RepeatedRegexSpacesRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
     RestrictedImportsRule.self,

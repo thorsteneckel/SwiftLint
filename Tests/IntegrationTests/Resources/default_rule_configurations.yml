@@ -1623,6 +1623,12 @@ repeat_while_true:
   meta:
     opt-in: true
     correctable: false
+repeated_regex_spaces:
+  severity: warning
+  minimum_spaces: 2
+  meta:
+    opt-in: true
+    correctable: false
 required_deinit:
   severity: warning
   meta:
