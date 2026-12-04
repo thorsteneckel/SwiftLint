@@ -963,6 +963,11 @@ private_over_fileprivate:
   meta:
     opt-in: false
     correctable: true
+private_static_helper:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 private_subject:
   severity: warning
   meta:

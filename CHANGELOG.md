@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `private_static_helper` analyzer rule to identify private scalar helpers
+  whose direct call sites can all use a static method.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
