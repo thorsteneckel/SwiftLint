@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProhibitedSuperRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProhibitedSuperRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFinalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFinalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantFloatingPointRoundingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantFloatingPointRoundingRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FinalBareReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FinalBareReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctorCallStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctorCallStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct GenericSelfReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(GenericSelfReturnRule.description)
     }
 }

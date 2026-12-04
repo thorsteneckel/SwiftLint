@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IndentationWidthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IndentationWidthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InexactIntegerMetricRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LeadingByteOrderMarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LeadingByteOrderMarkRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }

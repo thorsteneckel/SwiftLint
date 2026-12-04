@@ -222,6 +222,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitTypeInterfaceRule.self,
     ExponentialNotationStyleRule.self,
     ExtensionAccessModifierRule.self,
+    ExternalProcessArgumentRule.self,
     ExternalXMLDocumentEntitiesRule.self,
     ExternalXMLParserPolicyRule.self,
     FallthroughRule.self,

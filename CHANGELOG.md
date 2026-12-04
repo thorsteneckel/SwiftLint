@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_process_argument` analyzer rule to detect
+  external values used as process executables or unapproved arguments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `unhashed_equality_field` analyzer to review omitted hash inputs for configured Swift types.
   [thorsteneckel](https://github.com/thorsteneckel)
 

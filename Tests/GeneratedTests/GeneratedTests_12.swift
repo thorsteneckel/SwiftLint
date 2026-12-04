@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GenericSelfReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericSelfReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InconsistentOptionalConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InconsistentOptionalConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IndentationWidthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IndentationWidthRule.description)
     }
 }

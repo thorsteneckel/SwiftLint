@@ -146,6 +146,14 @@ struct ExtensionAccessModifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalProcessArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalProcessArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileHeaderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileLengthRule.description)
     }
 }

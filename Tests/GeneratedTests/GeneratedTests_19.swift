@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OverrideInExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OverrideInExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverwrittenPackagePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferLiteralLookupTableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferLiteralLookupTableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferMapForAppendLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferMapForAppendLoopRule.description)
     }
 }

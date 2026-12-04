@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StandardFileHandlesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StandardFileHandlesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntaxKindGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntaxKindGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SyntaxNodeRangeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SyntaxNodeRangeRule.description)
     }
 }
