@@ -46,7 +46,7 @@ struct StatementCountRule: Rule {
             "func f() {\n#if A\nprint(1)\n#else\nprint(2)\n#endif\nprint(3)\n}"
                 .asExample(configuration: Self.smallLimit),
             "func f() { print(1); print(2)".asExample(configuration: Self.smallLimit,
-                                                         excludeFromDocumentation: true),
+                                                      excludeFromDocumentation: true),
         ]),
         triggeringExamples: #examples([
             "↓func f() { let a = 1; let b = 2; print(a + b) }".asExample(configuration: Self.smallLimit),
