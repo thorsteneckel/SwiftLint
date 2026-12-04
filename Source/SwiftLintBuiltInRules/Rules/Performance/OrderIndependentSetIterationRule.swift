@@ -121,10 +121,14 @@ private extension OrderIndependentSetIterationRule {
         }
 
         func isStandard(path: URL, arguments: [String]) -> Bool {
-            guard let type = symbol(name, in: path, args: arguments), type.usr == "s:Sh",
-                  type.secondarySymbols.contains(where: { $0.usr == "s:ShyShyxGqd__nc7ElementQyd__RszSTRd__lufc" }),
-                  let loopVariable = symbol(binding, in: path, args: arguments)?.usr,
-                  symbol(update.element.baseName, in: path, args: arguments)?.usr == loopVariable else { return false }
+            guard let type = symbol(name, in: path, args: arguments), type.symbolIdentifier == "s:Sh",
+                  type.secondarySymbols.contains(where: {
+                      $0.symbolIdentifier == "s:ShyShyxGqd__nc7ElementQyd__RszSTRd__lufc"
+                  }),
+                  let loopVariable = symbol(binding, in: path, args: arguments)?.symbolIdentifier,
+                  symbol(update.element.baseName, in: path, args: arguments)?.symbolIdentifier == loopVariable else {
+                return false
+            }
             return update.operation.refersToStandardLibrarySymbol(
                 named: update.operation.text + "(_:_:)", in: path, compilerArguments: arguments
             )
@@ -141,7 +145,7 @@ private extension OrderIndependentSetIterationRule {
                   binding.accessorBlock == nil, let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),
                   variable.bindingSpecifier.tokenKind == .keyword(.var), variable.attributes.isEmpty,
                   variable.modifiers.isEmpty else { return nil }
-            return info.usr
+            return info.symbolIdentifier
         }
 
         func verifies(arrayOf type: String, target: String, contents: [UInt8], path: URL, args: [String]) -> Bool {
@@ -158,9 +162,12 @@ private extension OrderIndependentSetIterationRule {
             return SourceKitEditorPreview.verify(source, replacing: path, compilerArguments: args) { file, args in
                 let types = SourceKitExpressionTypes(file: file, compilerArguments: args)
                 guard types[next.sequence] == "Swift.Array<\(type)>", types[fresh.element] == type,
-                      types[fresh.target] == type, let item = symbol(binding, in: file, args: args)?.usr,
-                      symbol(fresh.element.baseName, in: file, args: args)?.usr == item,
-                      symbol(fresh.target.baseName, in: file, args: args)?.usr == target else { return false }
+                      types[fresh.target] == type,
+                      let item = symbol(binding, in: file, args: args)?.symbolIdentifier,
+                      symbol(fresh.element.baseName, in: file, args: args)?.symbolIdentifier == item,
+                      symbol(fresh.target.baseName, in: file, args: args)?.symbolIdentifier == target else {
+                    return false
+                }
                 return fresh.operation.refersToStandardLibrarySymbol(
                     named: update.operation.text + "(_:_:)", in: file, compilerArguments: args
                 )
