@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `invalidated_array_loop_index` analyzer rule to detect subscripts that
+  use an index invalidated by the preceding array removal.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `plain_string_regex_test` analyzer rule to detect
   literal regex searches with an equivalent standard string comparison.  
   [thorsteneckel](https://github.com/thorsteneckel)

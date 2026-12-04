@@ -275,6 +275,7 @@ public let builtInRules: [any Rule.Type] = [
     InvalidFormatConversionRule.self,
     InvalidRegexPatternRule.self,
     InvalidSwiftLintCommandRule.self,
+    InvalidatedArrayLoopIndexRule.self,
     InvariantDictionaryLoopKeyRule.self,
     InvisibleCharacterRule.self,
     IsDisjointRule.self,

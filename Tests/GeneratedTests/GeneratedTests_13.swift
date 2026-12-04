@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LiteralMetatypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LiteralMetatypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralPairTupleAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineBlockCommentStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineBlockCommentStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCallArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCallArgumentsRule.description)
     }
 }

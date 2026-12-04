@@ -170,6 +170,14 @@ struct InvalidSwiftLintCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvalidatedArrayLoopIndexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidatedArrayLoopIndexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvariantDictionaryLoopKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IsolatedMinorVersionAvailabilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct JoinedDefaultParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(JoinedDefaultParameterRule.description)
     }
 }

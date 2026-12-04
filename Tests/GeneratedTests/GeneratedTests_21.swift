@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReturnValueFromVoidFunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReturnValueFromVoidFunctionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReuseIterationElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleElementAppendRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleElementAppendRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleElementContainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleElementContainsRule.description)
     }
 }

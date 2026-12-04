@@ -1494,6 +1494,11 @@ invalid_swiftlint_command:
   meta:
     opt-in: false
     correctable: false
+invalidated_array_loop_index:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invariant_dictionary_loop_key:
   severity: warning
   meta:
