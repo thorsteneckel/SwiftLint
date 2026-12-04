@@ -42,7 +42,7 @@ struct FileHandleReadingURLRule: AnalyzerRule {
         return finder.openings.compactMap { opening in
             guard symbols.isFoundation(opening.handle, owner: .handle, matching: { $0 == "init(forReadingAtPath:)" }),
                   symbols.isFoundation(opening.path, owner: .url, matching: { $0 == "path" }),
-                  symbols.isLocalURL(opening.base, bindings: finder.bindings) else { return nil }
+                  symbols.isLocalURL(opening.base, constants: finder.constants) else { return nil }
             return StyleViolation(
                 ruleDescription: Self.description, severity: configuration.severity,
                 location: Location(file: file, position: opening.position)
@@ -55,12 +55,12 @@ private struct ReadingURLSymbols {
     let path: URL
     let arguments: [String]
 
-    func isLocalURL(_ expression: ExprSyntax, bindings: [Int: ExprSyntax]) -> Bool {
+    func isLocalURL(_ expression: ExprSyntax, constants: FileLocalConstants) -> Bool {
         var current = expression
         var visited = Set<Int>()
-        while let value = originalValue(current, bindings: bindings, visited: &visited) {
+        while let value = constants.value(of: current, in: path, arguments: arguments, visited: &visited) {
             guard let call = value.as(FunctionCallExprSyntax.self) else { return isFileManagerDirectory(value) }
-            guard let first = call.arguments.first, isSafePath(first.expression, bindings: bindings),
+            guard let first = call.arguments.first, isSafePath(first.expression, constants: constants),
                   let token = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return false }
             if let label = first.label?.text, ["fileURLWithPath", "filePath"].contains(label) {
                 guard call.arguments.allSatisfy({ argument in
@@ -77,22 +77,9 @@ private struct ReadingURLSymbols {
         return false
     }
 
-    private func originalValue(
-        _ expression: ExprSyntax, bindings: [Int: ExprSyntax], visited: inout Set<Int>
-    ) -> ExprSyntax? {
-        var current = expression
-        while let identifier = current.as(DeclReferenceExprSyntax.self)?.baseName {
-            guard let reference = cursor(identifier), reference["key.filepath"] as? String == path.filepath,
-                  let offset = reference["key.offset"] as? Int64,
-                  visited.insert(Int(offset)).inserted, let value = bindings[Int(offset)] else { return nil }
-            current = value
-        }
-        return current
-    }
-
-    private func isSafePath(_ expression: ExprSyntax, bindings: [Int: ExprSyntax]) -> Bool {
+    private func isSafePath(_ expression: ExprSyntax, constants: FileLocalConstants) -> Bool {
         var visited = Set<Int>()
-        let value = originalValue(expression, bindings: bindings, visited: &visited)
+        let value = constants.value(of: expression, in: path, arguments: arguments, visited: &visited)
         guard let text = value?.as(StringLiteralExprSyntax.self)?.representedLiteralValue else { return false }
         return !text.utf8.contains(0)
     }
@@ -149,17 +136,10 @@ private struct PathOpening {
 
 private final class PathOpenings: SyntaxVisitor {
     var openings = [PathOpening]()
-    var bindings = [Int: ExprSyntax]()
+    var constants = FileLocalConstants()
 
     override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
-        if node.bindingSpecifier.tokenKind == .keyword(.let), node.attributes.isEmpty {
-            for binding in node.bindings {
-                if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
-                   let value = binding.initializer?.value {
-                    bindings[name.positionAfterSkippingLeadingTrivia.utf8Offset] = value
-                }
-            }
-        }
+        constants.record(node)
         return .visitChildren
     }
 
