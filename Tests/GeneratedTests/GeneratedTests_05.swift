@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyXCTestMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyXCTestMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatConditionComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatConditionComplexityRule.description)
     }
 }

@@ -122,6 +122,14 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DiscardedTuplePatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedTuplePatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyHeadingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCHeadingWithoutBlankLineRule.description)
     }
 }

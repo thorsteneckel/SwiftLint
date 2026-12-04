@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FlatConditionComplexityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FlatConditionComplexityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InclusiveLanguageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InclusiveLanguageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IncompatibleConcurrencyAnnotationRule.description)
     }
 }
