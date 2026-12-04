@@ -179,7 +179,7 @@ private struct NetworkJSONLookup {
     }
 
     private func declarationOffset(_ token: TokenSyntax) -> Int? {
-        guard let info = cursor(token), info["key.filepath"] as? String == sources.path.filepath,
+        guard let info = cursor(token), sources.path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return nil }
         return Int(offset)
     }
