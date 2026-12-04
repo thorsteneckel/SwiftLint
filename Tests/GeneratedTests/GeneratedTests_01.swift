@@ -194,17 +194,17 @@ struct BinaryOperatorParameterNamesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct BlankLineAfterConditionalImportsRuleGeneratedTests {
+struct BinaryOptionalPredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(BlankLineAfterConditionalImportsRule.description)
+        verifyRule(BinaryOptionalPredicateRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct BlankLineAfterFileDirectiveRuleGeneratedTests {
+struct BlankLineAfterConditionalImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(BlankLineAfterFileDirectiveRule.description)
+        verifyRule(BlankLineAfterConditionalImportsRule.description)
     }
 }

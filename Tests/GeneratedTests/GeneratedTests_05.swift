@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DecimalExponentCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DecimalExponentCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DecimalFloatingPointLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedVoidMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedVoidMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedAssertRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedAssertRule.description)
     }
 }

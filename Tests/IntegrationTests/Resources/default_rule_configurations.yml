@@ -120,6 +120,11 @@ binary_operator_parameter_names:
   meta:
     opt-in: true
     correctable: false
+binary_optional_predicate:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_after_conditional_imports:
   severity: warning
   meta:

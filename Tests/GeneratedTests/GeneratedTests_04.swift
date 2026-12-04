@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionalLiteralReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalLiteralReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalReturnsOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DebugOnlyZipLengthCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DebugOnlyZipLengthCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DecimalExponentCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DecimalExponentCaseRule.description)
     }
 }

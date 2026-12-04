@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TransportDateFormatterTimeZoneRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UninformativeRuleDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UninformativeRuleDescriptionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UninitializedLocalVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UninitializedLocalVariableRule.description)
     }
 }

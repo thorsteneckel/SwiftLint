@@ -28,6 +28,7 @@ public let builtInRules: [any Rule.Type] = [
     BareCatchRethrowRule.self,
     BidirectionalControlCharacterRule.self,
     BinaryOperatorParameterNamesRule.self,
+    BinaryOptionalPredicateRule.self,
     BlankLineAfterConditionalImportsRule.self,
     BlankLineAfterFileDirectiveRule.self,
     BlankLineAfterGuardRule.self,

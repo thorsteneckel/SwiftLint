@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedScalarConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedScalarConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedStringAffixChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShadowedStandardLibraryNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShadowedStandardLibraryNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SharedDictionaryCounterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SharedDictionaryCounterRule.description)
     }
 }

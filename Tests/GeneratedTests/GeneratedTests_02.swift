@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterFileDirectiveRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterFileDirectiveRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterGuardRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureEndIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureParameterInSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureParameterInSpacingRule.description)
     }
 }

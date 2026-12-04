@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosureParameterInSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureParameterInSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureParameterPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalIntegerMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalIntegerMinMaxRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalLiteralReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalLiteralReturnRule.description)
     }
 }

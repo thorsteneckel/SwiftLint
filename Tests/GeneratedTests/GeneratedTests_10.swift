@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLLastPathComponentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLLastPathComponentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLMetadataDatesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForwardedLogSourceLocationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForwardedLogSourceLocationRule.description)
     }
 }

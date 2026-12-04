@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `binary_optional_predicate` analyzer rule to suggest Bool for a private predicate
+  returning true or nil when every caller already treats nil as false.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_paragraph_boundary` analyzer rule to detect
   a configured documentation paragraph joined to preceding prose.  
   [thorsteneckel](https://github.com/thorsteneckel)
