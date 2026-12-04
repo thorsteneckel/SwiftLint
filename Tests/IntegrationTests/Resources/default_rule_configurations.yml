@@ -307,6 +307,14 @@ enum_case_associated_values_count:
   meta:
     opt-in: true
     correctable: false
+excessive_file_permissions:
+  severity: warning
+  file_forbidden_bits: "0o002"
+  directory_forbidden_bits: "0o002"
+  existing_item_forbidden_bits: "0o002"
+  meta:
+    opt-in: true
+    correctable: false
 expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error
