@@ -3,7 +3,7 @@ import SwiftSyntax
 
 @SwiftSyntaxRule(optIn: true)
 struct EmptyTaskCommentDescriptionRule: Rule {
-    var configuration = SeverityConfiguration<Self>(.warning)
+    var configuration = TaskDescriptionConfiguration<Self>()
 
     static let description = RuleDescription(
         identifier: "empty_task_comment_description",
@@ -16,8 +16,12 @@ struct EmptyTaskCommentDescriptionRule: Rule {
             syntactic check; it is not assessed as a meaningful description, ticket, or author.
 
             Following comment lines are not examined as a continuation: `// TODO:` is reported even if the next
-            line describes the task. Markers without a colon, with an author, embedded later in prose, or using
-            other capitalization are not checked. Documentation and block comments are not checked. Comments in
+            line describes the task. When `checks_empty_author_marker` is enabled, this rule also reports an
+            uppercase `TODO(author)` with no same-line content, with or without an immediately following colon.
+            The proposed syntax recognizes only nonempty ASCII letters, digits, underscores, and hyphens inside
+            the parentheses; it does not validate an author or accept other characters. This setting defaults to
+            false. Other markers without a colon or with an author, markers embedded later in prose, and other
+            capitalization are not checked. Documentation and block comments are not checked. Comments in
             all syntactically present conditional-compilation branches are inspected; macro output is not expanded.
             The existing `todo` rule reports TODO and FIXME markers generally and can also report the same comment.
             Configure the policies together to avoid unwanted overlap. No automatic correction is provided.
@@ -34,12 +38,15 @@ struct EmptyTaskCommentDescriptionRule: Rule {
             "/// TODO:",
             "/* TODO: */",
             "let text = \"// TODO:\"",
+            "// TODO(alex): describe the task".asExample(configuration: ["checks_empty_author_marker": true]),
         ]),
         triggeringExamples: #examples([
             "// ↓TODO:",
             "//↓FIXME: \t",
             "let value = 1  // ↓TODO:",
             "// ↓TODO:\n// description on the next line",
+            "// ↓TODO(alex)".asExample(configuration: ["checks_empty_author_marker": true]),
+            "// ↓TODO(alex):".asExample(configuration: ["checks_empty_author_marker": true]),
         ])
     )
 }
@@ -71,6 +78,26 @@ private extension EmptyTaskCommentDescriptionRule {
                 }
                 violations.append(offset.advanced(by: comment[..<start].utf8.count))
                 return
+            }
+            if configuration.checksEmptyAuthorMarker, hasEmptyAuthorMarker(content) {
+                violations.append(offset.advanced(by: comment[..<start].utf8.count))
+            }
+        }
+
+        private func hasEmptyAuthorMarker(_ content: String.UnicodeScalarView.SubSequence) -> Bool {
+            guard content.starts(with: "TODO(".unicodeScalars) else { return false }
+            let remainder = content.dropFirst(5)
+            guard let close = remainder.firstIndex(of: ")"), close != remainder.startIndex,
+                  remainder[..<close].allSatisfy(isSimpleAuthorCharacter) else { return false }
+            let suffix = remainder[remainder.index(after: close)...]
+            let description = suffix.first == ":" ? suffix.dropFirst() : suffix
+            return description.allSatisfy(\.properties.isWhitespace)
+        }
+
+        private func isSimpleAuthorCharacter(_ scalar: Unicode.Scalar) -> Bool {
+            switch scalar.value {
+            case 45, 48...57, 65...90, 95, 97...122: true
+            default: false
             }
         }
     }
