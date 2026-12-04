@@ -59,73 +59,35 @@ private extension RepeatedRegexSpacesRule {
 /// Tracks literal runs separately from classes, escapes, group options and quantifiers.
 private struct RegexSpaceScanner {
     private var input: Substring.UnicodeScalarView
-    private var ignoresWhitespace: Bool
-    private var enclosingModes = [Bool]()
-    private var classDepth = 0
+    private var scope: RegexPatternScope
 
     init(pattern: StaticRegexPattern) {
         input = pattern.text[...].unicodeScalars
-        ignoresWhitespace = pattern.ignoresWhitespace
+        scope = RegexPatternScope(ignoresWhitespace: pattern.ignoresWhitespace)
     }
 
     mutating func longestRun() -> Int {
         var longest = 0
         while let char = input.popFirst() {
-            switch char {
-            case "\\":
+            if char == "\\" {
                 guard let escaped = input.popFirst(), escaped != "Q" else { return 0 }
                 if input.first == "{", !consume(through: "}") { return 0 }
-            case "[":
-                // Some engines accept ] as a literal in the first position of a class.
-                guard input.first != "]", !input.starts(with: "^]".unicodeScalars) else { return 0 }
-                classDepth += 1
-            case "]":
-                classDepth = max(0, classDepth - 1)
-            case _ where classDepth > 0:
                 continue
-            case "(":
-                guard enterGroup() else { return 0 }
-            case ")":
-                guard let previous = enclosingModes.popLast() else { return 0 }
-                ignoresWhitespace = previous
-            case "{":
-                guard consume(through: "}") else { return 0 }
-            case "#" where ignoresWhitespace:
-                input = input.drop(while: { !Character($0).isNewline })
-            case " " where !ignoresWhitespace:
-                let rest = input.prefix(while: { $0 == " " })
-                longest = max(longest, 1 + rest.count)
-                input = input[rest.endIndex...]
-            default:
-                continue
+            }
+            switch scope.classify(char, consuming: &input) {
+            case .unsupported: return 0
+            case .syntax: continue
+            case .content:
+                guard !scope.isInClass else { continue }
+                if char == "{", !consume(through: "}") { return 0 }
+                if char == " ", !scope.ignoresWhitespace {
+                    let rest = input.prefix(while: { $0 == " " })
+                    longest = max(longest, 1 + rest.count)
+                    input = input[rest.endIndex...]
+                }
             }
         }
         return longest
-    }
-
-    private mutating func enterGroup() -> Bool {
-        guard input.first != "*" else { return false }
-        let previous = ignoresWhitespace
-        guard input.first == "?" else {
-            enclosingModes.append(previous)
-            return true
-        }
-        input.removeFirst()
-        if input.first == "#" { return consume(through: ")") }
-        var enabled = true
-        while let flag = input.popFirst() {
-            switch flag {
-            case "-": enabled = false
-            case "x": ignoresWhitespace = enabled
-            case "i", "s", "m": continue
-            case ":", "=", "!":
-                enclosingModes.append(previous)
-                return true
-            case ")": return true
-            default: return false
-            }
-        }
-        return false
     }
 
     private mutating func consume(through end: Unicode.Scalar) -> Bool {
