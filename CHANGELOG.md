@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Extend `variable_shadowing` to detect compound case-pattern bindings that shadow
+  parameters when parameter checking is enabled.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `inconsistent_optional_condition` analyzer rule to detect
   an optional chain followed by a reachable force unwrap of the same parameter.  
   [thorsteneckel](https://github.com/thorsteneckel)
