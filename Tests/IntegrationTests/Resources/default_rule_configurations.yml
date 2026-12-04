@@ -979,6 +979,13 @@ private_unit_test:
   meta:
     opt-in: false
     correctable: true
+privileged_executable_lookup:
+  severity: warning
+  privileged_functions: []
+  privileged_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 prohibited_interface_builder:
   severity: warning
   meta:
