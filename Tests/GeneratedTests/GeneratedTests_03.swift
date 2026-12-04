@@ -58,6 +58,14 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExpandingProcessWildcardRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExpandingProcessWildcardRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
