@@ -1344,6 +1344,13 @@ unowned_variable_capture:
   meta:
     opt-in: true
     correctable: false
+unrestricted_archive_decoder:
+  severity: warning
+  external_data_inputs: []
+  local_migration_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 untyped_error_in_catch:
   severity: warning
   meta:
