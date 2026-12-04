@@ -1306,6 +1306,12 @@ unhandled_throwing_task:
   meta:
     opt-in: true
     correctable: false
+unhashed_equality_field:
+  severity: warning
+  checked_types: []
+  meta:
+    opt-in: true
+    correctable: false
 unneeded_break_in_switch:
   severity: warning
   meta:
