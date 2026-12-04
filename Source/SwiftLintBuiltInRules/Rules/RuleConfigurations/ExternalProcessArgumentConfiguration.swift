@@ -5,7 +5,7 @@ struct ExternalProcessArgumentConfiguration: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>.warning
     @ConfigurationElement(key: "external_parameters")
-    private(set) var externalParameters = [ProcessInputParameter]()
+    private(set) var externalParameters = [ConfiguredInputParameter]()
     @ConfigurationElement(key: "allowed_arguments")
     private(set) var allowedArguments = [ApprovedProcessArgument]()
 }
