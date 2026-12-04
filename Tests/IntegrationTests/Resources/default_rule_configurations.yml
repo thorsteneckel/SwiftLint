@@ -2025,6 +2025,11 @@ redundant_print_argument:
   meta:
     opt-in: true
     correctable: false
+redundant_scalar_literal_initializer:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_self:
   severity: warning
   keep_in_initializers: false
