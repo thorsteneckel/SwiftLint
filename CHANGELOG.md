@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `lexicographic_version_comparison` analyzer rule to detect
+  lexicographic ordering of known package, app, or system versions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `file_path_is_absolute` analyzer rule for manual slash-root checks on Apple FilePath values.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

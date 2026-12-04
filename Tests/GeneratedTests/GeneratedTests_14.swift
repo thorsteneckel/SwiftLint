@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PackageDependencyRationaleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageDependencyRationaleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PackageReleaseRequirementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferShortCircuitOrRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferShortCircuitOrRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
     }
 }

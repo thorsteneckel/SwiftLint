@@ -82,6 +82,14 @@ struct LetVarWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LexicographicVersionComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LexicographicVersionComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LibraryProcessExitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MemberAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MemberAfterOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MissingDocsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MissingDocsRule.description)
     }
 }

@@ -1287,6 +1287,11 @@ let_var_whitespace:
   meta:
     opt-in: true
     correctable: false
+lexicographic_version_comparison:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 library_process_exit:
   severity: warning
   consumer_modules: []
