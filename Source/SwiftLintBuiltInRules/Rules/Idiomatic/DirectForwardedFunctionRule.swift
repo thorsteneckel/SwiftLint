@@ -14,7 +14,8 @@ struct DirectForwardedFunctionRule: AnalyzerRule {
         rationale: """
             A synchronous closure that forwards its inputs unchanged can use a reference to the same free
             function. The analyzer compares compiler-resolved identities and types in the original and revised
-            code for typed bindings and standard array operations. Bound methods, autoclosures and isolated
+            code for typed bindings and standard array operations. A map over tuples may also forward ordered
+            tuple positions to the same free function. Bound methods, autoclosures and isolated
             or effectful signatures can change when values are captured or evaluated.
             """,
         kind: .idiomatic,
@@ -47,8 +48,8 @@ struct DirectForwardedFunctionRule: AnalyzerRule {
                   symbol.value["key.filepath"] as? String == path.filepath,
                   let offset = symbol.value["key.offset"] as? Int64,
                   visitor.freeFunctions[Int(offset)] == candidate.arity,
-                  let closureType = types[candidate.closure], types[candidate.function] == closureType,
-                  candidate.verifies(closureType: closureType, usr: usr, contents: bytes,
+                  let functionType = candidate.forwardedFunctionType(types),
+                  candidate.verifies(functionType: functionType, usr: usr, contents: bytes,
                                      context: Context(path: path, arguments: compilerArguments, types: types))
             else { return nil }
             let location = Location(file: file, position: candidate.closure.positionAfterSkippingLeadingTrivia)
@@ -76,6 +77,7 @@ private extension DirectForwardedFunctionRule {
         let function: DeclReferenceExprSyntax
         let arity: Int
         let operation: ArrayOperation?
+        let tupleForwarding: (reference: DeclReferenceExprSyntax, call: FunctionCallExprSyntax)?
 
         init?(_ closure: ClosureExprSyntax) {
             guard let item = closure.statements.onlyElement,
@@ -86,20 +88,34 @@ private extension DirectForwardedFunctionRule {
                   !closure.tokens(viewMode: .sourceAccurate).contains(where: {
                       $0.leadingTrivia.containsComments || $0.trailingTrivia.containsComments
                   }), Self.ordinaryScope(closure) else { return nil }
-            let forwarded = call.arguments.compactMap { $0.expression.as(DeclReferenceExprSyntax.self)?.baseName.text }
-            guard forwarded.count == call.arguments.count else { return nil }
-            let names: [String]
+            let explicit: [String]?
             if let signature = closure.signature {
                 guard signature.attributes.isEmpty, signature.effectSpecifiers == nil, signature.returnClause == nil,
                       signature.capture == nil,
                       let parameters = signature.parameterClause?.as(ClosureShorthandParameterListSyntax.self)
                 else { return nil }
-                names = parameters.map(\.name.text)
+                explicit = parameters.map(\.name.text)
             } else {
-                names = (0..<call.arguments.count).map { "$\($0)" }
+                explicit = nil
             }
-            guard names.count == forwarded.count, zip(names, forwarded).allSatisfy({ $0.utf8.elementsEqual($1.utf8) })
-            else { return nil }
+            let forwarded = call.arguments.compactMap { $0.expression.as(DeclReferenceExprSyntax.self)?.baseName.text }
+            if forwarded.count == call.arguments.count {
+                let names = explicit ?? (0..<forwarded.count).map { "$\($0)" }
+                guard names.count == forwarded.count,
+                      zip(names, forwarded).allSatisfy({ $0.utf8.elementsEqual($1.utf8) }) else { return nil }
+                tupleForwarding = nil
+            } else {
+                guard call.arguments.count >= 2, let tupleName = (explicit ?? ["$0"]).onlyElement,
+                      let first = call.arguments.first?.expression.as(MemberAccessExprSyntax.self),
+                      let ref = first.base?.as(DeclReferenceExprSyntax.self),
+                      call.arguments.enumerated().allSatisfy({ index, arg in
+                          guard let member = arg.expression.as(MemberAccessExprSyntax.self),
+                                let base = member.base?.as(DeclReferenceExprSyntax.self) else { return false }
+                          return member.declName.baseName.text == String(index) &&
+                              base.baseName.text.utf8.elementsEqual(tupleName.utf8)
+                      }) else { return nil }
+                tupleForwarding = (ref, call)
+            }
             if let binding = closure.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                binding.typeAnnotation?.type.is(FunctionTypeSyntax.self) == true {
                 operation = nil
@@ -115,10 +131,24 @@ private extension DirectForwardedFunctionRule {
             }
             self.closure = closure
             self.function = function
-            arity = forwarded.count
+            arity = call.arguments.count
         }
 
-        func verifies(closureType: String, usr: String, contents: [UInt8], context: Context) -> Bool {
+        func forwardedFunctionType(_ types: SourceKitExpressionTypes) -> String? {
+            guard let callable = types[function], let closureType = types[closure] else { return nil }
+            guard let tupleForwarding else { return callable == closureType ? callable : nil }
+            guard operation?.member.declName.baseName.text == "map", let tupleType = types[tupleForwarding.reference],
+                  let result = types[tupleForwarding.call], closureType == "(\(tupleType)) -> \(result)"
+            else { return nil }
+            let source = Parser.parse(source: "typealias Input = " + tupleType)
+            guard !source.hasError, let alias = source.statements.onlyElement?.item.as(TypeAliasDeclSyntax.self),
+                  let tuple = alias.initializer.value.as(TupleTypeSyntax.self), tuple.elements.count == arity
+            else { return nil }
+            let parts = tuple.elements.map(\.type.trimmedDescription)
+            return callable == "(" + parts.joined(separator: ", ") + ") -> " + result ? callable : nil
+        }
+
+        func verifies(functionType: String, usr: String, contents: [UInt8], context: Context) -> Bool {
             let start = operation?.member.endPositionBeforeTrailingTrivia.utf8Offset ??
                 closure.positionAfterSkippingLeadingTrivia.utf8Offset
             let end = closure.endPositionBeforeTrailingTrivia.utf8Offset
@@ -135,7 +165,7 @@ private extension DirectForwardedFunctionRule {
                 source, replacing: context.path, compilerArguments: context.arguments
             ) { file, args in
                 let types = SourceKitExpressionTypes(file: file, compilerArguments: args)
-                guard types[offset..<(offset + name.utf8.count)] == closureType,
+                guard types[offset..<(offset + name.utf8.count)] == functionType,
                       symbol(of: token, in: file, arguments: args)?.usr == usr else { return false }
                 guard let operation else { return true }
                 let revised = Context(path: file, arguments: args, types: types)
@@ -194,9 +224,15 @@ private extension DirectForwardedFunctionRule {
                   node.signature.effectSpecifiers == nil,
                   parameters.allSatisfy({ parameter in
                       parameter.attributes.isEmpty && parameter.modifiers.isEmpty && parameter.defaultValue == nil &&
-                          parameter.ellipsis == nil && parameter.type.is(IdentifierTypeSyntax.self)
+                          parameter.ellipsis == nil && Self.isPlainInput(parameter.type)
                   }) else { return }
             freeFunctions[node.name.positionAfterSkippingLeadingTrivia.utf8Offset] = parameters.count
+        }
+
+        private static func isPlainInput(_ type: TypeSyntax) -> Bool {
+            if type.is(IdentifierTypeSyntax.self) { return true }
+            guard let tuple = type.as(TupleTypeSyntax.self), tuple.elements.count > 1 else { return false }
+            return tuple.elements.allSatisfy { $0.ellipsis == nil && $0.type.is(IdentifierTypeSyntax.self) }
         }
 
         override func visitPost(_ node: ClosureExprSyntax) {
