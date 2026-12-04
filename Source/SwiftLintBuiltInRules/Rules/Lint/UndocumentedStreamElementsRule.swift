@@ -31,6 +31,7 @@ struct UndocumentedStreamElementsRule: AnalyzerRule {
         return functions.compactMap { function in
             guard let stream = function.result.first, let id = stream.preciseIdentifier,
                   ["AsyncStream": "s:ScS", "AsyncThrowingStream": "s:Scs"][stream.spelling] == id,
+                  !function.lines.isEmpty || function.renderedXML == nil,
                   function.lines.allSatisfy(Self.onlyNamesTheStream) else { return nil }
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: function.position))
