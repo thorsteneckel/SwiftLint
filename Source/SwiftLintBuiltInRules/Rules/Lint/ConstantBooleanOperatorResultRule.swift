@@ -1,4 +1,3 @@
-import SourceKittenFramework
 import SwiftLexicalLookup
 import SwiftLintCore
 import SwiftSyntax
@@ -50,14 +49,7 @@ struct ConstantBooleanOperatorResultRule: AnalyzerRule {
         }
         guard let tree = file.foldedSyntaxTree else { return [] }
         let candidates = Visitor(viewMode: .sourceAccurate).walk(tree: tree, handler: \.candidates)
-        guard !candidates.isEmpty else { return [] }
-        let diagnostics = Request.customRequest(request: [
-            "key.request": UID("source.request.diagnostics"), "key.name": path.filepath,
-            "key.sourcefile": path.filepath, "key.compilerargs": compilerArguments,
-        ])
-        guard let response = try? diagnostics.sendIfNotDisabled(),
-              let entries = response["key.diagnostics"] as? [[String: any SourceKitRepresentable]],
-              !entries.contains(where: { $0["key.severity"]?.isEqualTo("source.diagnostic.severity.error") == true })
+        guard !candidates.isEmpty, path.passesSourceKitTypeChecking(compilerArguments: compilerArguments)
         else { return [] }
         let types = SourceKitExpressionTypes(file: path, compilerArguments: compilerArguments)
         return candidates.compactMap { candidate in
