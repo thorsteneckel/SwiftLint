@@ -19,6 +19,18 @@ struct StaleStreamResultDocumentationRule: AnalyzerRule {
             other streams. Return types with unknown sequence semantics are outside this check.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            /// Returns the number of items.
+            public func count() -> Int { 4 }
+            """,
+        ]),
+        triggeringExamples: #examples([
+            """
+            /// Returns a stream of positions.
+            public func ↓count() -> Int { 4 }
+            """,
+        ]),
         requiresFileOnDisk: true
     )
 
