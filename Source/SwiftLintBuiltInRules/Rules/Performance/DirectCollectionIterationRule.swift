@@ -1,5 +1,4 @@
 import Foundation
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
@@ -77,24 +76,7 @@ private extension DirectCollectionIterationRule {
                 )
             }
             guard let reference = source.as(DeclReferenceExprSyntax.self)?.baseName else { return false }
-            let request = Request.cursorInfoWithoutSymbolGraph(
-                file: path.filepath, offset: ByteCount(reference.positionAfterSkippingLeadingTrivia.utf8Offset),
-                arguments: arguments
-            )
-            guard let response = try? request.sendIfNotDisabled(),
-                  response["key.filepath"]?.isEqualTo(path.filepath) == true,
-                  response["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-                  let offset = response["key.offset"] as? Int64,
-                  let token = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))) else { return false }
-            if let parameter = token.parent?.as(FunctionParameterSyntax.self) {
-                return parameter.attributes.isEmpty && parameter.modifiers.isEmpty &&
-                    !parameter.type.tokens(viewMode: .sourceAccurate).contains { $0.tokenKind == .keyword(.inout) }
-            }
-            guard let pattern = token.parent?.as(IdentifierPatternSyntax.self),
-                  let binding = pattern.parent?.as(PatternBindingSyntax.self), binding.accessorBlock == nil,
-                  let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self) else { return false }
-            return declaration.bindingSpecifier.tokenKind == .keyword(.let) &&
-                declaration.attributes.isEmpty && declaration.modifiers.isEmpty
+            return reference.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments)
         }
     }
 
