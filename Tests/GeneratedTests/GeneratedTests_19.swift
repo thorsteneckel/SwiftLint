@@ -58,6 +58,14 @@ struct RegexControlCharacterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RegularFileEmptinessReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegularFileEmptinessReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfInPropertyInitializationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfInPropertyInitializationRule.description)
     }
 }

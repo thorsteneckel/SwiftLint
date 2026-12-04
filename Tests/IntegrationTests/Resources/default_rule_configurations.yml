@@ -2495,6 +2495,11 @@ regex_control_character:
   meta:
     opt-in: true
     correctable: false
+regular_file_emptiness_read:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 repeat_while_true:
   severity: warning
   meta:

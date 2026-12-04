@@ -461,6 +461,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantVoidReturnRule.self,
     RegexCaptureIndexRule.self,
     RegexControlCharacterRule.self,
+    RegularFileEmptinessReadRule.self,
     RepeatWhileTrueRule.self,
     RepeatedDictionaryLookupRule.self,
     RepeatedRegexSpacesRule.self,

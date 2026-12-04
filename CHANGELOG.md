@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `regular_file_emptiness_read` analyzer rule to detect full-content reads
+  used only to check a regular file for emptiness.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `blank_line_after_file_directive` rule for SwiftPM manifest headers and Swift script shebangs.
   [thorsteneckel](https://github.com/thorsteneckel)
 
