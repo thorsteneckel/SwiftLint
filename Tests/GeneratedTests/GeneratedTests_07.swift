@@ -42,6 +42,14 @@ struct FileLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileManagerCreateDirectoryURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerCreateDirectoryURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerRemoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionBodyLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionDefaultParameterAtEndRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionDefaultParameterAtEndRule.description)
     }
 }

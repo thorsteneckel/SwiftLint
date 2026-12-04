@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionDefaultParameterAtEndRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionDefaultParameterAtEndRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionNameWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidRegexPatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }

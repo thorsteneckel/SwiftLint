@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct QuickDiscouragedFocusedTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(QuickDiscouragedFocusedTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantStringEnumValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantStringEnumValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantStringEscapeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantStringEscapeRule.description)
     }
 }

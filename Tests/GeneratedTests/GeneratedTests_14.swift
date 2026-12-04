@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferModuleImportRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferModuleImportRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedFocusedTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedFocusedTestRule.description)
     }
 }

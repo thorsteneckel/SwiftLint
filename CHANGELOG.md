@@ -725,6 +725,9 @@
   build-dependent source paths in Apple log subsystems and categories.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `file_manager_create_directory_url` analyzer rule to pass directory URLs directly to Foundation.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
