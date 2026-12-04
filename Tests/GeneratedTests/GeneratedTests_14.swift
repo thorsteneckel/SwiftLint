@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct QuickDiscouragedFocusedTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(QuickDiscouragedFocusedTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexControlCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexControlCharacterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatWhileTrueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatWhileTrueRule.description)
     }
 }

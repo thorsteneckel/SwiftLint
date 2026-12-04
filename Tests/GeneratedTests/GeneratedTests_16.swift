@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleCharacterRegexClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleCharacterRegexClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleElementAppendRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentAuthorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentMarkerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentMarkerRule.description)
     }
 }

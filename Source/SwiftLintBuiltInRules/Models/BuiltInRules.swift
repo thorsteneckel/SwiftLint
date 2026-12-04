@@ -117,6 +117,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyCountRule.self,
     EmptyDocLineCommentRule.self,
     EmptyEnumArgumentsRule.self,
+    EmptyInterpolatedStringRule.self,
     EmptyLineCommentRule.self,
     EmptyMultilineStringRule.self,
     EmptyParametersRule.self,

@@ -640,6 +640,8 @@
 
 * Add the opt-in `package_dependency_rationale` rule to request comments for
   SwiftPM branch, revision and configured mirror dependencies.  
+* Add the `empty_interpolated_string` analyzer rule to detect empty strings interpolated
+  into ordinary string values.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

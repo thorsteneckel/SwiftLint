@@ -106,6 +106,14 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyInterpolatedStringRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyInterpolatedStringRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExpiringTodoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitACLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitACLRule.description)
     }
 }
