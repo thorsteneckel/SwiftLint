@@ -78,7 +78,8 @@ enum StandardScalarConversion {
             guard result == type else { return false }
             let resolved = [info] + info.secondarySymbols
             return resolved.contains { reference in
-                guard reference.moduleName == "Swift", reference.name == "init(_:)", let usr = reference.usr,
+                guard reference.moduleName == "Swift", reference.name == "init(_:)",
+                      let usr = reference.symbolIdentifier,
                       let base = usr.components(separatedBy: "::SYNTHESIZED::").first else { return false }
                 return Self.identities.contains(base)
             }
@@ -124,7 +125,7 @@ enum StandardScalarConversion {
         private func identity(_ token: TokenSyntax, path: URL, arguments: [String]) -> [String]? {
             guard let primary = symbol(token, in: path, arguments: arguments) else { return nil }
             let items = [primary] + primary.secondarySymbols
-            let identities = items.compactMap(\.usr)
+            let identities = items.compactMap(\.symbolIdentifier)
             return identities.count == items.count ? identities.sorted() : nil
         }
     }
