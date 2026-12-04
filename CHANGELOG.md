@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `static_regex_literal` analyzer rule to detect
+  fixed stored or returned regex patterns with a verified capture-preserving literal.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `source_file_child_path` analyzer rule for child paths derived from a source file.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

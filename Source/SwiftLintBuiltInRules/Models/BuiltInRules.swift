@@ -546,6 +546,7 @@ public let builtInRules: [any Rule.Type] = [
     StaticOperatorRule.self,
     StaticOverFinalClassRule.self,
     StaticPackageMetadataRule.self,
+    StaticRegexLiteralRule.self,
     StaticStringSplitRule.self,
     StrictFilePrivateRule.self,
     StringSplitEndFieldRule.self,

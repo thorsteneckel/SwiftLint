@@ -138,6 +138,14 @@ struct StaticPackageMetadataRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StaticRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwiftScriptShebangRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SwitchCaseAlignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SwitchCaseAlignmentRule.description)
     }
 }

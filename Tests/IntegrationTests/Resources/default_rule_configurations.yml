@@ -2970,6 +2970,11 @@ static_package_metadata:
   meta:
     opt-in: true
     correctable: false
+static_regex_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 static_string_split:
   severity: warning
   meta:
