@@ -1862,6 +1862,11 @@ mutable_task_local_default:
   meta:
     opt-in: true
     correctable: false
+named_regex_match_captures:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 natural_min_max_order:
   severity: warning
   meta:

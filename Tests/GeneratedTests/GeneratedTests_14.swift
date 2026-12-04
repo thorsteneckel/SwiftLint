@@ -146,6 +146,14 @@ struct NSObjectPreferIsEqualRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NamedRegexMatchCapturesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NamedRegexMatchCapturesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NestedDictionaryChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NestedDictionaryChainRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestedMinMaxRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestedMinMaxRule.description)
     }
 }

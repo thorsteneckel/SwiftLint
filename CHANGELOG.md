@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `named_regex_match_captures` analyzer rule to detect
+  multiple positional capture groups read from one Swift or Foundation regex match.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `invalidated_array_loop_index` analyzer rule to detect subscripts that
   use an index invalidated by the preceding array removal.  
   [thorsteneckel](https://github.com/thorsteneckel)
