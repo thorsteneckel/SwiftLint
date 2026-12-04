@@ -48,7 +48,7 @@ struct ReadUnusedPrefixedVariableRule: AnalyzerRule {
             )
             guard let symbol = try? request.sendIfNotDisabled(),
                   symbol["key.kind"] as? String == "source.lang.swift.ref.var.local",
-                  symbol["key.filepath"] as? String == path.filepath,
+                  path.matchesSourceKitFilePath(symbol["key.filepath"] as? String),
                   let offset = symbol["key.offset"] as? Int64,
                   let immutable = visitor.immutableBindings[Int(offset)],
                   immutable || reference.isExplicitRead else { continue }
