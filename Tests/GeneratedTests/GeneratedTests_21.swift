@@ -58,6 +58,14 @@ struct SuperfluousElseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SuppressedNumberSourceErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SuppressedNumberSourceErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SuspiciousCharacterSetTrimRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingCommaRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingCommentSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingCommentSpacingRule.description)
     }
 }

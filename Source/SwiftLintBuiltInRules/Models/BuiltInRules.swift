@@ -511,6 +511,7 @@ public let builtInRules: [any Rule.Type] = [
     StringSplitEndFieldRule.self,
     StrongIBOutletRule.self,
     SuperfluousElseRule.self,
+    SuppressedNumberSourceErrorRule.self,
     SuspiciousCharacterSetTrimRule.self,
     SwiftScriptShebangRule.self,
     SwitchCaseAlignmentRule.self,

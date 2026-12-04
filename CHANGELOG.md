@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `suppressed_number_source_error` analyzer rule to detect
+  configured integer parsers that conflate loading errors with invalid digits.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_directory_check` analyzer rule to read directory resource values from resolved file URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
