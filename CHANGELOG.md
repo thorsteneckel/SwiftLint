@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `redundant_floating_point_rounding` analyzer rule for redundant rounding of integral constants.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `invariant_dictionary_loop_key` analyzer rule to detect a loop that repeatedly
   writes its element to the same dictionary key.  
   [thorsteneckel](https://github.com/thorsteneckel)

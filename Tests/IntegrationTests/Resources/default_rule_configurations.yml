@@ -2156,6 +2156,11 @@ redundant_final:
   meta:
     opt-in: true
     correctable: true
+redundant_floating_point_rounding:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_full_array_slice:
   severity: warning
   meta:

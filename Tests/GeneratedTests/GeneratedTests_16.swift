@@ -162,6 +162,14 @@ struct RedundantFinalRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantFloatingPointRoundingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantFloatingPointRoundingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantFullArraySliceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantMappedArrayRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantMappedArrayRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantNilCoalescingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantNilCoalescingRule.description)
     }
 }
