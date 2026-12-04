@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -55,6 +56,15 @@ private extension CommentSentenceCapitalizationRule {
                 defer { position += piece.sourceLength }
                 switch piece {
                 case let .lineComment(comment) where !comment.hasPrefix("///"):
+                    if let directive = comment.range(of: "swiftlint:") {
+                        let command = Command(
+                            commandString: String(comment[directive.lowerBound...]), line: 0, range: 0..<0
+                        )
+                        if command.action != .invalid, command.modifier != .invalid, !command.ruleIdentifiers.isEmpty {
+                            endGroup()
+                            continue
+                        }
+                    }
                     append(CommentProseLine(comment.dropFirst(2), start: position))
                     lineBreaks = 0
                 case let .blockComment(comment) where !comment.hasPrefix("/**"):
