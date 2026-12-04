@@ -15,6 +15,17 @@ struct UndocumentedStreamElementsRule: AnalyzerRule {
             inherited contracts to the declaration that defines them.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            /// Yields audio frames from the microphone.
+            public func frames() -> AsyncStream<Int> { fatalError() }
+            """,
+        ]),
+        triggeringExamples: #examples([
+            """
+            public func ↓frames() -> AsyncStream<Int> { fatalError() }
+            """,
+        ]),
         requiresFileOnDisk: true
     )
 
