@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypeNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypeNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypedErrorExpectationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededEscapingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededEscapingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededExtendedStringDelimiterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededExtendedStringDelimiterRule.description)
     }
 }

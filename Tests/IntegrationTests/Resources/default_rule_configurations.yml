@@ -3042,6 +3042,11 @@ redundant_print_argument:
   meta:
     opt-in: true
     correctable: false
+redundant_regex_escape:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_removal_check:
   severity: warning
   meta:

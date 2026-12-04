@@ -34,6 +34,14 @@ struct RedundantPrintArgumentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantRegexEscapeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantRegexEscapeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantRemovalCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatedDictionaryLookupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatedDictionaryLookupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedLocalizedErrorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedLocalizedErrorRule.description)
     }
 }

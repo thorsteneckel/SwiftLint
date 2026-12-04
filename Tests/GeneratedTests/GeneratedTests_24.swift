@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedLocalizedErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedLocalizedErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedRegexSpacesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SIMDClampRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SIMDClampRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SNMPSessionPrivacyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SNMPSessionPrivacyRule.description)
     }
 }

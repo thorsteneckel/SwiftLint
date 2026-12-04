@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `redundant_regex_escape` rule to detect
+  punctuation escapes that preserve the parsed Swift regex atoms.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `conditional_return_expression` analyzer rule that checks whether
   two value-returning branches can use a ternary or an `if` expression.  
   [thorsteneckel](https://github.com/thorsteneckel)
