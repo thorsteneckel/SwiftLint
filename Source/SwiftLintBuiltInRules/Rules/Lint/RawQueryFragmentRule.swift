@@ -4,6 +4,13 @@ import SwiftSyntax
 struct RawQueryFragmentRule: AnalyzerRule {
     var configuration = RawQueryFragmentConfiguration()
 
+    private static var exampleSettings: [String: Any] {
+        [
+            "fragment_parameters": [["function": "main.read(_:field:)", "parameter": "field"]],
+            "allowed_fragments": ["label", "title"],
+        ]
+    }
+
     static let description = RuleDescription(
         identifier: "raw_query_fragment",
         name: "Raw Query Fragment",
@@ -19,6 +26,26 @@ struct RawQueryFragmentRule: AnalyzerRule {
             project's approved set. Bind calls and fixed query fragments are supported without configuration.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            import SQLite3
+            func read(_ database: OpaquePointer?, field: String) {
+                var statement: OpaquePointer?
+                _ = sqlite3_prepare_v2(database, "SELECT ?", -1, &statement, nil)
+                _ = sqlite3_bind_text(statement, 1, field, -1, nil)
+            }
+            """.asExample(configuration: Self.exampleSettings, testOnLinux: false, testOnWindows: false),
+        ]),
+        triggeringExamples: #examples([
+            """
+            import SQLite3
+            func read(_ database: OpaquePointer?, field: String) {
+                var statement: OpaquePointer?
+                let query = "SELECT ? AS label ORDER BY " + field
+                _ = sqlite3_prepare_v2(database, ↓query, -1, &statement, nil)
+            }
+            """.asExample(configuration: Self.exampleSettings, testOnLinux: false, testOnWindows: false),
+        ]),
         requiresFileOnDisk: true
     )
 
