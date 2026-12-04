@@ -1,3 +1,4 @@
+import Foundation
 import SwiftLintCore
 import SwiftSyntax
 
@@ -71,7 +72,8 @@ private extension DocBlockClosingNewlineRule {
             guard !zip(interior, interior.dropFirst()).contains(where: { $0.0 == 47 && $0.1 == 42 }),
                   let lastLineBreak = beforeClosing.lastIndex(where: { $0 == 10 || $0 == 13 }) else { return }
             let prefix = bytes[(lastLineBreak + 1)..<(bytes.count - 2)]
-            guard !String(decoding: prefix, as: UTF8.self).allSatisfy(\.isWhitespace) else { return }
+            guard let closingLine = String(bytes: prefix, encoding: .utf8),
+                  !closingLine.allSatisfy(\.isWhitespace) else { return }
             violations.append(offset.advanced(by: bytes.count - 2))
         }
     }
