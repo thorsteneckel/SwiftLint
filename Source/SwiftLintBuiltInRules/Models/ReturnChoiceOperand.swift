@@ -76,7 +76,8 @@ struct ReturnChoiceOperand {
         }
         for reference in references {
             guard let info = cursor(reference, shift: shift, in: context),
-                  info["key.filepath"] as? String == context.path.filepath, let offset = info["key.offset"] as? Int64,
+                  context.path.matchesSourceKitFilePath(info["key.filepath"] as? String),
+                  let offset = info["key.offset"] as? Int64,
                   let identifier = info["key.usr"] as? String else { return nil }
             if !parameters.contains(Int(offset)) {
                 guard callees.contains(reference.positionAfterSkippingLeadingTrivia),

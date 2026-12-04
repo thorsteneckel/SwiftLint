@@ -153,7 +153,8 @@ private struct ReturnChoice {
         let query = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(methodName.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
-        guard let info = try? query.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+        guard let info = try? query.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let kind = info["key.kind"] as? String, kind.hasPrefix("source.lang.swift.decl.function.method.")
         else { return false }
         guard let overrides = info["key.overrides"] else { return true }
