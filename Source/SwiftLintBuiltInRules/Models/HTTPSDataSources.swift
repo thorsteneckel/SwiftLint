@@ -61,7 +61,7 @@ struct HTTPSDataSources {
                 current = binding.expression
                 continue
             }
-            guard let info = cursor(name), info["key.filepath"] as? String == path.filepath,
+            guard let info = cursor(name), path.matchesSourceKitFilePath(info["key.filepath"] as? String),
                   let offset = info["key.offset"] as? Int64, parameters.contains(Int(offset)) else { return false }
             return matches(name, configured)
         }
@@ -84,7 +84,7 @@ struct HTTPSDataSources {
                 current = binding.expression
             } else {
                 let info = cursor(reference)
-                guard info?["key.filepath"]?.isEqualTo(path.filepath) == true,
+                guard path.matchesSourceKitFilePath(info?["key.filepath"] as? String),
                       let offset = info?["key.offset"] as? Int64,
                       let call = downloadedTuples[Int(offset)] else { return false }
                 return isSessionDownload(call, schemes: schemes)
