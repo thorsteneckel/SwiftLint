@@ -42,6 +42,14 @@ struct SemicolonSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SetInsertLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SetInsertLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShippingDebugTrapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedDictionaryLiteralKeysRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedDictionaryLiteralKeysRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedEnumCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedEnumCasesRule.description)
     }
 }

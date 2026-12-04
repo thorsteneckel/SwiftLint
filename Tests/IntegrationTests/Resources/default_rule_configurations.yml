@@ -2489,6 +2489,11 @@ semicolon_spacing:
   meta:
     opt-in: true
     correctable: false
+set_insert_loop:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 shipping_debug_trap:
   severity: warning
   shipping_modules: []

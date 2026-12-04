@@ -459,6 +459,7 @@ public let builtInRules: [any Rule.Type] = [
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
     SemicolonSpacingRule.self,
+    SetInsertLoopRule.self,
     ShippingDebugTrapRule.self,
     ShortLiteralRangeLoopRule.self,
     ShorthandArgumentRule.self,

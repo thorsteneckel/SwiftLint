@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `set_insert_loop` analyzer rule to suggest formUnion for loops that only insert each element.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `undocumented_stream_elements` analyzer rule to detect
   public async streams that leave their elements undocumented.  
   [thorsteneckel](https://github.com/thorsteneckel)
