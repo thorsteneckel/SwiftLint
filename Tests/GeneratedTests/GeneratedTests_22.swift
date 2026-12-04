@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaticPackageMetadataRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticPackageMetadataRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToolchainPackageGraphRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToolchainPackageGraphRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
     }
 }

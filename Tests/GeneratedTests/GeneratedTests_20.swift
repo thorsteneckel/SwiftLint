@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredEnumCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredEnumCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredEnvironmentValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleBinaryContinuationIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleExtendedRegexDelimiterRule.description)
     }
 }

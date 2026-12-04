@@ -66,6 +66,14 @@ struct InterpolatedStringLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvalidFopenModeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidFopenModeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidFormatConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyConstantRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyConstructorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyConstructorRule.description)
     }
 }

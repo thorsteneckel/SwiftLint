@@ -262,6 +262,7 @@ public let builtInRules: [any Rule.Type] = [
     IntegerRangeConditionRule.self,
     InterpolatedFormatTemplateRule.self,
     InterpolatedStringLiteralRule.self,
+    InvalidFopenModeRule.self,
     InvalidFormatConversionRule.self,
     InvalidRegexPatternRule.self,
     InvalidSwiftLintCommandRule.self,

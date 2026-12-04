@@ -1423,6 +1423,11 @@ interpolated_string_literal:
   meta:
     opt-in: true
     correctable: false
+invalid_fopen_mode:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invalid_format_conversion:
   severity: warning
   meta:

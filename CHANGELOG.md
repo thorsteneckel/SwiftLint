@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `invalid_fopen_mode` analyzer rule to detect unsupported access modes
+  and modifiers in calls to Darwin or glibc fopen.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_reachability` analyzer rule for file status checks that explicitly include symbolic links.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
