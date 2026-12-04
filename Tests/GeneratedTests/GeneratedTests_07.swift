@@ -98,6 +98,14 @@ struct PreferZeroOverExplicitInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferredStringMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferredStringMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrefixedTopLevelConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }
