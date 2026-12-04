@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FreshLockForSharedStateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FreshLockForSharedStateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InPlaceArrayReverseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InPlaceArrayReverseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InclusiveLanguageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InclusiveLanguageRule.description)
     }
 }

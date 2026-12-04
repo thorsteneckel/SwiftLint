@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ObsoleteTLSMinimumRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ObsoleteTLSMinimumRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OctalFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageResourceSourcePathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PairedCharacterSetTrimRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PairedCharacterSetTrimRule.description)
     }
 }

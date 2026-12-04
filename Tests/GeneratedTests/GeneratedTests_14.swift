@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LongEventWaitSleepRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LongEventWaitSleepRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LoopClosureCapturesChangingValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineCommaPlacementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineCommaPlacementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineDictionaryElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineDictionaryElementsRule.description)
     }
 }

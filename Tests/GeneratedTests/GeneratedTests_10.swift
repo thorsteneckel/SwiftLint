@@ -202,9 +202,9 @@ struct ForwardedLogSourceLocationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct FreshLockForSharedStateRuleGeneratedTests {
+struct ForwardedOptionalSelectorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FreshLockForSharedStateRule.description)
+        verifyRule(ForwardedOptionalSelectorRule.description)
     }
 }

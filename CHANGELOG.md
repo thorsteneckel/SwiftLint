@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `forwarded_optional_selector` analyzer rule to check Objective-C delegate proxies.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `repeated_scalar_conversion` analyzer rule to detect redundant outer scalar conversions.
   [thorsteneckel](https://github.com/thorsteneckel)
 

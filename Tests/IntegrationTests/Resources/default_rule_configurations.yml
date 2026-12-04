@@ -1355,6 +1355,11 @@ forwarded_log_source_location:
   meta:
     opt-in: true
     correctable: false
+forwarded_optional_selector:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 fresh_lock_for_shared_state:
   severity: warning
   meta:
