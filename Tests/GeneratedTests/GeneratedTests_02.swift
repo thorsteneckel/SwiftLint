@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CatchOnlyTestAssertionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CatchOnlyTestAssertionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalLiteralReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalLiteralReturnRule.description)
     }
 }

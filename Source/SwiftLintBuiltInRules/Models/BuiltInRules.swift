@@ -14,6 +14,7 @@ public let builtInRules: [any Rule.Type] = [
     AttributesRule.self,
     BalancedXCTestLifecycleRule.self,
     BareCatchRethrowRule.self,
+    BidirectionalControlCharacterRule.self,
     BinaryOperatorParameterNamesRule.self,
     BlankLineAfterConditionalImportsRule.self,
     BlankLineAfterGuardRule.self,

@@ -106,6 +106,14 @@ struct BareCatchRethrowRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BidirectionalControlCharacterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BidirectionalControlCharacterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BinaryOperatorParameterNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CaptureVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CaptureVariableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CatchOnlyTestAssertionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CatchOnlyTestAssertionRule.description)
     }
 }

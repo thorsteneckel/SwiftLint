@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct VoidFunctionInTernaryConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VoidFunctionInTernaryConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

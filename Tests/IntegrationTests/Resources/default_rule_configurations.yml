@@ -64,6 +64,11 @@ bare_catch_rethrow:
   meta:
     opt-in: true
     correctable: false
+bidirectional_control_character:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 binary_operator_parameter_names:
   severity: warning
   excluded_operators: []
