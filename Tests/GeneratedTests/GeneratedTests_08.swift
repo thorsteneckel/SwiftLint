@@ -138,6 +138,14 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SIMDClampRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SIMDClampRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
