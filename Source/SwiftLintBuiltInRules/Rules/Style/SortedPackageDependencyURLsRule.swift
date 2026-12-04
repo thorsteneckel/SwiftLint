@@ -57,10 +57,9 @@ private extension SortedPackageDependencyURLsRule {
                 guard let item = packageURL(element.expression) else { return }
                 items.append(item)
             }
-            for (previous, current) in zip(items, items.dropFirst()) {
-                if current.bytes.lexicographicallyPrecedes(previous.bytes) {
-                    violations.append(current.position)
-                }
+            for (previous, current) in zip(items, items.dropFirst())
+                where current.bytes.lexicographicallyPrecedes(previous.bytes) {
+                violations.append(current.position)
             }
         }
 
