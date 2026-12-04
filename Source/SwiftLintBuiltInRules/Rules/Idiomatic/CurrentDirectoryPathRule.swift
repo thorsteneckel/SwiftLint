@@ -37,7 +37,7 @@ struct CurrentDirectoryPathRule: AnalyzerRule {
             Issue.missingCompilerArguments(path: path, ruleID: Self.identifier).print()
             return []
         }
-        guard isAppleTarget(compilerArguments) else { return [] }
+        guard AppleCompilerTarget.matches(compilerArguments) else { return [] }
         let finder = WorkingDirectoryPaths(viewMode: .sourceAccurate)
         finder.walk(file.syntaxTree)
         guard !finder.candidates.isEmpty else { return [] }
@@ -52,18 +52,6 @@ struct CurrentDirectoryPathRule: AnalyzerRule {
                                   reason: "Read Foundation.FileManager.default.currentDirectoryPath once " +
                                       "and use \".\" if it is empty")
         }
-    }
-
-    private func isAppleTarget(_ args: [String]) -> Bool {
-        if let index = args.lastIndex(of: "-target") {
-            guard index + 1 < args.count else { return false }
-            return args[index + 1].split(separator: "-").dropFirst().first == "apple"
-        }
-        #if canImport(Darwin)
-        return true
-        #else
-        return false
-        #endif
     }
 }
 
