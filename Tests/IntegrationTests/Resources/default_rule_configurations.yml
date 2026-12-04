@@ -1802,6 +1802,11 @@ redundant_comment_slashes:
   meta:
     opt-in: true
     correctable: false
+redundant_decimal_literal_conversion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_discardable_let:
   severity: warning
   ignore_swiftui_view_bodies: false

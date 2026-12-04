@@ -331,6 +331,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantArrayLiteralInitRule.self,
     RedundantBooleanComparisonRule.self,
     RedundantCommentSlashesRule.self,
+    RedundantDecimalLiteralConversionRule.self,
     RedundantDiscardableLetRule.self,
     RedundantFinalRule.self,
     RedundantFullArraySliceRule.self,

@@ -614,6 +614,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add a `direct_collection_iteration` analyzer rule for redundant array initializers in loops.
+* Add the opt-in `redundant_decimal_literal_conversion` analyzer rule to detect
+  proven redundant string and integer literal wrappers when constructing Decimal.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
