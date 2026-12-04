@@ -53,7 +53,9 @@ private extension EmptyMultilineStringRule {
         }
 
         private func isEmpty(_ node: StringLiteralExprSyntax) -> Bool {
-            if node.segments.isEmpty { return true }
+            if node.segments.isEmpty {
+                return true
+            }
             guard node.segments.count == 1, let segment = node.segments.first?.as(StringSegmentSyntax.self),
                   !segment.hasError, segment.content.presence == .present else { return false }
             return segment.content.text.isEmpty
