@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `shared_dictionary_counter` analyzer rule to detect an expectation of independent
+  values when two dictionary keys point to the same mutable counter.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `guarded_string_affix_removal` analyzer rule for checked, character-based Swift String slicing.
   [thorsteneckel](https://github.com/thorsteneckel)
 
