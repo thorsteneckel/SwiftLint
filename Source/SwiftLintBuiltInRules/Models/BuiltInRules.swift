@@ -33,6 +33,7 @@ public let builtInRules: [any Rule.Type] = [
     BlockBasedKVORule.self,
     BusinessCurrentDayCalendarRule.self,
     BusinessProcessEnvironmentRule.self,
+    BusinessTimestampDayCalendarRule.self,
     CaptureVariableRule.self,
     CatchOnlyTestAssertionRule.self,
     CheckoutSourceDirectoryRule.self,

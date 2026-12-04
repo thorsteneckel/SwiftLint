@@ -34,6 +34,14 @@ struct BusinessProcessEnvironmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BusinessTimestampDayCalendarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessTimestampDayCalendarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CaptureVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompactEmptyTypeBodyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompactEmptyTypeBodyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompactLiteralRangeSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompactLiteralRangeSpacingRule.description)
     }
 }

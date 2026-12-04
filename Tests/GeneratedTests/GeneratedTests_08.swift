@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionParameterCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionParameterCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvisibleCharacterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IsDisjointRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IsDisjointRule.description)
     }
 }

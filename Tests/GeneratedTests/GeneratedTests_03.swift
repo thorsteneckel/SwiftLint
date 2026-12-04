@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CompactLiteralRangeSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactLiteralRangeSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompactShortFunctionSignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CyclomaticComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CyclomaticComplexityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DecimalExponentCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DecimalExponentCaseRule.description)
     }
 }
