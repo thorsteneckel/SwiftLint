@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantISOUTCNormalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantISOUTCNormalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedAPIMemberRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedAPIMemberRule.description)
     }
 }

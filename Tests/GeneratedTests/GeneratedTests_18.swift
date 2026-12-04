@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedAPIMemberRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedAPIMemberRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleElementContainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleElementContainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleIterationLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleIterationLoopRule.description)
     }
 }

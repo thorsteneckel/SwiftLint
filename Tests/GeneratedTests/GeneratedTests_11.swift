@@ -50,6 +50,14 @@ struct LocalTypedClosureBindingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LoopClosureCapturesChangingValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LoopClosureCapturesChangingValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineCommaPlacementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineCommaPlacementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineDictionaryElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineDictionaryElementsRule.description)
     }
 }

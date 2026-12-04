@@ -260,6 +260,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalDocCommentRule.self,
     LocalElementSelfAssignmentRule.self,
     LocalTypedClosureBindingRule.self,
+    LoopClosureCapturesChangingValueRule.self,
     LowerACLThanParentRule.self,
     MalformedFormatSpecifierRule.self,
     ManualVersionComponentsRule.self,

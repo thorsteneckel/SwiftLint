@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `loop_closure_captures_changing_value` analyzer rule to detect stored closures
+  reading an outer scalar that is updated later in the loop.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `non_atomic_temporary_name` analyzer rule to detect
   direct calls that generate a temporary name without creating the file.  
   [thorsteneckel](https://github.com/thorsteneckel)
