@@ -2649,6 +2649,11 @@ strict_fileprivate:
   meta:
     opt-in: true
     correctable: false
+string_split_end_field:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 strong_iboutlet:
   severity: warning
   meta:

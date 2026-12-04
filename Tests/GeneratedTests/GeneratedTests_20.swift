@@ -74,6 +74,14 @@ struct StrictFilePrivateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StringSplitEndFieldRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StringSplitEndFieldRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToolchainPackageGraphRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToolchainPackageGraphRule.description)
     }
 }

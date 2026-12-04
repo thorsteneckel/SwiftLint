@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `string_split_end_field` analyzer rule for consuming only the first or last field of a split.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `discarded_local_field_write` analyzer rule to detect a final stored
   property assignment to a local struct copy whose new value is discarded.  
   [thorsteneckel](https://github.com/thorsteneckel)

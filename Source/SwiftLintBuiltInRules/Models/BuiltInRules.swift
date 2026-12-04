@@ -488,6 +488,7 @@ public let builtInRules: [any Rule.Type] = [
     StaticPackageMetadataRule.self,
     StaticStringSplitRule.self,
     StrictFilePrivateRule.self,
+    StringSplitEndFieldRule.self,
     StrongIBOutletRule.self,
     SuperfluousElseRule.self,
     SuspiciousCharacterSetTrimRule.self,
