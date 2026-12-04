@@ -1062,6 +1062,12 @@ hardcoded_password_argument:
   meta:
     opt-in: true
     correctable: false
+hardcoded_temporary_path:
+  severity: warning
+  allowed_paths: []
+  meta:
+    opt-in: true
+    correctable: false
 ibinspectable_in_extension:
   severity: warning
   meta:

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `hardcoded_temporary_path` analyzer rule to detect
+  literal shared temporary paths passed to Foundation file APIs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_floating_point_rounding` analyzer rule for redundant rounding of integral constants.
   [thorsteneckel](https://github.com/thorsteneckel)
 

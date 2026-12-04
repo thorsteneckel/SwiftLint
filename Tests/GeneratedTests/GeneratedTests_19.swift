@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SoleNestedIfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SoleNestedIfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SoleStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentAuthorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentMarkerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentMarkerRule.description)
     }
 }

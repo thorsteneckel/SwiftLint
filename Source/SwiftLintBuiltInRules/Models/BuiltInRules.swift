@@ -199,6 +199,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionParameterCountRule.self,
     GenericTypeNameRule.self,
     HardcodedPasswordArgumentRule.self,
+    HardcodedTemporaryPathRule.self,
     IBInspectableInExtensionRule.self,
     IdenticalBooleanReturnBranchesRule.self,
     IdenticalLiteralRandomBoundsRule.self,
