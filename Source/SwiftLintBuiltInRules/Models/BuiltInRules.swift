@@ -186,6 +186,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalTypedClosureBindingRule.self,
     LowerACLThanParentRule.self,
     MarkRule.self,
+    MemberAccessDotPositionRule.self,
     MemberAfterOpeningBraceRule.self,
     MissingDocsRule.self,
     MixedCaseRegexRangeRule.self,
