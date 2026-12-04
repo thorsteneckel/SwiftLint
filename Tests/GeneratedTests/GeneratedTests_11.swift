@@ -40,3 +40,11 @@ struct YodaConditionRuleGeneratedTests {
         verifyRule(YodaConditionRule.description)
     }
 }
+
+@Suite(.rulesRegistered)
+struct ZeroDurationTaskSleepRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ZeroDurationTaskSleepRule.description)
+    }
+}

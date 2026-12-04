@@ -1471,3 +1471,8 @@ yoda_condition:
   meta:
     opt-in: true
     correctable: false
+zero_duration_task_sleep:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
