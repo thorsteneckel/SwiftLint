@@ -4,7 +4,7 @@ import SwiftParser
 import SwiftSyntax
 
 struct RedundantISOUTCNormalizationRule: AnalyzerRule {
-    var configuration = ISOUTCNormalizationConfiguration()
+    var configuration = ISOUTCNormalizationConfiguration<Self>()
 
     static let description = RuleDescription(
         identifier: "redundant_iso_utc_normalization",
