@@ -1052,6 +1052,11 @@ file_path_is_absolute:
   meta:
     opt-in: true
     correctable: false
+file_resource_identifier_comparison:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_touch_content_rewrite:
   severity: warning
   meta:

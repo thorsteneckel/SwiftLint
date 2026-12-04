@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_resource_identifier_comparison` analyzer rule to compare available file identifiers by value.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `single_distinct_collection_value` analyzer rule to detect arrays converted
   to sets only to test whether they contain exactly one distinct element.
   [thorsteneckel](https://github.com/thorsteneckel)

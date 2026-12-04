@@ -154,6 +154,14 @@ struct FilePathIsAbsoluteRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileResourceIDComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileResourceIDComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileTouchContentRewriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLLastPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLLastPathComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLMetadataDatesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLMetadataDatesRule.description)
     }
 }
