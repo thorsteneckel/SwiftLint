@@ -130,6 +130,14 @@ struct PackageDependencyRationaleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PackageReleaseRequirementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageReleaseRequirementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferDictionaryPairIterationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferDictionaryPairIterationRule.description)
     }
 }

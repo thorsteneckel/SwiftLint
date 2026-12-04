@@ -320,6 +320,7 @@ public let builtInRules: [any Rule.Type] = [
     OverrideInExtensionRule.self,
     OverwrittenPackagePropertyRule.self,
     PackageDependencyRationaleRule.self,
+    PackageReleaseRequirementRule.self,
     PackageResourceSourcePathRule.self,
     ParameterMemberMutationRule.self,
     PatternMatchingKeywordsRule.self,

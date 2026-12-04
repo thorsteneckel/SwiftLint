@@ -735,6 +735,8 @@
 * Add the `ambiguous_error_expectation` analyzer rule to detect throwing preparation inside
   a broad Swift Testing or XCTest error expectation.  
 * Add the `boolean_conditional_or` analyzer rule for returning a known true condition.
+* Add the opt-in `package_release_requirement` analyzer rule to detect
+  branch and revision requirements in release package manifests.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

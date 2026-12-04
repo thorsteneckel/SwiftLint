@@ -1749,6 +1749,12 @@ package_dependency_rationale:
   meta:
     opt-in: true
     correctable: false
+package_release_requirement:
+  severity: warning
+  allow_pinned_revisions: false
+  meta:
+    opt-in: true
+    correctable: false
 package_resource_source_path:
   severity: warning
   include_executable_targets: false
