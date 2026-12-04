@@ -61,6 +61,7 @@ public let builtInRules: [any Rule.Type] = [
     ConditionalAssignmentRule.self,
     ConditionalLiteralReturnRule.self,
     ConditionalReturnsOnNewlineRule.self,
+    ConditionalSelfAssignmentBranchRule.self,
     ConstantBooleanConditionRule.self,
     ConstantRadixIntegerRule.self,
     ContainsOverFilterCountRule.self,

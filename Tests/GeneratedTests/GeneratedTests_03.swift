@@ -58,6 +58,14 @@ struct ConditionalReturnsOnNewlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalSelfAssignmentBranchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConstantBooleanConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectStringIterationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectStringIterationRule.description)
     }
 }

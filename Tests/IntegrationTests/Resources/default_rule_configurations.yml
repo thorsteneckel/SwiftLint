@@ -294,6 +294,11 @@ conditional_returns_on_newline:
   meta:
     opt-in: true
     correctable: false
+conditional_self_assignment_branch:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 constant_boolean_condition:
   severity: warning
   checks_while_false: false
