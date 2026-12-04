@@ -31,9 +31,9 @@ struct PreferModuleImportRule: Rule {
             "import struct Other.Date".asExample(configuration: ["modules": ["Foundation"]]),
             "import struct `class`.Item".asExample(configuration: ["modules": ["Other"]]),
             "import struct Foundation".asExample(configuration: ["modules": ["Foundation"]],
-                                                  excludeFromDocumentation: true),
-            "import func Foundation.".asExample(configuration: ["modules": ["Foundation"]],
                                                  excludeFromDocumentation: true),
+            "import func Foundation.".asExample(configuration: ["modules": ["Foundation"]],
+                                                excludeFromDocumentation: true),
         ]),
         triggeringExamples: #examples([
             "↓import struct Foundation.Date".asExample(configuration: ["modules": ["Foundation"]]),
