@@ -202,6 +202,7 @@ public let builtInRules: [any Rule.Type] = [
     SortedEnumCasesRule.self,
     SortedFirstLastRule.self,
     SortedImportsRule.self,
+    SourceFileChildPathRule.self,
     StatementPositionRule.self,
     StaticOperatorRule.self,
     StaticOverFinalClassRule.self,
