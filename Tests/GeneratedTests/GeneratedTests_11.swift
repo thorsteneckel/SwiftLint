@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LineLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LineLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralExpressionEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineArrayElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineArrayElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineBlockCommentStyleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineBlockCommentStyleRule.description)
     }
 }

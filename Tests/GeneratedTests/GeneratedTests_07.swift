@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitFileTextEncodingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitFileTextEncodingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLParentDirectoryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLParentDirectoryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLPathExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLPathExtensionRule.description)
     }
 }

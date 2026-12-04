@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineBlockCommentStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineBlockCommentStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NestingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NeutralIntegerOperationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NeutralIntegerOperationRule.description)
     }
 }

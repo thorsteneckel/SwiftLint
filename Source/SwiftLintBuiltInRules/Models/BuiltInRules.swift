@@ -10,6 +10,7 @@ public let builtInRules: [any Rule.Type] = [
     AccessibilityTraitForButtonRule.self,
     AdjacentStringLiteralPlusRule.self,
     AmbiguousErrorExpectationRule.self,
+    AmbiguousNegativeAssignmentRule.self,
     AnonymousArgumentInMultilineClosureRule.self,
     ArrayClearRangeRule.self,
     ArrayFirstAccessRule.self,

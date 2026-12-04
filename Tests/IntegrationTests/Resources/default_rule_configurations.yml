@@ -23,6 +23,11 @@ ambiguous_error_expectation:
   meta:
     opt-in: true
     correctable: false
+ambiguous_negative_assignment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 anonymous_argument_in_multiline_closure:
   severity: warning
   meta:

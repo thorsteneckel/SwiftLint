@@ -50,6 +50,14 @@ struct AmbiguousErrorExpectationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AmbiguousNegativeAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AmbiguousNegativeAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineBeforeReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineBeforeReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineBetweenCallArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineBetweenCallArgumentsRule.description)
     }
 }

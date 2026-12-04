@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContrastedOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContrastedOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ControlFlowBodyDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedNoneNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedNoneNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedObjectLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedObjectLiteralRule.description)
     }
 }
