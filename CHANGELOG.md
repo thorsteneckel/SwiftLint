@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `interpolated_format_template` analyzer rule for string parameters inserted into printf-style formats.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_enumerated_counter` analyzer rule to suggest enumerated() for
   zero-based counters used as loop offsets.  
   [thorsteneckel](https://github.com/thorsteneckel)

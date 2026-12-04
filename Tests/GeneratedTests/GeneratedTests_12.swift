@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineTernaryExpressionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineTernaryExpressionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoNestedTernaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoNestedTernaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceBeforeMemberOrSubscriptRule.description)
     }
 }

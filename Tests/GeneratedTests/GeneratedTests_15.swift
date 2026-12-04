@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferLiteralLookupTableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferLiteralLookupTableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferModuleImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProtocolPropertyAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicMethodCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicMethodCountRule.description)
     }
 }

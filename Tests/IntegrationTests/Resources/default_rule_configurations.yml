@@ -1183,6 +1183,11 @@ integer_range_condition:
   meta:
     opt-in: true
     correctable: false
+interpolated_format_template:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 interpolated_string_literal:
   severity: warning
   meta:

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LastWhereRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LastWhereRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingByteOrderMarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalElementSelfAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalElementSelfAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalTypedClosureBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalTypedClosureBindingRule.description)
     }
 }

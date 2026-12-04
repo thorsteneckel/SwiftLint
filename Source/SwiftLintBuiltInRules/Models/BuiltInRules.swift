@@ -219,6 +219,7 @@ public let builtInRules: [any Rule.Type] = [
     InlineSwiftLintCommandRule.self,
     InsecurePackageDependencyTransportRule.self,
     IntegerRangeConditionRule.self,
+    InterpolatedFormatTemplateRule.self,
     InterpolatedStringLiteralRule.self,
     InvalidFormatConversionRule.self,
     InvalidRegexPatternRule.self,

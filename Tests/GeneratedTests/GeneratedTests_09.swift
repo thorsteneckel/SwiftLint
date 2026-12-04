@@ -122,6 +122,14 @@ struct IntegerRangeConditionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InterpolatedFormatTemplateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InterpolatedFormatTemplateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LargeTupleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LastWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LastWhereRule.description)
     }
 }
