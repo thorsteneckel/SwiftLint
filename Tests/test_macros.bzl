@@ -23,6 +23,7 @@ def generated_test_shard(shard_number):
 
     swift_test(
         name = "GeneratedTests_{}".format(shard_number),
+        data = ["BuiltInRulesTests/Resources/OptionalModules/Algorithms.swiftinterface"],
         deps = [":GeneratedTests_{}.library".format(shard_number)],
         visibility = ["//visibility:public"],
     )

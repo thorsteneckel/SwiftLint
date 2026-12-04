@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `adjacent_pair_iteration` analyzer rule for targets using Apple Swift Algorithms.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `named_syntax_child` analyzer rule to detect
   a child-type search equivalent to a named property of a concrete SwiftSyntax node.  
   [thorsteneckel](https://github.com/thorsteneckel)

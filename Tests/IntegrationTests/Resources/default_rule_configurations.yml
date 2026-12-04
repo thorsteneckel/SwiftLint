@@ -13,6 +13,11 @@ accessibility_trait_for_button:
   meta:
     opt-in: true
     correctable: false
+adjacent_pair_iteration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 adjacent_string_literal_plus:
   severity: warning
   meta:

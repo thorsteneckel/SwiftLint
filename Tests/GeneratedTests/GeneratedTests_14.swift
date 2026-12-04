@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LibraryProcessExitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LibraryProcessExitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedLogicalOperatorsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedLogicalOperatorsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedNumberedLocalNamesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedNumberedLocalNamesRule.description)
     }
 }

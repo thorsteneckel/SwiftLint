@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BinaryOptionalPredicateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BinaryOptionalPredicateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterConditionalImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosingCallParenthesisIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosingCallParenthesisIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureBodyLengthRule.description)
     }
 }

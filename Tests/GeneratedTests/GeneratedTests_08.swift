@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyDocLineCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyDocLineCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyEnumArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitFileTextEncodingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitFileTextEncodingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitInitRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionalAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalIntegerMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CurrentDirectoryPathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CurrentHomeTildeExpansionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CurrentHomeTildeExpansionRule.description)
     }
 }

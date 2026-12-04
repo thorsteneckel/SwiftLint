@@ -42,6 +42,14 @@ struct AccessibilityTraitForButtonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AdjacentPairIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AdjacentPairIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AdjacentStringLiteralPlusRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BinaryOperatorParameterNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BinaryOperatorParameterNamesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BinaryOptionalPredicateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BinaryOptionalPredicateRule.description)
     }
 }

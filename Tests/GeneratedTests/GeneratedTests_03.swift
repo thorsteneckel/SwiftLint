@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosureBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionKeywordSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionKeywordSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalAssignmentRule.description)
     }
 }
