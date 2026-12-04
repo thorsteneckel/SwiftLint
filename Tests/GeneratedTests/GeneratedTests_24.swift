@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TodoRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TodoRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnchangedWhileConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnchangedWhileConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnclosedLocalFileHandleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnclosedLocalFileHandleRule.description)
     }
 }

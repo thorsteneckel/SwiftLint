@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `manual_string_raw_representable` analyzer rule for exact hand-written String enum conversions.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `unclosed_local_file_handle` analyzer rule to detect
   locally owned Foundation file handles that can leave scope without close.  
   [thorsteneckel](https://github.com/thorsteneckel)

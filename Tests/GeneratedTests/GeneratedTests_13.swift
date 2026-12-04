@@ -106,6 +106,14 @@ struct MalformedFormatSpecifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ManualStringRawRepresentableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ManualStringRawRepresentableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ManualVersionComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineArrayElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineArrayElementsRule.description)
     }
 }

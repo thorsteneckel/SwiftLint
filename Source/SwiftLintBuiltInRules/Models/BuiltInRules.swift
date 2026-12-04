@@ -317,6 +317,7 @@ public let builtInRules: [any Rule.Type] = [
     LoopCounterDirectionRule.self,
     LowerACLThanParentRule.self,
     MalformedFormatSpecifierRule.self,
+    ManualStringRawRepresentableRule.self,
     ManualVersionComponentsRule.self,
     MarkRule.self,
     MemberAccessDotPositionRule.self,

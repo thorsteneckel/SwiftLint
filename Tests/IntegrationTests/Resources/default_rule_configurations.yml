@@ -1721,6 +1721,11 @@ malformed_format_specifier:
   meta:
     opt-in: true
     correctable: false
+manual_string_raw_representable:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 manual_version_components:
   severity: warning
   meta:
