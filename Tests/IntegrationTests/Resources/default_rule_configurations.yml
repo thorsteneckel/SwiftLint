@@ -787,6 +787,11 @@ no_space_in_method_call:
   meta:
     opt-in: false
     correctable: true
+non_atomic_temporary_name:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 non_optional_string_data_conversion:
   severity: warning
   include_variables: false
