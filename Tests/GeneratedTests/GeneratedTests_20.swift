@@ -170,6 +170,14 @@ struct PrivateUnitTestRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PrivilegedExecutableLookupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivilegedExecutableLookupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProcessNullDeviceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PropertyDocReturnsPrefixRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PropertyGetterMethodNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PropertyGetterMethodNameRule.description)
     }
 }

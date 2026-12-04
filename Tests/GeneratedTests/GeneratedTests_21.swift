@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PropertyGetterMethodNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropertyGetterMethodNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProtectedPackageTargetNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFullArraySliceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFullArraySliceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantGlobResultSortRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantGlobResultSortRule.description)
     }
 }

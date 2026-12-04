@@ -8,7 +8,9 @@ struct FoundationProcessLaunch {
     let run: FunctionCallExprSyntax
     let program: ExprSyntax
     let arguments: ExprSyntax?
-    let inheritsEnvironment: Bool
+    let environment: ExprSyntax?
+
+    var inheritsEnvironment: Bool { environment == nil || environment?.is(NilLiteralExprSyntax.self) == true }
 
     var enclosingFunction: FunctionDeclSyntax? {
         var ancestor = Syntax(run).parent
@@ -57,6 +59,12 @@ struct FoundationProcessCalls {
         return value(arg)?.as(ArrayExprSyntax.self)?.elements.map(\.expression)
     }
 
+    func usesInheritedEnvironment(_ launch: FoundationProcessLaunch) -> Bool {
+        if launch.inheritsEnvironment { return true }
+        guard let getter = value(launch.environment)?.as(MemberAccessExprSyntax.self) else { return false }
+        return symbol(getter.declName.baseName)?.components == ["Foundation", "ProcessInfo", "environment"]
+    }
+
     func executablePath(_ launch: FoundationProcessLaunch) -> String? {
         guard let call = value(launch.program)?.as(FunctionCallExprSyntax.self), let first = call.arguments.first,
               let label = first.label, ["filePath", "fileURLWithPath"].contains(label.text),
@@ -76,7 +84,7 @@ struct FoundationProcessCalls {
            let url = call.arguments.first, url.label == nil,
            let argv = call.arguments.first(where: { $0.label?.text == "arguments" }) {
             return FoundationProcessLaunch(
-                run: call, program: url.expression, arguments: argv.expression, inheritsEnvironment: true
+                run: call, program: url.expression, arguments: argv.expression, environment: nil
             )
         }
         guard target == ["Foundation", "Process", "run()"], call.arguments.isEmpty,
@@ -106,7 +114,7 @@ struct FoundationProcessCalls {
                 guard let program = settings["executableURL"] else { return nil }
                 return FoundationProcessLaunch(
                     run: call, program: program, arguments: settings["arguments"],
-                    inheritsEnvironment: settings["environment"] == nil
+                    environment: settings["environment"]
                 )
             }
             guard let assignment = item.item.as(InfixOperatorExprSyntax.self),

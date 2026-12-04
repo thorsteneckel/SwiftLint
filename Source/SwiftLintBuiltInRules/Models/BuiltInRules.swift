@@ -500,6 +500,7 @@ public let builtInRules: [any Rule.Type] = [
     PrivateSubjectRule.self,
     PrivateSwiftUIStatePropertyRule.self,
     PrivateUnitTestRule.self,
+    PrivilegedExecutableLookupRule.self,
     ProcessNullDeviceRule.self,
     ProhibitedInterfaceBuilderRule.self,
     ProhibitedSuperRule.self,
