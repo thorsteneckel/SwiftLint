@@ -258,6 +258,7 @@ public let builtInRules: [any Rule.Type] = [
     OuterLoopContinueRule.self,
     OverriddenSuperCallRule.self,
     OverrideInExtensionRule.self,
+    OverwrittenPackagePropertyRule.self,
     ParameterMemberMutationRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,

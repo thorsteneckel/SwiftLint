@@ -511,6 +511,7 @@
   values to the same local variable.  
 * Add the opt-in `process_null_device` rule for Foundation process-stream
   redirection to the null device.  
+* Add an opt-in rule for overwritten package manifest properties.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
