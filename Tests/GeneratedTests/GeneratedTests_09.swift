@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InlineStatementCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InlineStatementCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyRandomRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyRandomRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacySwiftUIAspectRatioRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacySwiftUIAspectRatioRule.description)
     }
 }

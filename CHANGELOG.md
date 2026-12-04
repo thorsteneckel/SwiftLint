@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `array_first_access` analyzer rule for checked first-element subscripts.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `integer_range_condition` analyzer rule for paired fixed integer bounds.
   [thorsteneckel](https://github.com/thorsteneckel)
 

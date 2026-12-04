@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExponentialNotationStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExponentialNotationStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceUnwrappingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceUnwrappingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentCountRule.description)
     }
 }
