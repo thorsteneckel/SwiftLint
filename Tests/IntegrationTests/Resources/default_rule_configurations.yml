@@ -1372,6 +1372,11 @@ malformed_format_specifier:
   meta:
     opt-in: true
     correctable: false
+manual_version_components:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 mark:
   severity: warning
   meta:

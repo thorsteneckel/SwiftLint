@@ -254,6 +254,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalTypedClosureBindingRule.self,
     LowerACLThanParentRule.self,
     MalformedFormatSpecifierRule.self,
+    ManualVersionComponentsRule.self,
     MarkRule.self,
     MemberAccessDotPositionRule.self,
     MemberAfterOpeningBraceRule.self,

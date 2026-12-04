@@ -202,9 +202,9 @@ struct MalformedFormatSpecifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct MarkRuleGeneratedTests {
+struct ManualVersionComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MarkRule.description)
+        verifyRule(ManualVersionComponentsRule.description)
     }
 }

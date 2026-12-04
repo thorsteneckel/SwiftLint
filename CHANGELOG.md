@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `manual_version_components` analyzer rule to detect
+  integer-mapping pipelines applied to dotted release version strings.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `file_path_components` analyzer rule for filesystem components rebuilt from split strings.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
