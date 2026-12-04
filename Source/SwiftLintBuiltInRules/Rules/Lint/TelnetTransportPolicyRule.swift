@@ -17,6 +17,20 @@ struct TelnetTransportPolicyRule: AnalyzerRule {
             Register a package or project connection method in plaintext_client_inputs only if its documented
             contract fixes Telnet without transport protection. Specify the one-based hostname argument, a
             vertical bar and the exact declaration USR. Generic TCP and state-dependent methods do not qualify.
+
+            For a protected endpoint named `remote.invalid`, this `.swiftlint.yml` also registers the second
+            argument of `catalog(_:host:)` in module `main`. Register such an adapter only after confirming
+            that its implementation uses plaintext Telnet. Substitute its SourceKit USR (`key.usr`).
+
+            ```yaml
+            analyzer_rules:
+              - telnet_transport_policy
+            telnet_transport_policy:
+              required_protection_hosts:
+                - 'remote.invalid'
+              plaintext_client_inputs:
+                - '2|s:4main7catalog_4hostySi_SStF'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
