@@ -871,6 +871,11 @@ optional_enum_case_matching:
   meta:
     opt-in: true
     correctable: true
+order_independent_set_iteration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 orphaned_doc_comment:
   severity: warning
   meta:

@@ -194,17 +194,17 @@ struct OptionalEnumCaseMatchingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct OrphanedDocCommentRuleGeneratedTests {
+struct OrderIndependentSetIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OrphanedDocCommentRule.description)
+        verifyRule(OrderIndependentSetIterationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
+struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
+        verifyRule(OrphanedDocCommentRule.description)
     }
 }
