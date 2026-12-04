@@ -111,7 +111,7 @@ private struct DictionaryRead {
         )
         guard let info = try? request.sendIfNotDisabled(),
               info["key.kind"]?.isEqualTo("source.lang.swift.ref.function.free") == true,
-              info["key.filepath"]?.isEqualTo(path.filepath) == true, let offset = info["key.offset"] as? Int64,
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String), let offset = info["key.offset"] as? Int64,
               let name = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))),
               let decl = name.parent?.as(FunctionDeclSyntax.self),
               let parameter = decl.signature.parameterClause.parameters.onlyElement
@@ -174,7 +174,7 @@ private struct DictionaryRead {
                 file: file.filepath, offset: ByteCount(value.positionAfterSkippingLeadingTrivia), arguments: args
             )
             guard let target = try? reference.sendIfNotDisabled() else { return false }
-            return target["key.filepath"]?.isEqualTo(file.filepath) == true &&
+            return file.matchesSourceKitFilePath(target["key.filepath"] as? String) &&
                 target["key.offset"] as? Int64 == Int64(position)
         }
     }
