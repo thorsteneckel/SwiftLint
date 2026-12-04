@@ -187,6 +187,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantSendableRule.self,
     RedundantSetAccessControlRule.self,
     RedundantStringEnumValueRule.self,
+    RedundantStringFormatRule.self,
     RedundantTypeAnnotationRule.self,
     RedundantVoidReturnRule.self,
     RequiredDeinitRule.self,
