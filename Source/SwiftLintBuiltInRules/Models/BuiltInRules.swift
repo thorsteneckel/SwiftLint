@@ -349,6 +349,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantJumpLabelRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
+    RedundantPrintArgumentRule.self,
     RedundantSelfRule.self,
     RedundantSendableRule.self,
     RedundantSetAccessControlRule.self,

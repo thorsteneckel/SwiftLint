@@ -653,6 +653,9 @@
 * Add the `redundant_sorted_array` analyzer rule to avoid redundant work after sorting a sequence.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
+* Add the `redundant_print_argument` analyzer rule for redundant literal arguments to `Swift.print`.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
