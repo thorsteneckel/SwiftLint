@@ -1,10 +1,11 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftParser
 import SwiftSyntax
 
-/// A function parameter whose value enters a process-launching component from outside its trust boundary.
-struct ProcessInputParameter: Equatable, Sendable, AcceptableByConfigurationElement {
+/// An externally supplied parameter of a specific compiler-resolved Swift function.
+struct ConfiguredInputParameter: Equatable, Sendable, AcceptableByConfigurationElement {
     let function: String
     let parameter: String
 
@@ -25,25 +26,54 @@ struct ProcessInputParameter: Equatable, Sendable, AcceptableByConfigurationElem
     }
 }
 
-struct ProcessInputOrigins {
-    let calls: FoundationProcessCalls
+struct ConfiguredInputOrigins {
+    let path: URL
+    let arguments: [String]
+    let constants: FileLocalConstants
+    let allowedLiterals: Set<String>?
     let types: SourceKitExpressionTypes
     let appends: Set<ByteCount>
-    let policies: [String: [ProcessInputParameter]]
+    let policies: [String: [ConfiguredInputParameter]]
 
-    init(file: SwiftLintFile, calls: FoundationProcessCalls, configured: [ProcessInputParameter]) {
-        self.calls = calls
-        types = SourceKitExpressionTypes(file: calls.path, compilerArguments: calls.arguments)
-        appends = StandardStringInterpolation.standardAppends(in: file, path: calls.path,
-                                                              compilerArguments: calls.arguments)
+    init(
+        file: SwiftLintFile,
+        path: URL,
+        arguments: [String],
+        constants: FileLocalConstants,
+        configured: [ConfiguredInputParameter],
+        allowedLiterals: Set<String>? = nil
+    ) {
+        self.path = path
+        self.arguments = arguments
+        self.constants = constants
+        self.allowedLiterals = allowedLiterals
+        types = SourceKitExpressionTypes(file: path, compilerArguments: arguments)
+        appends = StandardStringInterpolation.standardAppends(in: file, path: path,
+                                                              compilerArguments: arguments)
         policies = Dictionary(grouping: configured, by: \.function)
+    }
+
+    private func symbol(_ token: TokenSyntax) -> ResolvedSymbolPath? {
+        ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments)
+    }
+
+    private func value(_ expression: ExprSyntax) -> ExprSyntax? {
+        var visited = Set<Int>()
+        return constants.value(of: expression, in: path, arguments: arguments, visited: &visited)
+    }
+
+    private func allowedLiteral(_ expression: ExprSyntax) -> Bool {
+        guard let text = value(expression)?.as(StringLiteralExprSyntax.self)?.representedLiteralValue else {
+            return false
+        }
+        return allowedLiterals?.contains(text) ?? true
     }
 
     func parameters(in call: FunctionCallExprSyntax) -> Set<Int> {
         var ancestor = Syntax(call).parent
         while let node = ancestor {
             if let function = node.as(FunctionDeclSyntax.self) {
-                guard let owner = calls.symbol(function.name)?.components.joined(separator: "."),
+                guard let owner = symbol(function.name)?.components.joined(separator: "."),
                       let settings = policies[owner] else { return [] }
                 let names = Set(settings.map(\.parameter))
                 let offsets = Set(function.signature.parameterClause.parameters.compactMap { parameter -> Int? in
@@ -66,22 +96,22 @@ struct ProcessInputOrigins {
     private func guardedOffset(_ expression: ExprSyntax) -> Int? {
         if let comparison = expression.as(InfixOperatorExprSyntax.self),
            let operation = comparison.operator.as(BinaryOperatorExprSyntax.self)?.operator,
-           operation.text == "==", calls.symbol(operation)?.components.first == "Swift" {
+           operation.text == "==", symbol(operation)?.components.first == "Swift" {
             let lhs = comparison.leftOperand
             let rhs = comparison.rightOperand
-            if types[lhs] == "Swift.String", types[rhs] == "Swift.String", calls.string(lhs) != nil {
+            if types[lhs] == "Swift.String", types[rhs] == "Swift.String", allowedLiteral(lhs) {
                 return offset(rhs)
             }
-            if types[lhs] == "Swift.String", types[rhs] == "Swift.String", calls.string(rhs) != nil {
+            if types[lhs] == "Swift.String", types[rhs] == "Swift.String", allowedLiteral(rhs) {
                 return offset(lhs)
             }
         }
         guard let call = expression.as(FunctionCallExprSyntax.self), let item = call.arguments.onlyElement,
               let method = call.calledExpression.as(MemberAccessExprSyntax.self),
               let base = method.base, types[base] == "Swift.Array<Swift.String>",
-              let options = calls.value(base)?.as(ArrayExprSyntax.self), !options.elements.isEmpty,
-              options.elements.allSatisfy({ calls.string($0.expression) != nil }),
-              calls.symbol(method.declName.baseName)?.components == ["Swift", "Array", "contains(_:)"]
+              let options = value(base)?.as(ArrayExprSyntax.self), !options.elements.isEmpty,
+              options.elements.allSatisfy({ allowedLiteral($0.expression) }),
+              symbol(method.declName.baseName)?.components == ["Swift", "Array", "contains(_:)"]
         else { return nil }
         return offset(item.expression)
     }
@@ -89,10 +119,10 @@ struct ProcessInputOrigins {
     private func offset(_ expression: ExprSyntax) -> Int? {
         guard let name = expression.as(DeclReferenceExprSyntax.self)?.baseName else { return nil }
         let cursor = Request.cursorInfoWithoutSymbolGraph(
-            file: calls.path.filepath, offset: ByteCount(name.positionAfterSkippingLeadingTrivia),
-            arguments: calls.arguments
+            file: path.filepath, offset: ByteCount(name.positionAfterSkippingLeadingTrivia),
+            arguments: arguments
         )
-        guard let info = try? cursor.sendIfNotDisabled(), info["key.filepath"] as? String == calls.path.filepath,
+        guard let info = try? cursor.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
               let offset = info["key.offset"] as? Int64 else { return nil }
         return Int(offset)
     }
@@ -100,7 +130,7 @@ struct ProcessInputOrigins {
     func reaches(_ expression: ExprSyntax, parameters: Set<Int>, visited: Set<Int> = [], depth: Int = 0) -> Bool {
         guard !parameters.isEmpty, depth < 40 else { return false }
         if let reference = expression.as(DeclReferenceExprSyntax.self)?.baseName {
-            if let binding = calls.constants.initializer(for: reference, in: calls.path, arguments: calls.arguments) {
+            if let binding = constants.initializer(for: reference, in: path, arguments: arguments) {
                 guard !visited.contains(binding.offset) else { return false }
                 return reaches(binding.expression, parameters: parameters,
                                visited: visited.union([binding.offset]), depth: depth + 1)
@@ -113,7 +143,7 @@ struct ProcessInputOrigins {
         }
         if let infix = expression.as(InfixOperatorExprSyntax.self), types[expression] == "Swift.String",
            let token = infix.operator.as(BinaryOperatorExprSyntax.self)?.operator, token.text == "+",
-           let symbol = calls.symbol(token), symbol.components.first == "Swift", symbol.components.last == "+(_:_:)" {
+           let symbol = symbol(token), symbol.components.first == "Swift", symbol.components.last == "+(_:_:)" {
             return [infix.leftOperand, infix.rightOperand].contains {
                 reaches($0, parameters: parameters, visited: visited, depth: depth + 1)
             }
@@ -125,7 +155,7 @@ struct ProcessInputOrigins {
                   argument.label == nil, types[argument.expression] == "Swift.String",
                   appends.contains(ByteCount(part.leftParen.positionAfterSkippingLeadingTrivia)),
                   let initializer = StandardStringInterpolation.symbol(
-                      at: part.backslash, path: calls.path, compilerArguments: calls.arguments
+                      at: part.backslash, path: path, compilerArguments: arguments
                   ), initializer.usr == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc" else { return false }
             return reaches(argument.expression, parameters: parameters, visited: visited, depth: depth + 1)
         }

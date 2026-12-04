@@ -32,7 +32,9 @@ struct ExternalShellCommandRule: AnalyzerRule {
         let shells = ["/bin/sh", "/bin/bash", "/bin/zsh"]
         let launches = calls.launches.filter { launch in calls.executablePath(launch).map(shells.contains) == true }
         guard !launches.isEmpty else { return [] }
-        let origins = ProcessInputOrigins(file: file, calls: calls, configured: sources)
+        let origins = ConfiguredInputOrigins(
+            file: file, path: calls.path, arguments: calls.arguments, constants: calls.constants, configured: sources
+        )
         return launches.compactMap { launch in
             guard let arguments = calls.argumentList(launch), let command = command(in: arguments, calls: calls),
                   origins.reaches(command, parameters: origins.parameters(in: launch.run)) else { return nil }
