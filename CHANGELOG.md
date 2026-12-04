@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_literal_lookup_table` analyzer rule to suggest a dictionary for switches
+  that map fixed literal keys to constant results with a defined fallback.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_date_now` analyzer rule to detect
   wall-clock reads that can use Foundation’s Date.now.  
   [thorsteneckel](https://github.com/thorsteneckel)

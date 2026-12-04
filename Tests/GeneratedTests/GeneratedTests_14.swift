@@ -98,6 +98,14 @@ struct PreferKeyPathRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferLiteralLookupTableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferLiteralLookupTableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferModuleImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateActionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateOutletRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateOutletRule.description)
     }
 }
