@@ -18,6 +18,14 @@ struct UnchangedWhileConditionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UncheckedProcessOutcomeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UncheckedProcessOutcomeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnclosedLocalFileHandleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedEnumeratedRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedEnumeratedRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedImportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedImportRule.description)
     }
 }

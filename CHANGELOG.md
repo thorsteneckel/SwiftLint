@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add an `unchecked_process_outcome` analyzer rule for checked process execution.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `forwarded_log_source_location` analyzer rule to detect
   logging wrappers that capture their own file or line instead of forwarding the caller location.  
   [thorsteneckel](https://github.com/thorsteneckel)

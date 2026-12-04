@@ -3449,6 +3449,11 @@ unchanged_while_condition:
   meta:
     opt-in: true
     correctable: false
+unchecked_process_outcome:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unclosed_local_file_handle:
   severity: warning
   meta:
