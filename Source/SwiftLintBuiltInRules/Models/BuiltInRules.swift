@@ -297,6 +297,7 @@ public let builtInRules: [any Rule.Type] = [
     InclusiveLanguageRule.self,
     IncompatibleConcurrencyAnnotationRule.self,
     InconsistentHashableFieldsRule.self,
+    InconsistentOptionalConditionRule.self,
     IndentationWidthRule.self,
     InlineStatementCommentRule.self,
     InlineSwiftLintCommandRule.self,

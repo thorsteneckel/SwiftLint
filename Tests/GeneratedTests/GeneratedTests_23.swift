@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredEnumCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredEnumCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredEnvironmentValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SharedDictionaryCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SharedDictionaryCounterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SharedTestDateProviderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SharedTestDateProviderRule.description)
     }
 }

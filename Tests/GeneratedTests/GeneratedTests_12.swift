@@ -146,6 +146,14 @@ struct InconsistentHashableFieldsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InconsistentOptionalConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InconsistentOptionalConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InterpolatedStringLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidFopenModeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidFopenModeRule.description)
     }
 }

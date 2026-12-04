@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `inconsistent_optional_condition` analyzer rule to detect
+  an optional chain followed by a reachable force unwrap of the same parameter.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `empty_deque_initializer` analyzer rule for targets using Apple Swift Collections.
   [thorsteneckel](https://github.com/thorsteneckel)
 
