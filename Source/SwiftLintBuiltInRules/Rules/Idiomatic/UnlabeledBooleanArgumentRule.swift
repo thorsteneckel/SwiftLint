@@ -45,7 +45,9 @@ struct UnlabeledBooleanArgumentRule: AnalyzerRule {
                   symbol.value["key.overrides"] == nil,
                   let source = symbol.value["key.filepath"] as? String,
                   let offset = symbol.value["key.offset"] as? Int64,
-                  source == path.filepath || inputs.contains(source) else { return [] }
+                  path.matchesSourceKitFilePath(source) ||
+                    inputs.contains(where: { URL(fileURLWithPath: $0).matchesSourceKitFilePath(source) })
+            else { return [] }
             let url = URL(fileURLWithPath: source)
             if files[source] == nil { files[source] = SwiftLintFile(path: url) }
             guard let name = files[source]?.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))),
