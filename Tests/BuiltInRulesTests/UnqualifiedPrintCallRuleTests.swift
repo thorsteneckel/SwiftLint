@@ -51,7 +51,7 @@ struct UnqualifiedPrintCallRuleTests {
         let source = """
         func f() {
             func print(_ value: String) {}
-            print(\"shadowed\")
+            print("shadowed")
         }
         """
         let file = SwiftLintFile(contents: source)
