@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredEnvironmentValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredEnvironmentValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandOptionalBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandOptionalBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShuffledFirstRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShuffledFirstRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `preferred_string_method` analyzer rule to detect
+  project-confirmed string method aliases on a compiler-verified concrete receiver.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `object_identifier_table_key` analyzer rule to prefer ObjectIdentifier for
   the identity keys of local sets and frequency dictionaries.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -2394,6 +2394,12 @@ prefer_zero_over_explicit_init:
   meta:
     opt-in: true
     correctable: true
+preferred_string_method:
+  severity: warning
+  method_pairs: []
+  meta:
+    opt-in: true
+    correctable: false
 prefixed_toplevel_constant:
   severity: warning
   only_private: false

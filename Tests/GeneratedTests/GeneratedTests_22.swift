@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShuffledFirstRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShuffledFirstRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaleStreamResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaleStreamResultDocumentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StandardFileHandlesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StandardFileHandlesRule.description)
     }
 }

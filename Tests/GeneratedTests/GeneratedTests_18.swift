@@ -98,6 +98,14 @@ struct PreferZeroOverExplicitInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferredStringMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferredStringMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrefixedTopLevelConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProtocolPropertyAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicAPIEdgeUnderscoreRule.description)
     }
 }
