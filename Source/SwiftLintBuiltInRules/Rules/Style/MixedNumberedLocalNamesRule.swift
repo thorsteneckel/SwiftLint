@@ -111,7 +111,7 @@ private extension MixedNumberedLocalNamesRule {
             let stemBytes = bytes[..<endOfStem]
             guard stemBytes.count >= 3, let first = stemBytes.first, (97...122).contains(first),
                   stemBytes.allSatisfy({ (97...122).contains($0) || (65...90).contains($0) }) else { return nil }
-            return NumberedName(stem: String(decoding: stemBytes, as: UTF8.self), hasSeparator: hasSeparator)
+            return NumberedName(stem: String(text.prefix(endOfStem)), hasSeparator: hasSeparator)
         }
 
         private func isBoundary(_ item: CodeBlockItemSyntax) -> Bool {
