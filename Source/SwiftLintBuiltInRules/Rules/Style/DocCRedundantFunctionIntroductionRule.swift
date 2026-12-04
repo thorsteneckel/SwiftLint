@@ -8,7 +8,7 @@ struct DocCRedundantFunctionIntroductionRule: Rule {
     static let description = RuleDescription(
         identifier: "docc_redundant_function_introduction",
         name: "DocC Redundant Function Introduction",
-        description: "Start a simple English function summary with the action it describes.",
+        description: "Start a simple English function summary with the action it describes",
         rationale: """
             An English API summary such as “This function returns a copy.” can begin directly with “Returns a copy.” \
             This opt-in advisory checks directly attached line documentation on functions and methods. It recognizes \
