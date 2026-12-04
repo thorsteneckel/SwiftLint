@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitEnumRawValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitEnumRawValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceCastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceCastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceTryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceTryRule.description)
     }
 }

@@ -66,6 +66,14 @@ struct AsciiDeclarationIdentifiersRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AssertedCollectionMutationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AssertedCollectionMutationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AsyncWithoutAwaitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlockBasedKVORuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlockBasedKVORule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BusinessProcessEnvironmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BusinessProcessEnvironmentRule.description)
     }
 }

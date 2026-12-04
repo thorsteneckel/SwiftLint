@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BusinessProcessEnvironmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessProcessEnvironmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CaptureVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompoundExpectConjunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompoundExpectConjunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ComputedAccessorsOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ComputedAccessorsOrderRule.description)
     }
 }

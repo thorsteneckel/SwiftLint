@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceTryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceTryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForceUnwrapOptionalChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IndentationWidthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InlineStatementCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InlineStatementCommentRule.description)
     }
 }

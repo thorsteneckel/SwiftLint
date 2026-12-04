@@ -35,6 +35,11 @@ ascii_declaration_identifiers:
   meta:
     opt-in: true
     correctable: false
+asserted_collection_mutation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 async_without_await:
   severity: warning
   meta:

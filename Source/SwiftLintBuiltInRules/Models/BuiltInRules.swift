@@ -12,6 +12,7 @@ public let builtInRules: [any Rule.Type] = [
     AnonymousArgumentInMultilineClosureRule.self,
     ArrayInitRule.self,
     AsciiDeclarationIdentifiersRule.self,
+    AssertedCollectionMutationRule.self,
     AsyncWithoutAwaitRule.self,
     AttributeNameSpacingRule.self,
     AttributesRule.self,

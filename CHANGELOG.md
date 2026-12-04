@@ -606,6 +606,8 @@
 * Add a `direct_string_iteration` analyzer rule for redundant character arrays in `for` loops.
 * Add the opt-in `decimal_floating_point_literal` analyzer rule to detect
   binary floating-point literals converted to Foundation Decimal.  
+* Add the opt-in `asserted_collection_mutation` rule for observable collection
+  changes skipped by optimized Swift assertions.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

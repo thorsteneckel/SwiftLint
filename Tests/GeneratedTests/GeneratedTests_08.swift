@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InlineStatementCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InlineStatementCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LibraryProcessExitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LibraryProcessExitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LineLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LineLengthRule.description)
     }
 }
