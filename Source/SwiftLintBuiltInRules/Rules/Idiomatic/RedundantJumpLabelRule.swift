@@ -8,7 +8,7 @@ struct RedundantJumpLabelRule: Rule {
     static let description = RuleDescription(
         identifier: "redundant_jump_label",
         name: "Redundant Jump Label",
-        description: "Omit the label on a break or continue that already targets the same statement.",
+        description: "Omit the label on a break or continue that already targets the same statement",
         rationale: """
             An unlabeled `break` exits the nearest loop or switch. An unlabeled `continue` starts the next \
             iteration of the nearest loop, even inside a switch. A label can be useful on one jump and redundant \
