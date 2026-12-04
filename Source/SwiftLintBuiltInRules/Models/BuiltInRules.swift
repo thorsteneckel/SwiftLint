@@ -86,6 +86,7 @@ public let builtInRules: [any Rule.Type] = [
     DocBlockClosingNewlineRule.self,
     DocCEmptyFunctionSignatureSummaryRule.self,
     DocCEmptyHeadingRule.self,
+    DocCFieldCapitalizationRule.self,
     DocCHeadingWithoutBlankLineRule.self,
     DocCImplicitVoidReturnsRule.self,
     DocCRedundantFunctionIntroductionRule.self,

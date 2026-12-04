@@ -58,6 +58,14 @@ struct DocCEmptyHeadingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCFieldCapitalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCFieldCapitalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyDocLineCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyDocLineCommentRule.description)
     }
 }

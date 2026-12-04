@@ -435,6 +435,11 @@ docc_empty_heading:
   meta:
     opt-in: true
     correctable: false
+docc_field_capitalization:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 docc_heading_without_blank_line:
   severity: warning
   meta:

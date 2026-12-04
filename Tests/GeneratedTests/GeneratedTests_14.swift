@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedLocalVariableNamesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedLocalVariableNamesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReturnArrowWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StatementAfterOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementCountRule.description)
     }
 }

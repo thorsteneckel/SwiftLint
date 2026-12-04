@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FallthroughRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FallthroughRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct HardcodedPasswordArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(HardcodedPasswordArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IBInspectableInExtensionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IBInspectableInExtensionRule.description)
     }
 }

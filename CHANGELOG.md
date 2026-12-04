@@ -544,6 +544,8 @@
 * Add an analyzer rule for counting set bits through binary strings.  
 * Add a `duplicate_set_literal_element` analyzer rule to find repeated constants in Swift set literals.
 * Add an analyzer rule for redundant comparisons to Boolean literals.  
+* Add the opt-in `docc_field_capitalization` rule for the spelling of standard
+  documentation fields on callable declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
