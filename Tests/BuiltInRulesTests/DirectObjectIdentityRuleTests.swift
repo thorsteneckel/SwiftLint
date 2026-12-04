@@ -22,4 +22,19 @@ struct DirectObjectIdentityRuleTests {
         let findings = violations(file, config: config, requiresFileOnDisk: true)
         #expect(findings.compactMap(\.location.line) == [5])
     }
+
+    @Test
+    func checksAnIndependentlyOverloadedIdentityOperator() throws {
+        let config = try #require(makeConfig(nil, DirectObjectIdentityRule.identifier))
+        let file = Example(code: """
+            final class Box {}
+            func === (left: Box, right: Box) -> Bool { false }
+            func review(_ left: Box, _ right: Box) {
+                _ = ObjectIdentifier(left) == ObjectIdentifier(right)
+                _ = ObjectIdentifier(left) != ObjectIdentifier(right)
+            }
+            """)
+        let findings = violations(file, config: config, requiresFileOnDisk: true)
+        #expect(findings.compactMap(\.location.line) == [5])
+    }
 }
