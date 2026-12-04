@@ -155,7 +155,7 @@ private extension NestingRule {
             let level = forFunction ? levels.functionLevel : levels.typeLevel
             let targetLevel = forFunction ? configuration.functionLevel : configuration.typeLevel
 
-            // if parent is function and current is not function types, then skip nesting rule.
+            // If parent is function and current is not function types, then skip nesting rule.
             if configuration.alwaysAllowOneTypeInFunctions, inFunction, !forFunction {
                 return
             }
