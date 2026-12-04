@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OverriddenSuperCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OverriddenSuperCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverrideInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferNimbleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferNonzeroBitCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferNonzeroBitCountRule.description)
     }
 }

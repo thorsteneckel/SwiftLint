@@ -348,6 +348,7 @@ public let builtInRules: [any Rule.Type] = [
     OperatorUsageWhitespaceRule.self,
     OppositeBooleanReturnBranchesRule.self,
     OptionSetBitTestRule.self,
+    OptionalBindingSingleCallRule.self,
     OptionalChainLengthRule.self,
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,

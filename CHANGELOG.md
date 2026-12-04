@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `optional_binding_single_call` analyzer rule to suggest optional
+  chaining for one Void method call on a stable optional binding.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `digits_without_base_prefix` analyzer rule to detect
   unsigned formatting that immediately discards its base prefix.  
   [thorsteneckel](https://github.com/thorsteneckel)

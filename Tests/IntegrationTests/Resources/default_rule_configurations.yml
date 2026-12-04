@@ -1890,6 +1890,11 @@ option_set_bit_test:
   meta:
     opt-in: true
     correctable: false
+optional_binding_single_call:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 optional_chain_length:
   warning: 3
   meta:
