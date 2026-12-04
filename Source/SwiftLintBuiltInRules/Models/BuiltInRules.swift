@@ -165,6 +165,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicFactoryReturnTypeRule.self,
     DynamicInlineRule.self,
+    EagerLogMessageRule.self,
     EmptyCatchHandlerRule.self,
     EmptyCollectionFactoryRule.self,
     EmptyCollectionLiteralRule.self,

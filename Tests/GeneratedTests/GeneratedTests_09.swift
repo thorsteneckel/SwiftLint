@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileExistencePreconditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileExistencePreconditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHandleReadingURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLRegularFileCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLRegularFileCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLRegularSizeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLRegularSizeRule.description)
     }
 }

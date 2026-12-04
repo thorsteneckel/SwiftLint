@@ -90,6 +90,14 @@ struct DynamicInlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EagerLogMessageRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EagerLogMessageRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyCatchHandlerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyStringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyStringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyTaskCommentDescriptionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyTaskCommentDescriptionRule.description)
     }
 }

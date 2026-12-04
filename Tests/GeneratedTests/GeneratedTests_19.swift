@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferredStringMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferredStringMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrefixedTopLevelConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReduceBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReduceBooleanRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceIntoRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceIntoRule.description)
     }
 }

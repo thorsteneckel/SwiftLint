@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InsecurePackageDependencyTransportRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InsecurePackageDependencyTransportRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IntegerRangeConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyHashingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyHashingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyMultipleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyMultipleRule.description)
     }
 }

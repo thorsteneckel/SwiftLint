@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GenericTypeNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericTypeNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GuardedStringAffixRemovalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineSwiftLintCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InsecurePackageDependencyTransportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InsecurePackageDependencyTransportRule.description)
     }
 }

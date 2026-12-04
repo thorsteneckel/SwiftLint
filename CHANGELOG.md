@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `eager_log_message` analyzer rule to detect
+  costly formatting evaluated before a lazy logging call.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `dynamic_factory_return_type` analyzer rule to suggest a Self result when
   a file-private class factory already constructs the receiving subclass.  
   [thorsteneckel](https://github.com/thorsteneckel)
