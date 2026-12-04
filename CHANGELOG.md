@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `prefer_enumerated_counter` analyzer rule to suggest enumerated() for
+  zero-based counters used as loop offsets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `simple_format_interpolation` analyzer rule for plain, nonlocalized Foundation formatting.
   [thorsteneckel](https://github.com/thorsteneckel)
 

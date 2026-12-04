@@ -350,6 +350,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferDateNowRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferElseIfRule.self,
+    PreferEnumeratedCounterRule.self,
     PreferFloatingPointIsZeroRule.self,
     PreferInfixOperatorCallRule.self,
     PreferKeyPathRule.self,

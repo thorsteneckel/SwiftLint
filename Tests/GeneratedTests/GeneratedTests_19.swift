@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SourcePathLogGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SourcePathLogGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StandardFileHandlesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TodoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToggleBoolRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToggleBoolRule.description)
     }
 }

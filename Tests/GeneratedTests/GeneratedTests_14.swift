@@ -170,6 +170,14 @@ struct PreferElseIfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferEnumeratedCounterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferEnumeratedCounterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferFloatingPointIsZeroRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferLiteralLookupTableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferLiteralLookupTableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferModuleImportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferModuleImportRule.description)
     }
 }
