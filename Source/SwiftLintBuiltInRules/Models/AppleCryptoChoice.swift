@@ -8,6 +8,12 @@ struct AppleCryptoChoice {
     let types: SourceKitExpressionTypes
 
     func identifier(_ expression: ExprSyntax) -> String? {
+        guard let value = underlying(expression),
+              value.is(DeclReferenceExprSyntax.self) || value.is(MemberAccessExprSyntax.self) else { return nil }
+        return symbols.identifier(of: value)
+    }
+
+    func underlying(_ expression: ExprSyntax) -> ExprSyntax? {
         var current = expression
         var seen = Set<Int>()
         while true {
@@ -18,12 +24,10 @@ struct AppleCryptoChoice {
                 current = argument.expression
                 continue
             }
-            guard current.is(DeclReferenceExprSyntax.self) || current.is(MemberAccessExprSyntax.self)
-            else { return nil }
-            if let usr = symbols.identifier(of: current) { return usr }
             guard let name = current.as(DeclReferenceExprSyntax.self)?.baseName,
-                  let binding = constants.initializer(for: name, in: symbols.path, arguments: symbols.arguments),
-                  seen.insert(binding.offset).inserted else { return nil }
+                  let binding = constants.initializer(for: name, in: symbols.path, arguments: symbols.arguments)
+            else { return current }
+            guard seen.insert(binding.offset).inserted else { return nil }
             current = binding.expression
         }
     }
