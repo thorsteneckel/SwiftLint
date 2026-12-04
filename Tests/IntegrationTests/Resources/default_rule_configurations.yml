@@ -54,6 +54,12 @@ block_based_kvo:
   meta:
     opt-in: false
     correctable: false
+business_timestamp_day_calendar:
+  severity: warning
+  business_types: []
+  meta:
+    opt-in: true
+    correctable: false
 capture_variable:
   severity: warning
   meta:
