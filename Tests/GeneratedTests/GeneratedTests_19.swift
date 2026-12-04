@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantFloatingPointRoundingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantFloatingPointRoundingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantFullArraySliceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatWhileTrueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedDictionaryLookupRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedDictionaryLookupRule.description)
     }
 }

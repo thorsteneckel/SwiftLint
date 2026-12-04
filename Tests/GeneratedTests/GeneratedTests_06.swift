@@ -90,6 +90,14 @@ struct DocCUnmatchedSingleParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocumentReplacementPolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocumentReplacementPolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DoubleBooleanNegationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCatchHandlerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCatchHandlerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCollectionFactoryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionFactoryRule.description)
     }
 }

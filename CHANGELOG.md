@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `document_replacement_policy` analyzer rule for explicit Foundation document replacement policies.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `switch_for_type_checks` analyzer rule to suggest ordered type patterns for
   repeated tests of the same stable value.
   [thorsteneckel](https://github.com/thorsteneckel)

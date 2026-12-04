@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LeadingZeroFileModeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingZeroFileModeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyCGGeometryFunctionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LoopClosureCapturesChangingValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LoopClosureCapturesChangingValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LoopCounterDirectionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LoopCounterDirectionRule.description)
     }
 }

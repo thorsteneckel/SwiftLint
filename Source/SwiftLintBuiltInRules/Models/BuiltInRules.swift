@@ -140,6 +140,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCSummaryCapitalizationRule.self,
     DocCThrowsContractRule.self,
     DocCUnmatchedSingleParameterRule.self,
+    DocumentReplacementPolicyRule.self,
     DoubleBooleanNegationRule.self,
     DoubleCollectionReversalRule.self,
     DuplicateCharacterSetScalarRule.self,
