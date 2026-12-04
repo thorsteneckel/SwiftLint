@@ -5,6 +5,10 @@ import SwiftSyntax
 struct URLConsumerSchemeRule: AnalyzerRule {
     var configuration = URLConsumerSchemeConfiguration()
 
+    private static var exampleSettings: [String: Any] {
+        ["data_schemes": ["file"]]
+    }
+
     static let description = RuleDescription(
         identifier: "url_consumer_scheme",
         name: "URL Consumer Scheme",
@@ -21,6 +25,23 @@ struct URLConsumerSchemeRule: AnalyzerRule {
             Host and resource authorization remain separate project decisions.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            import Foundation
+            func read(_ url: URL) throws -> Data? {
+                guard url.isFileURL else { return nil }
+                return try Data(contentsOf: url)
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
+        triggeringExamples: #examples([
+            """
+            import Foundation
+            func read(_ url: URL) throws -> Data {
+                try Data(contentsOf: ↓url)
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
         requiresFileOnDisk: true
     )
 
