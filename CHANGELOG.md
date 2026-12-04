@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `syntax_node_type_predicate` analyzer rule to detect
+  Boolean tests of a single SwiftSyntax node kind or cast.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_metadata_dates` analyzer rule to preserve creation and attribute modification dates on file URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
