@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `deeply_immutable_constant` analyzer rule to check explicitly selected
+  public constants for exposed mutable reference state.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `catalog_format_arguments` analyzer for Foundation calls using configured Apple string catalogs.
   [thorsteneckel](https://github.com/thorsteneckel)
 

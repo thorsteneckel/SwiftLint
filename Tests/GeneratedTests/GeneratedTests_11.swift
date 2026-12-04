@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLRegularFileCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLRegularFileCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLRegularSizeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionBodyLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionDefaultParameterAtEndRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionDefaultParameterAtEndRule.description)
     }
 }

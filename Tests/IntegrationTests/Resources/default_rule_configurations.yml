@@ -601,6 +601,12 @@ decimal_floating_point_literal:
   meta:
     opt-in: true
     correctable: false
+deeply_immutable_constant:
+  severity: warning
+  symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 delegate_completion_count:
   severity: warning
   meta:

@@ -98,6 +98,14 @@ struct DecimalFloatingPointLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DeeplyImmutableConstantRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeeplyImmutableConstantRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DelegateCompletionCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectDataFileWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectDataFileWriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectForwardedFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectForwardedFunctionRule.description)
     }
 }

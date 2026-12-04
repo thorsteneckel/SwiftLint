@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnumCaseAssociatedValuesLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnumKeyedOptionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FallthroughRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FatalErrorMessageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FatalErrorMessageRule.description)
     }
 }
