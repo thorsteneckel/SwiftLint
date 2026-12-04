@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `legacy_encryption_choice` analyzer rule for cipher and mode selections.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Extend `variable_shadowing` to detect compound case-pattern bindings that shadow
   parameters when parameter checking is enabled.  
   [thorsteneckel](https://github.com/thorsteneckel)

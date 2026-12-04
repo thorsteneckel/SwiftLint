@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SortedEnumCasesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SortedEnumCasesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SuppressedNumberSourceErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SuppressedNumberSourceErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SuspiciousCharacterSetTrimRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SuspiciousCharacterSetTrimRule.description)
     }
 }

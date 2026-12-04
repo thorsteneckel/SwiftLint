@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PeriodSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PeriodSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PlainStringRegexTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferStandardSwapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferStandardSwapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
     }
 }

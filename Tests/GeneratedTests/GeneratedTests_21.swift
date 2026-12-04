@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RangePatternContainsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RangePatternContainsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantPrintArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantPrintArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantRemovalCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantRemovalCheckRule.description)
     }
 }
