@@ -1880,6 +1880,11 @@ opposite_boolean_return_branches:
   meta:
     opt-in: true
     correctable: false
+option_set_bit_test:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 optional_chain_length:
   warning: 3
   meta:

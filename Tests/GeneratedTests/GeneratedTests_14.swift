@@ -138,6 +138,14 @@ struct OppositeBooleanReturnBranchesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OptionSetBitTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionSetBitTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OptionalChainLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverrideInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverrideInExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverwrittenPackagePropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverwrittenPackagePropertyRule.description)
     }
 }

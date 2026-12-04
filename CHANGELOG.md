@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `option_set_bit_test` analyzer rule to express raw bit comparisons with
+  the corresponding OptionSet membership or intersection check.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `set_insert_loop` analyzer rule to suggest formUnion for loops that only insert each element.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
