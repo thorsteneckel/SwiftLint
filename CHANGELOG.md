@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `guarded_string_affix_removal` analyzer rule for checked, character-based Swift String slicing.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `streamed_file_line_result` analyzer rule for bounded-space file line aggregation.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

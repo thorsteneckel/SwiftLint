@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegularFileEmptinessReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegularFileEmptinessReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RelativeFileURLBaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfRetainingMethodCacheRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfRetainingMethodCacheRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SemicolonSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SemicolonSpacingRule.description)
     }
 }

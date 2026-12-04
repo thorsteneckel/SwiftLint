@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SemicolonSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SemicolonSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SerialIndependentJobsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SoleStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SoleStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedDictionaryLiteralKeysRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedDictionaryLiteralKeysRule.description)
     }
 }

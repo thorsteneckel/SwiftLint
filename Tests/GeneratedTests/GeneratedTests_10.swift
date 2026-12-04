@@ -178,6 +178,14 @@ struct GenericTypeNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct GuardedStringAffixRemovalRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GuardedStringAffixRemovalRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct HardcodedPasswordArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IBInspectableInExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalBooleanReturnBranchesRule.description)
     }
 }

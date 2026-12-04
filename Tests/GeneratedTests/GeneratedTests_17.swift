@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OptionalDataStringConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalDataStringConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OptionalEnumCaseMatchingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferElseIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferElseIfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferEnumeratedCounterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferEnumeratedCounterRule.description)
     }
 }

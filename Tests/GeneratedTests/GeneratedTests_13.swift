@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyUIGraphicsFunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyUIGraphicsFunctionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LetVarWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MemoizedFieldNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MemoizedFieldNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MissingDocsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MissingDocsRule.description)
     }
 }

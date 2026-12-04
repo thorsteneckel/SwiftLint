@@ -251,6 +251,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionNameWhitespaceRule.self,
     FunctionParameterCountRule.self,
     GenericTypeNameRule.self,
+    GuardedStringAffixRemovalRule.self,
     HardcodedPasswordArgumentRule.self,
     HardcodedTemporaryPathRule.self,
     IBInspectableInExtensionRule.self,
