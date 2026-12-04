@@ -194,17 +194,17 @@ struct SingleElementContainsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
+struct SingleIterationLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
+        verifyRule(SingleIterationLoopRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SingleTestClassRuleGeneratedTests {
+struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleTestClassRule.description)
+        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }

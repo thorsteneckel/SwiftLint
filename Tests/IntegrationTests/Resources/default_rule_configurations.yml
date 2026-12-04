@@ -2329,6 +2329,11 @@ single_element_contains:
   meta:
     opt-in: true
     correctable: false
+single_iteration_loop:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_occurrence_regex_quantifier:
   severity: warning
   meta:

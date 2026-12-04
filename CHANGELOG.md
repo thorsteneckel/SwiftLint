@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `single_iteration_loop` opt-in rule for loop bodies that cannot reach a second iteration.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_literal_lookup_table` analyzer rule to suggest a dictionary for switches
   that map fixed literal keys to constant results with a defined fallback.  
   [thorsteneckel](https://github.com/thorsteneckel)
