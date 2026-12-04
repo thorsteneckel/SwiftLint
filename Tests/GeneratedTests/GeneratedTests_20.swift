@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SimpleExtendedRegexDelimiterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SimpleFormatInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticPackageMetadataRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticPackageMetadataRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaticStringSplitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaticStringSplitRule.description)
     }
 }

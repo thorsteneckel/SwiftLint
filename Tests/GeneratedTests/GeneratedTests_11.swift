@@ -202,9 +202,9 @@ struct LoopClosureCapturesChangingValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct LowerACLThanParentRuleGeneratedTests {
+struct LoopCounterDirectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LowerACLThanParentRule.description)
+        verifyRule(LoopCounterDirectionRule.description)
     }
 }

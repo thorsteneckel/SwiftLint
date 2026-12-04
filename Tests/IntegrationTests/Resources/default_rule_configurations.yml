@@ -1515,6 +1515,11 @@ loop_closure_captures_changing_value:
   meta:
     opt-in: true
     correctable: false
+loop_counter_direction:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 lower_acl_than_parent:
   severity: warning
   meta:

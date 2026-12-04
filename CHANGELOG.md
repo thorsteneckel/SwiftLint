@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `loop_counter_direction` analyzer rule for integer updates moving away from a loop boundary.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `confusable_comment_scalar` rule to detect
   Unicode scalars resembling ASCII in ordinary Swift comments.  
   [thorsteneckel](https://github.com/thorsteneckel)
