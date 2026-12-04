@@ -202,9 +202,9 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
+struct RawQueryFragmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
+        verifyRule(RawQueryFragmentRule.description)
     }
 }
