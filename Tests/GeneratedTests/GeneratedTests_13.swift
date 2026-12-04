@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OverwrittenPackagePropertyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OverwrittenPackagePropertyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PackageDependencyRationaleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferZeroOverExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferZeroOverExplicitInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrefixedTopLevelConstantRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrefixedTopLevelConstantRule.description)
     }
 }

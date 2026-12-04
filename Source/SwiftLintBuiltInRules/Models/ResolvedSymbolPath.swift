@@ -7,7 +7,7 @@ import SwiftSyntax
 struct ResolvedSymbolPath {
     let components: [String]
 
-    init?(at token: TokenSyntax, in file: URL, compilerArguments: [String]) {
+    init?(at token: TokenSyntax, in file: URL, compilerArguments: [String], requiringSystem: Bool = false) {
         let request = Request.customRequest(request: [
             "key.request": UID("source.request.cursorinfo"),
             "key.name": file.filepath,
@@ -17,7 +17,9 @@ struct ResolvedSymbolPath {
             "key.cancel_on_subsequent_request": 0,
             "key.retrieve_symbol_graph": 1,
         ])
-        guard let info = try? request.sendIfNotDisabled(), let usr = info["key.usr"] as? String,
+        guard let info = try? request.sendIfNotDisabled(),
+              !requiringSystem || info["key.is_system"]?.isEqualTo(true) == true,
+              let usr = info["key.usr"] as? String,
               let json = info["key.symbol_graph"] as? String,
               let graph = try? JSONDecoder().decode(Graph.self, from: Data(json.utf8)),
               let symbol = graph.symbols.first(where: { $0.identifier.precise == usr }) else { return nil }

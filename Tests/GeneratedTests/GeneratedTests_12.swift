@@ -90,6 +90,14 @@ struct ObsoleteTLSMinimumRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OctalFilePermissionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OctalFilePermissionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverrideInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverrideInExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverwrittenPackagePropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverwrittenPackagePropertyRule.description)
     }
 }
