@@ -237,7 +237,11 @@ extension Configuration {
         let options = visitor.options
         if options.useSTDIN {
             let stdinData = FileHandle.standardInput.readDataToEndOfFile()
-            if let stdinString = String(data: stdinData, encoding: .utf8) {
+            let checksByteOrderMark = rules.contains { $0 is any ByteOrderMarkRule }
+            let stdinString = checksByteOrderMark
+                ? SwiftLintFile.decodePreservingByteOrderMark(stdinData)
+                : String(data: stdinData, encoding: .utf8)
+            if let stdinString {
                 return [SwiftLintFile(contents: stdinString)]
             }
             throw .usageError(description: "stdin isn't a UTF8-encoded string")
