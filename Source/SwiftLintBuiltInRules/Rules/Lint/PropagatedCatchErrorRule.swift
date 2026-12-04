@@ -81,7 +81,7 @@ struct PropagatedCatchErrorRule: AnalyzerRule {
                 arguments: arguments
             )
             guard let info = try? request.sendIfNotDisabled() else { return false }
-            return info["key.filepath"] as? String == path.filepath &&
+            return path.matchesSourceKitFilePath(info["key.filepath"] as? String) &&
                 info["key.offset"] as? Int64 == Int64(binding.positionAfterSkippingLeadingTrivia.utf8Offset)
         }
     }
