@@ -162,6 +162,14 @@ struct ConvenienceTypeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CurrentDirectoryPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CurrentDirectoryPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CyclomaticComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DeprecatedInlineRuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DeprecatedInlineRuleAliasRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DescribingInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DescribingInterpolationRule.description)
     }
 }
