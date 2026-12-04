@@ -137,7 +137,7 @@ private extension OrderIndependentSetIterationRule {
         func targetIdentity(file: SwiftLintFile, path: URL, args: [String]) -> String? {
             guard let info = symbol(update.target.baseName, in: path, args: args),
                   info.kind == "source.lang.swift.ref.var.local",
-                  info.value["key.filepath"] as? String == path.filepath,
+                  path.matchesSourceKitFilePath(info.value["key.filepath"] as? String),
                   let offset = info.value["key.offset"] as? Int64,
                   let declared = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))),
                   let pattern = declared.parent?.as(IdentifierPatternSyntax.self),
