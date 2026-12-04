@@ -1,5 +1,4 @@
 import Foundation
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
@@ -103,28 +102,14 @@ private extension NegatedStandardComparisonRule {
             // Both replacements preserve UTF-8 byte offsets, including the operand and diagnostic ranges.
             preview[start] = 32
             preview.replaceSubrange(range, with: inverse.utf8)
-            let document = path.deletingLastPathComponent()
-                .appending(path: UUID().uuidString, directoryHint: .isDirectory)
-                .appending(path: path.lastPathComponent, directoryHint: .notDirectory)
-            let updated = arguments.map { $0 == path.filepath ? document.filepath : $0 }
             guard let text = String(bytes: preview, encoding: .utf8) else { return false }
-            let open = Request.customRequest(request: [
-                "key.request": UID("source.request.editor.open"), "key.name": document.filepath,
-                "key.sourcefile": document.filepath, "key.compilerargs": updated, "key.syntactic_only": 1,
-                "key.enablesyntaxmap": 0, "key.enablesubstructure": 0, "key.enablesyntaxtree": 0,
-                "key.sourcetext": text,
-            ])
-            guard (try? open.sendIfNotDisabled()) != nil else { return false }
-            defer {
-                _ = try? Request.customRequest(request: [
-                    "key.request": UID("source.request.editor.close"), "key.name": document.filepath,
-                ]).sendIfNotDisabled()
+            return SourceKitEditorPreview.verify(text, replacing: path, compilerArguments: arguments) { file, args in
+                guard comparison.refersToStandardLibrarySymbol(
+                    named: "\(inverse)(_:_:)", in: file, compilerArguments: args
+                ) else { return false }
+                let types = SourceKitExpressionTypes(file: file, compilerArguments: args)
+                return comparableTypes(in: types) == operands
             }
-            guard comparison.refersToStandardLibrarySymbol(
-                named: "\(inverse)(_:_:)", in: document, compilerArguments: updated
-            ) else { return false }
-            let types = SourceKitExpressionTypes(file: document, compilerArguments: updated)
-            return comparableTypes(in: types) == operands
         }
     }
 }
