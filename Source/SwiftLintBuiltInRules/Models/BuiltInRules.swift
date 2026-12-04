@@ -512,6 +512,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantStringFormatRule.self,
     RedundantSyntaxNodeConversionRule.self,
     RedundantTypeAnnotationRule.self,
+    RedundantViolationReasonRule.self,
     RedundantVoidReturnRule.self,
     RegexCaptureIndexRule.self,
     RegexControlCharacterRule.self,

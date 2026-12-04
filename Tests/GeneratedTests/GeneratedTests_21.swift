@@ -66,6 +66,14 @@ struct RedundantTypeAnnotationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantViolationReasonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantViolationReasonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedControlFlowLabelsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedExportNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedExportNameRule.description)
     }
 }

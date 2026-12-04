@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `redundant_violation_reason` analyzer rule to detect
+  repeated SwiftLintCore default violation reasons.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `undifferentiated_thrown_error` analyzer rule for newly constructed placeholder errors.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
