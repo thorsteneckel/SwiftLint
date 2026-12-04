@@ -480,6 +480,11 @@ generic_type_name:
   meta:
     opt-in: false
     correctable: false
+guarded_string_affix_removal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 ibinspectable_in_extension:
   severity: warning
   meta:
