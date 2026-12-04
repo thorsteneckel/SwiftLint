@@ -1,7 +1,4 @@
-import Foundation
-import SourceKittenFramework
 import SwiftLintCore
-import SwiftParser
 import SwiftSyntax
 
 struct FileHandleReadingURLRule: AnalyzerRule {
@@ -38,7 +35,7 @@ struct FileHandleReadingURLRule: AnalyzerRule {
         }
         let finder = PathOpenings(viewMode: .sourceAccurate)
         finder.walk(file.syntaxTree)
-        let symbols = ReadingURLSymbols(path: path, arguments: compilerArguments)
+        let symbols = FoundationFileSymbols(path: path, arguments: compilerArguments)
         return finder.openings.compactMap { opening in
             guard symbols.isFoundation(opening.handle, owner: .handle, matching: { $0 == "init(forReadingAtPath:)" }),
                   symbols.isFoundation(opening.path, owner: .url, matching: { $0 == "path" }),
@@ -47,82 +44,6 @@ struct FileHandleReadingURLRule: AnalyzerRule {
                 ruleDescription: Self.description, severity: configuration.severity,
                 location: Location(file: file, position: opening.position)
             )
-        }
-    }
-}
-
-private struct ReadingURLSymbols {
-    let path: URL
-    let arguments: [String]
-
-    func isLocalURL(_ expression: ExprSyntax, constants: FileLocalConstants) -> Bool {
-        var current = expression
-        var visited = Set<Int>()
-        while let value = constants.value(of: current, in: path, arguments: arguments, visited: &visited) {
-            guard let call = value.as(FunctionCallExprSyntax.self) else { return isFileManagerDirectory(value) }
-            guard let first = call.arguments.first, isSafePath(first.expression, constants: constants),
-                  let token = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return false }
-            if let label = first.label?.text, ["fileURLWithPath", "filePath"].contains(label) {
-                guard call.arguments.allSatisfy({ argument in
-                    argument.label?.text != "relativeTo" || argument.expression.is(NilLiteralExprSyntax.self)
-                }) else { return false }
-                return isFoundation(token, owner: .url) { $0.hasPrefix("init(\(label):") }
-            }
-            guard let base = call.calledExpression.as(MemberAccessExprSyntax.self)?.base,
-                  isFoundation(token, owner: .url, matching: {
-                      $0.hasPrefix("appendingPathComponent(") || $0 == "appending(path:directoryHint:)"
-                  }) else { return false }
-            current = base
-        }
-        return false
-    }
-
-    private func isSafePath(_ expression: ExprSyntax, constants: FileLocalConstants) -> Bool {
-        var visited = Set<Int>()
-        let value = constants.value(of: expression, in: path, arguments: arguments, visited: &visited)
-        guard let text = value?.as(StringLiteralExprSyntax.self)?.representedLiteralValue else { return false }
-        return !text.utf8.contains(0)
-    }
-
-    private func isFileManagerDirectory(_ expression: ExprSyntax) -> Bool {
-        guard let member = expression.as(MemberAccessExprSyntax.self),
-              let manager = member.base?.as(MemberAccessExprSyntax.self), manager.declName.baseName.text == "default",
-              isFoundation(manager.declName.baseName, owner: .manager, matching: { $0 == "default" }) else {
-            return false
-        }
-        return isFoundation(member.declName.baseName, owner: .manager) {
-            ["temporaryDirectory", "homeDirectoryForCurrentUser"].contains($0)
-        }
-    }
-
-    func isFoundation(_ token: TokenSyntax, owner: FoundationOwner, matching matches: (String) -> Bool) -> Bool {
-        guard let response = cursor(token) else { return false }
-        let secondary = response["key.secondary_symbols"] as? [[String: any SourceKitRepresentable]] ?? []
-        return ([response] + secondary).contains { symbol in
-            guard symbol["key.is_system"]?.isEqualTo(true) == true,
-                  let name = symbol["key.name"] as? String, matches(name),
-                  let module = symbol["key.modulename"] as? String, let usr = symbol["key.usr"] as? String,
-                  module == "Foundation" || module.hasPrefix("Foundation.") || module == "FoundationEssentials"
-            else { return false }
-            return owner.recognizes(usr)
-        }
-    }
-
-    private func cursor(_ token: TokenSyntax) -> [String: any SourceKitRepresentable]? {
-        try? Request.cursorInfoWithoutSymbolGraph(
-            file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: arguments
-        ).sendIfNotDisabled()
-    }
-}
-
-private enum FoundationOwner {
-    case handle, url, manager
-
-    func recognizes(_ usr: String) -> Bool {
-        switch self {
-        case .handle: usr.hasPrefix("c:objc(cs)NSFileHandle(") || usr.hasPrefix("s:10Foundation10FileHandleC")
-        case .url: usr.hasPrefix("s:10Foundation3URLV") || usr.hasPrefix("s:20FoundationEssentials3URLV")
-        case .manager: usr.hasPrefix("c:objc(cs)NSFileManager(") || usr.hasPrefix("s:10Foundation11FileManagerC")
         }
     }
 }
