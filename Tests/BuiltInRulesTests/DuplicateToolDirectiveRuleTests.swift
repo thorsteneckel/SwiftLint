@@ -23,6 +23,14 @@ struct DuplicateToolDirectiveRuleTests {
         #expect(try lint("\n" + header + header, filename: "Package.swift").isEmpty)
     }
 
+    @Test(arguments: ["\n", "\r\n"])
+    func detectsRepeatedCommandsWithPhysicalLineEndings(newline: String) {
+        let source = ["// swiftlint:disable force_cast", "// swiftlint:disable force_cast"].joined(separator: newline)
+        let result = DuplicateToolDirectiveRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line) == [2])
+        #expect(result.compactMap(\.location.character) == [4])
+    }
+
     @Test
     func ignoresLineModifiersAndDifferentCommandText() {
         for modifier in ["this", "next", "previous"] {
