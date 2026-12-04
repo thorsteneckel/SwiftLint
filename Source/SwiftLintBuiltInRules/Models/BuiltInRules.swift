@@ -94,6 +94,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCReturnBeforeParameterRule.self,
     DocCThrowsContractRule.self,
     DocCUnmatchedSingleParameterRule.self,
+    DoubleBooleanNegationRule.self,
     DuplicateConditionsRule.self,
     DuplicateEnumCasesRule.self,
     DuplicateImportsRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LabelVariableCollisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LabelVariableCollisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LowerACLThanParentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MarkRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MarkRule.description)
     }
 }

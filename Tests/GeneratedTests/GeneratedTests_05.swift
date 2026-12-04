@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyCatchHandlerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyCatchHandlerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitTopLevelACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitTopLevelACLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitTypeInterfaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitTypeInterfaceRule.description)
     }
 }

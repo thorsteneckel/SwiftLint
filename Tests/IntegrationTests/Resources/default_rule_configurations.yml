@@ -475,6 +475,11 @@ docc_unmatched_single_parameter:
   meta:
     opt-in: true
     correctable: false
+double_boolean_negation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:

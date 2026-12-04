@@ -122,6 +122,14 @@ struct DocCUnmatchedSingleParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DoubleBooleanNegationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DoubleBooleanNegationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateConditionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DynamicInlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCatchHandlerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCatchHandlerRule.description)
     }
 }

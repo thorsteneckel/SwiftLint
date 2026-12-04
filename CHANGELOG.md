@@ -559,6 +559,7 @@
   SwiftLint commands and SwiftPM tools-version headers.  
 * Add a `zero_duration_task_sleep` analyzer rule to suggest yielding when a zero sleep discards cancellation.
 * Add an analyzer rule for restricted, module-qualified API members.  
+* Add a `double_boolean_negation` analyzer rule for redundant pairs of Boolean negations.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
