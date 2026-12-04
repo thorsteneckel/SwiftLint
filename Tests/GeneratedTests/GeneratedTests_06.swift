@@ -42,6 +42,14 @@ struct ExplicitEnumRawValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitFileTextEncodingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitFileTextEncodingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatConditionComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatConditionComplexityRule.description)
     }
 }

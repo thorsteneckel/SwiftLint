@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PropertyDocReturnsPrefixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropertyDocReturnsPrefixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantSortedArrayRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantSortedArrayRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantStringEnumValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantStringEnumValueRule.description)
     }
 }

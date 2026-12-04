@@ -134,6 +134,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitDisableRuleIdentifiersRule.self,
     ExplicitEmptyClosureParametersRule.self,
     ExplicitEnumRawValueRule.self,
+    ExplicitFileTextEncodingRule.self,
     ExplicitInitRule.self,
     ExplicitPublicAnySignatureRule.self,
     ExplicitSelfRule.self,

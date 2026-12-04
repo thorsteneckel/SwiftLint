@@ -654,6 +654,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the `redundant_print_argument` analyzer rule for redundant literal arguments to `Swift.print`.
+* Add the opt-in `explicit_file_text_encoding` analyzer rule to detect
+  file reads that omit encoding for configured UTF-8 formats.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
