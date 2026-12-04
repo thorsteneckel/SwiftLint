@@ -21,7 +21,7 @@ struct FixedPositionVersionCheckRule: AnalyzerRule {
             """,
         kind: .lint,
         nonTriggeringExamples: [
-            Example("""
+            Example(code: """
             import Foundation
             func check(_ title: String) {
                 _ = title.prefix(1) == "1"
@@ -29,7 +29,7 @@ struct FixedPositionVersionCheckRule: AnalyzerRule {
             """),
         ],
         triggeringExamples: [
-            Example("""
+            Example(code: """
             import Foundation
             func check() {
                 let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
