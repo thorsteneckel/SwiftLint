@@ -69,7 +69,10 @@ private extension SwiftLintFile {
             .appending(path: "Frameworks", directoryHint: .isDirectory)
             .filepath
 
-        let arguments = [
+        let optionalModules = TestResources.path().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("BuiltInRulesTests/Resources/OptionalModules", isDirectory: true)
+        let moduleArguments = contents.contains("import Algorithms") ? ["-I", optionalModules.path] : []
+        let arguments = moduleArguments + [
             "-F", frameworks,
             "-sdk", sdk,
             "-Xfrontend", "-enable-objc-interop",
