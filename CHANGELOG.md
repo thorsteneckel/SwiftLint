@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `webkit_callback_error_result` analyzer rule to detect throwing WebKit wrappers
+  that return a script evaluation error as a successful value.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
