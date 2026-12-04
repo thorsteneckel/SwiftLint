@@ -40,6 +40,7 @@ public let builtInRules: [any Rule.Type] = [
     BlockBasedKVORule.self,
     BlockingCooperativeCallRule.self,
     BlockingEventLoopCallRule.self,
+    BusinessBitwiseOperationRule.self,
     BusinessCurrentDayCalendarRule.self,
     BusinessProcessEnvironmentRule.self,
     BusinessTimestampDayCalendarRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdentityModuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdentityModuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediateRegexLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidatedArrayLoopIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidatedArrayLoopIndexRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvariantDictionaryLoopKeyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvariantDictionaryLoopKeyRule.description)
     }
 }

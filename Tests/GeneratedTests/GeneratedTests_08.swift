@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExcessiveFilePermissionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExcessiveFilePermissionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerRemoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerRemoveURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileManagerSymbolicLinkURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileManagerSymbolicLinkURLRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TaskCommentMarkerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TaskCommentMarkerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TaskCommentSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypesafeArrayInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct URLSessionTimeoutBudgetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(URLSessionTimeoutBudgetRule.description)
     }
 }

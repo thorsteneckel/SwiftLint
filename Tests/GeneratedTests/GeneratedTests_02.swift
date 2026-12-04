@@ -90,6 +90,14 @@ struct BlockingEventLoopCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BusinessBitwiseOperationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessBitwiseOperationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessCurrentDayCalendarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureParameterPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureParameterPositionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureSpacingRule.description)
     }
 }

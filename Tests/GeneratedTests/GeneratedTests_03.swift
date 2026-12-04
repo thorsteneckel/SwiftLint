@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosureSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CollectionAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalSelfAssignmentBranchRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConfusableCommentScalarRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConfusableCommentScalarRule.description)
     }
 }

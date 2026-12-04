@@ -186,6 +186,12 @@ blocking_event_loop_call:
   meta:
     opt-in: true
     correctable: false
+business_bitwise_operation:
+  severity: warning
+  business_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 business_current_day_calendar:
   severity: warning
   business_types: []
