@@ -14,11 +14,33 @@ struct TestOnlyPackageProductRule: AnalyzerRule {
             List exact package identities and product names under `test_only_products`, for example
             `swift-snapshot-testing:SnapshotTesting`. A package can declare test tools at package scope.
             The rule follows unconditional dependencies from explicitly declared library and executable
-            products through local targets. It reports a configured external product only when one of
-            those reachable targets depends on it. A regular target used exclusively by tests can use it.
+            products through local targets. In a root package, SwiftPM also synthesizes a product for an
+            executable target unless an explicit product occupies its name. List root package directories in
+            `root_package_paths`, relative to the SwiftLint working directory or absolute. The default `["."]`
+            treats the working directory as the root. Dependency packages and test helpers keep their own scope.
 
             The analyzer checks statically declared manifest arrays and immutable aliases. Verify conditional
             edges, computed manifests and dependencies inside other packages against the release build graph.
+
+            With SwiftLint running in the package root, this `.swiftlint.yml` reserves a product for tests.
+
+            ```yaml
+            analyzer_rules: [test_only_package_product]
+            test_only_package_product:
+              test_only_products: ["test-tools:Support"]
+              root_package_paths: ["."]
+            ```
+
+            In this `Package.swift`, the implicit executable product `Runner` depends on that product.
+
+            ```swift
+            // swift-tools-version: 6.0
+            import PackageDescription
+
+            let package = Package(name: "Demo", dependencies: [.package(path: "test-tools")], targets: [
+                .executableTarget(name: "Runner", dependencies: [.product(name: "Support", package: "test-tools")]),
+            ])
+            ```
             """,
         kind: .lint,
         requiresFileOnDisk: true
@@ -38,7 +60,14 @@ struct TestOnlyPackageProductRule: AnalyzerRule {
         visitor.walk(source)
         let graph = Manifest(path: path, arguments: compilerArguments, constants: visitor.constants)
         guard let package = graph.declaration(in: source) else { return [] }
-        return graph.testDependencies(in: package, restricted: configuration.testOnlyProducts).map { position in
+        let directory = path.deletingLastPathComponent().standardizedFileURL.path
+        let isRootPackage = configuration.rootPackagePaths.contains { root in
+            !root.isEmpty && URL(fileURLWithPath: root, isDirectory: true, relativeTo: .cwd).standardizedFileURL.path
+                == directory
+        }
+        let positions = graph.testDependencies(in: package, restricted: configuration.testOnlyProducts,
+                                               isRootPackage: isRootPackage)
+        return positions.map { position in
             StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                            location: Location(file: file, position: position))
         }
@@ -73,13 +102,15 @@ private extension TestOnlyPackageProductRule {
             return nil
         }
 
-        func testDependencies(in package: FunctionCallExprSyntax, restricted: Set<String>) -> [AbsolutePosition] {
-            var pending = shippedTargets(in: package)
+        func testDependencies(
+            in package: FunctionCallExprSyntax, restricted: Set<String>, isRootPackage: Bool
+        ) -> [AbsolutePosition] {
             let targets = regularTargets(in: package)
+            var pending = shippedTargets(in: package, implicitExecutables: isRootPackage ? targets.executables : [])
             var visited = Set<String>()
             var positions = Set<AbsolutePosition>()
             while let name = pending.popLast() {
-                guard visited.insert(name).inserted, let target = targets[name] else { continue }
+                guard visited.insert(name).inserted, let target = targets.declarations[name] else { continue }
                 for item in elements(argument("dependencies", in: target)) {
                     if let local = literal(item.expression) { pending.append(local); continue }
                     guard let dependency = value(item.expression)?.as(FunctionCallExprSyntax.self),
@@ -96,27 +127,54 @@ private extension TestOnlyPackageProductRule {
             return positions.sorted()
         }
 
-        private func shippedTargets(in package: FunctionCallExprSyntax) -> [String] {
-            var names = [String]()
-            for item in elements(argument("products", in: package)) {
+        private func shippedTargets(in package: FunctionCallExprSyntax, implicitExecutables: Set<String>) -> [String] {
+            let declared = argument("products", in: package)
+            var implicit = implicitExecutables
+            if declared != nil, value(declared)?.is(ArrayExprSyntax.self) != true { implicit.removeAll() }
+            var shipped = [String]()
+            for item in elements(declared) {
                 guard let product = value(item.expression)?.as(FunctionCallExprSyntax.self),
-                      let kind = method(product, owner: ["Product"]),
-                      ["executable", "library"].contains(kind) else { continue }
-                names += elements(argument("targets", in: product)).compactMap { literal($0.expression) }
+                      let kind = method(product, owner: ["Product"]) else {
+                    implicit.removeAll()
+                    continue
+                }
+                if let name = literal(argument("name", in: product)) {
+                    implicit.remove(name)
+                } else {
+                    implicit.removeAll()
+                }
+                if ["executable", "library"].contains(kind) {
+                    shipped += elements(argument("targets", in: product)).compactMap { literal($0.expression) }
+                }
             }
-            return names
+            return shipped + implicit
         }
 
-        private func regularTargets(in package: FunctionCallExprSyntax) -> [String: FunctionCallExprSyntax] {
+        private func regularTargets(in package: FunctionCallExprSyntax)
+            -> (declarations: [String: FunctionCallExprSyntax], executables: Set<String>) {
             var targets = [String: FunctionCallExprSyntax]()
+            var executables = Set<String>()
+            var mayHaveTests = false
             for item in elements(argument("targets", in: package)) {
                 guard let target = value(item.expression)?.as(FunctionCallExprSyntax.self),
-                      let name = literal(argument("name", in: target)),
-                      let kind = method(target, owner: ["Target"]),
-                      ["target", "executableTarget"].contains(kind) else { continue }
+                      let kind = method(target, owner: ["Target"]) else {
+                    mayHaveTests = true
+                    continue
+                }
+                if kind == "testTarget" { mayHaveTests = true }
+                guard ["target", "executableTarget"].contains(kind),
+                      let name = literal(argument("name", in: target)) else { continue }
                 targets[name] = target
+                if kind == "executableTarget" { executables.insert(name) }
             }
-            return targets
+            if mayHaveTests {
+                if let name = literal(argument("name", in: package)) {
+                    executables.remove(name + "PackageTests")
+                } else {
+                    executables = executables.filter { !$0.hasSuffix("PackageTests") }
+                }
+            }
+            return (targets, executables)
         }
 
         private func isUnconditional(_ dependency: FunctionCallExprSyntax) -> Bool {
