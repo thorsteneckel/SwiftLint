@@ -5,7 +5,7 @@ import SwiftSyntax
 struct ExternalProcessArgumentRule: AnalyzerRule {
     var configuration = ExternalProcessArgumentConfiguration()
 
-    private static var exampleSettings: [String: Any] {
+    private static var exampleSettings: [String: any Sendable] {
         [
             "external_parameters": [["function": "main.forward(_:)", "parameter": "value"]],
             "allowed_arguments": [["executable": "/usr/bin/printf", "index": 1]],
