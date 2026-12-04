@@ -114,6 +114,14 @@ struct RestrictedImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedKVCKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedKVCKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SemicolonSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SerialIndependentJobsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SerialIndependentJobsRule.description)
     }
 }

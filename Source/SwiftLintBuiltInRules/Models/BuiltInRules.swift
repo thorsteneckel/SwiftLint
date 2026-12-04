@@ -543,6 +543,7 @@ public let builtInRules: [any Rule.Type] = [
     RestrictedExportNameRule.self,
     RestrictedGlobalSymbolRule.self,
     RestrictedImportsRule.self,
+    RestrictedKVCKeyRule.self,
     RestrictedLocalVariableNamesRule.self,
     ReturnArrowWhitespaceRule.self,
     ReturnCountRule.self,

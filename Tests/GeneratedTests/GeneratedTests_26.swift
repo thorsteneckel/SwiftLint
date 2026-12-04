@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingCommentSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingCommentSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UndifferentiatedThrownErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UndifferentiatedThrownErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UndocumentedStreamElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UndocumentedStreamElementsRule.description)
     }
 }

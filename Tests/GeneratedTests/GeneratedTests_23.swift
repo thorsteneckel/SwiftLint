@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SerialIndependentJobsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SerialIndependentJobsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SoleNestedIfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SoleStringInterpolationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SoleStringInterpolationRule.description)
     }
 }

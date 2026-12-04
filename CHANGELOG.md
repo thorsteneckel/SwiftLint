@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `restricted_kvc_key` analyzer rule to enforce documented Foundation KVC key access.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `functor_call_style` opt-in analyzer rule for calls to values that implement `callAsFunction`.
   [thorsteneckel](https://github.com/thorsteneckel)
 

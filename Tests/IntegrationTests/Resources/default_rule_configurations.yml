@@ -2952,6 +2952,14 @@ restricted_imports:
   meta:
     opt-in: true
     correctable: false
+restricted_kvc_key:
+  severity: warning
+  restricted_keys: []
+  permitted_keys: []
+  check_private_properties: false
+  meta:
+    opt-in: true
+    correctable: false
 restricted_local_variable_names:
   severity: warning
   restricted_names: []
