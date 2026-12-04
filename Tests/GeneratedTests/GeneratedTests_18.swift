@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OptionalTryForIgnoredErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalTryForIgnoredErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OrderIndependentSetIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferEnumeratedCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferEnumeratedCounterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferFloatingPointIsZeroRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferFloatingPointIsZeroRule.description)
     }
 }

@@ -2091,6 +2091,11 @@ nesting:
   meta:
     opt-in: false
     correctable: false
+network_archive_class_list:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 neutral_integer_operation:
   severity: warning
   meta:

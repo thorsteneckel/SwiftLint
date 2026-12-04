@@ -82,6 +82,14 @@ struct NestingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NetworkArchiveClassListRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NetworkArchiveClassListRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NeutralIntegerOperationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideSubscriptsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideSubscriptsRule.description)
     }
 }

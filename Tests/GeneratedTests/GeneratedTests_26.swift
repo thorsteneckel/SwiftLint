@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TernaryConditionParensRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TernaryConditionParensRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct URLSessionTimeoutBudgetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(URLSessionTimeoutBudgetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnavailableConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnavailableConditionRule.description)
     }
 }

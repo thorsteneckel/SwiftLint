@@ -389,6 +389,7 @@ public let builtInRules: [any Rule.Type] = [
     NestedDictionaryChainRule.self,
     NestedMinMaxRule.self,
     NestingRule.self,
+    NetworkArchiveClassListRule.self,
     NeutralIntegerOperationRule.self,
     NewerVersionBranchFirstRule.self,
     NimbleOperatorRule.self,

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `network_archive_class_list` analyzer rule to detect an NSObject class
+  allowance when Foundation decodes an archive loaded from an HTTPS endpoint.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_docc_summary` analyzer rule to detect
   public API documentation that renders fields or discussion without a summary paragraph.  
   [thorsteneckel](https://github.com/thorsteneckel)
