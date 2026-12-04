@@ -94,7 +94,7 @@ private extension InterpolatedFormatTemplateRule {
             else { return false }
             return ([selected] + selected.secondarySymbols).contains { symbol in
                 guard symbol.moduleName == "Foundation", symbol.value["key.is_system"]?.isEqualTo(true) == true,
-                      let usr = symbol.usr else { return false }
+                      let usr = symbol.symbolIdentifier else { return false }
                 switch function.text {
                 case "NSLog": return usr == "s:10Foundation5NSLogyySS_s7CVarArg_pdtF"
                 case "localizedStringWithFormat":
