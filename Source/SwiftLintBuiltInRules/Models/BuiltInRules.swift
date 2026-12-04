@@ -257,6 +257,7 @@ public let builtInRules: [any Rule.Type] = [
     LabelVariableCollisionRule.self,
     LargeTupleRule.self,
     LastWhereRule.self,
+    LazyRangeMapToSetRule.self,
     LeadingByteOrderMarkRule.self,
     LeadingWhitespaceRule.self,
     LeadingZeroFileModeRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LocalBindingCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LocalBindingCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineCommaPlacementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineCommaPlacementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineDictionaryElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineDictionaryElementsRule.description)
     }
 }

@@ -26,6 +26,14 @@ struct LastWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LazyRangeMapToSetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LazyRangeMapToSetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingByteOrderMarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralPairTupleAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralPairTupleAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalBindingCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalBindingCountRule.description)
     }
 }

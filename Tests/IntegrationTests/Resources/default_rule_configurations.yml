@@ -1394,6 +1394,12 @@ last_where:
   meta:
     opt-in: true
     correctable: false
+lazy_range_map_to_set:
+  severity: warning
+  minimum_count: 4096
+  meta:
+    opt-in: true
+    correctable: false
 leading_byte_order_mark:
   severity: warning
   meta:

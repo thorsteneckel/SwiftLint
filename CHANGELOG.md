@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `lazy_range_map_to_set` analyzer rule for pure transformations of large integer ranges.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_regular_file_check` analyzer rule to read regular-file resource values from file URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
