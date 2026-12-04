@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct FTPTransportPolicyRule: AnalyzerRule {
     var configuration = TransportHostsConfiguration<Self>()
