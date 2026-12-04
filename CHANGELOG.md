@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `octal_file_permissions` analyzer rule to detect
+  non-octal literals passed to POSIX and Foundation file operations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
