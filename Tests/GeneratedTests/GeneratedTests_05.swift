@@ -34,6 +34,14 @@ struct DecimalFloatingPointLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DelegateCompletionCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DelegateCompletionCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DependentRuleMessageExpectationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedNotificationCenterObserverRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedTuplePatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedTuplePatternRule.description)
     }
 }

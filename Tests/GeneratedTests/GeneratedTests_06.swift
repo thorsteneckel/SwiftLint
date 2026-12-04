@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedTuplePatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedTuplePatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedVoidMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCThrowsContractRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCThrowsContractRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCUnmatchedSingleParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCUnmatchedSingleParameterRule.description)
     }
 }

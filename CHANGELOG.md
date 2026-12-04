@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `delegate_completion_count` analyzer rule to check single-response Apple delegate callbacks.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Extend `attributes` to detect blank lines after attached attributes on actors,
   type aliases, subscripts and macro declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)

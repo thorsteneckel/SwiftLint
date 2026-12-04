@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLContentModificationDateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLContentModificationDateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLDirectoryCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentPositioningRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentPositioningRule.description)
     }
 }

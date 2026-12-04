@@ -108,6 +108,7 @@ public let builtInRules: [any Rule.Type] = [
     DebugOnlyZipLengthCheckRule.self,
     DecimalExponentCaseRule.self,
     DecimalFloatingPointLiteralRule.self,
+    DelegateCompletionCountRule.self,
     DependentRuleMessageExpectationRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
