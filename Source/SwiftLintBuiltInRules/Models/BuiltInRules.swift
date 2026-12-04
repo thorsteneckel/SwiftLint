@@ -60,6 +60,7 @@ public let builtInRules: [any Rule.Type] = [
     EnumCaseAssociatedValuesLengthRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
+    ExplicitDisableRuleIdentifiersRule.self,
     ExplicitEnumRawValueRule.self,
     ExplicitInitRule.self,
     ExplicitSelfRule.self,
