@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `nested_dictionary_chain` analyzer rule for bindings that only pass through a nested lookup.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `directory_enumerator_emptiness` analyzer rule to detect materializing
   a fresh Foundation directory enumerator only to check whether it is empty.  
   [thorsteneckel](https://github.com/thorsteneckel)

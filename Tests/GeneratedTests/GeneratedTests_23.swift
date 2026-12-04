@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypesafeArrayInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypesafeArrayInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct URLSessionTimeoutBudgetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedDeclarationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedEnumeratedRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedEnumeratedRule.description)
     }
 }

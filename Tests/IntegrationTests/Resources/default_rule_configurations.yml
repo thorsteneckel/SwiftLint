@@ -1776,6 +1776,11 @@ nested_call_closure_depth:
   meta:
     opt-in: true
     correctable: false
+nested_dictionary_chain:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nested_min_max:
   severity: warning
   meta:

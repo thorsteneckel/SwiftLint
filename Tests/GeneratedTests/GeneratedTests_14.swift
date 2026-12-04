@@ -26,6 +26,14 @@ struct NestedCallClosureDepthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NestedDictionaryChainRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedDictionaryChainRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestedMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonTriggeringExampleMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonTriggeringExampleMarkerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NotificationCenterDetachmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NotificationCenterDetachmentRule.description)
     }
 }
