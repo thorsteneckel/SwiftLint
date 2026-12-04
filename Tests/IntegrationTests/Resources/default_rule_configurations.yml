@@ -2732,6 +2732,12 @@ transport_date_formatter_time_zone:
   meta:
     opt-in: true
     correctable: false
+transport_utc_time_zone:
+  severity: warning
+  utc_formats: []
+  meta:
+    opt-in: true
+    correctable: false
 type_body_length:
   warning: 250
   error: 350

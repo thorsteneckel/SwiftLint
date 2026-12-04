@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `transport_utc_time_zone` analyzer rule to detect
+  alternate fixed UTC time zone constructors in configured wire formatters.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `read_unused_prefixed_variable` analyzer rule for reads of locals named as unused.
   [thorsteneckel](https://github.com/thorsteneckel)
 

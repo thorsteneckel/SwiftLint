@@ -500,6 +500,7 @@ public let builtInRules: [any Rule.Type] = [
     TrailingSemicolonRule.self,
     TrailingWhitespaceRule.self,
     TransportDateFormatterTimeZoneRule.self,
+    TransportUTCTimeZoneRule.self,
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,
