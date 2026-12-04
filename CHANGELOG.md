@@ -729,6 +729,7 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the `contextual_collection_literal` analyzer rule for redundant Set and Dictionary initializers.
+* Add the `range_pattern_contains` analyzer rule for direct range membership comparisons.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
