@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StreamedFileLineResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StreamedFileLineResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TernaryConditionParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TernaryConditionParensRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestCaseAccessibilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestCaseAccessibilityRule.description)
     }
 }

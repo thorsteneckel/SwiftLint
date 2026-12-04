@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredEnumCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredEnumCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredEnvironmentValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfInPropertyInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfInPropertyInitializationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SelfRetainingMethodCacheRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SelfRetainingMethodCacheRule.description)
     }
 }

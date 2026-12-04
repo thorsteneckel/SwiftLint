@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct URLSessionTimeoutBudgetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(URLSessionTimeoutBudgetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnavailableConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnownedVariableCaptureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnownedVariableCaptureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnprotectedLockReleaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnprotectedLockReleaseRule.description)
     }
 }

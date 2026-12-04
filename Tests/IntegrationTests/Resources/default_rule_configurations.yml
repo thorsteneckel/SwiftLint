@@ -2860,6 +2860,11 @@ public_result_documentation:
   meta:
     opt-in: true
     correctable: false
+public_signature_summary:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 quick_discouraged_call:
   severity: warning
   meta:

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `public_signature_summary` analyzer rule to identify repeated signatures in public summaries.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `blank_line_at_type_boundary` rule to detect
   missing blank lines between type declarations and neighboring functions.  
   [thorsteneckel](https://github.com/thorsteneckel)

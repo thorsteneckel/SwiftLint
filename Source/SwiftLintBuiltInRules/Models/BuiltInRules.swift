@@ -524,6 +524,7 @@ public let builtInRules: [any Rule.Type] = [
     PublicDocCSummaryRule.self,
     PublicMethodCountRule.self,
     PublicResultDocumentationRule.self,
+    PublicSignatureSummaryRule.self,
     QuickDiscouragedCallRule.self,
     QuickDiscouragedFocusedTestRule.self,
     QuickDiscouragedPendingTestRule.self,
