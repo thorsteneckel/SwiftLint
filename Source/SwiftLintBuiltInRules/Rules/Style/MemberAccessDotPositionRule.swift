@@ -8,7 +8,7 @@ struct MemberAccessDotPositionRule: Rule {
     static let description = RuleDescription(
         identifier: "member_access_dot_position",
         name: "Member Access Dot Position",
-        description: "Place a member-access dot on the same line as the member that follows it.",
+        description: "Place a member-access dot on the same line as the member that follows it",
         rationale: """
             A leading dot keeps a wrapped property or method recognizable as part of the preceding expression. \
             Keep optional chaining and force-unwrapping punctuation with the preceding expression. This rule \
