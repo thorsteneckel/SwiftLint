@@ -77,7 +77,7 @@ private extension EmptyDequeInitializerRule {
             guard let response = try? request.sendIfNotDisabled() else { return false }
             let reference = SourceKittenDictionary(response)
             return ([reference] + reference.secondarySymbols).contains {
-                $0.kind == "source.lang.swift.ref.function.constructor" && $0.usr == constructor.rawValue
+                $0.kind == "source.lang.swift.ref.function.constructor" && $0.symbolIdentifier == constructor.rawValue
             }
         }
 
