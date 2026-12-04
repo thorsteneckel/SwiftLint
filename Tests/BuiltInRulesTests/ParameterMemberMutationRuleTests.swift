@@ -37,6 +37,25 @@ struct ParameterMemberMutationRuleTests {
     }
 
     @Test
+    func onlyFollowsPlainAliasesOfIdentifiableClassParameters() {
+        let source = """
+        final class User { var count = 0 }
+        struct Copy { var count: Int { get { 0 } nonmutating set {} } }
+        func edit(_ u: User, _ c: Copy, _ writable: inout User) {
+            let alias = u
+            alias.count += 1
+            let value = c
+            value.count = 2
+            let other = writable
+            other.count = 3
+            do { let alias = User(); alias.count = 4 }
+        }
+        """
+        let result = ParameterMemberMutationRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line) == [5])
+    }
+
+    @Test
     func usesConfiguredSeverityAndLocalDisable() throws {
         let source = """
         func edit(_ person: Person) {
