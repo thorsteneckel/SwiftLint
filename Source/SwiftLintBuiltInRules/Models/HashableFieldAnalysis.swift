@@ -178,3 +178,7 @@ enum HashableFieldAnalysis {
         }
     }
 }
+
+private extension SourceKittenDictionary {
+    var usr: String? { value["key.usr"] as? String }
+}
