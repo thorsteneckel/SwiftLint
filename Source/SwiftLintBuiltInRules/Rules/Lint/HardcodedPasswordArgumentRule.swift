@@ -12,7 +12,7 @@ struct HardcodedPasswordArgumentRule: Rule {
     static let description = RuleDescription(
         identifier: "hardcoded_password_argument",
         name: "Hardcoded Password Argument",
-        description: "Supply passwords to credential APIs at runtime instead of embedding them in source.",
+        description: "Supply passwords to credential APIs at runtime instead of embedding them in source",
         rationale: """
             A password compiled into an application can be recovered from its source or binary. This rule checks
             nonempty literal `password:` arguments passed to Foundation's `URLCredential` initializer. Register
