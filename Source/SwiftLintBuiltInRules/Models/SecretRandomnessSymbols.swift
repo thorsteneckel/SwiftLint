@@ -103,7 +103,8 @@ struct SecretRandomnessSymbols {
     }
 
     func offset(_ token: TokenSyntax) -> Int64? {
-        guard let info = cursor(token), info["key.filepath"] as? String == path.filepath else { return nil }
+        guard let info = cursor(token),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String) else { return nil }
         return info["key.offset"] as? Int64
     }
 
