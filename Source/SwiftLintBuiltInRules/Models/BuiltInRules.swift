@@ -730,6 +730,7 @@ public let builtInRules: [any Rule.Type] = [
     UnqualifiedPrintCallRule.self,
     UnreachableRegexBackreferenceRule.self,
     UnreadLocalWriteRule.self,
+    UnrestrictedArchiveDecoderRule.self,
     UntypedErrorInCatchRule.self,
     UnusedClosureParameterRule.self,
     UnusedControlFlowLabelRule.self,

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unrestricted_archive_decoder` analyzer rule for external archive data.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_catch_scope` analyzer rule to detect
   unrestricted error handling inside a function with a limited error contract.  
   [thorsteneckel](https://github.com/thorsteneckel)
