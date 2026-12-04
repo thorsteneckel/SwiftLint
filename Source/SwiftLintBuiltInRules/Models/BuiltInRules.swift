@@ -503,6 +503,7 @@ public let builtInRules: [any Rule.Type] = [
     ProtectedPackageTargetNameRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
     PublicAPIEdgeUnderscoreRule.self,
+    PublicDefaultLiteralLengthRule.self,
     PublicDocCSummaryRule.self,
     PublicMethodCountRule.self,
     QuickDiscouragedCallRule.self,

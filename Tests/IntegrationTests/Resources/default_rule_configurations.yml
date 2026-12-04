@@ -2731,6 +2731,14 @@ public_api_edge_underscore:
   meta:
     opt-in: true
     correctable: false
+public_default_literal_length:
+  severity: warning
+  library_modules: []
+  maximum_source_bytes: 0
+  maximum_source_characters: 0
+  meta:
+    opt-in: true
+    correctable: false
 public_docc_summary:
   severity: warning
   meta:

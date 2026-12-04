@@ -194,17 +194,17 @@ struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct PublicDocCSummaryRuleGeneratedTests {
+struct PublicDefaultLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PublicDocCSummaryRule.description)
+        verifyRule(PublicDefaultLiteralLengthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PublicMethodCountRuleGeneratedTests {
+struct PublicDocCSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PublicMethodCountRule.description)
+        verifyRule(PublicDocCSummaryRule.description)
     }
 }

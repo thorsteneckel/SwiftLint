@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `public_default_literal_length` analyzer rule for published library API defaults.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `inexact_integer_metric` analyzer rule to detect
   integer conversions that round a configured exact metric argument.  
   [thorsteneckel](https://github.com/thorsteneckel)
