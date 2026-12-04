@@ -1,3 +1,8 @@
+abc_size:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 accessibility_label_for_image:
   severity: warning
   meta:
