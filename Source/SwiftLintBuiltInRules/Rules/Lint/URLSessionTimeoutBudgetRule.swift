@@ -39,18 +39,10 @@ struct URLSessionTimeoutBudgetRule: AnalyzerRule {
         let visitor = Visitor(viewMode: .sourceAccurate)
         visitor.walk(tree)
         let resolver = Resolver(path: path, arguments: compilerArguments, constants: visitor.constants)
-        var owners = [AbsolutePosition: String]()
+        var owners = EnclosingTypeNames(path: path, arguments: compilerArguments)
         return visitor.settings.compactMap { setting in
-            guard let token = Self.owner(of: setting.token) else { return nil }
-            let name: String
-            if let cached = owners[token.position] {
-                name = cached
-            } else {
-                guard let resolved = resolver.symbol(token, system: false) else { return nil }
-                name = resolved.joined(separator: ".")
-                owners[token.position] = name
-            }
-            guard let client = budgets[name], let kind = resolver.kind(of: setting),
+            guard let name = owners.name(containing: setting.token), let client = budgets[name],
+                  let kind = resolver.kind(of: setting),
                   let limit = kind == .resource ? client.resource : client.requestIdle,
                   let seconds = resolver.seconds(setting.value), seconds > limit else { return nil }
             let reason = "\(name) sets a \(kind.rawValue) timeout of \(seconds)s, above its \(limit)s budget"
@@ -58,21 +50,6 @@ struct URLSessionTimeoutBudgetRule: AnalyzerRule {
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: location, reason: reason)
         }
-    }
-
-    private static func owner(of token: TokenSyntax) -> TokenSyntax? {
-        var parent = token.parent
-        while let node = parent {
-            if let ext = node.as(ExtensionDeclSyntax.self) {
-                return ext.extendedType.as(IdentifierTypeSyntax.self)?.name ??
-                    ext.extendedType.as(MemberTypeSyntax.self)?.name
-            }
-            if node.asProtocol((any DeclGroupSyntax).self) != nil {
-                return node.asProtocol((any NamedDeclSyntax).self)?.name
-            }
-            parent = node.parent
-        }
-        return nil
     }
 }
 
@@ -173,8 +150,8 @@ private extension URLSessionTimeoutBudgetRule {
             }
         }
 
-        func symbol(_ token: TokenSyntax, system: Bool = true) -> [String]? {
-            ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments, requiringSystem: system)?.components
+        private func symbol(_ token: TokenSyntax) -> [String]? {
+            ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments, requiringSystem: true)?.components
         }
     }
 }
