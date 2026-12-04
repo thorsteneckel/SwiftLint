@@ -34,7 +34,9 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
         guard let calls = FoundationProcessCalls(file: file, arguments: compilerArguments) else { return [] }
         let launches = calls.launches
         guard !launches.isEmpty else { return [] }
-        let origins = ProcessInputOrigins(file: file, calls: calls, configured: sources)
+        let origins = ConfiguredInputOrigins(
+            file: file, path: calls.path, arguments: calls.arguments, constants: calls.constants, configured: sources
+        )
         return launches.flatMap { launch -> [StyleViolation] in
             let parameters = origins.parameters(in: launch.run)
             guard !parameters.isEmpty else { return [] }
@@ -60,7 +62,7 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
     }
 
     private func externalProgram(
-        _ program: ExprSyntax, calls: FoundationProcessCalls, origins: ProcessInputOrigins, parameters: Set<Int>
+        _ program: ExprSyntax, calls: FoundationProcessCalls, origins: ConfiguredInputOrigins, parameters: Set<Int>
     ) -> ExprSyntax? {
         if origins.reaches(program, parameters: parameters) { return program }
         guard let url = calls.value(program)?.as(FunctionCallExprSyntax.self), let first = url.arguments.first,
