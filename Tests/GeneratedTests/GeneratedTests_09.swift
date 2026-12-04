@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineParametersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineParametersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineTernaryExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideSubscriptsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideSubscriptsRule.description)
     }
 }
