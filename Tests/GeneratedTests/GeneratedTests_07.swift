@@ -162,6 +162,14 @@ struct ErrorTypeSuffixRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EventSourcePollingLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EventSourcePollingLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExcessiveFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitEmptyClosureParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitEmptyClosureParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitEnumRawValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitEnumRawValueRule.description)
     }
 }

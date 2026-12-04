@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `event_source_polling_loop` analyzer rule to detect
+  fixed-delay polling of a configured application event source.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `self_retaining_method_cache` analyzer rule to detect a retain cycle
   from a private method dictionary back to its owner.  
   [thorsteneckel](https://github.com/thorsteneckel)

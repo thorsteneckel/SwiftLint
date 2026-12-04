@@ -913,6 +913,12 @@ error_type_suffix:
   meta:
     opt-in: true
     correctable: false
+event_source_polling_loop:
+  severity: warning
+  event_sources: {}
+  meta:
+    opt-in: true
+    correctable: false
 excessive_file_permissions:
   severity: warning
   file_forbidden_bits: "0o002"

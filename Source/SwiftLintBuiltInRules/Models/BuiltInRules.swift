@@ -174,6 +174,7 @@ public let builtInRules: [any Rule.Type] = [
     EnumCaseAssociatedValuesLengthRule.self,
     EnvironmentKeySpellingRule.self,
     ErrorTypeSuffixRule.self,
+    EventSourcePollingLoopRule.self,
     ExcessiveFilePermissionsRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,

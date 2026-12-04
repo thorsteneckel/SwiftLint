@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImplicitlyUnwrappedOptionalRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImportsAtTopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LazyRangeMapToSetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LazyRangeMapToSetRule.description)
     }
 }
