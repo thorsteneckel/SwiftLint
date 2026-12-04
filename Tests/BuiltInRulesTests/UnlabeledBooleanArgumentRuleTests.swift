@@ -1,3 +1,6 @@
+import Foundation
+import SourceKittenFramework
+@testable import SwiftLintBuiltInRules
 import SwiftLintCore
 import TestHelpers
 import Testing
@@ -32,6 +35,29 @@ struct UnlabeledBooleanArgumentRuleTests {
         #expect(findings.compactMap(\.location.line) == [10, 17])
         #expect(findings.allSatisfy { $0.severity == .error })
     }
+
+    #if os(macOS)
+        @Test(.enabled(if: !Request.disableSourceKit), .temporaryDirectory, .sourceKitRequestsWithoutRule)
+        func checksOnlyCompilerInputsThroughDirectoryAliases() throws {
+            let directory = URL.cwd.appendingPathComponent("real", isDirectory: true)
+            let alias = URL.cwd.appendingPathComponent("alias", isDirectory: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: directory)
+            let library = directory.appendingPathComponent("Library.swift")
+            let client = directory.appendingPathComponent("Client.swift")
+            try "func render(_ flag: Bool) {}\n".write(to: library, atomically: true, encoding: .utf8)
+            try "func show() { render(true) }\n".write(to: client, atomically: true, encoding: .utf8)
+            let aliasClient = alias.appendingPathComponent("Client.swift")
+            let aliasLibrary = alias.appendingPathComponent("Library.swift")
+            let file = try #require(SwiftLintFile(path: aliasClient, isTestFile: true))
+            let rule = UnlabeledBooleanArgumentRule()
+            let common = ["-module-name", "Fixture", "-sdk", sdkPath()]
+            let included = common + [aliasClient.filepath, aliasLibrary.filepath]
+            #expect(rule.validate(file: file, compilerArguments: included).compactMap(\.location.line) == [1])
+            let excluded = common + [aliasClient.filepath]
+            #expect(rule.validate(file: file, compilerArguments: excluded).isEmpty)
+        }
+    #endif
 
     @Test
     func preservesProtocolAndOverrideSignaturesAndNonBooleanParameters() throws {
