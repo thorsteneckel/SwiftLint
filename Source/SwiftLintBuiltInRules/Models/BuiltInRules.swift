@@ -31,6 +31,7 @@ public let builtInRules: [any Rule.Type] = [
     BlankLineBetweenMethodsRule.self,
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,
+    BusinessCurrentDayCalendarRule.self,
     BusinessProcessEnvironmentRule.self,
     CaptureVariableRule.self,
     CatchOnlyTestAssertionRule.self,

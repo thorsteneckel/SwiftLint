@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyParametersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyParametersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FatalErrorMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHandleReadingURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHandleReadingURLRule.description)
     }
 }

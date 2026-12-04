@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CompactShortFunctionSignatureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactShortFunctionSignatureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DecimalExponentCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DecimalExponentCaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DecimalFloatingPointLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DecimalFloatingPointLiteralRule.description)
     }
 }

@@ -18,6 +18,14 @@ struct BlockBasedKVORuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BusinessCurrentDayCalendarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessCurrentDayCalendarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessProcessEnvironmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompactLiteralRangeSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompactLiteralRangeSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompactShortFunctionSignatureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompactShortFunctionSignatureRule.description)
     }
 }

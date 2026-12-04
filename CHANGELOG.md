@@ -708,6 +708,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the `single_element_contains` analyzer rule for searching a one-element array of standard values.
+* Add the opt-in `business_current_day_calendar` analyzer rule to detect
+  implicit user time zones in business-day calculations for today.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

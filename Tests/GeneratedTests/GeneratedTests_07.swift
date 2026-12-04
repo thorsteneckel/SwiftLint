@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileHandleReadingURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileHandleReadingURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionParameterCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct GenericTypeNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(GenericTypeNameRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DecimalFloatingPointLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DecimalFloatingPointLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCFieldCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCFieldCapitalizationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCHeadingWithoutBlankLineRule.description)
     }
 }
