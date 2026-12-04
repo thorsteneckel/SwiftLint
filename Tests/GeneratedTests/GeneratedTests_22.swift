@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StringSplitEndFieldRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StringSplitEndFieldRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingCommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingCommentSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingNewlineRule.description)
     }
 }

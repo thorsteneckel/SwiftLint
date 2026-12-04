@@ -66,6 +66,14 @@ struct BlockBasedKVORuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlockingCooperativeCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlockingCooperativeCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessCurrentDayCalendarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CollectionLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CollectionLiteralLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CollidingDictionaryKeyTransformationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CollidingDictionaryKeyTransformationRule.description)
     }
 }

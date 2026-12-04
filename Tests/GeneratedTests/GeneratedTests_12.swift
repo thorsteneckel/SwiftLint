@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyNSGeometryFunctionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyNSGeometryFunctionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyObjcTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MemberAccessDotPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MemberAccessDotPositionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MemberAfterOpeningBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MemberAfterOpeningBraceRule.description)
     }
 }

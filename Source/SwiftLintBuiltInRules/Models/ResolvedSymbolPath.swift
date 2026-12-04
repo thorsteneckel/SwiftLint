@@ -15,6 +15,9 @@ struct ResolvedSymbolPath {
     }
 
     let components: [String]
+    let preciseIdentifier: String
+    let declarationText: String?
+    let isMainActorIsolated: Bool
     let introduction: Introduction?
 
     init?(at token: TokenSyntax, in file: URL, compilerArguments: [String], requiringSystem: Bool = false) {
@@ -33,6 +36,15 @@ struct ResolvedSymbolPath {
               let json = info["key.symbol_graph"] as? String,
               let graph = try? JSONDecoder().decode(Graph.self, from: Data(json.utf8)),
               let symbol = graph.symbols.first(where: { $0.identifier.precise == usr }) else { return nil }
+        preciseIdentifier = usr
+        declarationText = symbol.declarationFragments?.value?.map(\.spelling).joined()
+        let declarationKeywords = ["func", "init", "deinit", "var", "let", "subscript"]
+        let attributes = symbol.declarationFragments?.value?.prefix { fragment in
+            fragment.kind != "keyword" || !declarationKeywords.contains(fragment.spelling)
+        }
+        isMainActorIsolated = attributes?.contains {
+            $0.kind == "attribute" && $0.preciseIdentifier == "s:ScM"
+        } == true
         components = [graph.module.name] + symbol.pathComponents
         if let domain = graph.module.platform?.value?.availabilityDomain,
            let entry = symbol.availability?.value?.first(where: { $0.domain == domain }),
@@ -96,7 +108,14 @@ private struct Graph: Decodable {
     struct Symbol: Decodable {
         let identifier: SymbolIdentifier
         let pathComponents: [String]
+        let declarationFragments: Metadata<[Fragment]>?
         let availability: Metadata<[Availability]>?
+    }
+
+    struct Fragment: Decodable {
+        let kind: String
+        let spelling: String
+        let preciseIdentifier: String?
     }
 
     struct SymbolIdentifier: Decodable {

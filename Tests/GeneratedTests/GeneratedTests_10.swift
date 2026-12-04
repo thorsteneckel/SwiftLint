@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InlineStatementCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InlineStatementCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InlineSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InlineSwiftLintCommandRule.description)
     }
 }

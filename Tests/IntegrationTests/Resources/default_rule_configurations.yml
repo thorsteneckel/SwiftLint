@@ -167,6 +167,13 @@ block_based_kvo:
   meta:
     opt-in: false
     correctable: false
+blocking_cooperative_call:
+  severity: warning
+  additional_calls: {}
+  dedicated_executors: []
+  meta:
+    opt-in: true
+    correctable: false
 business_current_day_calendar:
   severity: warning
   business_types: []

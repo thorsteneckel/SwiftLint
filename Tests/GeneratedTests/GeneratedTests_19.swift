@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantMappedArrayRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantMappedArrayRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedAPIMemberRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedAPIMemberRule.description)
     }
 }

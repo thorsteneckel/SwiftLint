@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CollidingDictionaryKeyTransformationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollidingDictionaryKeyTransformationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConfusableStringScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConfusableStringScalarRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConsecutiveArrayAppendsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConsecutiveArrayAppendsRule.description)
     }
 }

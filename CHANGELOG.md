@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blocking_cooperative_call` analyzer rule to detect
+  blocking waits and synchronous I/O on the main actor or in a cooperative task.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `combinable_counting_loops` analyzer rule to detect independent counts
   that can share a single pass over the same array of integers.  
   [thorsteneckel](https://github.com/thorsteneckel)
