@@ -2252,6 +2252,11 @@ redundant_full_array_slice:
   meta:
     opt-in: true
     correctable: false
+redundant_initializer_nil_check:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_iso_utc_normalization:
   severity: warning
   rfc3339_input_sources: []

@@ -114,6 +114,14 @@ struct RedundantISOUTCNormalizationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantInitializerNilCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantInitializerNilCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantSetAccessControlRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantSetAccessControlRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSortedArrayRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSortedArrayRule.description)
     }
 }

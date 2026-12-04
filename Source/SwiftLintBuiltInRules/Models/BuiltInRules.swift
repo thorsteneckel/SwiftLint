@@ -418,6 +418,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantFloatingPointRoundingRule.self,
     RedundantFullArraySliceRule.self,
     RedundantISOUTCNormalizationRule.self,
+    RedundantInitializerNilCheckRule.self,
     RedundantJoinedStringMapRule.self,
     RedundantJumpLabelRule.self,
     RedundantMappedArrayRule.self,

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `redundant_initializer_nil_check` analyzer rule to detect nil checks on
+  stored optionals before their first value is assigned in an initializer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `switch_for_equality_alternatives` analyzer rule for disjunctions of literal comparisons.
   [thorsteneckel](https://github.com/thorsteneckel)
 
