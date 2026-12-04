@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StatementCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StatementCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
     }
 }

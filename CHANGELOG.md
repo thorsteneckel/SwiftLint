@@ -604,6 +604,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add a `direct_string_iteration` analyzer rule for redundant character arrays in `for` loops.
+* Add the opt-in `decimal_floating_point_literal` analyzer rule to detect
+  binary floating-point literals converted to Foundation Decimal.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

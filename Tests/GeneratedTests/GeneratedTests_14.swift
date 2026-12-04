@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantFullArraySliceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantFullArraySliceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJumpLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReturnCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReturnCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReturnValueFromVoidFunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReturnValueFromVoidFunctionRule.description)
     }
 }

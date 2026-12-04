@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateToolDirectiveRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateToolDirectiveRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitEnumRawValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitEnumRawValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitInitRule.description)
     }
 }

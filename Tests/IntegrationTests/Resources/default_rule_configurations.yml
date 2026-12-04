@@ -343,6 +343,11 @@ decimal_exponent_case:
   meta:
     opt-in: true
     correctable: false
+decimal_floating_point_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 deployment_target:
   severity: warning
   iOSApplicationExtension_deployment_target: 7.0

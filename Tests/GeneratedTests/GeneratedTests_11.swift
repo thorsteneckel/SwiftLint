@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoMagicNumbersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoMagicNumbersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoNestedTernaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalDataStringConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalDataStringConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalEnumCaseMatchingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalEnumCaseMatchingRule.description)
     }
 }

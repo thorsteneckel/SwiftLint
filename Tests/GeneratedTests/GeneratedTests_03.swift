@@ -130,6 +130,14 @@ struct DecimalExponentCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DecimalFloatingPointLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DecimalFloatingPointLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedVoidMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedVoidMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedAssertRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedAssertRule.description)
     }
 }

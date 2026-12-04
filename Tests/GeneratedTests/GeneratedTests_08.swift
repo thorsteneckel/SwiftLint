@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InlineSwiftLintCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InlineSwiftLintCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LineLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralExpressionEndIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralExpressionEndIndentationRule.description)
     }
 }

@@ -70,6 +70,7 @@ public let builtInRules: [any Rule.Type] = [
     ConvenienceTypeRule.self,
     CyclomaticComplexityRule.self,
     DecimalExponentCaseRule.self,
+    DecimalFloatingPointLiteralRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
     DirectObjectIdentityRule.self,
