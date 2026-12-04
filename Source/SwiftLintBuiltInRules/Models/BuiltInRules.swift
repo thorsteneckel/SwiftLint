@@ -1,5 +1,8 @@
 // GENERATED FILE. DO NOT EDIT!
 
+// swiftlint:disable:next blanket_disable_command superfluous_disable_command
+// swiftlint:disable file_length
+
 /// The rule list containing all available rules built into SwiftLint.
 public let builtInRules: [any Rule.Type] = [
     ABCSizeRule.self,
