@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLReachabilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLReachabilityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLRegularFileCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionDefaultParameterAtEndRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FunctionNameWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FunctionNameWhitespaceRule.description)
     }
 }

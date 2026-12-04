@@ -185,6 +185,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyXCTestMethodRule.self,
     EndIndexSubscriptRule.self,
     EnumCaseAssociatedValuesLengthRule.self,
+    EnumKeyedOptionsRule.self,
     EnvironmentKeySpellingRule.self,
     ErrorTypeSuffixRule.self,
     EventSourcePollingLoopRule.self,

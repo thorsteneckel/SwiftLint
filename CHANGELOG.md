@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `enum_keyed_options` analyzer rule to suggest typed keys for private Bool
+  options already documented and used through a string-backed enum.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_syntax_node_conversion` analyzer rule to detect
   concrete syntax nodes erased and immediately recovered as their original type.  
   [thorsteneckel](https://github.com/thorsteneckel)

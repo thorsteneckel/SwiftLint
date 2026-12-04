@@ -50,6 +50,14 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EnumKeyedOptionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnumKeyedOptionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnvironmentKeySpellingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExternalXMLParserPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExternalXMLParserPolicyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FallthroughRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FallthroughRule.description)
     }
 }

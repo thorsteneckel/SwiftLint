@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FallthroughRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FallthroughRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLPathExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLPathExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLReachabilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLReachabilityRule.description)
     }
 }

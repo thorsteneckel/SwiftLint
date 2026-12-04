@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FunctionNameWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctionNameWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IndentationWidthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InlineStatementCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InlineStatementCommentRule.description)
     }
 }
