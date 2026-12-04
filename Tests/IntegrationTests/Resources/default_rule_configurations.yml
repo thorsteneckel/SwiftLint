@@ -307,6 +307,11 @@ enum_case_associated_values_count:
   meta:
     opt-in: true
     correctable: false
+enum_keyed_options:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error
