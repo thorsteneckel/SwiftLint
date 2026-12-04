@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `digits_without_base_prefix` analyzer rule to detect
+  unsigned formatting that immediately discards its base prefix.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
