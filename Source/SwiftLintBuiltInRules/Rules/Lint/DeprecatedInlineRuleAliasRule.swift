@@ -2,7 +2,7 @@ import SwiftLintCore
 
 struct DeprecatedInlineRuleAliasRule: OptInRule, SourceKitFreeRule {
     var configuration = SeverityConfiguration<Self>(.warning)
-    private static let deprecatedAliases = Set(builtInRules.flatMap(\.description.deprecatedAliases))
+    private static let deprecatedAliases = Set(builtInRules.flatMap { $0.description.deprecatedAliases })
 
     static let description = RuleDescription(
         identifier: "deprecated_inline_rule_alias",
