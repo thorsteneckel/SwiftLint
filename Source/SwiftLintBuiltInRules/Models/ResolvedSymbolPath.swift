@@ -17,6 +17,8 @@ struct ResolvedSymbolPath {
     let components: [String]
     let preciseIdentifier: String
     let declarationText: String?
+    let isPublicAPI: Bool
+    let isIndependentDeclarationAtToken: Bool
     let isMainActorIsolated: Bool
     let introduction: Introduction?
 
@@ -37,6 +39,13 @@ struct ResolvedSymbolPath {
               let graph = try? JSONDecoder().decode(Graph.self, from: Data(json.utf8)),
               let symbol = graph.symbols.first(where: { $0.identifier.precise == usr }) else { return nil }
         preciseIdentifier = usr
+        isPublicAPI = ["public", "open"].contains(symbol.accessLevel?.value ?? "") &&
+            (symbol.spi == nil || symbol.spi?.value == false)
+        isIndependentDeclarationAtToken = info["key.decl_lang"] as? String == "source.lang.swift" &&
+            (info["key.kind"] as? String)?.hasPrefix("source.lang.swift.decl.") == true &&
+            info["key.filepath"] as? String == file.filepath &&
+            info["key.offset"] as? Int64 == Int64(token.positionAfterSkippingLeadingTrivia.utf8Offset) &&
+            info["key.overrides"] == nil
         declarationText = symbol.declarationFragments?.value?.map(\.spelling).joined()
         let declarationKeywords = ["func", "init", "deinit", "var", "let", "subscript"]
         let attributes = symbol.declarationFragments?.value?.prefix { fragment in
@@ -106,6 +115,8 @@ private struct Graph: Decodable {
     }
 
     struct Symbol: Decodable {
+        let accessLevel: Metadata<String>?
+        let spi: Metadata<Bool>?
         let identifier: SymbolIdentifier
         let pathComponents: [String]
         let declarationFragments: Metadata<[Fragment]>?

@@ -98,6 +98,14 @@ struct RestrictedControlFlowLabelsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedExportNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedExportNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedGlobalSymbolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SemicolonSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SerialIndependentJobsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SerialIndependentJobsRule.description)
     }
 }

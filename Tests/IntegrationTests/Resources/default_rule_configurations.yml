@@ -2799,6 +2799,13 @@ restricted_control_flow_labels:
   meta:
     opt-in: true
     correctable: false
+restricted_export_name:
+  severity: warning
+  names: {}
+  released_symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_global_symbol:
   severity: warning
   symbols: {}

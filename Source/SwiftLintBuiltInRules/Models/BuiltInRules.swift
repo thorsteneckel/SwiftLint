@@ -516,6 +516,7 @@ public let builtInRules: [any Rule.Type] = [
     RequiredImportsRule.self,
     RestrictedAPIMemberRule.self,
     RestrictedControlFlowLabelsRule.self,
+    RestrictedExportNameRule.self,
     RestrictedGlobalSymbolRule.self,
     RestrictedImportsRule.self,
     RestrictedLocalVariableNamesRule.self,
