@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypedErrorExpectationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypedErrorExpectationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypedLocalKVCPropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededExtendedStringDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededExtendedStringDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededOverrideRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededOverrideRule.description)
     }
 }

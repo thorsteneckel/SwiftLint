@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvariantDictionaryLoopKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvariantDictionaryLoopKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyUIGraphicsFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyUIGraphicsFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LetVarWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LetVarWhitespaceRule.description)
     }
 }

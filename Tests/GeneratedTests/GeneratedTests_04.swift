@@ -82,6 +82,14 @@ struct ConditionalLiteralReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConditionalReturnExpressionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalReturnExpressionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalReturnsOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContainsOverRangeNilComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContainsOverRangeNilComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContextualCollectionLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContextualCollectionLiteralRule.description)
     }
 }

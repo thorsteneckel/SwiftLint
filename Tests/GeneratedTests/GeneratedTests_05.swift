@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContextualCollectionLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContextualCollectionLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContextualEmptyInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DictionaryValueTransformationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DictionaryValueTransformationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DigitsWithoutBasePrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DigitsWithoutBasePrefixRule.description)
     }
 }

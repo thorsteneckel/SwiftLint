@@ -89,6 +89,7 @@ public let builtInRules: [any Rule.Type] = [
     ConditionalAssignmentRule.self,
     ConditionalIntegerMinMaxRule.self,
     ConditionalLiteralReturnRule.self,
+    ConditionalReturnExpressionRule.self,
     ConditionalReturnsOnNewlineRule.self,
     ConditionalSelfAssignmentBranchRule.self,
     ConflictingErrorLogPrivacyRule.self,

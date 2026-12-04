@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `conditional_return_expression` analyzer rule that checks whether
+  two value-returning branches can use a ternary or an `if` expression.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_identifier_component` analyzer rule to match complete naming components.
   [thorsteneckel](https://github.com/thorsteneckel)
 

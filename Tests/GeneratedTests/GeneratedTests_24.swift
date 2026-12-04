@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedRegexSpacesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedRegexSpacesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedScalarConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SNMPSessionPrivacyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SNMPSessionPrivacyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SSHHostKeyDecisionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SSHHostKeyDecisionRule.description)
     }
 }
