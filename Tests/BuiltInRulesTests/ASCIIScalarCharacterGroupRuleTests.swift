@@ -31,6 +31,27 @@ struct ASCIIScalarCharacterGroupRuleTests {
         #expect(messages.compactMap(\.location.line) == [5, 6, 7])
     }
 
+    @Test(.enabled(if: !Request.disableSourceKit))
+    func resolvesLocalAliasesThroughSymlinkedSourcePath() throws {
+        let source = URL.cwd.appending(path: "ASCIIOriginal.swift")
+        let alias = URL.cwd.appending(path: "ASCIILink.swift")
+        try """
+            import Foundation
+            func check(_ scalar: Unicode.Scalar) {
+                let digits = "0123456789"
+                let set = CharacterSet(charactersIn: digits)
+                _ = set.contains(scalar)
+            }
+            """.write(to: source, atomically: true, encoding: .utf8)
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: source)
+        for path in [source, alias] {
+            let file = try #require(SwiftLintFile(path: path, isTestFile: true))
+            let args = ["-module-name", "App", "-sdk", sdkPath(), path.filepath]
+            let findings = ASCIIScalarCharacterGroupRule().validate(file: file, compilerArguments: args)
+            #expect(findings.compactMap(\.location.line) == [5])
+        }
+    }
+
     @Test
     func preservesInternationalInputBoundaries() {
         #expect(CharacterSet.decimalDigits.contains("９"))
