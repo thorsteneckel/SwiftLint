@@ -197,8 +197,7 @@ private extension URL {
     func localBinding(at offset: Int, arguments: [String]) -> Int? {
         guard let data = cursor(at: offset, arguments: arguments),
               data["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              let source = data["key.filepath"] as? String, source == filepath ||
-                  URL(fileURLWithPath: source).resolvingSymlinksInPath() == resolvingSymlinksInPath(),
+              matchesSourceKitFilePath(data["key.filepath"] as? String),
               let declaration = data["key.offset"] as? Int64 else { return nil }
         return Int(declaration)
     }
