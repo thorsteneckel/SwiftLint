@@ -10,14 +10,6 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct SourcePathLogGroupRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SourcePathLogGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
 struct StandardFileHandlesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -206,5 +198,13 @@ struct TrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingCommaRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct TrailingCommentSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingCommentSpacingRule.description)
     }
 }

@@ -10,14 +10,6 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct CommentedOutCodeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommentedOutCodeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
 struct CompactEmptyTypeBodyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -206,5 +198,13 @@ struct ControlStatementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ControlStatementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ConvenienceTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConvenienceTypeRule.description)
     }
 }

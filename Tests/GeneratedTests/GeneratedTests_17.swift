@@ -10,14 +10,6 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -206,5 +198,13 @@ struct SortedPackageDependencyURLsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedPackageDependencyURLsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct SourcePathLogGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SourcePathLogGroupRule.description)
     }
 }

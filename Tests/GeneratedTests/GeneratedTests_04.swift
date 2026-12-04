@@ -10,14 +10,6 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct ConvenienceTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConvenienceTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
 struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -206,5 +198,13 @@ struct DoCatchStatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DoCatchStatementCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct DocBlockClosingNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocBlockClosingNewlineRule.description)
     }
 }

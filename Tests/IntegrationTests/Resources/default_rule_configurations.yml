@@ -142,11 +142,6 @@ block_based_kvo:
   meta:
     opt-in: false
     correctable: false
-boolean_conditional_or:
-  severity: warning
-  meta:
-    opt-in: true
-    correctable: false
 business_current_day_calendar:
   severity: warning
   business_types: []
