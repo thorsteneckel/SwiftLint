@@ -50,6 +50,14 @@ struct EmptyXCTestMethodRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EndIndexSubscriptRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EndIndexSubscriptRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
