@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `constant_boolean_condition` rule for literal conditions.  
+* Add the opt-in `constant_boolean_condition` rule for literal conditions, with an
+  optional check for simple `while false` conditions.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
