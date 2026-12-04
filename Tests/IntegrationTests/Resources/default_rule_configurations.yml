@@ -1201,6 +1201,11 @@ literal_identifier_concatenation:
   meta:
     opt-in: true
     correctable: false
+literal_metatype:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 literal_pair_tuple_assignment:
   severity: warning
   meta:

@@ -677,6 +677,7 @@
 * Add the `describing_interpolation` analyzer rule for redundant `String(describing:)` in ordinary text.
 * Add the opt-in `checkout_source_directory` analyzer rule to detect
   ambiguous source directories in checkout-dependent tests and tools.  
+* Add the `literal_metatype` analyzer rule for dynamic type queries on standard literals.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

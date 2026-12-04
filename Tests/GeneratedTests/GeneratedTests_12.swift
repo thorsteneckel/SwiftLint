@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideSubscriptsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideSubscriptsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageDependencyRationaleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageDependencyRationaleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PackageResourceSourcePathRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PackageResourceSourcePathRule.description)
     }
 }

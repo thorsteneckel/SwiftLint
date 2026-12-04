@@ -221,6 +221,7 @@ public let builtInRules: [any Rule.Type] = [
     LineLengthRule.self,
     LiteralExpressionEndIndentationRule.self,
     LiteralIdentifierConcatenationRule.self,
+    LiteralMetatypeRule.self,
     LiteralPairTupleAssignmentRule.self,
     LocalBindingCountRule.self,
     LocalDocCommentRule.self,

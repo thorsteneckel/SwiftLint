@@ -138,6 +138,14 @@ struct LiteralIdentifierConcatenationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LiteralMetatypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LiteralMetatypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralPairTupleAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MarkRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MemberAccessDotPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MemberAccessDotPositionRule.description)
     }
 }
