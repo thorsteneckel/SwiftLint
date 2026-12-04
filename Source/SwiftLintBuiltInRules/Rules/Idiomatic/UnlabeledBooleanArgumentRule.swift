@@ -103,7 +103,7 @@ struct UnlabeledBooleanArgumentRule: AnalyzerRule {
         }
         guard let type = parameter.type.as(IdentifierTypeSyntax.self)?.name ??
             parameter.type.as(MemberTypeSyntax.self)?.name else { return false }
-        return symbol(type, url, arguments)?.usr == "s:Sb"
+        return symbol(type, url, arguments)?.symbolIdentifier == "s:Sb"
     }
 
     private static func isClearlyNamed(_ name: String, parameter: FunctionParameterSyntax, arity: Int) -> Bool {
