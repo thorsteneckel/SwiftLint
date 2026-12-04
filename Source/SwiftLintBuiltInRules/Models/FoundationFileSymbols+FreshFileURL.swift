@@ -6,7 +6,9 @@ extension FoundationFileSymbols {
     func isFreshFileURL(_ url: ExprSyntax, before item: CodeBlockItemSyntax, constants: FileLocalConstants) -> Bool {
         let expression: ExprSyntax
         if let reference = url.as(DeclReferenceExprSyntax.self) {
-            guard let binding = item.precedingUnsharedConstant(named: reference.baseName) else { return false }
+            guard let binding = item.precedingUnsharedConstant(named: reference.baseName),
+                  let actual = constants.initializer(for: reference.baseName, in: path, arguments: arguments),
+                  actual.expression.id == binding.value.id else { return false }
             expression = binding.value
         } else {
             expression = url
