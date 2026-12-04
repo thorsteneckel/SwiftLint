@@ -24,9 +24,9 @@ struct SwiftAlgorithmsContext {
     func sameImmutableLocal(_ first: TokenSyntax, _ second: TokenSyntax) -> Bool {
         guard first.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments),
               let usr = Self.symbol(at: first.positionAfterSkippingLeadingTrivia.utf8Offset,
-                                    in: path, arguments: arguments)?.usr else { return false }
+                                    in: path, arguments: arguments)?.symbolIdentifier else { return false }
         return Self.symbol(at: second.positionAfterSkippingLeadingTrivia.utf8Offset,
-                           in: path, arguments: arguments)?.usr == usr
+                           in: path, arguments: arguments)?.symbolIdentifier == usr
     }
 
     func verify(

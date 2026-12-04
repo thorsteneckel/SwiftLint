@@ -113,7 +113,7 @@ private extension CombinedIntegerExtremaRule {
                 let selected = SwiftAlgorithmsContext.symbol(at: offset, in: updated, arguments: inputs)
                 let types = SourceKitExpressionTypes(file: updated, compilerArguments: inputs)
                 return selected?.moduleName == "Algorithms" &&
-                    selected?.usr == "s:ST10AlgorithmsSL7ElementRpzrlE9minAndMaxAC0C0_AC3maxtSgyF" &&
+                    selected?.symbolIdentifier == "s:ST10AlgorithmsSL7ElementRpzrlE9minAndMaxAC0C0_AC3maxtSgyF" &&
                     types[base..<(base + call.utf8.count)] == "Swift.Optional<(\(integer), \(integer))>"
             }
         }
