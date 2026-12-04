@@ -503,6 +503,7 @@ public let builtInRules: [any Rule.Type] = [
     ScalarIdentityConversionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
+    SelfRetainingMethodCacheRule.self,
     SemicolonSpacingRule.self,
     SetInsertLoopRule.self,
     ShippingDebugTrapRule.self,

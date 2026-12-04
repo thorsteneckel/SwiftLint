@@ -194,17 +194,17 @@ struct SelfInPropertyInitializationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct SemicolonSpacingRuleGeneratedTests {
+struct SelfRetainingMethodCacheRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SemicolonSpacingRule.description)
+        verifyRule(SelfRetainingMethodCacheRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SetInsertLoopRuleGeneratedTests {
+struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SetInsertLoopRule.description)
+        verifyRule(SemicolonSpacingRule.description)
     }
 }

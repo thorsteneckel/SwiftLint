@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `self_retaining_method_cache` analyzer rule to detect a retain cycle
+  from a private method dictionary back to its owner.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `long_event_wait_sleep` analyzer rule to detect
   fixed sleeps beyond the configured threshold in functions that wait for an event.  
   [thorsteneckel](https://github.com/thorsteneckel)

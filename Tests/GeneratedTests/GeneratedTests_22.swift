@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SortedPackageDependencyURLsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SortedPackageDependencyURLsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SourcePathLogGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SyntaxNodeTypePredicateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SyntaxNodeTypePredicateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentAuthorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentAuthorRule.description)
     }
 }
