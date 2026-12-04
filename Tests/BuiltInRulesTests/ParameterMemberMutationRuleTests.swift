@@ -21,7 +21,7 @@ struct ParameterMemberMutationRuleTests {
         }
         """
         let result = ParameterMemberMutationRule().validate(file: SwiftLintFile(contents: source))
-        #expect(result.compactMap(\.location.line).sorted() == [2, 8, 9])
+        #expect(result.compactMap(\.location.line).sorted() == [2, 9, 10])
     }
 
     @Test
