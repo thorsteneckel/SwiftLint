@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `unclosed_local_file_handle` analyzer rule to detect
+  locally owned Foundation file handles that can leave scope without close.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `fresh_lock_for_shared_state` analyzer rule to detect independent locks
   protecting the same counter in parallel iterations.  
   [thorsteneckel](https://github.com/thorsteneckel)

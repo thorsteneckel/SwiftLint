@@ -202,9 +202,9 @@ struct UnchangedWhileConditionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct UndocumentedStreamElementsRuleGeneratedTests {
+struct UnclosedLocalFileHandleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UndocumentedStreamElementsRule.description)
+        verifyRule(UnclosedLocalFileHandleRule.description)
     }
 }

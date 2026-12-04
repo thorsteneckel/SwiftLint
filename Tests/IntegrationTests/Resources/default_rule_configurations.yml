@@ -3302,6 +3302,11 @@ unchanged_while_condition:
   meta:
     opt-in: true
     correctable: false
+unclosed_local_file_handle:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 undocumented_stream_elements:
   severity: warning
   meta:
