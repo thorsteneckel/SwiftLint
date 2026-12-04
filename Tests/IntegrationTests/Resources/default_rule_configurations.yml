@@ -1262,6 +1262,11 @@ negated_standard_comparison:
   meta:
     opt-in: true
     correctable: false
+negative_zero_comparison:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nested_call_closure_depth:
   warning: 3
   error: 5

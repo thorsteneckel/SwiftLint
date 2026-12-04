@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NonTriggeringExampleMarkerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonTriggeringExampleMarkerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NotificationCenterDetachmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferAssetSymbolsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferAssetSymbolsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferConditionListRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferConditionListRule.description)
     }
 }

@@ -576,6 +576,7 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add a `negated_standard_comparison` analyzer rule that checks the selected opposite operator.
+* Add an analyzer rule for comparisons with floating-point negative zero.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

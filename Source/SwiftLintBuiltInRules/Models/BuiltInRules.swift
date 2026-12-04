@@ -236,6 +236,7 @@ public let builtInRules: [any Rule.Type] = [
     NSObjectPreferIsEqualRule.self,
     NegatedIdentifierIfElseRule.self,
     NegatedStandardComparisonRule.self,
+    NegativeZeroComparisonRule.self,
     NestedCallClosureDepthRule.self,
     NestingRule.self,
     NimbleOperatorRule.self,
