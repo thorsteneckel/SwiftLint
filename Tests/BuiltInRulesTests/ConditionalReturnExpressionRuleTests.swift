@@ -1,10 +1,12 @@
+import Foundation
+import SourceKittenFramework
 import SwiftLintCore
 import TestHelpers
 import Testing
 
 @testable import SwiftLintBuiltInRules
 
-@Suite(.rulesRegistered)
+@Suite(.rulesRegistered, .temporaryDirectory, .sourceKitRequestsWithoutRule)
 struct ConditionalReturnExpressionRuleTests {
     @Test
     func choosesATypeCheckedReturnForm() throws {
@@ -19,6 +21,24 @@ struct ConditionalReturnExpressionRuleTests {
             ["Return this short value choice with a ternary expression"])
         #expect(violations(code, config: long, requiresFileOnDisk: true).map(\.reason) ==
             ["Return this value choice with an if expression"])
+    }
+
+    @Test(.enabled(if: !Request.disableSourceKit))
+    func checksReturnChoicesThroughSymlinkedSourcePath() throws {
+        let source = URL.cwd.appending(path: "ReturnOriginal.swift")
+        let alias = URL.cwd.appending(path: "ReturnLink.swift")
+        try """
+            func pick(_ flag: Bool, _ first: () -> Int, _ second: () -> Int) -> Int {
+                if flag { return first() } else { return second() }
+            }
+            """.write(to: source, atomically: true, encoding: .utf8)
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: source)
+        for path in [source, alias] {
+            let file = try #require(SwiftLintFile(path: path, isTestFile: true))
+            let args = ["-module-name", "App", "-sdk", sdkPath(), path.filepath]
+            let findings = ConditionalReturnExpressionRule().validate(file: file, compilerArguments: args)
+            #expect(findings.map(\.reason) == ["Return this short value choice with a ternary expression"])
+        }
     }
 
     @Test
