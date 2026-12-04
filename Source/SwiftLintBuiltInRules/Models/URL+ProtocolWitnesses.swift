@@ -11,7 +11,7 @@ extension URL {
         return Set(index.traverseEntitiesDepthFirst { _, entity -> String? in
             guard entity.kind == "source.lang.swift.decl.function.method.instance",
                   entity.value["key.related"] != nil else { return nil }
-            return entity.usr
+            return entity.symbolIdentifier
         })
     }
 }

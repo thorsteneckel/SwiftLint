@@ -74,7 +74,7 @@ private extension PropertyGetterMethodNameRule {
                 excludedUSRs.formUnion(witnesses)
             }
             for use in uses.references {
-                if let usr = use.getterSymbol(in: url, arguments: compilerArguments)?.usr {
+                if let usr = use.getterSymbol(in: url, arguments: compilerArguments)?.symbolIdentifier {
                     excludedUSRs.insert(usr)
                 } else {
                     unresolvedNames.insert(use.getterName)
@@ -156,12 +156,12 @@ private extension PropertyGetterMethodNameRule {
                 guard written.trimmedDescription.utf8.elementsEqual(result.trimmedDescription.utf8) else { return nil }
             } else {
                 guard let name = result.as(IdentifierTypeSyntax.self)?.name ?? result.as(MemberTypeSyntax.self)?.name,
-                      let primitive = name.getterSymbol(in: path, arguments: arguments)?.usr,
+                      let primitive = name.getterSymbol(in: path, arguments: arguments)?.symbolIdentifier,
                       ["s:SS", "s:Si", "s:Sb", "s:Sd", "s:Sf", "s:Su"].contains(primitive),
                       let type = property.value["key.typeusr"] as? String,
                       type == "$s" + primitive.dropFirst(2) + "D" else { return nil }
             }
-            return methodSymbol.usr
+            return methodSymbol.symbolIdentifier
         }
 
         private static func hasPlainOwner(_ block: MemberBlockSyntax) -> Bool {
