@@ -58,6 +58,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyStringRule.self,
     EmptyXCTestMethodRule.self,
     EnumCaseAssociatedValuesLengthRule.self,
+    EventSourcePollingLoopRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
     ExplicitEnumRawValueRule.self,
