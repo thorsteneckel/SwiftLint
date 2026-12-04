@@ -54,6 +54,13 @@ block_based_kvo:
   meta:
     opt-in: false
     correctable: false
+blocking_event_loop_call:
+  severity: warning
+  additional_calls: {}
+  dedicated_executors: []
+  meta:
+    opt-in: true
+    correctable: false
 capture_variable:
   severity: warning
   meta:
