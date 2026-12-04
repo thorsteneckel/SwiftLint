@@ -4,7 +4,7 @@ import SwiftSyntax
 struct RawQueryFragmentRule: AnalyzerRule {
     var configuration = RawQueryFragmentConfiguration()
 
-    private static var exampleSettings: [String: Any] {
+    private static var exampleSettings: [String: any Sendable] {
         [
             "fragment_parameters": [["function": "main.read(_:field:)", "parameter": "field"]],
             "allowed_fragments": ["label", "title"],
