@@ -116,7 +116,7 @@ private struct IntegerCommutation {
               let selected = standard["key.usr"] as? String,
               let reference = path.integerOrderSymbol(at: right.lowerBound, arguments: arguments),
               reference["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              reference["key.filepath"]?.isEqualTo(path.filepath) == true,
+              path.matchesSourceKitFilePath(reference["key.filepath"] as? String),
               let definition = reference["key.offset"] as? Int64,
               locals.contains(Int(definition)), let variable = reference["key.usr"] as? String else { return false }
         let range = left.lowerBound..<right.upperBound
