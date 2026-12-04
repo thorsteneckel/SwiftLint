@@ -194,17 +194,17 @@ struct TransportUTCTimeZoneRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
+struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
+        verifyRule(TrivialPrivateAccessorMethodsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TypeContentsOrderRuleGeneratedTests {
+struct TypeBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypeContentsOrderRule.description)
+        verifyRule(TypeBodyLengthRule.description)
     }
 }

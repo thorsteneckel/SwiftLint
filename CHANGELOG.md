@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `trivial_private_accessor_methods` analyzer rule to detect private getter
+  and setter methods that only forward to their plain stored field.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `syntax_node_type_predicate` analyzer rule to detect
   Boolean tests of a single SwiftSyntax node kind or cast.  
   [thorsteneckel](https://github.com/thorsteneckel)

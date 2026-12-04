@@ -3022,6 +3022,11 @@ transport_utc_time_zone:
   meta:
     opt-in: true
     correctable: false
+trivial_private_accessor_methods:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 type_body_length:
   warning: 250
   error: 350

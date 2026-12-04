@@ -553,6 +553,7 @@ public let builtInRules: [any Rule.Type] = [
     TrailingWhitespaceRule.self,
     TransportDateFormatterTimeZoneRule.self,
     TransportUTCTimeZoneRule.self,
+    TrivialPrivateAccessorMethodsRule.self,
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,
