@@ -33,10 +33,12 @@ private extension RequiredImportsRule {
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
             guard !configuration.modules.isEmpty, !node.hasError,
                   let first = node.statements.first else { return .skipChildren }
-            var missing = Set(configuration.modules.map { Array($0.utf8) })
+            var missing = configuration.modules.reduce(into: [[UInt8]: String]()) { names, module in
+                names[Array(module.utf8)] = module
+            }
             recordImports(in: node.statements, missing: &missing)
             if !missing.isEmpty {
-                let names = missing.map { String(decoding: $0, as: UTF8.self) }.sorted().joined(separator: ", ")
+                let names = missing.values.sorted().joined(separator: ", ")
                 violations.append(.init(
                     position: first.positionAfterSkippingLeadingTrivia,
                     reason: "Missing required imports: " + names
@@ -45,11 +47,11 @@ private extension RequiredImportsRule {
             return .skipChildren
         }
 
-        private func recordImports(in statements: CodeBlockItemListSyntax, missing: inout Set<[UInt8]>) {
+        private func recordImports(in statements: CodeBlockItemListSyntax, missing: inout [[UInt8]: String]) {
             for statement in statements {
                 if let declaration = statement.item.as(ImportDeclSyntax.self),
                    let root = declaration.path.first, let name = Identifier(root.name)?.name {
-                    missing.remove(Array(name.utf8))
+                    missing.removeValue(forKey: Array(name.utf8))
                 } else if let conditional = statement.item.as(IfConfigDeclSyntax.self) {
                     for clause in conditional.clauses {
                         if case let .statements(items) = clause.elements {
