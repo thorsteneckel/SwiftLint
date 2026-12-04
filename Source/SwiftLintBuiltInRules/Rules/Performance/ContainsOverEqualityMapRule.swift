@@ -142,7 +142,8 @@ private struct EqualitySearch {
             let position = ref.positionAfterSkippingLeadingTrivia.utf8Offset
             guard let info = path.membershipReference(at: position, arguments: arguments),
                   info["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-                  info["key.filepath"]?.isEqualTo(path.filepath) == true, let offset = info["key.offset"] as? Int64,
+                  path.matchesSourceKitFilePath(info["key.filepath"] as? String),
+                  let offset = info["key.offset"] as? Int64,
                   locals.contains(Int(offset)), let usr = info["key.usr"] as? String else { return false }
             original = usr
         } else { original = nil }
