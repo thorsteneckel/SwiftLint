@@ -1096,6 +1096,14 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_identifier_component:
+  severity: warning
+  terms: []
+  case_sensitive: false
+  migrating_symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
