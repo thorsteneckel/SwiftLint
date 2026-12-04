@@ -692,6 +692,7 @@ public let builtInRules: [any Rule.Type] = [
     TypedLocalKVCPropertyRule.self,
     TypedPathComponentAppendRule.self,
     TypesafeArrayInitRule.self,
+    URLConsumerSchemeRule.self,
     URLSessionTimeoutBudgetRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,

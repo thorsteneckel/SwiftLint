@@ -106,6 +106,14 @@ struct TypesafeArrayInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct URLConsumerSchemeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(URLConsumerSchemeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct URLSessionTimeoutBudgetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UndocumentedStreamElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UndocumentedStreamElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
     }
 }

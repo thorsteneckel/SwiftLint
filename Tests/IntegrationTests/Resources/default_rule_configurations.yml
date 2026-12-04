@@ -4017,6 +4017,14 @@ unused_void_expression:
   meta:
     opt-in: true
     correctable: false
+url_consumer_scheme:
+  severity: warning
+  network_schemes: []
+  application_schemes: []
+  data_schemes: []
+  meta:
+    opt-in: true
+    correctable: false
 url_session_timeout_budget:
   severity: warning
   client_budgets: []

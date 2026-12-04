@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `url_consumer_scheme` analyzer rule to detect
+  URL schemes outside the receiving API’s configured allowlist.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `secret_randomness_source` analyzer rule for security-sensitive random inputs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
