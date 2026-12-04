@@ -117,6 +117,7 @@ public let builtInRules: [any Rule.Type] = [
     LiteralExpressionEndIndentationRule.self,
     LocalDocCommentRule.self,
     LowerACLThanParentRule.self,
+    ManualVersionComponentsRule.self,
     MarkRule.self,
     MissingDocsRule.self,
     ModifierOrderRule.self,
