@@ -308,6 +308,7 @@ public let builtInRules: [any Rule.Type] = [
     ReassignedCatchBindingRule.self,
     ReduceBooleanRule.self,
     ReduceIntoRule.self,
+    RedundantBooleanComparisonRule.self,
     RedundantDiscardableLetRule.self,
     RedundantFinalRule.self,
     RedundantJumpLabelRule.self,
