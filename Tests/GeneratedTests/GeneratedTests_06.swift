@@ -130,6 +130,14 @@ struct NonOverridableClassDeclarationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NonTriggeringExampleMarkerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonTriggeringExampleMarkerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NotificationCenterDetachmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }

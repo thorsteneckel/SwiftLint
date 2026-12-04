@@ -142,6 +142,7 @@ public let builtInRules: [any Rule.Type] = [
     NoSpaceInMethodCallRule.self,
     NonOptionalStringDataConversionRule.self,
     NonOverridableClassDeclarationRule.self,
+    NonTriggeringExampleMarkerRule.self,
     NotificationCenterDetachmentRule.self,
     NumberSeparatorRule.self,
     ObjectLiteralRule.self,

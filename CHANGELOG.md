@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `non_triggering_example_marker` rule to report violation markers
+  in the code of non-triggering SwiftLint rule examples.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
