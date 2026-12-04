@@ -4,7 +4,7 @@ import SwiftSyntax
 struct ExternalShellCommandRule: AnalyzerRule {
     var configuration = ExternalShellCommandConfiguration()
 
-    private static var exampleSettings: [String: Any] {
+    private static var exampleSettings: [String: any Sendable] {
         ["external_parameters": [["function": "main.forward(_:)", "parameter": "value"]]]
     }
 
