@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `source_file_child_path` analyzer rule for child paths derived from a source file.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `tuple_map_forwarding` analyzer rule for closures that forward the tuple elements of an array.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -535,6 +535,7 @@ public let builtInRules: [any Rule.Type] = [
     SortedFirstLastRule.self,
     SortedImportsRule.self,
     SortedPackageDependencyURLsRule.self,
+    SourceFileChildPathRule.self,
     SourcePathLogGroupRule.self,
     StaleActorStateWriteRule.self,
     StaleStreamResultDocumentationRule.self,

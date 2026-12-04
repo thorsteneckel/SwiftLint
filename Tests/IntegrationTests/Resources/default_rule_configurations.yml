@@ -2907,6 +2907,11 @@ sorted_package_dependency_urls:
   meta:
     opt-in: true
     correctable: false
+source_file_child_path:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 source_path_log_group:
   severity: warning
   meta:
