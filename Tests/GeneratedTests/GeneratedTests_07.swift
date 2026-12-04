@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExplicitDisableRuleIdentifiersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitDisableRuleIdentifiersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitEmptyClosureParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilePathIsAbsoluteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilePathIsAbsoluteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileTypesOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileTypesOrderRule.description)
     }
 }

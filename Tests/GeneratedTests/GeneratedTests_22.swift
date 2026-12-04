@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnneededThrowsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnneededThrowsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnownedVariableCaptureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WeakDelegateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WeakDelegateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WebViewScriptURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WebViewScriptURLRule.description)
     }
 }

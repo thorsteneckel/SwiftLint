@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscouragedDirectInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscouragedDirectInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedNoneNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateSetLiteralElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateSetLiteralElementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateTestLiteralArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateTestLiteralArgumentRule.description)
     }
 }

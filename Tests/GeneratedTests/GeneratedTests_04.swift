@@ -154,6 +154,14 @@ struct DirectStringIterationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DiscardedLocalFieldWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedLocalFieldWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedDefaultParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDirectInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDirectInitRule.description)
     }
 }

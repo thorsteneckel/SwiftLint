@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `discarded_local_field_write` analyzer rule to detect a final stored
+  property assignment to a local struct copy whose new value is discarded.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `comment_sentence_capitalization` rule to detect
   lowercase openings of plain English or German comment sentences.  
   [thorsteneckel](https://github.com/thorsteneckel)

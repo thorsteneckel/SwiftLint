@@ -497,6 +497,11 @@ direct_string_iteration:
   meta:
     opt-in: true
     correctable: false
+discarded_local_field_write:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 discarded_loop_variable_assignment:
   severity: warning
   meta:
