@@ -33,6 +33,27 @@ struct FileURLSymbolicLinkCheckRuleTests {
         }
 
         @Test
+        func checksDirectConditionsAndInitializerExpressions() throws {
+            let config = try #require(makeConfig(nil, "file_url_symbolic_link_check"))
+            let source = #"""
+                import Foundation
+                func checked() {
+                    let url = URL(fileURLWithPath: "/tmp/example")
+                    if (try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType)
+                        == .typeSymbolicLink { print("matched") }
+                }
+                func bound() {
+                    let url = URL(fileURLWithPath: "/tmp/example")
+                    let matches = (try? FileManager.default.attributesOfItem(atPath: url.path)[.type]
+                        as? FileAttributeType) == .typeSymbolicLink
+                    print(matches)
+                }
+                """#
+            let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
+            #expect(results.compactMap(\.location.line).sorted() == [4, 9])
+        }
+
+        @Test
         func preservesSharedURLsOtherAttributesAndErrorContracts() throws {
             let config = try #require(makeConfig(nil, "file_url_symbolic_link_check"))
             let source = #"""
@@ -56,6 +77,13 @@ struct FileURLSymbolicLinkCheckRuleTests {
                     _ = try? url.resourceValues(forKeys: [.isSymbolicLinkKey])
                     return (try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType)
                         == .typeSymbolicLink
+                }
+                func shadowed(_ input: URL?) {
+                    let url = URL(fileURLWithPath: "/tmp")
+                    if let url = input,
+                       (try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType)
+                       == .typeSymbolicLink { print("matched") }
+                    _ = url
                 }
                 func metadata() -> [FileAttributeKey: Any]? {
                     let url = URL(fileURLWithPath: "/tmp/leaf")
