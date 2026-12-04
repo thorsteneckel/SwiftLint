@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferFloatingPointIsZeroRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferFloatingPointIsZeroRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferInfixOperatorCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateSwiftUIStatePropertyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateUnitTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateUnitTestRule.description)
     }
 }

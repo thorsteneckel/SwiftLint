@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RelativeFileURLBaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RelativeFileURLBaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SerialIndependentJobsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SerialIndependentJobsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SetInsertLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SetInsertLoopRule.description)
     }
 }

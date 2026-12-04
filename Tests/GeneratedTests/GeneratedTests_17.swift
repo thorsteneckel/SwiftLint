@@ -138,6 +138,14 @@ struct PossibleRawStringInterpolationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PredicateMethodNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PredicateMethodNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferAssetSymbolsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferEnumeratedCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferEnumeratedCounterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferFloatingPointIsZeroRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferFloatingPointIsZeroRule.description)
     }
 }

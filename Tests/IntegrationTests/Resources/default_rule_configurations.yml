@@ -2293,6 +2293,12 @@ possible_raw_string_interpolation:
   meta:
     opt-in: true
     correctable: false
+predicate_method_name:
+  severity: warning
+  method_names: {}
+  meta:
+    opt-in: true
+    correctable: false
 prefer_asset_symbols:
   severity: warning
   meta:

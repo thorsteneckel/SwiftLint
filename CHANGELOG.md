@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `predicate_method_name` analyzer rule to review Boolean query names and their argument labels.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `underlying_error_key_literal` analyzer rule to detect a caught NSError cause
   stored under the literal name of the Foundation key.  
   [thorsteneckel](https://github.com/thorsteneckel)

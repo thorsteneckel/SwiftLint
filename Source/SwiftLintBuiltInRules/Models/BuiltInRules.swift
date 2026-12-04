@@ -421,6 +421,7 @@ public let builtInRules: [any Rule.Type] = [
     PeriodSpacingRule.self,
     PlainStringRegexTestRule.self,
     PossibleRawStringInterpolationRule.self,
+    PredicateMethodNameRule.self,
     PreferAssetSymbolsRule.self,
     PreferBoundOptionalValueRule.self,
     PreferCompactMapForNilFilterRule.self,
