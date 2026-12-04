@@ -18,6 +18,14 @@ struct OverrideInExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PairedCharacterSetTrimRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PairedCharacterSetTrimRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PatternMatchingKeywordsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }
