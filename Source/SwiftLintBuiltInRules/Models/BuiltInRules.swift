@@ -697,6 +697,7 @@ public let builtInRules: [any Rule.Type] = [
     UnchangedReduceAccumulatorRule.self,
     UnchangedWhileConditionRule.self,
     UncheckedProcessOutcomeRule.self,
+    UncheckedRecordChunksRule.self,
     UnclosedLocalFileHandleRule.self,
     UnderlyingErrorKeyLiteralRule.self,
     UndifferentiatedThrownErrorRule.self,

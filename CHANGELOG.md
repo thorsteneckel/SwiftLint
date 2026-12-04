@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an `unchecked_record_chunks` analyzer rule to detect a short final chunk
+  in an API that documents a fixed record width.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_shell_command` analyzer rule to detect
   external Swift input in the command operand of a system shell.  
   [thorsteneckel](https://github.com/thorsteneckel)

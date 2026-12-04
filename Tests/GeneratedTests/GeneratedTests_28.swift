@@ -146,6 +146,14 @@ struct UncheckedProcessOutcomeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UncheckedRecordChunksRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UncheckedRecordChunksRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnclosedLocalFileHandleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UninformativeRuleDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UninformativeRuleDescriptionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UninitializedLocalVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UninitializedLocalVariableRule.description)
     }
 }

@@ -3822,6 +3822,11 @@ unchecked_process_outcome:
   meta:
     opt-in: true
     correctable: false
+unchecked_record_chunks:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unclosed_local_file_handle:
   severity: warning
   meta:
