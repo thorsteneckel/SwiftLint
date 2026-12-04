@@ -3,18 +3,20 @@ import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
-/// Finds direct system calls outside the conventional Swift entry point.
+/// Finds calls to selected function names, optionally skipping the conventional Swift entry point.
 class ProcessBoundaryVisitor: SyntaxVisitor {
     let functionNames: Set<String>
+    private let skippingEntryPoint: Bool
     var references = [TokenSyntax]()
 
-    init(functionNames: Set<String>) {
+    init(functionNames: Set<String>, skippingEntryPoint: Bool = true) {
+        self.skippingEntryPoint = skippingEntryPoint
         self.functionNames = functionNames
         super.init(viewMode: .sourceAccurate)
     }
 
     override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
-        guard node.name.text == "main", node.modifiers.contains(keyword: .static),
+        guard skippingEntryPoint, node.name.text == "main", node.modifiers.contains(keyword: .static),
               node.signature.parameterClause.parameters.isEmpty,
               let owner = node.parent?.parent?.parent?.as(MemberBlockSyntax.self)?.parent,
               owner.asProtocol((any DeclGroupSyntax).self)?.attributes.contains(attributeNamed: "main") == true

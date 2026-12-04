@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `non_atomic_temporary_name` analyzer rule to detect
+  direct calls that generate a temporary name without creating the file.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `array_clear_range` analyzer rule to suggest clearing a whole array while retaining its capacity.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

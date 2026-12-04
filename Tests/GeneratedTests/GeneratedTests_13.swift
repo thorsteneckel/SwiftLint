@@ -98,6 +98,14 @@ struct NoSpaceInsideSubscriptsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NonAtomicTemporaryNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonAtomicTemporaryNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OperatorLinebreakRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OperatorLinebreakRule.description)
     }
 }

@@ -1687,6 +1687,11 @@ no_space_inside_subscripts:
   meta:
     opt-in: true
     correctable: false
+non_atomic_temporary_name:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 non_optional_string_data_conversion:
   severity: warning
   include_variables: false

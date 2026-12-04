@@ -316,6 +316,7 @@ public let builtInRules: [any Rule.Type] = [
     NoSpaceInsideParensRule.self,
     NoSpaceInsideStringInterpolationRule.self,
     NoSpaceInsideSubscriptsRule.self,
+    NonAtomicTemporaryNameRule.self,
     NonOptionalStringDataConversionRule.self,
     NonOverridableClassDeclarationRule.self,
     NonTriggeringExampleMarkerRule.self,
