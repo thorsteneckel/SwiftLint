@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `split_regex_grapheme_class` analyzer rule to detect
+  character classes that match individual scalars of a single displayed character.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
