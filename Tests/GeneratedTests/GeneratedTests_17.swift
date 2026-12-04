@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SelfBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SelfBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfInPropertyInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SourcePathLogGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SourcePathLogGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StandardFileHandlesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StandardFileHandlesRule.description)
     }
 }

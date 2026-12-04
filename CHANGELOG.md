@@ -734,6 +734,7 @@
   unencrypted source-control URLs in Swift package manifests.  
 * Add the `ambiguous_error_expectation` analyzer rule to detect throwing preparation inside
   a broad Swift Testing or XCTest error expectation.  
+* Add the `boolean_conditional_or` analyzer rule for returning a known true condition.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

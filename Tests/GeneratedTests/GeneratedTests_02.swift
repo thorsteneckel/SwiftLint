@@ -26,6 +26,14 @@ struct BlockBasedKVORuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BooleanConditionalOrRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BooleanConditionalOrRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessCurrentDayCalendarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommentSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommentedOutCodeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommentedOutCodeRule.description)
     }
 }
