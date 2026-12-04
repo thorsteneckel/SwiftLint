@@ -153,6 +153,7 @@ public let builtInRules: [any Rule.Type] = [
     OrphanedDocCommentRule.self,
     OverriddenSuperCallRule.self,
     OverrideInExtensionRule.self,
+    ParameterMemberMutationRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,
     PreferAssetSymbolsRule.self,

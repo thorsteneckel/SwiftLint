@@ -41,6 +41,8 @@ disabled_rules:
   - no_grouping_extension
   - no_magic_numbers
   - one_declaration_per_file
+  # The visitor and rewriter APIs intentionally mutate supplied reference objects.
+  - parameter_member_mutation
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
