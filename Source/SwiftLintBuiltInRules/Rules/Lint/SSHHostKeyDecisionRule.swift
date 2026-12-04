@@ -100,7 +100,8 @@ private struct SSHHostKeySymbols {
         var source = expression
         var seen = Set<Int>()
         while let name = source.as(DeclReferenceExprSyntax.self)?.baseName {
-            if name.text == parameter.text, let value = cursor(name), value["key.filepath"] as? String == path.filepath,
+            if name.text == parameter.text, let value = cursor(name),
+               path.matchesSourceKitFilePath(value["key.filepath"] as? String),
                value["key.offset"] as? Int64 == Int64(parameter.positionAfterSkippingLeadingTrivia.utf8Offset) {
                 return true
             }
