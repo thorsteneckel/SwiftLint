@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `unused_url_resource_key` analyzer rule to detect unnecessary metadata keys
+  for a single property read on a fresh, unshared file URL.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `dependent_rule_message_expectation` analyzer rule to detect
   assertions that take their expected diagnostic text from a configured production message.  
   [thorsteneckel](https://github.com/thorsteneckel)
