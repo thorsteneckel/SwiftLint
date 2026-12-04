@@ -106,6 +106,14 @@ struct ParameterMemberMutationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ParameterizedTestDefaultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ParameterizedTestDefaultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PatternMatchingKeywordsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferElseIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferElseIfRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferEnumeratedCounterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferEnumeratedCounterRule.description)
     }
 }

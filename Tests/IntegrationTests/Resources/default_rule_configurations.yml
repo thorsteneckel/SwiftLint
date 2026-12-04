@@ -2407,6 +2407,11 @@ parameter_member_mutation:
   meta:
     opt-in: true
     correctable: false
+parameterized_test_default:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 pattern_matching_keywords:
   severity: warning
   meta:

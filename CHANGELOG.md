@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `parameterized_test_default` analyzer rule for Swift Testing case parameters.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `only_after_multiline_closures` option to `multiline_function_chains`
   for a line break before the next method after a multiline closure argument.  
   [thorsteneckel](https://github.com/thorsteneckel)
