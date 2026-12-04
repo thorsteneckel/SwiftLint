@@ -9,6 +9,8 @@ struct CompilerArgumentsExtractor {
                     .expandingResponseFiles
                     .filteringCompilerArguments
                 compilerInvocations.append(invocation)
+            } else if let manifest = PackageManifestCompilerArguments.parse(line) {
+                compilerInvocations.append(manifest)
             }
         }
         return compilerInvocations
