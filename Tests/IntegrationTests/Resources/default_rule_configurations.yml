@@ -1173,6 +1173,11 @@ static_over_final_class:
   meta:
     opt-in: false
     correctable: false
+streamed_file_line_result:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 strict_fileprivate:
   severity: warning
   meta:
