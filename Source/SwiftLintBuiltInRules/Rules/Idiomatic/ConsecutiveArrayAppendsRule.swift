@@ -100,7 +100,8 @@ private struct AppendGroup {
     func matches(_ types: SourceKitExpressionTypes, file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
         guard let binding = MutableLocalBinding(first.base, file: file, path: path, arguments: arguments),
               let declaration = binding.variable, let element = types[first.value],
-              Self.scalarTypes.contains(element), types[first.base] == "Swift.Array<\(element)>" else { return false }
+              StandardScalarTypes.names.contains(element),
+              types[first.base] == "Swift.Array<\(element)>" else { return false }
         let calls = [first] + rest
         return calls.allSatisfy { call in
             types[call.value] == element && call.value.hasStandardSign(types, path: path, arguments: arguments) &&
@@ -108,13 +109,6 @@ private struct AppendGroup {
         } && (reservedForGroup(declaration, path: path, arguments: arguments) ||
               storageIsPrivate(declaration, path: path, arguments: arguments))
     }
-
-    private static let scalarTypes: Set = [
-        "Swift.Bool", "Swift.Character", "Swift.String", "Swift.Float", "Swift.Double", "Swift.Float16",
-        "Swift.Float80",
-        "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-        "Swift.UInt", "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
-    ]
 
     private func reservedForGroup(_ declaration: VariableDeclSyntax, path: URL, arguments: [String]) -> Bool {
         guard let reserve = preceding.last?.item.as(FunctionCallExprSyntax.self), reserve.trailingClosure == nil,
