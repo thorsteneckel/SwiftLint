@@ -1466,6 +1466,14 @@ xctfail_message:
   meta:
     opt-in: false
     correctable: false
+xml_resolver_resource_policy:
+  severity: warning
+  untrusted_inputs: []
+  permitted_entity_urls: []
+  unrestricted_resolver_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 yoda_condition:
   severity: warning
   meta:

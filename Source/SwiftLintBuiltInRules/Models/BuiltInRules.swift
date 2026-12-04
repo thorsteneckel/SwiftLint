@@ -255,5 +255,6 @@ public let builtInRules: [any Rule.Type] = [
     WeakDelegateRule.self,
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,
+    XMLResolverResourcePolicyRule.self,
     YodaConditionRule.self,
 ]
