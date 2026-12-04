@@ -43,7 +43,7 @@ struct DelegateCompletionSymbols {
     }
 
     private func matchesParameter(_ info: [String: any SourceKitRepresentable], handler: TokenSyntax) -> Bool {
-        guard info["key.filepath"] as? String == path.filepath, let offset = info["key.offset"] as? Int64
+        guard path.matchesSourceKitFilePath(info["key.filepath"] as? String), let offset = info["key.offset"] as? Int64
         else { return false }
         return offset == handler.positionAfterSkippingLeadingTrivia.utf8Offset
     }
