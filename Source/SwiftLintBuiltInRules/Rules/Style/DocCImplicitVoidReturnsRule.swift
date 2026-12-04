@@ -76,7 +76,12 @@ private extension DocCImplicitVoidReturnsRule {
                     lineBreaks = 0
                 }
             }
-            guard inGroup, lineBreaks == 1, (1...2).contains(comments.count) else { return nil }
+            guard inGroup, lineBreaks == 1 else { return nil }
+            return matchingField(in: comments)
+        }
+
+        private func matchingField(in comments: [(text: String, position: AbsolutePosition)]) -> AbsolutePosition? {
+            guard (1...2).contains(comments.count) else { return nil }
             if comments.count == 2, !isSimpleSummary(comments[0].text) { return nil }
             guard let last = comments.last, isSimpleLine(last.text, prefix: "/// - Returns: ") else { return nil }
             return last.position
