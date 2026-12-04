@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct JoinedDefaultParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(JoinedDefaultParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LabelVariableCollisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalTypedClosureBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalTypedClosureBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LowerACLThanParentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LowerACLThanParentRule.description)
     }
 }

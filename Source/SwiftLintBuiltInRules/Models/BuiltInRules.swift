@@ -42,6 +42,7 @@ public let builtInRules: [any Rule.Type] = [
     ClosureSpacingRule.self,
     CollectionAlignmentRule.self,
     CollectionLiteralLengthRule.self,
+    CollidingDictionaryKeyTransformationRule.self,
     ColonRule.self,
     CommaInheritanceRule.self,
     CommaRule.self,

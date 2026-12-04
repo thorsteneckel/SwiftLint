@@ -106,6 +106,14 @@ struct CollectionLiteralLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CollidingDictionaryKeyTransformationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CollidingDictionaryKeyTransformationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ColonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionKeywordSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionKeywordSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalAssignmentRule.description)
     }
 }

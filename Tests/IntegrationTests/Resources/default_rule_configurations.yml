@@ -192,6 +192,11 @@ collection_literal_length:
   meta:
     opt-in: true
     correctable: false
+colliding_dictionary_key_transformation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 colon:
   severity: warning
   flexible_right_spacing: false
