@@ -190,6 +190,11 @@ deployment_target:
   meta:
     opt-in: false
     correctable: false
+direct_forwarded_function:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_return:
   severity: warning
   meta:
