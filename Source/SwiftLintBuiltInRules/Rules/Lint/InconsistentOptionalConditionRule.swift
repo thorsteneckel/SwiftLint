@@ -179,7 +179,7 @@ private final class NilPath {
         let request = Request.cursorInfoWithoutSymbolGraph(file: path.filepath, offset: offset, arguments: arguments)
         guard let info = try? request.sendIfNotDisabled(), let file = info["key.filepath"] as? String,
               let declaredAt = info["key.offset"] as? Int64 else { return false }
-        return URL(fileURLWithPath: file).standardizedFileURL == path.standardizedFileURL &&
+        return path.matchesSourceKitFilePath(file) &&
             declaredAt == parameter.positionAfterSkippingLeadingTrivia.utf8Offset
     }
 }
