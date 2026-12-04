@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOperatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOperatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShorthandOptionalBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StatementCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementPositionRule.description)
     }
 }

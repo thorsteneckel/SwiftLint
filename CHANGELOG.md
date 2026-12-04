@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `filter_over_identity_compact_map` analyzer rule for filtering an array with `compactMap`.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_summary_capitalization` rule to detect
   lowercase openings of plain English or German documentation summaries.  
   [thorsteneckel](https://github.com/thorsteneckel)

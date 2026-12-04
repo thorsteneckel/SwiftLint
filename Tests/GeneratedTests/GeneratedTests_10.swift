@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidRegexPatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidRegexPatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LexicalDotPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LexicalDotPathComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LexicographicVersionComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LexicographicVersionComparisonRule.description)
     }
 }

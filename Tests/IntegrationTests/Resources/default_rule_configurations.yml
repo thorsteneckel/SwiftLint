@@ -955,6 +955,11 @@ file_url_path_extension:
   meta:
     opt-in: true
     correctable: false
+filter_over_identity_compact_map:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 final_bare_return:
   severity: warning
   meta:
