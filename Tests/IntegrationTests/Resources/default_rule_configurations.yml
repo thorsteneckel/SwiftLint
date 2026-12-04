@@ -1096,6 +1096,13 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_global_symbol:
+  severity: warning
+  symbols: {}
+  consumer_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
