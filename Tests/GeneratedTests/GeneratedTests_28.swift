@@ -154,6 +154,14 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnhashedEqualityFieldRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnhashedEqualityFieldRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UninformativeRuleDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededExtendedStringDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededExtendedStringDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededOverrideRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededOverrideRule.description)
     }
 }

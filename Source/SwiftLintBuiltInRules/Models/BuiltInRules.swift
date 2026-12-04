@@ -698,6 +698,7 @@ public let builtInRules: [any Rule.Type] = [
     UndifferentiatedThrownErrorRule.self,
     UndocumentedStreamElementsRule.self,
     UnhandledThrowingTaskRule.self,
+    UnhashedEqualityFieldRule.self,
     UninformativeRuleDescriptionRule.self,
     UninitializedLocalVariableRule.self,
     UnlabeledBooleanArgumentRule.self,

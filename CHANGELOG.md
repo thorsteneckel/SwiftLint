@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `unhashed_equality_field` analyzer to review omitted hash inputs for configured Swift types.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `server_trust_decision` analyzer rule for URLSession authentication delegates.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
