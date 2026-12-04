@@ -12,6 +12,7 @@ public let builtInRules: [any Rule.Type] = [
     BalancedXCTestLifecycleRule.self,
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,
+    BusinessBitwiseOperationRule.self,
     CaptureVariableRule.self,
     ClassDelegateProtocolRule.self,
     ClosingBraceRule.self,
