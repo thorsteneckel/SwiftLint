@@ -11,7 +11,8 @@ extension TokenSyntax {
         )
         guard let symbol = try? request.sendIfNotDisabled(),
               symbol["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              symbol["key.filepath"]?.isEqualTo(path.filepath) == true, let offset = symbol["key.offset"] as? Int64,
+              path.matchesSourceKitFilePath(symbol["key.filepath"] as? String),
+              let offset = symbol["key.offset"] as? Int64,
               let name = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))) else { return false }
         if let parameter = name.parent?.as(FunctionParameterSyntax.self) {
             return parameter.attributes.isEmpty && parameter.modifiers.isEmpty &&
