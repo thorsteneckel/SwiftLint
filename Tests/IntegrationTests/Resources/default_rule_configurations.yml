@@ -254,6 +254,11 @@ duplicate_imports:
   meta:
     opt-in: false
     correctable: true
+duplicate_tool_directive:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicated_key_in_dictionary_literal:
   severity: warning
   meta:
