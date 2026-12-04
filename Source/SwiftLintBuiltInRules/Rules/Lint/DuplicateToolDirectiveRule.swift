@@ -31,26 +31,28 @@ struct DuplicateToolDirectiveRule: OptInRule, SourceKitFreeRule {
 
     func validate(file: SwiftLintFile) -> [StyleViolation] {
         let commands = file.commands
+        let lines = file.contents.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
         let duplicates = zip(commands, commands.dropFirst()).compactMap { first, next -> StyleViolation? in
             guard first.line + 1 == next.line, first.modifier == nil, next.modifier == nil,
-                  first.action == next.action, first.ruleIdentifiers == next.ruleIdentifiers else { return nil }
-            let original = file.lines[first.line - 1].content.trimmingCharacters(in: .whitespacesAndNewlines)
-            let repeated = file.lines[next.line - 1].content.trimmingCharacters(in: .whitespacesAndNewlines)
+                  first.action == next.action, first.ruleIdentifiers == next.ruleIdentifiers,
+                  lines.indices.contains(first.line - 1), lines.indices.contains(next.line - 1) else { return nil }
+            let original = lines[first.line - 1].trimmingCharacters(in: .whitespacesAndNewlines)
+            let repeated = lines[next.line - 1].trimmingCharacters(in: .whitespacesAndNewlines)
             guard original == repeated, original.hasPrefix("//"),
                   original.dropFirst(2).drop(while: \.isWhitespace).hasPrefix("swiftlint:") else { return nil }
             return violation(file, line: next.line, character: next.range?.lowerBound)
         }
-        return duplicates + repeatedManifestHeaders(in: file)
+        return duplicates + repeatedManifestHeaders(in: file, lines: lines)
     }
 
-    private func repeatedManifestHeaders(in file: SwiftLintFile) -> [StyleViolation] {
+    private func repeatedManifestHeaders(in file: SwiftLintFile, lines: [Substring]) -> [StyleViolation] {
         guard let name = file.path?.lastPathComponent,
               name == "Package.swift" || name.wholeMatch(of: #/Package@swift-[0-9]+(?:\.[0-9]+){0,2}\.swift/#) != nil,
-              let header = file.lines.first?.content.trimmingCharacters(in: .newlines),
+              let header = lines.first,
               header.wholeMatch(of: #/// swift-tools-version:[ \t]*[0-9]+\.[0-9]+(?:\.[0-9]+)?[ \t]*/#) != nil
         else { return [] }
-        return file.lines.dropFirst().prefix { $0.content.trimmingCharacters(in: .newlines) == header }
-            .indices.map { violation(file, line: $0 + 1, character: 4) }
+        return lines.enumerated().dropFirst().prefix { $0.element == header }
+            .map { violation(file, line: $0.offset + 1, character: 4) }
     }
 
     private func violation(_ file: SwiftLintFile, line: Int, character: Int?) -> StyleViolation {
