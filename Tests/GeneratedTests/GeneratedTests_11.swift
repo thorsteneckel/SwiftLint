@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LiteralPairTupleAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LiteralPairTupleAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LocalBindingCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineDictionaryElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineFunctionChainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineFunctionChainsRule.description)
     }
 }

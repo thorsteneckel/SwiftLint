@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProcessNullDeviceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProcessNullDeviceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProhibitedInterfaceBuilderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantJoinedStringMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantJumpLabelRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantJumpLabelRule.description)
     }
 }

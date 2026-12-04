@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineBetweenGlobalFunctionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBetweenGlobalFunctionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBetweenMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CommaRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CommentSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CommentSpacingRule.description)
     }
 }

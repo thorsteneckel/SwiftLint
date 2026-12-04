@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add an `array_clear_range` analyzer rule to suggest clearing a whole array while retaining its capacity.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `hardcoded_temporary_path` analyzer rule to detect
   literal shared temporary paths passed to Foundation file APIs.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CommentSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommentSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommentedOutCodeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ControlFlowBodyDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ControlFlowBodyDepthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ControlStatementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ControlStatementRule.description)
     }
 }

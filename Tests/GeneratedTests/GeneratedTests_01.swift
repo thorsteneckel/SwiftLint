@@ -58,6 +58,14 @@ struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ArrayClearRangeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ArrayClearRangeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ArrayFirstAccessRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct BlankLineBetweenCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineBetweenCallArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct BlankLineBetweenGlobalFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(BlankLineBetweenGlobalFunctionsRule.description)
     }
 }
