@@ -14,13 +14,13 @@ struct LibarchiveSymbols {
                 call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName,
               token.text.hasPrefix("archive_"), let declaration = cursor(token),
               let module = declaration.moduleName, modules.contains(module),
-              declaration.usr == "c:@F@" + token.text else { return nil }
+              declaration.symbolIdentifier == "c:@F@" + token.text else { return nil }
         return token.text
     }
 
     func reference(_ expression: ExprSyntax?) -> String? {
         guard let reference = expression?.as(DeclReferenceExprSyntax.self) else { return nil }
-        return cursor(reference.baseName)?.usr
+        return cursor(reference.baseName)?.symbolIdentifier
     }
 
     func cursor(_ token: TokenSyntax) -> SourceKittenDictionary? {

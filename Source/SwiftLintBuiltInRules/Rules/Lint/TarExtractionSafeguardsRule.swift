@@ -111,7 +111,7 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
                       declaration.bindingSpecifier.tokenKind == .keyword(.let),
                       let binding = declaration.bindings.onlyElement,
                       let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
-                      symbols.cursor(name)?.usr == writer,
+                      symbols.cursor(name)?.symbolIdentifier == writer,
                       let open = binding.initializer?.value.as(FunctionCallExprSyntax.self),
                       symbols.function(open) == "archive_write_disk_new" else { return nil }
                 return 0
@@ -152,7 +152,8 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
                 return mask(constant.expression, visited: visited.union([constant.offset]), depth: depth + 1)
             }
             guard let macro = symbols.cursor(name), let module = macro.moduleName, symbols.modules.contains(module),
-                  name.text.hasPrefix("ARCHIVE_EXTRACT_"), macro.usr?.hasSuffix("@macro@" + name.text) == true
+                  name.text.hasPrefix("ARCHIVE_EXTRACT_"),
+                  macro.symbolIdentifier?.hasSuffix("@macro@" + name.text) == true
             else { return nil }
             if let flag = Self.protections.first(where: { $0.name == name.text }) { return flag.bit }
             return Self.ordinary.contains(String(name.text.dropFirst("ARCHIVE_EXTRACT_".count))) ? 0 : nil
