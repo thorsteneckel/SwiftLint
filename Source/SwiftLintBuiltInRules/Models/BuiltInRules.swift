@@ -148,6 +148,7 @@ public let builtInRules: [any Rule.Type] = [
     DocCOuterWhitespaceRule.self,
     DocCRedundantFunctionIntroductionRule.self,
     DocCReturnBeforeParameterRule.self,
+    DocCSetextHeadingRule.self,
     DocCSummaryCapitalizationRule.self,
     DocCThrowsContractRule.self,
     DocCUnmatchedSingleParameterRule.self,

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_setext_heading` analyzer rule to detect
+  a detached underline for a configured Markdown section.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `generic_self_return` analyzer rule for private methods limited to one final concrete result.
   [thorsteneckel](https://github.com/thorsteneckel)
 

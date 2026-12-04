@@ -772,6 +772,12 @@ docc_return_before_parameter:
   meta:
     opt-in: true
     correctable: false
+docc_setext_heading:
+  severity: warning
+  setext_sections: []
+  meta:
+    opt-in: true
+    correctable: false
 docc_summary_capitalization:
   severity: warning
   language: en

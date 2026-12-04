@@ -154,6 +154,14 @@ struct DocCReturnBeforeParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCSetextHeadingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCSetextHeadingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCSummaryCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DoubleBooleanNegationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DoubleBooleanNegationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DoubleCollectionReversalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DoubleCollectionReversalRule.description)
     }
 }
