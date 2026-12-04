@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReturnCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReturnCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReturnValueFromVoidFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleTestClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SoleNestedIfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SoleNestedIfRule.description)
     }
 }

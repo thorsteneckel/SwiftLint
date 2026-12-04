@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwitchCaseOnNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchCaseOnNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwitchForEqualityAlternativesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypeNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypedPathComponentAppendRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypedPathComponentAppendRule.description)
     }
 }

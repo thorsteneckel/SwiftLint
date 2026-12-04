@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LexicalDotPathComponentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LexicalDotPathComponentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LexicographicVersionComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedOperatorRangeBoundaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedOperatorRangeBoundaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ModifierOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ModifierOrderRule.description)
     }
 }

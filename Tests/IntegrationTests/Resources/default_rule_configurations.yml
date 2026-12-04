@@ -1072,6 +1072,11 @@ file_url_last_path_component:
   meta:
     opt-in: true
     correctable: false
+file_url_metadata_dates:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_url_parent_directory:
   severity: warning
   meta:

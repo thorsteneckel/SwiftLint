@@ -186,6 +186,14 @@ struct FileURLLastPathComponentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLMetadataDatesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLMetadataDatesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLParentDirectoryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLPathExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLPathExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLRegularFileCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLRegularFileCheckRule.description)
     }
 }

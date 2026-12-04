@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NonTriggeringExampleMarkerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonTriggeringExampleMarkerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NotificationCenterDetachmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OverrideInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OverrideInExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverwrittenPackagePropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverwrittenPackagePropertyRule.description)
     }
 }

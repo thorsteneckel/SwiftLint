@@ -202,6 +202,7 @@ public let builtInRules: [any Rule.Type] = [
     FileURLContentModificationDateRule.self,
     FileURLDirectoryCheckRule.self,
     FileURLLastPathComponentRule.self,
+    FileURLMetadataDatesRule.self,
     FileURLParentDirectoryRule.self,
     FileURLPathExtensionRule.self,
     FileURLRegularFileCheckRule.self,
