@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `toolchain_package_graph` analyzer rule to detect
+  undocumented toolchain-conditional additions to a Swift package graph.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `isolated_minor_version_availability` analyzer rule to detect Apple API availability
   checks that compare only the current operating system’s minor version.  
   [thorsteneckel](https://github.com/thorsteneckel)

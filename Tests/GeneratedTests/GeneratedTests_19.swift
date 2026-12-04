@@ -42,6 +42,14 @@ struct ToggleBoolRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ToolchainPackageGraphRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ToolchainPackageGraphRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededOverrideRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededOverrideRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededParenthesesInClosureArgumentRule.description)
     }
 }
