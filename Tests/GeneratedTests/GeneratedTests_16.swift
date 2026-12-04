@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RequiredDeinitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredDeinitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredEnumCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleElementAppendRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleElementAppendRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }

@@ -58,6 +58,14 @@ struct ConditionalAssignmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConditionalIntegerMinMaxRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalIntegerMinMaxRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalLiteralReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DeploymentTargetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DeprecatedInlineRuleAliasRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DeprecatedInlineRuleAliasRule.description)
     }
 }

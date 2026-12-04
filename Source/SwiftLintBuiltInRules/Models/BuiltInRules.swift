@@ -61,6 +61,7 @@ public let builtInRules: [any Rule.Type] = [
     ComputedFloatingPointEqualityRule.self,
     ConditionKeywordSpacingRule.self,
     ConditionalAssignmentRule.self,
+    ConditionalIntegerMinMaxRule.self,
     ConditionalLiteralReturnRule.self,
     ConditionalReturnsOnNewlineRule.self,
     ConditionalSelfAssignmentBranchRule.self,
