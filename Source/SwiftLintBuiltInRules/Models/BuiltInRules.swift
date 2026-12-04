@@ -155,6 +155,7 @@ public let builtInRules: [any Rule.Type] = [
     OverrideInExtensionRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,
+    PredicateMethodNameRule.self,
     PreferAssetSymbolsRule.self,
     PreferConditionListRule.self,
     PreferKeyPathRule.self,
