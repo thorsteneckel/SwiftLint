@@ -91,8 +91,8 @@ private extension EndIndexSubscriptRule {
             }
             guard member.declName.baseName.text == "endIndex",
                   let source = member.base?.as(DeclReferenceExprSyntax.self),
-                  let target = symbol(collection.baseName, path, arguments)?.usr,
-                  symbol(source.baseName, path, arguments)?.usr == target else { return false }
+                  let target = symbol(collection.baseName, path, arguments)?.symbolIdentifier,
+                  symbol(source.baseName, path, arguments)?.symbolIdentifier == target else { return false }
             return matchesRequirement(member.declName.baseName, usr: "s:Sl8endIndex0B0Qzvp", path, arguments) &&
                 matchesRequirement(bracket, usr: "s:Sly7ElementQz5IndexQzcip", path, arguments)
         }
@@ -107,7 +107,7 @@ private extension EndIndexSubscriptRule {
 
         private func matchesRequirement(_ token: TokenSyntax, usr: String, _ path: URL, _ args: [String]) -> Bool {
             guard let info = symbol(token, path, args) else { return false }
-            if info.usr == usr { return true }
+            if info.symbolIdentifier == usr { return true }
             let requirements = info.value["key.overrides"] as? [[String: any SourceKitRepresentable]]
             return requirements?.contains { $0["key.usr"] as? String == usr } == true
         }
