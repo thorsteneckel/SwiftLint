@@ -335,6 +335,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferBoundOptionalValueRule.self,
     PreferCompactMapForNilFilterRule.self,
     PreferConditionListRule.self,
+    PreferDateNowRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferElseIfRule.self,
     PreferFloatingPointIsZeroRule.self,

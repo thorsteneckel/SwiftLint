@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `prefer_date_now` analyzer rule to detect
+  wall-clock reads that can use Foundation’s Date.now.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `file_url_last_path_component` analyzer rule for equivalent filename extraction.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
