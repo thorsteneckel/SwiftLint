@@ -16,6 +16,20 @@ struct FTPTransportPolicyRule: AnalyzerRule {
             Register reviewed external tunnels covering both channels in external_tunnel_hosts and local
             fixtures in test_hosts. For a known package or project API whose contract always uses unprotected
             FTP, register the one-based hostname argument and method USR in plaintext_client_inputs.
+
+            For a protected endpoint named `remote.invalid`, this `.swiftlint.yml` also registers the second
+            argument of `catalog(_:host:)` in module `main`. Register such an adapter only after confirming
+            that its implementation always uses unprotected FTP. Substitute its SourceKit USR (`key.usr`).
+
+            ```yaml
+            analyzer_rules:
+              - ftp_transport_policy
+            ftp_transport_policy:
+              required_protection_hosts:
+                - 'remote.invalid'
+              plaintext_client_inputs:
+                - '2|s:4main7catalog_4hostySi_SStF'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
