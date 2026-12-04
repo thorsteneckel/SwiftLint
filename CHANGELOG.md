@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `tar_extraction_safeguards` analyzer rule to detect
+  missing libarchive path protections in an untrusted TAR importer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
