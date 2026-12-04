@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EnvironmentKeySpellingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnvironmentKeySpellingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExcessiveFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerSymbolicLinkURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerSymbolicLinkURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileNameNoSpaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileNameNoSpaceRule.description)
     }
 }

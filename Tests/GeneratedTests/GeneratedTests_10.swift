@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InlineSwiftLintCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InlineSwiftLintCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InsecurePackageDependencyTransportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyNSGeometryFunctionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyNSGeometryFunctionsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyObjcTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyObjcTypeRule.description)
     }
 }

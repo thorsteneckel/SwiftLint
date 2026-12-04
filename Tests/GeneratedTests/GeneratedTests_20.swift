@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SoleStringInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SoleStringInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SortedDictionaryLiteralKeysRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchForEqualityAlternativesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchForEqualityAlternativesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SyntacticSugarRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SyntacticSugarRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NaturalMinMaxOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NaturalMinMaxOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NaturalSortedOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonAtomicTemporaryNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonAtomicTemporaryNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonOptionalStringDataConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonOptionalStringDataConversionRule.description)
     }
 }

@@ -94,6 +94,7 @@ public let builtInRules: [any Rule.Type] = [
     DescribingInterpolationRule.self,
     DictionaryIterationProjectionRule.self,
     DictionaryValueTransformationRule.self,
+    DigitsWithoutBasePrefixRule.self,
     DirectCollectionIterationRule.self,
     DirectForwardedFunctionRule.self,
     DirectObjectIdentityRule.self,

@@ -122,6 +122,14 @@ struct DictionaryValueTransformationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DigitsWithoutBasePrefixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DigitsWithoutBasePrefixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectCollectionIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedVoidMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedVoidMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedAssertRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedAssertRule.description)
     }
 }

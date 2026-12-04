@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `digits_without_base_prefix` analyzer rule to detect
+  unsigned formatting that immediately discards its base prefix.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `stale_stream_result_documentation` analyzer rule to detect
   documented stream results on functions returning standard scalars or Void.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -477,6 +477,11 @@ dictionary_value_transformation:
   meta:
     opt-in: true
     correctable: false
+digits_without_base_prefix:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_collection_iteration:
   severity: warning
   meta:
