@@ -1,6 +1,7 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftParser
 import SwiftSyntax
 
 struct SelfRetainingMethodCacheRule: AnalyzerRule {
