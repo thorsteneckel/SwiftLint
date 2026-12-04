@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReusedAnyIteratorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReusedAnyIteratorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleIterationLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleIterationLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }

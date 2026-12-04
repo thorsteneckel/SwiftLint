@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `property_getter_method_name` analyzer rule for getters that only read a stored property.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `directory_path_prefix` analyzer rule for string-based directory containment checks.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

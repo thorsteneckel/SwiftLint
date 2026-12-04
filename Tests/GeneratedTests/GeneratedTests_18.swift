@@ -122,6 +122,14 @@ struct PropertyDocReturnsPrefixRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PropertyGetterMethodNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropertyGetterMethodNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReassignedCatchBindingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceBooleanRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceBooleanRule.description)
     }
 }

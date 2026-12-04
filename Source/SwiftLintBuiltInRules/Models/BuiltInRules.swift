@@ -444,6 +444,7 @@ public let builtInRules: [any Rule.Type] = [
     ProhibitedInterfaceBuilderRule.self,
     ProhibitedSuperRule.self,
     PropertyDocReturnsPrefixRule.self,
+    PropertyGetterMethodNameRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
     PublicAPIEdgeUnderscoreRule.self,
     PublicMethodCountRule.self,
