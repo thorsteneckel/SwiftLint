@@ -145,6 +145,7 @@ public let builtInRules: [any Rule.Type] = [
     NotificationCenterDetachmentRule.self,
     NumberSeparatorRule.self,
     ObjectLiteralRule.self,
+    ObsoleteTLSMinimumRule.self,
     OneDeclarationPerFileRule.self,
     OpeningBraceRule.self,
     OperatorUsageWhitespaceRule.self,

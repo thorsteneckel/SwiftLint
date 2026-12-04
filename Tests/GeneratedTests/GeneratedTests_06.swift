@@ -154,6 +154,14 @@ struct ObjectLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ObsoleteTLSMinimumRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ObsoleteTLSMinimumRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }
