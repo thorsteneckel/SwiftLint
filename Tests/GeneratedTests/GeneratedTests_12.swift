@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NeutralIntegerOperationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NeutralIntegerOperationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NewerVersionBranchFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OctalFilePermissionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OctalFilePermissionsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneDeclarationPerFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneDeclarationPerFileRule.description)
     }
 }

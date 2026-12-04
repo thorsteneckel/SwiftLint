@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferConditionListRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferConditionListRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferDictionaryPairIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProcessNullDeviceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProcessNullDeviceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ProhibitedInterfaceBuilderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ProhibitedInterfaceBuilderRule.description)
     }
 }

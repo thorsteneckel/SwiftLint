@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `in_place_array_reverse` analyzer rule for assignments that reverse a local array.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `file_url_path_extension` analyzer rule to recognize equivalent final-suffix extraction.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

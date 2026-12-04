@@ -1081,6 +1081,11 @@ imports_at_top:
   meta:
     opt-in: true
     correctable: false
+in_place_array_reverse:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 inclusive_language:
   severity: warning
   meta:

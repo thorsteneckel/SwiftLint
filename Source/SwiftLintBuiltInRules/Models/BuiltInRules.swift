@@ -200,6 +200,7 @@ public let builtInRules: [any Rule.Type] = [
     ImplicitReturnRule.self,
     ImplicitlyUnwrappedOptionalRule.self,
     ImportsAtTopRule.self,
+    InPlaceArrayReverseRule.self,
     InclusiveLanguageRule.self,
     IncompatibleConcurrencyAnnotationRule.self,
     IndentationWidthRule.self,
