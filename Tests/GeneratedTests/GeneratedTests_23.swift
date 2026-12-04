@@ -122,6 +122,14 @@ struct ShuffledFirstRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SideEffectOnlyReductionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SideEffectOnlyReductionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleIterationLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleIterationLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StreamedFileLineResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StreamedFileLineResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TolerantFoundationIntegerParsingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TolerantFoundationIntegerParsingRule.description)
     }
 }

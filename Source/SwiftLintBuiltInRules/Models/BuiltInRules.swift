@@ -569,6 +569,7 @@ public let builtInRules: [any Rule.Type] = [
     ShorthandOperatorRule.self,
     ShorthandOptionalBindingRule.self,
     ShuffledFirstRule.self,
+    SideEffectOnlyReductionRule.self,
     SilentCatchContinueRule.self,
     SimpleBinaryContinuationIndentationRule.self,
     SimpleExtendedRegexDelimiterRule.self,

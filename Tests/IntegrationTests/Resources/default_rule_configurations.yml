@@ -3094,6 +3094,11 @@ shuffled_first:
   meta:
     opt-in: true
     correctable: false
+side_effect_only_reduction:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 silent_catch_continue:
   severity: warning
   meta:

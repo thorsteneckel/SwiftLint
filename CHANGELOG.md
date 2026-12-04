@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `side_effect_only_reduction` opt-in analyzer rule for discarded reductions that only run an action.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_split_defaults` analyzer rule to detect explicit split defaults
   when removing them preserves the resolved standard library overload and result type.  
   [thorsteneckel](https://github.com/thorsteneckel)
