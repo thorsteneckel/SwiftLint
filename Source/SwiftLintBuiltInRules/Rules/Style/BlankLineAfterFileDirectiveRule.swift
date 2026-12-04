@@ -21,7 +21,7 @@ struct BlankLineAfterFileDirectiveRule: OptInRule, SourceKitFreeRule {
             "#if canImport(Foundation)\nimport Foundation\n#endif\nstruct Service {}",
         ]),
         triggeringExamples: #examples([
-            "#!/usr/bin/env swift\n↓print(1)",
+            "#!/usr/bin/env swift\n↓print(1)".asExample(testMultiByteOffsets: false, testDisableCommand: false),
         ]),
         requiresFileOnDisk: true
     )
