@@ -110,7 +110,7 @@ private extension NestedDictionaryChainRule {
                   types[failure] == result,
                   let binding = symbol(inner.base.positionAfterSkippingLeadingTrivia, in: path, arguments: arguments),
                   binding.kind == "source.lang.swift.ref.var.local",
-                  binding.value["key.filepath"] as? String == path.filepath,
+                  path.matchesSourceKitFilePath(binding.value["key.filepath"] as? String),
                   binding.value["key.offset"] as? Int64 == Int64(pattern.positionAfterSkippingLeadingTrivia.utf8Offset),
                   [outer, inner].allSatisfy({ lookup in
                       lookup.subscriptCall.leftSquare.refersToStandardLibrarySymbol(
