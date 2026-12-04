@@ -588,6 +588,11 @@ leading_whitespace:
   meta:
     opt-in: false
     correctable: true
+leading_zero_file_mode:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 legacy_cggeometry_functions:
   severity: warning
   meta:

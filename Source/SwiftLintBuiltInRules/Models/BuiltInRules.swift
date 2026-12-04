@@ -102,6 +102,7 @@ public let builtInRules: [any Rule.Type] = [
     LargeTupleRule.self,
     LastWhereRule.self,
     LeadingWhitespaceRule.self,
+    LeadingZeroFileModeRule.self,
     LegacyCGGeometryFunctionsRule.self,
     LegacyConstantRule.self,
     LegacyConstructorRule.self,
