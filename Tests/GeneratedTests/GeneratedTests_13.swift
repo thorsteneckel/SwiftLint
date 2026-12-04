@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SelfInPropertyInitializationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SelfInPropertyInitializationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StrongIBOutletRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SuperfluousElseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SuperfluousElseRule.description)
     }
 }
