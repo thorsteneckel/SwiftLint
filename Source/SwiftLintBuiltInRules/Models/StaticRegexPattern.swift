@@ -37,24 +37,24 @@ struct StaticRegexPattern {
             ignoresWhitespace = false
         case "NSRegularExpression", "NSRegularExpression.init",
              "Foundation.NSRegularExpression", "Foundation.NSRegularExpression.init":
-            guard first.label?.text == "pattern" else { return nil }
+            guard first.label?.text == "pattern", let options = Self.icuOptions(for: call.arguments) else { return nil }
             dialect = .icu
-            if call.arguments.count == 1 {
-                ignoresWhitespace = false
-            } else {
-                guard call.arguments.count == 2, let options = call.arguments.last, options.label?.text == "options"
-                else { return nil }
-                switch options.expression.trimmedDescription {
-                case "[]": ignoresWhitespace = false
-                case ".allowCommentsAndWhitespace", "[.allowCommentsAndWhitespace]": ignoresWhitespace = true
-                default: return nil
-                }
-            }
+            ignoresWhitespace = options.contains(.allowCommentsAndWhitespace)
         default:
             return nil
         }
         text = pattern
         position = literal.positionAfterSkippingLeadingTrivia
+    }
+
+    private static func icuOptions(for arguments: LabeledExprListSyntax) -> NSRegularExpression.Options? {
+        if arguments.count == 1 { return [] }
+        guard arguments.count == 2, let options = arguments.last, options.label?.text == "options" else { return nil }
+        switch options.expression.trimmedDescription {
+        case "[]": return []
+        case ".allowCommentsAndWhitespace", "[.allowCommentsAndWhitespace]": return .allowCommentsAndWhitespace
+        default: return nil
+        }
     }
 
     /// Validate candidate patterns in their own engine. No pattern is matched against input.
