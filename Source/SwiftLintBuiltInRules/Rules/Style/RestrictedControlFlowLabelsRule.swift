@@ -8,7 +8,7 @@ struct RestrictedControlFlowLabelsRule: Rule {
     static let description = RuleDescription(
         identifier: "restricted_control_flow_labels",
         name: "Restricted Control Flow Labels",
-        description: "Use statement labels only on the kinds of statements allowed by the project.",
+        description: "Use statement labels only on the kinds of statements allowed by the project",
         rationale: """
             Enable this rule in projects that restrict named control-flow targets. By default, it flags all \
             statement labels. Set `allow_loop_labels` or `allow_switch_labels` when jumps to those targets \
