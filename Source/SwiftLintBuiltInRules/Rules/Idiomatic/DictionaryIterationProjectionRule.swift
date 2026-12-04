@@ -41,7 +41,9 @@ struct DictionaryIterationProjectionRule: AnalyzerRule {
         let contents = Array(file.contents.utf8)
         return visitor.candidates.compactMap { candidate in
             guard types[candidate.reference]?.hasPrefix("Swift.Dictionary<") == true,
-                  candidate.isImmutable(in: file, path: path, arguments: compilerArguments),
+                  candidate.reference.baseName.refersToImmutableLocalValue(
+                      in: file, path: path, compilerArguments: compilerArguments
+                  ),
                   candidate.resolvesProjection(contents: contents, path: path, arguments: compilerArguments)
             else { return nil }
             let location = Location(file: file, position: candidate.pattern.positionAfterSkippingLeadingTrivia)
@@ -58,23 +60,6 @@ private extension DictionaryIterationProjectionRule {
         let reference: DeclReferenceExprSyntax
         let member: String
         let kept: TokenSyntax
-
-        func isImmutable(in file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
-            let symbol = resolved(at: reference.positionAfterSkippingLeadingTrivia, path: path, arguments: arguments)
-            guard symbol?.kind == "source.lang.swift.ref.var.local",
-                  symbol?.value["key.filepath"]?.isEqualTo(path.filepath) == true, let offset = symbol?.offset,
-                  let token = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: offset.value))
-            else { return false }
-            if let parameter = token.parent?.as(FunctionParameterSyntax.self) {
-                return parameter.attributes.isEmpty && parameter.modifiers.isEmpty &&
-                    !parameter.type.tokens(viewMode: .sourceAccurate).contains { $0.tokenKind == .keyword(.inout) }
-            }
-            guard let binding = token.parent?.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
-                  binding.accessorBlock == nil, let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self)
-            else { return false }
-            return declaration.bindingSpecifier.tokenKind == .keyword(.let) &&
-                declaration.attributes.isEmpty && declaration.modifiers.isEmpty
-        }
 
         func resolvesProjection(contents: [UInt8], path: URL, arguments: [String]) -> Bool {
             let insert = reference.endPositionBeforeTrailingTrivia.utf8Offset
