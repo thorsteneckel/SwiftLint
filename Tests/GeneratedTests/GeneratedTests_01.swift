@@ -202,9 +202,9 @@ struct BlockBasedKVORuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct CaptureVariableRuleGeneratedTests {
+struct BusinessProcessEnvironmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(CaptureVariableRule.description)
+        verifyRule(BusinessProcessEnvironmentRule.description)
     }
 }

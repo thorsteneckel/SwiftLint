@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionKeywordSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionKeywordSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedDefaultParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDirectInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDirectInitRule.description)
     }
 }

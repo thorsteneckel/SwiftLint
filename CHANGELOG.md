@@ -593,6 +593,8 @@
 * Add the opt-in `library_process_exit` analyzer rule to detect
   direct process termination in reusable Swift modules.  
 * Add a `natural_min_max_order` analyzer rule to suggest the default comparison for `min()` and `max()`.
+* Add the opt-in `business_process_environment` analyzer rule to detect
+  direct process-environment access in business modules.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

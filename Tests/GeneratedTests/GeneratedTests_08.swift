@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvisibleCharacterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvisibleCharacterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IsDisjointRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralPairTupleAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralPairTupleAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalBindingCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalBindingCountRule.description)
     }
 }
