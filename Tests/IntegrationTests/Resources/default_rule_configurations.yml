@@ -838,6 +838,11 @@ object_literal:
   meta:
     opt-in: true
     correctable: false
+octal_file_permissions:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 one_declaration_per_file:
   severity: warning
   meta:
