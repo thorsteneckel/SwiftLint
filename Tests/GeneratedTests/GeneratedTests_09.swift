@@ -202,9 +202,9 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
+struct UninformativeRuleDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
+        verifyRule(UninformativeRuleDescriptionRule.description)
     }
 }
