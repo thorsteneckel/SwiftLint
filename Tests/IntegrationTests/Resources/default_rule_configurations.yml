@@ -1652,6 +1652,11 @@ prefer_asset_symbols:
   meta:
     opt-in: true
     correctable: false
+prefer_bound_optional_value:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_condition_list:
   severity: warning
   meta:

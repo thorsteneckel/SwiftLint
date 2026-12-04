@@ -186,6 +186,14 @@ struct PreferAssetSymbolsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferBoundOptionalValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferBoundOptionalValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferDictionaryPairIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferDictionaryPairIterationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferElseIfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferElseIfRule.description)
     }
 }

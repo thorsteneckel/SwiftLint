@@ -646,6 +646,8 @@
   a standard string interpolation.
 * Add the opt-in `obsolete_tls_minimum` analyzer rule to detect
   explicit TLS minimums below the selected floor on Apple platforms.  
+* Add the `prefer_bound_optional_value` analyzer rule for method calls on an
+  optional that already has an accessible, unwrapped binding.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

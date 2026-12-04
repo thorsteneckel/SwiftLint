@@ -302,6 +302,7 @@ public let builtInRules: [any Rule.Type] = [
     PeriodSpacingRule.self,
     PossibleRawStringInterpolationRule.self,
     PreferAssetSymbolsRule.self,
+    PreferBoundOptionalValueRule.self,
     PreferConditionListRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferElseIfRule.self,
