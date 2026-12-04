@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContainsOverFirstNotNilRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverFirstNotNilRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContainsOverRangeNilComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedLoopVariableAssignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedNotificationCenterObserverRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedNotificationCenterObserverRule.description)
     }
 }

@@ -359,6 +359,15 @@ conditional_self_assignment_branch:
   meta:
     opt-in: true
     correctable: false
+confusable_string_scalar:
+  severity: warning
+  allowed_words: []
+  allowed_scalars: []
+  check_punctuation: false
+  excluded_path_components: []
+  meta:
+    opt-in: true
+    correctable: false
 consecutive_array_appends:
   severity: warning
   meta:

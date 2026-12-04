@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InclusiveLanguageRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InclusiveLanguageRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyConstantRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyConstructorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyConstructorRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedNotificationCenterObserverRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedNotificationCenterObserverRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedTuplePatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DoubleBooleanNegationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DoubleBooleanNegationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DoubleCollectionReversalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DoubleCollectionReversalRule.description)
     }
 }

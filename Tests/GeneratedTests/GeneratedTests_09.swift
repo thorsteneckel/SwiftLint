@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceUnwrappingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceUnwrappingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InPlaceArrayReverseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InPlaceArrayReverseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InclusiveLanguageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InclusiveLanguageRule.description)
     }
 }

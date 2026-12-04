@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `confusable_string_scalar` rule to detect
+  Unicode scalars resembling ASCII in Swift string literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `empty_collection_factory` analyzer rule for typed factories of empty arrays and dictionaries.
   [thorsteneckel](https://github.com/thorsteneckel)
 

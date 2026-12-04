@@ -154,6 +154,14 @@ struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConfusableStringScalarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConfusableStringScalarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConsecutiveArrayAppendsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContainsOverFilterIsEmptyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContainsOverFilterIsEmptyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverFirstNotNilRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverFirstNotNilRule.description)
     }
 }

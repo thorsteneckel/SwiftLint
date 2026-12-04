@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileManagerCreateDirectoryURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerCreateDirectoryURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerMoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceUnwrapOptionalChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceUnwrapOptionalChainRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceUnwrappingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceUnwrappingRule.description)
     }
 }
