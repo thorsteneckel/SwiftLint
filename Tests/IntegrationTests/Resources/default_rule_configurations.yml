@@ -972,6 +972,11 @@ first_where:
   meta:
     opt-in: true
     correctable: false
+fixed_position_version_check:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 flat_condition_complexity:
   warning: 3
   meta:

@@ -185,6 +185,7 @@ public let builtInRules: [any Rule.Type] = [
     FirstConditionOnKeywordLineRule.self,
     FirstMultilineElementIndentationRule.self,
     FirstWhereRule.self,
+    FixedPositionVersionCheckRule.self,
     FlatConditionComplexityRule.self,
     FlatMapOverMapReduceRule.self,
     ForWhereRule.self,

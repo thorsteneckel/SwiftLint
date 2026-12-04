@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LiteralIdentifierConcatenationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LiteralIdentifierConcatenationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralMetatypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineCallArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCallTrailingCommaRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCallTrailingCommaRule.description)
     }
 }

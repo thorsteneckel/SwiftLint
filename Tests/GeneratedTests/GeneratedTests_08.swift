@@ -50,6 +50,14 @@ struct FirstWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FixedPositionVersionCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FixedPositionVersionCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalLiteralRandomBoundsRule.description)
     }
 }

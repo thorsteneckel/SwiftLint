@@ -1,4 +1,5 @@
 import Foundation
+import SourceKittenFramework
 import SwiftLintCore
 import SwiftParser
 import SwiftSyntax
@@ -67,6 +68,19 @@ struct VersionStringOrigins {
         var visited = Set<Int>()
         return constants.value(of: key, in: path, arguments: arguments, visited: &visited)?
             .as(StringLiteralExprSyntax.self)?.representedLiteralValue == "CFBundleShortVersionString"
+    }
+
+    func integerInitializers(in file: SwiftLintFile) -> Set<AbsolutePosition> {
+        guard let response = try? Request.index(file: path.filepath, arguments: arguments).sendIfNotDisabled()
+        else { return [] }
+        let initializers = [
+            "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc", "s:s17FixedWidthIntegerPsEyxSgSScfc",
+        ]
+        return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
+            guard entity.kind == "source.lang.swift.ref.function.constructor", let usr = entity.usr,
+                  initializers.contains(usr), let line = entity.line, let column = entity.column else { return nil }
+            return file.locationConverter.position(ofLine: Int(line), column: Int(column))
+        })
     }
 
     func resolved(_ token: TokenSyntax) -> [String]? {

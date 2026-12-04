@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `fixed_position_version_check` analyzer rule to detect
+  version checks that rely on fixed character offsets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `public_api_edge_underscore` analyzer rule for author-controlled public Swift API names.
   [thorsteneckel](https://github.com/thorsteneckel)
 
