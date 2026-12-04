@@ -116,7 +116,7 @@ struct TaskCommentAuthorRuleTests {
         // FIXME: last
         """
         let configuration = try #require(makeConfig(config, TaskCommentAuthorRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [1, 5])
@@ -130,7 +130,7 @@ struct TaskCommentAuthorRuleTests {
         // FIXME: reported
         """
         let configuration = try #require(makeConfig(config, TaskCommentAuthorRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 1)
         #expect(result.first?.location.line == 3)
