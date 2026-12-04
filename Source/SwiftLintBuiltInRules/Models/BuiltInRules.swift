@@ -546,6 +546,7 @@ public let builtInRules: [any Rule.Type] = [
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,
     SwitchForEqualityAlternativesRule.self,
+    SwitchForTypeChecksRule.self,
     SyntacticSugarRule.self,
     SyntaxNodeTypePredicateRule.self,
     TaskCommentAuthorRule.self,

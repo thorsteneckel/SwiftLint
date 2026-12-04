@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `switch_for_type_checks` analyzer rule to suggest ordered type patterns for
+  repeated tests of the same stable value.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `stale_actor_state_write` analyzer rule to detect
   actor state overwritten from a snapshot taken before a suspension.  
   [thorsteneckel](https://github.com/thorsteneckel)

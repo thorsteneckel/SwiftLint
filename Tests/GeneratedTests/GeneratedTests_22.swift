@@ -138,6 +138,14 @@ struct SwitchForEqualityAlternativesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SwitchForTypeChecksRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchForTypeChecksRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SyntacticSugarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestCaseAccessibilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestOnlyPackageProductRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestOnlyPackageProductRule.description)
     }
 }
