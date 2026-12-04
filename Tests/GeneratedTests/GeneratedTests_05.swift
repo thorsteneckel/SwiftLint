@@ -130,6 +130,14 @@ struct LowerACLThanParentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ManualStringRawRepresentableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ManualStringRawRepresentableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
