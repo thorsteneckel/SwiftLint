@@ -29,7 +29,8 @@ struct CatalogFormatCall {
             let primary = SourceKittenDictionary(info)
             return ([primary] + primary.secondarySymbols).contains { symbol in
                 guard symbol.value["key.is_system"]?.isEqualTo(true) == true, let module = symbol.moduleName,
-                      module == "Foundation" || module.hasPrefix("Foundation."), let usr = symbol.usr else {
+                      module == "Foundation" || module.hasPrefix("Foundation."),
+                      let usr = symbol.symbolIdentifier else {
                     return false
                 }
                 return matches(usr)
