@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct PublicDocCSummaryRule: AnalyzerRule {
     var configuration = SeverityConfiguration<Self>(.warning)
