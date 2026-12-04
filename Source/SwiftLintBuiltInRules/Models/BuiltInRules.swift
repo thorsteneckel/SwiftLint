@@ -354,6 +354,7 @@ public let builtInRules: [any Rule.Type] = [
     MixedNumberedLocalNamesRule.self,
     MixedOperatorRangeBoundaryRule.self,
     ModifierOrderRule.self,
+    ModuleAliasConventionRule.self,
     MultilineArgumentsBracketsRule.self,
     MultilineArgumentsRule.self,
     MultilineArrayElementsRule.self,

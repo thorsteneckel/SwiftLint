@@ -202,9 +202,9 @@ struct ModifierOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct MultilineArgumentsBracketsRuleGeneratedTests {
+struct ModuleAliasConventionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineArgumentsBracketsRule.description)
+        verifyRule(ModuleAliasConventionRule.description)
     }
 }

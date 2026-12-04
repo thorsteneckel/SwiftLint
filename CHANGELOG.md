@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `module_alias_convention` analyzer rule to detect
+  module aliases outside a configured set for a specific SwiftPM product dependency.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `side_effect_only_reduction` opt-in analyzer rule for discarded reductions that only run an action.
   [thorsteneckel](https://github.com/thorsteneckel)
 

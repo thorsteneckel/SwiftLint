@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferLiteralLookupTableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferLiteralLookupTableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferMapForAppendLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProhibitedInterfaceBuilderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProhibitedInterfaceBuilderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ProhibitedSuperRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ProhibitedSuperRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NegatedIdentifierIfElseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NegatedIdentifierIfElseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NegatedStandardComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NonOptionalStringDataConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonOverridableClassDeclarationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonOverridableClassDeclarationRule.description)
     }
 }
