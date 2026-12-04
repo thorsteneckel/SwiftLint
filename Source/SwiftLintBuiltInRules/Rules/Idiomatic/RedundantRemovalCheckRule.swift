@@ -48,89 +48,16 @@ struct RedundantRemovalCheckRule: AnalyzerRule {
     }
 }
 
-private struct MemberLookup {
-    typealias Symbol = (TokenSyntax, String)
-
-    let base: DeclReferenceExprSyntax
-    let key: ExprSyntax
-    let symbols: [Symbol]
-    let dictionary: Bool
-    var readsValue = false
-
-    init?(_ call: FunctionCallExprSyntax, named name: String, label: String?, dictionary: Bool) {
-        guard call.trailingClosure == nil, let member = call.calledExpression.as(MemberAccessExprSyntax.self),
-              let first = call.arguments.onlyElement, first.label?.text == label, member.declName.baseName.text == name
-        else { return nil }
-        let method = (member.declName.baseName, name + "(" + (label ?? "_") + ":)")
-        if let keys = member.base?.as(MemberAccessExprSyntax.self), dictionary, name == "contains",
-           keys.declName.baseName.text == "keys", let reference = keys.base?.as(DeclReferenceExprSyntax.self) {
-            base = reference
-            symbols = [(keys.declName.baseName, "keys"), method]
-        } else {
-            guard let reference = member.base?.as(DeclReferenceExprSyntax.self) else { return nil }
-            base = reference
-            symbols = [method]
-        }
-        key = first.expression
-        self.dictionary = dictionary
-    }
-
-    init?(_ call: SubscriptCallExprSyntax) {
-        guard let reference = call.calledExpression.as(DeclReferenceExprSyntax.self),
-              let argument = call.arguments.onlyElement, argument.label == nil else { return nil }
-        base = reference
-        key = argument.expression
-        symbols = [(call.leftSquare, "subscript(_:)")]
-        dictionary = true
-        readsValue = true
-    }
-}
-
 private struct GuardedRemoval {
-    let membership: MemberLookup
-    let removal: MemberLookup
+    let membership: CollectionMemberLookup
+    let removal: CollectionMemberLookup
     let comparison: TokenSyntax?
     let position: AbsolutePosition
     let directRemoval: String
 
     func matches(_ types: SourceKitExpressionTypes, file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
-        guard membership.dictionary == removal.dictionary, membership.base.baseName.text == removal.base.baseName.text,
-              membership.key.trimmedDescription == removal.key.trimmedDescription,
-              let key = types[membership.key], StandardScalarTypes.names.contains(key), types[removal.key] == key,
-              let type = types[membership.base], types[removal.base] == type,
-              MutableLocalBinding(membership.base, file: file, path: path, arguments: arguments) != nil,
-              stableKey(file: file, path: path, arguments: arguments) else { return false }
-        if membership.dictionary {
-            let prefix = "Swift.Dictionary<\(key), "
-            guard type.hasPrefix(prefix), type.hasSuffix(">") else { return false }
-            if membership.readsValue {
-                // A custom bridged value can run user code when the membership test retrieves it.
-                var value = type.dropFirst(prefix.count).dropLast()
-                while value.hasPrefix("Swift.Optional<"), value.hasSuffix(">") {
-                    value = value.dropFirst("Swift.Optional<".count).dropLast()
-                }
-                guard StandardScalarTypes.names.contains(String(value)) else { return false }
-            }
-        } else if type != "Swift.Set<\(key)>" {
-            return false
-        }
-        let symbols = membership.symbols + removal.symbols + (comparison.map { [($0, "!=(_:_:)")] } ?? [])
-        return symbols.allSatisfy { token, name in
-            token.refersToStandardLibrarySymbol(named: name, in: path, compilerArguments: arguments)
-        }
-    }
-
-    private func stableKey(file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
-        let key = membership.key
-        if let identifier = key.as(DeclReferenceExprSyntax.self) {
-            return identifier.baseName.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments)
-        }
-        if let string = key.as(StringLiteralExprSyntax.self) {
-            return string.openingQuote.tokenKind == .stringQuote &&
-                string.segments.allSatisfy { $0.is(StringSegmentSyntax.self) }
-        }
-        return key.is(BooleanLiteralExprSyntax.self) || key.is(IntegerLiteralExprSyntax.self) ||
-            key.is(FloatLiteralExprSyntax.self)
+        membership.matches(removal, comparison: comparison, types: types, file: file, arguments: arguments) &&
+            MutableLocalBinding(membership.base, file: file, path: path, arguments: arguments) != nil
     }
 }
 
@@ -141,7 +68,7 @@ private final class RemovalVisitor: SyntaxVisitor {
         guard !node.hasError, node.elseBody == nil,
               node.parent?.as(ExpressionStmtSyntax.self)?.parent?.is(CodeBlockItemSyntax.self) == true,
               let condition = node.conditions.onlyElement?.condition,
-              let (membership, comparison) = check(condition),
+              let (membership, comparison) = CollectionMemberLookup.check(condition),
               let statement = node.body.statements.onlyElement?.item.as(ExprSyntax.self),
               let (removal, direct) = remove(statement) else { return }
         let position = node.ifKeyword.positionAfterSkippingLeadingTrivia
@@ -149,50 +76,13 @@ private final class RemovalVisitor: SyntaxVisitor {
                                          position: position, directRemoval: direct))
     }
 
-    private func check(_ condition: ConditionElementSyntax.Condition) -> (MemberLookup, TokenSyntax?)? {
-        if let binding = condition.as(OptionalBindingConditionSyntax.self),
-           binding.typeAnnotation == nil,
-           let expression = binding.initializer?.value, let membership = optionalLookup(expression) {
-            if binding.pattern.trimmedDescription == "_" { return (membership, nil) }
-            guard let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text else { return nil }
-            let backticks = CharacterSet(charactersIn: "`")
-            let references = [membership.base.baseName.text, membership.key.trimmedDescription]
-            guard !references.contains(where: {
-                $0.trimmingCharacters(in: backticks) == name.trimmingCharacters(in: backticks)
-            }) else { return nil }
-            return (membership, nil)
-        }
-        guard let expr = condition.as(ExprSyntax.self) else { return nil }
-        if let call = expr.as(FunctionCallExprSyntax.self),
-           let member = call.calledExpression.as(MemberAccessExprSyntax.self),
-           let membership = MemberLookup(call, named: "contains", label: nil,
-                                         dictionary: member.base?.is(MemberAccessExprSyntax.self) == true) {
-            return (membership, nil)
-        }
-        guard let comparison = expr.as(InfixOperatorExprSyntax.self),
-              let operand = comparison.operator.as(BinaryOperatorExprSyntax.self)?.operator,
-              operand.text == "!=" else { return nil }
-        if comparison.rightOperand.is(NilLiteralExprSyntax.self), let lookup = optionalLookup(comparison.leftOperand) {
-            return (lookup, operand)
-        }
-        if comparison.leftOperand.is(NilLiteralExprSyntax.self), let lookup = optionalLookup(comparison.rightOperand) {
-            return (lookup, operand)
-        }
-        return nil
-    }
-
-    private func optionalLookup(_ expression: ExprSyntax) -> MemberLookup? {
-        if let subscriptCall = expression.as(SubscriptCallExprSyntax.self) { return MemberLookup(subscriptCall) }
-        guard let call = expression.as(FunctionCallExprSyntax.self) else { return nil }
-        return MemberLookup(call, named: "index", label: "forKey", dictionary: true)
-    }
-
-    private func remove(_ expression: ExprSyntax) -> (MemberLookup, String)? {
+    private func remove(_ expression: ExprSyntax) -> (CollectionMemberLookup, String)? {
         let call: FunctionCallExprSyntax?
         if let assignment = expression.as(InfixOperatorExprSyntax.self),
            assignment.operator.is(AssignmentExprSyntax.self) {
             if assignment.rightOperand.is(NilLiteralExprSyntax.self),
-               let access = assignment.leftOperand.as(SubscriptCallExprSyntax.self), let member = MemberLookup(access) {
+               let access = assignment.leftOperand.as(SubscriptCallExprSyntax.self),
+               let member = CollectionMemberLookup(access) {
                 return (member, expression.trimmedDescription)
             }
             guard assignment.leftOperand.is(DiscardAssignmentExprSyntax.self) else { return nil }
@@ -201,8 +91,9 @@ private final class RemovalVisitor: SyntaxVisitor {
             call = expression.as(FunctionCallExprSyntax.self)
         }
         guard let call,
-              let member = MemberLookup(call, named: "remove", label: nil, dictionary: false) ??
-                  MemberLookup(call, named: "removeValue", label: "forKey", dictionary: true) else { return nil }
+              let member = CollectionMemberLookup(call, named: "remove", label: nil, dictionary: false) ??
+                  CollectionMemberLookup(call, named: "removeValue", label: "forKey", dictionary: true)
+        else { return nil }
         return (member, "_ = " + call.trimmedDescription)
     }
 }
