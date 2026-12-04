@@ -253,6 +253,10 @@
 * Add an opt-in advisory for empty multiline string literals.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add an opt-in `operator_linebreak` style rule with separate positions for
+  binary and assignment operators.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

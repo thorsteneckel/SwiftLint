@@ -178,6 +178,14 @@ struct OpeningBraceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OperatorLinebreakRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OperatorLinebreakRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalChainLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalChainLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalDataStringConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalDataStringConversionRule.description)
     }
 }

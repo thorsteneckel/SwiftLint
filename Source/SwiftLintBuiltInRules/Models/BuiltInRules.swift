@@ -198,6 +198,7 @@ public let builtInRules: [any Rule.Type] = [
     OneDeclarationPerFileRule.self,
     OneVariablePerDeclarationRule.self,
     OpeningBraceRule.self,
+    OperatorLinebreakRule.self,
     OperatorUsageWhitespaceRule.self,
     OppositeBooleanReturnBranchesRule.self,
     OptionalChainLengthRule.self,
