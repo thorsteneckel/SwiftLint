@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantISOUTCNormalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantISOUTCNormalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantInitializerNilCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexControlCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexControlCharacterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegularFileEmptinessReadRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegularFileEmptinessReadRule.description)
     }
 }

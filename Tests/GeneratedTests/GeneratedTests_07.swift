@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCImplicitVoidReturnsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCImplicitVoidReturnsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCIndentedSectionHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DynamicFactoryReturnTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DynamicFactoryReturnTypeRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NestedMinMaxRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedMinMaxRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NumberSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NumberSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NumberedIdentifierStyleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NumberedIdentifierStyleRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `dictionary_pair_construction` analyzer rule that preserves duplicate-key
+  behavior when replacing a simple reduction over key-value pairs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `xml_reader_contract` analyzer rule for registered XML reader APIs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

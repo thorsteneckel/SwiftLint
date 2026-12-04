@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GroupedMultilineClosureChainRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GroupedMultilineClosureChainRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GuardedStringAffixRemovalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InexactIntegerMetricRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InexactIntegerMetricRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InlineStatementCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InlineStatementCommentRule.description)
     }
 }

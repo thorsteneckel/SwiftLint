@@ -123,6 +123,7 @@ public let builtInRules: [any Rule.Type] = [
     DescribingInterpolationRule.self,
     DetachedTaskSharedFieldWriteRule.self,
     DictionaryIterationProjectionRule.self,
+    DictionaryPairConstructionRule.self,
     DictionaryValueTransformationRule.self,
     DigitsWithoutBasePrefixRule.self,
     DirectCollectionIterationRule.self,

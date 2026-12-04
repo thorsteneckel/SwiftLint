@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegularFileEmptinessReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegularFileEmptinessReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RelativeFileURLBaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReuseIterationElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReuseIterationElementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReusedAnyIteratorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReusedAnyIteratorRule.description)
     }
 }

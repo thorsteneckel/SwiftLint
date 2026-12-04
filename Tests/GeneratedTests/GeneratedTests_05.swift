@@ -154,6 +154,14 @@ struct DictionaryIterationProjectionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DictionaryPairConstructionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DictionaryPairConstructionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DictionaryValueTransformationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectObjectIdentityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectReturnRule.description)
     }
 }

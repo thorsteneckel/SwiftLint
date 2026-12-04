@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DynamicFactoryReturnTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DynamicFactoryReturnTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ErrorTypeSuffixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ErrorTypeSuffixRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EventSourcePollingLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EventSourcePollingLoopRule.description)
     }
 }

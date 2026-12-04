@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReusedAnyIteratorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReusedAnyIteratorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SIMDClampRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleBareCatchRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleCharacterRegexClassRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleCharacterRegexClassRule.description)
     }
 }

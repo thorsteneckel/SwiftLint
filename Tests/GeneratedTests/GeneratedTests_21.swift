@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProtectedPackageTargetNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProtectedPackageTargetNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantGlobResultSortRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantGlobResultSortRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantISOUTCNormalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantISOUTCNormalizationRule.description)
     }
 }
