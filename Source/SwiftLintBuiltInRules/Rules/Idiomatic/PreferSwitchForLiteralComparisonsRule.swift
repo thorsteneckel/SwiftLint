@@ -10,7 +10,7 @@ struct PreferSwitchForLiteralComparisonsRule: Rule {
     static let description = RuleDescription(
         identifier: "prefer_switch_for_literal_comparisons",
         name: "Prefer Switch for Literal Comparisons",
-        description: "Prefer a switch when an if chain compares one immutable local value to three or more literals.",
+        description: "Prefer a switch when an if chain compares one immutable local value to three or more literals",
         rationale: """
             A switch can express the alternatives together and evaluate the subject once. This rule recognizes ordinary
             integer and String parameters and local constants, with a different decimal integer or static string
