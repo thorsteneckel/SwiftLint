@@ -501,6 +501,7 @@
 
 * Add the `abc_size` opt-in metric to report assignments, calls and conditions
   for callable bodies above a configured size.  
+* Add the `task_comment_separator` opt-in rule for the spelling and punctuation of task markers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

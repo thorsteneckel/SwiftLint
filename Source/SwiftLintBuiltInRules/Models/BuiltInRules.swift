@@ -345,6 +345,7 @@ public let builtInRules: [any Rule.Type] = [
     SyntacticSugarRule.self,
     TaskCommentAuthorRule.self,
     TaskCommentMarkerRule.self,
+    TaskCommentSeparatorRule.self,
     TaskCommentTicketRule.self,
     TernaryConditionParensRule.self,
     TestCaseAccessibilityRule.self,

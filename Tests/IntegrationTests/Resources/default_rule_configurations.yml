@@ -1930,6 +1930,11 @@ task_comment_marker:
   meta:
     opt-in: true
     correctable: false
+task_comment_separator:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 task_comment_ticket:
   severity: warning
   ticket_prefixes: []
