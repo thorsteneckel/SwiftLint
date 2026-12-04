@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceCastRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceCastRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForceTryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImportsAtTopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImportsAtTopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InPlaceArrayReverseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InPlaceArrayReverseRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleElementAppendRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleElementAppendRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleElementContainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SuspiciousCharacterSetTrimRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SuspiciousCharacterSetTrimRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SwiftScriptShebangRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SwiftScriptShebangRule.description)
     }
 }

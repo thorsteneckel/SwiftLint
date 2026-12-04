@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `file_existence_precondition` analyzer rule to detect a FileManager operation
+  guarded by an immediate existence check for the same path.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `order_independent_set_iteration` analyzer rule for redundant sets in commutative loops.
   [thorsteneckel](https://github.com/thorsteneckel)
 

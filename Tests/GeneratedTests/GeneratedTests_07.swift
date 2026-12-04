@@ -50,6 +50,14 @@ struct FatalErrorMessageRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileExistencePreconditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileExistencePreconditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHandleReadingURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceCastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceCastRule.description)
     }
 }
