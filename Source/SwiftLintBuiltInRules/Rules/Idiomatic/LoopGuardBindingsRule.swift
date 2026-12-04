@@ -184,7 +184,7 @@ private struct GuardSymbol {
         } else {
             return nil
         }
-        if let position = info["key.offset"] as? Int64, info["key.filepath"]?.isEqualTo(path.filepath) == true {
+        if let position = info["key.offset"] as? Int64, path.matchesSourceKitFilePath(info["key.filepath"] as? String) {
             localOffset = Int(position)
         } else {
             localOffset = nil
