@@ -52,7 +52,7 @@ enum HashableFieldAnalysis {
                   let expression = item.as(ExprSyntax.self) ?? item.as(ReturnStmtSyntax.self)?.expression
             else { return nil }
             let params = equals.signature.parameterClause.parameters.compactMap { parameter in
-                context.symbol(parameter.secondName ?? parameter.firstName)?.usr
+                context.symbol(parameter.secondName ?? parameter.firstName)?.symbolIdentifier
             }
             guard Set(params).count == 2, let entries = Self.storedFields(members, context),
                   let components = Self.compared(expression, params: Set(params), fields: entries, context: context)
@@ -80,7 +80,7 @@ enum HashableFieldAnalysis {
                     if binding.accessorBlock != nil { continue }
                     guard binding.initializer == nil,
                           let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
-                          let info = context.symbol(name), let usr = info.usr,
+                          let info = context.symbol(name), let usr = info.symbolIdentifier,
                           let type = info.value["key.typeusr"] as? String,
                           Self.scalarTypeUSRs.contains(type) else { return nil }
                     fields[usr] = name
@@ -105,8 +105,8 @@ enum HashableFieldAnalysis {
                   let lhs = projection(infix.leftOperand, fields: fields, context: context),
                   let rhs = projection(infix.rightOperand, fields: fields, context: context),
                   lhs.value.usr == rhs.value.usr, lhs.value.form == rhs.value.form,
-                  let left = lhs.owner.flatMap({ context.symbol($0)?.usr }),
-                  let right = rhs.owner.flatMap({ context.symbol($0)?.usr }),
+                  let left = lhs.owner.flatMap({ context.symbol($0)?.symbolIdentifier }),
+                  let right = rhs.owner.flatMap({ context.symbol($0)?.symbolIdentifier }),
                   Set([left, right]) == params else { return nil }
             return [lhs.value]
         }
@@ -139,7 +139,7 @@ enum HashableFieldAnalysis {
             } else {
                 return nil
             }
-            guard let info = context.symbol(token), let usr = info.usr, fields[usr] != nil,
+            guard let info = context.symbol(token), let usr = info.symbolIdentifier, fields[usr] != nil,
                   form == .raw || ["$sSSD", "$sSsD"].contains(info.value["key.typeusr"] as? String) else { return nil }
             return (owner, Component(token: token, usr: usr, form: form))
         }
@@ -147,14 +147,14 @@ enum HashableFieldAnalysis {
         func manuallyHashed(context: Context) -> [Component]? {
             guard let hash else { return nil }
             guard let parameter = hash.signature.parameterClause.parameters.onlyElement,
-                  let hasher = context.symbol(parameter.secondName ?? parameter.firstName)?.usr,
+                  let hasher = context.symbol(parameter.secondName ?? parameter.firstName)?.symbolIdentifier,
                   let items = hash.body?.statements else { return nil }
             var values = [Component]()
             for item in items {
                 guard let call = item.item.as(FunctionCallExprSyntax.self),
                       let member = call.calledExpression.as(MemberAccessExprSyntax.self),
                       let base = member.base?.as(DeclReferenceExprSyntax.self),
-                      context.symbol(base.baseName)?.usr == hasher,
+                      context.symbol(base.baseName)?.symbolIdentifier == hasher,
                       member.declName.baseName.text == "combine",
                       context.standard(member.declName.baseName, "combine(_:)"),
                       let arg = call.arguments.onlyElement, arg.label == nil,
@@ -177,8 +177,4 @@ enum HashableFieldAnalysis {
             }
         }
     }
-}
-
-private extension SourceKittenDictionary {
-    var usr: String? { value["key.usr"] as? String }
 }
