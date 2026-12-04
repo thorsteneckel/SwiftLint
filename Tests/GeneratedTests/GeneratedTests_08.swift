@@ -34,6 +34,14 @@ struct EmptyCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyDequeInitializerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyDequeInitializerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyDocLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExplicitACLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitDisableRuleIdentifiersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitDisableRuleIdentifiersRule.description)
     }
 }

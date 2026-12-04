@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FilePathComponentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FilePathComponentsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FilePathIsAbsoluteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatConditionComplexityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatMapOverMapReduceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatMapOverMapReduceRule.description)
     }
 }

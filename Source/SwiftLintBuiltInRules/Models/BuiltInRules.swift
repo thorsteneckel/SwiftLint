@@ -183,6 +183,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyCollectionFactoryRule.self,
     EmptyCollectionLiteralRule.self,
     EmptyCountRule.self,
+    EmptyDequeInitializerRule.self,
     EmptyDocLineCommentRule.self,
     EmptyEnumArgumentsRule.self,
     EmptyInterpolatedStringRule.self,

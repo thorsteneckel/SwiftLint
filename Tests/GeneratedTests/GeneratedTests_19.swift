@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PossibleRawStringInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PossibleRawStringInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PredicateMethodNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferTupleDestructuringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferTupleDestructuringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferTypeCheckingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferTypeCheckingRule.description)
     }
 }

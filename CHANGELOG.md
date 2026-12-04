@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `empty_deque_initializer` analyzer rule for targets using Apple Swift Collections.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `weak_protection_digest` analyzer rule for new integrity and authentication records.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

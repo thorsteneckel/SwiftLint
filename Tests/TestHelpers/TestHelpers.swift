@@ -91,7 +91,10 @@ private extension SwiftLintFile {
 
         let optionalModules = TestResources.path().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("BuiltInRulesTests/Resources/OptionalModules", isDirectory: true)
-        let moduleArguments = contents.contains("import Algorithms") ? ["-I", optionalModules.path] : []
+        let usesOptionalModule = ["Algorithms", "Collections", "DequeModule"].contains {
+            contents.contains("import \($0)")
+        }
+        let moduleArguments = usesOptionalModule ? ["-I", optionalModules.path] : []
         let arguments = moduleArguments + [
             "-F",
             frameworks,
