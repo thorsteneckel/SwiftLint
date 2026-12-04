@@ -4,7 +4,7 @@ import SwiftParser
 import SwiftSyntax
 
 struct TransportDateFormatterTimeZoneRule: AnalyzerRule {
-    var configuration = TransportDateFormatConfiguration()
+    var configuration = TransportDateFormatConfiguration<Self>()
 
     static let description = RuleDescription(
         identifier: "transport_date_formatter_time_zone",
