@@ -30,4 +30,25 @@ struct RedundantFullArraySliceRuleTests {
         #expect(results.compactMap(\.location.line).sorted() == [8, 9])
         #expect(results.allSatisfy { $0.severity == .error })
     }
+
+    @Test
+    func preservesEvaluatedMetatypeReceivers() throws {
+        let config = try #require(makeConfig(nil, "redundant_full_array_slice"))
+        let source = #"""
+            typealias Buffer = [Int]
+            func factory() -> Buffer.Type { print("factory"); return Buffer.self }
+            var bufferType: Buffer.Type { print("getter"); return Buffer.self }
+            enum Scope { typealias Values = Buffer }
+            func use(_ numbers: Buffer) {
+                _ = factory().init(numbers[...])
+                _ = bufferType.init(numbers[...])
+                _ = Buffer.init(numbers[...])
+                _ = Scope.Values.init(numbers[...])
+                _ = Swift.Array<Int>.init(numbers[...])
+                _ = [Int].init(numbers[...])
+            }
+            """#
+        let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
+        #expect(results.compactMap(\.location.line).sorted() == [8, 9, 10, 11])
+    }
 }
