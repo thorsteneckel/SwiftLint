@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `combined_integer_extrema` analyzer rule for targets using Apple Swift Algorithms.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `syntax_kind_group` analyzer rule to detect
   complete SwiftSyntax kind lists covered by a configured open category.  
   [thorsteneckel](https://github.com/thorsteneckel)

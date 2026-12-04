@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferCompactMapForNilFilterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferCompactMapForNilFilterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrefixedTopLevelConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrefixedTopLevelConstantRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateActionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateActionRule.description)
     }
 }

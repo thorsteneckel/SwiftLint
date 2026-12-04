@@ -90,6 +90,14 @@ struct CombinableCountingLoopsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CombinedIntegerExtremaRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CombinedIntegerExtremaRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CommaInheritanceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedFloatingPointEqualityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedFloatingPointEqualityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionKeywordSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionKeywordSpacingRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FilePermissionAPIRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FilePermissionAPIRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileResourceIDComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceCastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceCastRule.description)
     }
 }

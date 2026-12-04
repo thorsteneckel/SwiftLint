@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CooperativeDescriptorWaitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CooperativeDescriptorWaitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectoryListingOrderAssertionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectoryListingOrderAssertionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectoryPathPrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectoryPathPrefixRule.description)
     }
 }

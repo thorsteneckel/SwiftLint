@@ -319,6 +319,11 @@ combinable_counting_loops:
   meta:
     opt-in: true
     correctable: false
+combined_integer_extrema:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 comma:
   severity: warning
   meta:

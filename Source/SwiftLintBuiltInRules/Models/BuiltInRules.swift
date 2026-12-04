@@ -65,6 +65,7 @@ public let builtInRules: [any Rule.Type] = [
     CollidingDictionaryKeyTransformationRule.self,
     ColonRule.self,
     CombinableCountingLoopsRule.self,
+    CombinedIntegerExtremaRule.self,
     CommaInheritanceRule.self,
     CommaRule.self,
     CommentSentenceCapitalizationRule.self,

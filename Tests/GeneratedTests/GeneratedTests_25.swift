@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StaleActorStateWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaleActorStateWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaleStreamResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchForTypeChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchForTypeChecksRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SymbolicLinkDestinationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SymbolicLinkDestinationRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OptionSetBitTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionSetBitTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OptionalBindingSingleCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferBoundOptionalValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferBoundOptionalValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferCompactMapForNilFilterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferCompactMapForNilFilterRule.description)
     }
 }
