@@ -86,7 +86,7 @@ struct TaskCommentTicketRuleTests {
         // FIXME: last
         """
         let configuration = try #require(makeConfig(config, TaskCommentTicketRule.identifier,
-                                                     skipDisableCommandTests: true))
+                                                    skipDisableCommandTests: true))
         let result = violations(Example(code: source), config: configuration)
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [1, 5])
