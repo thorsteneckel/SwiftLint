@@ -505,6 +505,11 @@ identifier_name:
   meta:
     opt-in: false
     correctable: false
+immediate_regex_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 implicit_getter:
   severity: warning
   meta:
