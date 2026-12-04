@@ -82,6 +82,14 @@ struct XCTSpecificMatcherRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct XMLReaderContractRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(XMLReaderContractRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XMLResolverResourcePolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

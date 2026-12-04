@@ -739,6 +739,7 @@ public let builtInRules: [any Rule.Type] = [
     WrappedInitializerIndentationRule.self,
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,
+    XMLReaderContractRule.self,
     XMLResolverResourcePolicyRule.self,
     XMLTreeReaderPolicyRule.self,
     YodaConditionRule.self,

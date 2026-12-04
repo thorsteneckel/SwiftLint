@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `xml_reader_contract` analyzer rule for registered XML reader APIs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `expanding_process_wildcard` analyzer rule to detect
   filename wildcards passed to a shell or a configured glob-consuming option.  
   [thorsteneckel](https://github.com/thorsteneckel)
