@@ -259,6 +259,11 @@ duplicated_key_in_dictionary_literal:
   meta:
     opt-in: false
     correctable: false
+dynamic_factory_return_type:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 dynamic_inline:
   severity: error
   meta:

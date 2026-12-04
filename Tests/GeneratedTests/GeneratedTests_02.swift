@@ -186,6 +186,14 @@ struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DynamicFactoryReturnTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DynamicFactoryReturnTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }

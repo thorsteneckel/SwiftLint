@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `dynamic_factory_return_type` analyzer rule to suggest a Self result when
+  a file-private class factory already constructs the receiving subclass.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
