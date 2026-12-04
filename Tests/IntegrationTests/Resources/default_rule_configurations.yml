@@ -3966,6 +3966,12 @@ webkit_callback_error_result:
   meta:
     opt-in: true
     correctable: false
+wildcard_listener_address:
+  severity: warning
+  public_listener_factories: []
+  meta:
+    opt-in: true
+    correctable: false
 wrapped_initializer_indentation:
   severity: warning
   indentation_width: 4

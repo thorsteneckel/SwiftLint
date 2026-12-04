@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `wildcard_listener_address` analyzer rule to detect
+  listeners created with unrestricted parameters or an explicit wildcard host.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `protected_package_target_name` analyzer rule for SwiftPM SDK naming policies.
   [thorsteneckel](https://github.com/thorsteneckel)
 

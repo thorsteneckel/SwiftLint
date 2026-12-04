@@ -725,6 +725,7 @@ public let builtInRules: [any Rule.Type] = [
     WeakProtectionDigestRule.self,
     WebKitCallbackErrorResultRule.self,
     WebViewScriptURLRule.self,
+    WildcardListenerAddressRule.self,
     WrappedInitializerIndentationRule.self,
     XCTFailMessageRule.self,
     XCTSpecificMatcherRule.self,

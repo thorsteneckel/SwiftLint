@@ -170,6 +170,14 @@ struct WebViewScriptURLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WildcardListenerAddressRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WildcardListenerAddressRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct WrappedInitializerIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct YodaConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(YodaConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ZeroDurationTaskSleepRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ZeroDurationTaskSleepRule.description)
     }
 }
