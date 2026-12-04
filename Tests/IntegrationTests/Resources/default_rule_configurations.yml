@@ -1420,6 +1420,11 @@ nested_call_closure_depth:
   meta:
     opt-in: true
     correctable: false
+nested_min_max:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nesting:
   type_level:
     warning: 1

@@ -98,6 +98,14 @@ struct NestedCallClosureDepthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NestedMinMaxRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedMinMaxRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideArrayLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
     }
 }

@@ -266,6 +266,7 @@ public let builtInRules: [any Rule.Type] = [
     NegatedStandardComparisonRule.self,
     NegativeZeroComparisonRule.self,
     NestedCallClosureDepthRule.self,
+    NestedMinMaxRule.self,
     NestingRule.self,
     NeutralIntegerOperationRule.self,
     NewerVersionBranchFirstRule.self,
