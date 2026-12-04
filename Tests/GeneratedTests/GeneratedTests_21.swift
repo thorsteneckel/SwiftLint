@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantRemovalCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantRemovalCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantScalarLiteralInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredEnumCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredEnumCaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RequiredEnvironmentValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RequiredEnvironmentValueRule.description)
     }
 }

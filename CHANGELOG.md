@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `loop_guard_bindings` analyzer rule to suggest an early continue when a loop
+  unwraps multiple scalar values before its remaining work.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_setext_heading` analyzer rule to detect
   a detached underline for a configured Markdown section.  
   [thorsteneckel](https://github.com/thorsteneckel)

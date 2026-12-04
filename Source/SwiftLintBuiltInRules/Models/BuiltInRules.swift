@@ -332,6 +332,7 @@ public let builtInRules: [any Rule.Type] = [
     LongEventWaitSleepRule.self,
     LoopClosureCapturesChangingValueRule.self,
     LoopCounterDirectionRule.self,
+    LoopGuardBindingsRule.self,
     LowerACLThanParentRule.self,
     MalformedFormatSpecifierRule.self,
     ManualStringRawRepresentableRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineFunctionChainsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineFunctionChainsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineLiteralBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NeutralIntegerOperationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NeutralIntegerOperationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NewerVersionBranchFirstRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NewerVersionBranchFirstRule.description)
     }
 }

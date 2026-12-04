@@ -26,6 +26,14 @@ struct LoopCounterDirectionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LoopGuardBindingsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LoopGuardBindingsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineDictionaryElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineFunctionChainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineFunctionChainsRule.description)
     }
 }

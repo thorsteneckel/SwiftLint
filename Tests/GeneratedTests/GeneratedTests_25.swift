@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwitchForTypeChecksRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchForTypeChecksRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SymbolicLinkDestinationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrivialPrivateAccessorMethodsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TupleMapForwardingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TupleMapForwardingRule.description)
     }
 }
