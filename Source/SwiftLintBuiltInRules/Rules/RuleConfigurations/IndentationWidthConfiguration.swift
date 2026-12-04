@@ -24,4 +24,9 @@ struct IndentationWidthConfiguration: SeverityBasedRuleConfiguration {
     private(set) var includeMultilineStrings = true
     @ConfigurationElement(key: "include_multiline_conditions")
     private(set) var includeMultilineConditions = false
+    @ConfigurationElement(
+        key: "include_multiline_chains",
+        documentation: "Indent line-leading method calls in a chain one level past the receiver line."
+    )
+    private(set) var includeMultilineChains = false
 }
