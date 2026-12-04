@@ -1296,6 +1296,11 @@ nesting:
   meta:
     opt-in: false
     correctable: false
+neutral_integer_operation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 nimble_operator:
   severity: warning
   meta:

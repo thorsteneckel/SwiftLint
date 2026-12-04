@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantTypeAnnotationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantTypeAnnotationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShuffledFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShuffledFirstRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SilentCatchContinueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SilentCatchContinueRule.description)
     }
 }
