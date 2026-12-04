@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FinalBareReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FinalBareReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalLiteralRandomBoundsRule.description)
     }
 }

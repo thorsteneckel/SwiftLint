@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExternalXMLParserPolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalXMLParserPolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilterOverIdentityCompactMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilterOverIdentityCompactMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FinalBareReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FinalBareReturnRule.description)
     }
 }

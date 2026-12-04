@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_xml_parser_policy` analyzer rule to detect
+  unrestricted Foundation entity resolution when parsing an external XML input.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `regular_file_emptiness_read` analyzer rule to detect full-content reads
   used only to check a regular file for emptiness.  
   [thorsteneckel](https://github.com/thorsteneckel)

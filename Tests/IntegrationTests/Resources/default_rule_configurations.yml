@@ -951,6 +951,12 @@ external_xml_document_entities:
   meta:
     opt-in: true
     correctable: false
+external_xml_parser_policy:
+  severity: warning
+  untrusted_inputs: []
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:
