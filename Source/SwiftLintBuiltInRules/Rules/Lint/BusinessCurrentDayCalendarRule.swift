@@ -45,7 +45,9 @@ struct BusinessCurrentDayCalendarRule: AnalyzerRule {
             guard let call = value.as(FunctionCallExprSyntax.self), call.arguments.isEmpty,
                   let name = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return false }
             if initializers == nil {
-                initializers = Self.dateInitializers(in: file, path: path, arguments: compilerArguments)
+                initializers = FoundationDateInitializers.positions(
+                    in: file, path: path, arguments: compilerArguments
+                )
             }
             return initializers?.contains(name.positionAfterSkippingLeadingTrivia) == true
         }
@@ -53,19 +55,5 @@ struct BusinessCurrentDayCalendarRule: AnalyzerRule {
             StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                            location: Location(file: file, position: $0))
         }
-    }
-
-    private static func dateInitializers(
-        in file: SwiftLintFile, path: URL, arguments: [String]
-    ) -> Set<AbsolutePosition> {
-        guard let response = try? Request.index(file: path.filepath, arguments: arguments).sendIfNotDisabled()
-        else { return [] }
-        let constructors = ["s:10Foundation4DateVACycfc", "s:20FoundationEssentials4DateVACycfc"]
-        return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
-            guard entity.kind == "source.lang.swift.ref.function.constructor",
-                  let usr = entity.value["key.usr"] as? String, constructors.contains(usr),
-                  let line = entity.line, let column = entity.column else { return nil }
-            return file.locationConverter.position(ofLine: Int(line), column: Int(column))
-        })
     }
 }
