@@ -329,6 +329,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferRawStringForQuotesRule.self,
     PreferSelfInStaticReferencesRule.self,
     PreferSelfTypeOverTypeOfSelfRule.self,
+    PreferShortCircuitOrRule.self,
     PreferSwitchForLiteralComparisonsRule.self,
     PreferTupleDestructuringRule.self,
     PreferTypeCheckingRule.self,

@@ -695,6 +695,8 @@
 * Add the `nested_min_max` analyzer rule for nested minimum or maximum calls on standard integers.
 * Add the opt-in `excessive_file_permissions` analyzer rule to detect
   requested POSIX permissions outside a configured access policy.  
+* Add the `prefer_short_circuit_or` analyzer rule to suggest the standard `||` operator when
+  a Boolean condition is repeated in its true branch.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

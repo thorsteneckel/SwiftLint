@@ -202,9 +202,9 @@ struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
+struct PreferShortCircuitOrRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
+        verifyRule(PreferShortCircuitOrRule.description)
     }
 }
