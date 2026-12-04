@@ -30,6 +30,14 @@ struct EmptyMultilineStringRuleTests {
         #expect(violations.first?.location.character == 12)
     }
 
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func reportsMultipleEmptyContinuationSegments(newline: String) {
+        let source = ["let value = \"\"\"", "    \\", "    \\", "", "    \"\"\""].joined(separator: newline)
+        let found = EmptyMultilineStringRule().validate(file: SwiftLintFile(contents: source))
+        #expect(found.count == 1)
+        #expect(found.first?.location.line == 1)
+    }
+
     @Test
     func skipsWhitespaceNewlinesInterpolationAndExtendedStrings() {
         let source = [

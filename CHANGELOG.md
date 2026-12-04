@@ -12,7 +12,7 @@
 
 ### Enhancements
 
-* Add an opt-in advisory for empty multiline string literals.  
+* Add an opt-in advisory for empty multiline string literals, including empty line continuations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
