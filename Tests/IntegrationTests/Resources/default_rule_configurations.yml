@@ -236,6 +236,12 @@ capture_variable:
   meta:
     opt-in: true
     correctable: false
+catalog_format_arguments:
+  severity: warning
+  catalogs: []
+  meta:
+    opt-in: true
+    correctable: false
 checkout_source_directory:
   severity: warning
   checkout_modules: []

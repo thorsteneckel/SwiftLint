@@ -49,6 +49,7 @@ public let builtInRules: [any Rule.Type] = [
     BusinessProcessEnvironmentRule.self,
     BusinessTimestampDayCalendarRule.self,
     CaptureVariableRule.self,
+    CatalogFormatArgumentsRule.self,
     CatchOnlyTestAssertionRule.self,
     CheckoutSourceDirectoryRule.self,
     ClassDelegateProtocolRule.self,

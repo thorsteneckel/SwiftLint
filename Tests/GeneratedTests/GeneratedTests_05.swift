@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ControlFlowBodyDepthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ControlFlowBodyDepthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ControlStatementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectForwardedFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectForwardedFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectObjectIdentityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectObjectIdentityRule.description)
     }
 }

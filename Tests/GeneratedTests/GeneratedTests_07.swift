@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCHeadingWithoutBlankLineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCImplicitVoidReturnsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateTestLiteralArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateTestLiteralArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateToolDirectiveRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateToolDirectiveRule.description)
     }
 }

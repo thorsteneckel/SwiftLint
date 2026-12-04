@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IncompatibleConcurrencyAnnotationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InconsistentHashableFieldsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LargeTupleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LastWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LastWhereRule.description)
     }
 }

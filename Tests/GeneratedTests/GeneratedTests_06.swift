@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectObjectIdentityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectObjectIdentityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCFieldSeparatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCFieldSeparatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCHeadingWithoutBlankLineRule.description)
     }
 }

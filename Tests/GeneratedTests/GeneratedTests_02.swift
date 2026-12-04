@@ -162,6 +162,14 @@ struct CaptureVariableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CatalogFormatArgumentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CatalogFormatArgumentsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CatchOnlyTestAssertionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosingBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosingBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosingCallParenthesisIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosingCallParenthesisIndentationRule.description)
     }
 }

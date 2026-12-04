@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EnumKeyedOptionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EnumKeyedOptionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EnvironmentKeySpellingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FatalErrorMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileExistencePreconditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileExistencePreconditionRule.description)
     }
 }

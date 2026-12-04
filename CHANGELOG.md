@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `catalog_format_arguments` analyzer for Foundation calls using configured Apple string catalogs.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `raw_query_fragment` analyzer rule to detect
   external filter and sort inputs forwarded into raw SQL text.  
   [thorsteneckel](https://github.com/thorsteneckel)

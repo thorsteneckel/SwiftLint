@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateToolDirectiveRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateToolDirectiveRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateTupleAssignmentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EnumCaseAssociatedValuesLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EnumKeyedOptionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EnumKeyedOptionsRule.description)
     }
 }

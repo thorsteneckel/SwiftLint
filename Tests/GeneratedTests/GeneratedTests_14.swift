@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LastWhereRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LastWhereRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LazyRangeMapToSetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralMetatypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralMetatypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralPairTupleAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralPairTupleAssignmentRule.description)
     }
 }
