@@ -342,8 +342,8 @@ public struct CollectedLinter {
         }
 
         let snapshot = rules.contains { $0 is any ByteOrderMarkRule } ? file.utf8Snapshot() : nil
-        let hasByteOrderMark = snapshot?.hasLeadingByteOrderMark
-        if let cached = cachedStyleViolations(benchmark: benchmark, hasByteOrderMark: hasByteOrderMark) {
+        let byteOrderMark: LinterCache.ByteOrderMark? = snapshot?.hasLeadingByteOrderMark == true ? .utf8 : nil
+        if let cached = cachedStyleViolations(benchmark: benchmark, byteOrderMark: byteOrderMark) {
             return cached
         }
 
@@ -375,7 +375,7 @@ public struct CollectedLinter {
 
         if let cache, let path = file.path {
             cache.cache(violations: violations, forFile: path, configuration: configuration,
-                        hasByteOrderMark: hasByteOrderMark)
+                        byteOrderMark: byteOrderMark)
         }
 
         for (deprecatedIdentifier, identifier) in deprecatedToValidIdentifier {
@@ -388,12 +388,12 @@ public struct CollectedLinter {
         return (violations, ruleTimes)
     }
 
-    private func cachedStyleViolations(benchmark: Bool = false, hasByteOrderMark: Bool? = nil)
+    private func cachedStyleViolations(benchmark: Bool = false, byteOrderMark: LinterCache.ByteOrderMark? = nil)
         -> ([StyleViolation], [(id: String, time: Double)])? {
         let start = Date()
         guard let cache, let file = file.path,
               let cachedViolations = cache.violations(forFile: file, configuration: configuration,
-                                                      hasByteOrderMark: hasByteOrderMark) else {
+                                                      byteOrderMark: byteOrderMark) else {
             return nil
         }
 

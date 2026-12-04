@@ -28,7 +28,7 @@ struct LeadingByteOrderMarkRule: OptInRule, ByteOrderMarkRule {
 
     func validate(utf8Snapshot file: SwiftLintFile) -> [StyleViolation] {
         guard file.hasLeadingByteOrderMark else { return [] }
-        return [StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
-                               location: Location(file: file.path, line: 1, character: 1))]
+        let location = Location(file: file.path, line: 1, character: 1)
+        return [StyleViolation(ruleDescription: Self.description, severity: configuration.severity, location: location)]
     }
 }

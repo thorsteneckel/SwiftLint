@@ -131,12 +131,12 @@ final class LinterCacheTests {
         let helper = makeCacheTestHelper(dict: ["only_rules": ["mock"]])
         let file = "foo.swift".url()
         let violations = helper.makeViolations(file: file)
-        cache.cache(violations: violations, forFile: file, configuration: helper.configuration, hasByteOrderMark: true)
+        cache.cache(violations: violations, forFile: file, configuration: helper.configuration, byteOrderMark: .utf8)
         cache = cache.flushed()
 
-        #expect(cache.violations(forFile: file, configuration: helper.configuration, hasByteOrderMark: true)
+        #expect(cache.violations(forFile: file, configuration: helper.configuration, byteOrderMark: .utf8)
             == violations)
-        #expect(cache.violations(forFile: file, configuration: helper.configuration, hasByteOrderMark: false) == nil)
+        #expect(cache.violations(forFile: file, configuration: helper.configuration, byteOrderMark: nil) == nil)
     }
 
     // Two subsequent lints with no changes reuses cache
