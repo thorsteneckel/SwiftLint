@@ -47,7 +47,8 @@ struct DocCSummaryPunctuationRule: AnalyzerRule {
                   let text = DocCProseAbstract.text(in: markup),
                   !endings.contains(where: text.hasSuffix),
                   visibility.isPublicDeclaration(doc.name) else { return nil }
-            let reason = "End the public documentation summary with one of " + endings.sorted().joined(separator: " ")
+            let choices = endings.sorted().map { String(reflecting: $0) }.joined(separator: ", ")
+            let reason = "End the public documentation summary with one of " + choices
             let location = Location(file: file, position: doc.name.positionAfterSkippingLeadingTrivia)
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: location, reason: reason)

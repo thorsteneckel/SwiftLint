@@ -35,7 +35,8 @@ struct DocCSummaryPunctuationRuleTests {
         if !sdk.isEmpty { args += ["-sdk", sdk] }
         let rule = try DocCSummaryPunctuationRule(configuration: ["allowed_endings": [".", "？"]])
         #expect(rule.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [2, 8])
-        #expect(DocCSummaryPunctuationRule().validate(file: file, compilerArguments: args)
-            .compactMap(\.location.line) == [2, 8, 12])
+        let defaults = DocCSummaryPunctuationRule().validate(file: file, compilerArguments: args)
+        #expect(defaults.compactMap(\.location.line) == [2, 8, 12])
+        #expect(defaults.allSatisfy { $0.reason == #"End the public documentation summary with one of ".""# })
     }
 }
