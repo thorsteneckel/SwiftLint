@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_url_path_extension` analyzer rule to recognize equivalent final-suffix extraction.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add an opt-in advisory for non-ASCII declaration and import identifiers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -98,6 +98,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLPathExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLPathExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalBareReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentPositioningRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentPositioningRule.description)
     }
 }

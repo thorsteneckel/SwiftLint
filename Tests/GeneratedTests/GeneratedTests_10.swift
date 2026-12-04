@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LibraryProcessExitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LibraryProcessExitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineBlockCommentStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineBlockCommentStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineCallArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineCallArgumentsRule.description)
     }
 }

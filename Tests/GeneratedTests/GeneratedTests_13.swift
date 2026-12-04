@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OneSidedRangeLineBreakRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneSidedRangeLineBreakRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OneVariablePerDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferDictionaryPairIterationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferDictionaryPairIterationRule.description)
     }
 }

@@ -873,6 +873,11 @@ file_types_order:
   meta:
     opt-in: true
     correctable: false
+file_url_path_extension:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 final_bare_return:
   severity: warning
   meta:
