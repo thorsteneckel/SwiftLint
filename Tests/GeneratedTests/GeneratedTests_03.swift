@@ -106,6 +106,14 @@ struct CommentedOutCodeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CommutativeIntegerLiteralOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CommutativeIntegerLiteralOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompactEmptyTypeBodyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalLiteralReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalLiteralReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }

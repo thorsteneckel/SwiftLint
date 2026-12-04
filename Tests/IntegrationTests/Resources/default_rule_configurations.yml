@@ -330,6 +330,11 @@ commented_out_code:
   meta:
     opt-in: true
     correctable: false
+commutative_integer_literal_order:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compact_empty_type_body:
   severity: warning
   meta:

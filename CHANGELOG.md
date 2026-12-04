@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `commutative_integer_literal_order` analyzer rule to prefer a literal on the
+  right of a verified commutative integer operation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_violation_reason` analyzer rule to detect
   repeated SwiftLintCore default violation reasons.  
   [thorsteneckel](https://github.com/thorsteneckel)

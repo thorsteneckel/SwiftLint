@@ -67,6 +67,7 @@ public let builtInRules: [any Rule.Type] = [
     CommentSentenceCapitalizationRule.self,
     CommentSpacingRule.self,
     CommentedOutCodeRule.self,
+    CommutativeIntegerLiteralOrderRule.self,
     CompactEmptyTypeBodyRule.self,
     CompactLiteralRangeSpacingRule.self,
     CompactMapClassCastRule.self,
