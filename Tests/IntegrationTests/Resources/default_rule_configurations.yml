@@ -135,6 +135,15 @@ conditional_returns_on_newline:
   meta:
     opt-in: true
     correctable: false
+confusable_comment_scalar:
+  severity: warning
+  allowed_words: []
+  allowed_scalars: []
+  check_punctuation: false
+  excluded_path_components: []
+  meta:
+    opt-in: true
+    correctable: false
 contains_over_filter_count:
   severity: warning
   meta:
