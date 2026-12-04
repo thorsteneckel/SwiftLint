@@ -90,6 +90,14 @@ struct BlockBasedKVORuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BusinessCurrentDayCalendarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessCurrentDayCalendarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CaptureVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }
