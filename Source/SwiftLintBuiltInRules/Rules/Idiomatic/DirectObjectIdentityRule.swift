@@ -53,7 +53,7 @@ struct DirectObjectIdentityRule: AnalyzerRule {
                   [comparison.left, comparison.right].allSatisfy({ operand in
                       guard let initializer = symbol(operand.constructor), initializer.isInstanceIdentifierConstructor,
                             let reference = symbol(operand.reference),
-                            reference.value["key.filepath"]?.isEqualTo(path.filepath) == true,
+                            path.matchesSourceKitFilePath(reference.value["key.filepath"] as? String),
                             let offset = reference.offset else { return false }
                       return visitor.stableDeclarations.contains(offset.value)
                   }), comparison.hasStandardIdentityOperator(
