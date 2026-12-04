@@ -700,6 +700,8 @@
 * Add the `conditional_integer_min_max` analyzer rule for branches that select an integer extremum.
 * Add the opt-in `url_session_timeout_budget` analyzer rule to detect
   explicit network timeouts above a configured client budget.  
+* Add the `constant_boolean_operator_result` analyzer rule to detect fixed results from
+  standard Boolean operations on constants and immutable local values.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

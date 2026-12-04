@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LabelVariableCollisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LabelVariableCollisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LocalDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LocalElementSelfAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LocalElementSelfAssignmentRule.description)
     }
 }

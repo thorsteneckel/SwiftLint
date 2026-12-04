@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DeploymentTargetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeploymentTargetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DeprecatedInlineRuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCHeadingWithoutBlankLineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCImplicitVoidReturnsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCImplicitVoidReturnsRule.description)
     }
 }

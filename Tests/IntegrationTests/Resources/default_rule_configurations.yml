@@ -321,6 +321,11 @@ constant_boolean_condition:
   meta:
     opt-in: true
     correctable: false
+constant_boolean_operator_result:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 constant_radix_integer:
   severity: warning
   meta:
