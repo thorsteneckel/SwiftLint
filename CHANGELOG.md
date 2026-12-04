@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `shadowed_standard_library_name` analyzer rule to review protected public Swift names.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `ambiguous_multiline_closure_call` analyzer rule to detect
   aligned, immediately invoked trailing closures with a second valid statement boundary.  
   [thorsteneckel](https://github.com/thorsteneckel)

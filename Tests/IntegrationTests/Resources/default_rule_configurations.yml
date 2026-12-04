@@ -2902,6 +2902,12 @@ set_insert_loop:
   meta:
     opt-in: true
     correctable: false
+shadowed_standard_library_name:
+  severity: warning
+  names: {}
+  meta:
+    opt-in: true
+    correctable: false
 shared_dictionary_counter:
   severity: warning
   meta:

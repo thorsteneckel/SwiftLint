@@ -42,6 +42,14 @@ struct SetInsertLoopRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ShadowedStandardLibraryNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShadowedStandardLibraryNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SharedDictionaryCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleTestClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SmallFileCompleteReadRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SmallFileCompleteReadRule.description)
     }
 }
