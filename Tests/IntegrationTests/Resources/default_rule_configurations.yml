@@ -1015,6 +1015,11 @@ file_types_order:
   meta:
     opt-in: true
     correctable: false
+file_url_directory_check:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_url_last_path_component:
   severity: warning
   meta:

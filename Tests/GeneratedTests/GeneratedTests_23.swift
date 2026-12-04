@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnownedVariableCaptureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnownedVariableCaptureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnprotectedLockReleaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WebViewScriptURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WebViewScriptURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WrappedInitializerIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WrappedInitializerIndentationRule.description)
     }
 }

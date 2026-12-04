@@ -98,6 +98,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLDirectoryCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLDirectoryCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLLastPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceCastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceCastRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_directory_check` analyzer rule to read directory resource values from resolved file URLs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `loop_counter_direction` analyzer rule for integer updates moving away from a loop boundary.
   [thorsteneckel](https://github.com/thorsteneckel)
 
