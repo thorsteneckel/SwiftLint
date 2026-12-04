@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `dependent_rule_message_expectation` analyzer rule to detect
+  assertions that take their expected diagnostic text from a configured production message.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_url_regular_size` analyzer rule to read the optional logical size of regular files.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

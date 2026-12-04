@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCOuterWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCOuterWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCRedundantFunctionIntroductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyEnumArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyInterpolatedStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyInterpolatedStringRule.description)
     }
 }

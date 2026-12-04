@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TransportUTCTimeZoneRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TransportUTCTimeZoneRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnownedVariableCaptureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnownedVariableCaptureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnprotectedLockReleaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnprotectedLockReleaseRule.description)
     }
 }

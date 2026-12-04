@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleIterationLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleIterationLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SuppressedNumberSourceErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SuppressedNumberSourceErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SuspiciousCharacterSetTrimRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SuspiciousCharacterSetTrimRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SuspiciousCharacterSetTrimRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SuspiciousCharacterSetTrimRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TransportDateFormatterTimeZoneRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TransportDateFormatterTimeZoneRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TransportUTCTimeZoneRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TransportUTCTimeZoneRule.description)
     }
 }

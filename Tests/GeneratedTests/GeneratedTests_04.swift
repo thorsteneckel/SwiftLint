@@ -130,6 +130,14 @@ struct DecimalFloatingPointLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DependentRuleMessageExpectationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DependentRuleMessageExpectationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectForwardedFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectForwardedFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectObjectIdentityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectObjectIdentityRule.description)
     }
 }

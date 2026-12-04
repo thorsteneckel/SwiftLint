@@ -95,6 +95,7 @@ public let builtInRules: [any Rule.Type] = [
     CyclomaticComplexityRule.self,
     DecimalExponentCaseRule.self,
     DecimalFloatingPointLiteralRule.self,
+    DependentRuleMessageExpectationRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
     DescribingInterpolationRule.self,
