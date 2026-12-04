@@ -186,6 +186,14 @@ struct CommentSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CompactEmptyTypeBodyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactEmptyTypeBodyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }
