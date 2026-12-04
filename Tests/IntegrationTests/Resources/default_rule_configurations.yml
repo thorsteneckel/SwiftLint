@@ -441,6 +441,15 @@ force_unwrapping:
   meta:
     opt-in: true
     correctable: false
+ftp_transport_policy:
+  severity: warning
+  required_protection_hosts: []
+  external_tunnel_hosts: []
+  test_hosts: []
+  plaintext_client_inputs: []
+  meta:
+    opt-in: true
+    correctable: false
 function_body_length:
   warning: 50
   error: 100
