@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `typed_error_expectation` analyzer rule to review assertions against public typed-throws contracts.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `conflicting_error_log_privacy` analyzer rule to detect public copies of a
   redacted error description in the same unified log message.  
   [thorsteneckel](https://github.com/thorsteneckel)

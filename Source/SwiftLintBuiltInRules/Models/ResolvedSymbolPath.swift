@@ -17,6 +17,8 @@ struct ResolvedSymbolPath {
     let components: [String]
     let preciseIdentifier: String
     let declarationText: String?
+    let ownerIdentifier: String?
+    private let fragments: [Graph.Fragment]
     let isPublicAPI: Bool
     let isIndependentDeclarationAtToken: Bool
     let isMainActorIsolated: Bool
@@ -46,7 +48,9 @@ struct ResolvedSymbolPath {
             info["key.filepath"] as? String == file.filepath &&
             info["key.offset"] as? Int64 == Int64(token.positionAfterSkippingLeadingTrivia.utf8Offset) &&
             info["key.overrides"] == nil
+        fragments = symbol.declarationFragments?.value ?? []
         declarationText = symbol.declarationFragments?.value?.map(\.spelling).joined()
+        ownerIdentifier = graph.relationships?.value?.first { $0.kind == "memberOf" && $0.source == usr }?.target
         let declarationKeywords = ["func", "init", "deinit", "var", "let", "subscript"]
         let attributes = symbol.declarationFragments?.value?.prefix { fragment in
             fragment.kind != "keyword" || !declarationKeywords.contains(fragment.spelling)
@@ -64,9 +68,21 @@ struct ResolvedSymbolPath {
             introduction = nil
         }
     }
+
+    /// Returns the unique precise identifier of a type spelling in the declaration's signature.
+    func typeIdentifier(named name: String) -> String? {
+        Set(fragments.filter { $0.kind == "typeIdentifier" && $0.spelling == name }.compactMap(\.preciseIdentifier))
+            .onlyElement
+    }
 }
 
 private struct Graph: Decodable {
+    struct Relationship: Decodable {
+        let kind: String
+        let source: String
+        let target: String
+    }
+
     /// Unknown or older metadata may still provide a usable module name and symbol path.
     struct Metadata<Value: Decodable>: Decodable {
         let value: Value?
@@ -135,4 +151,5 @@ private struct Graph: Decodable {
 
     let module: Module
     let symbols: [Symbol]
+    let relationships: Metadata<[Relationship]>?
 }
