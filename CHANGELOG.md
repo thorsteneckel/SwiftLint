@@ -453,6 +453,8 @@
 
 * Add the opt-in `redundant_jump_label` rule to report `break` and `continue`
   labels that name the implicit jump target.  
+* Add the opt-in `public_method_count` metric for public class methods
+  declared in a file, including its unconditional extensions.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
