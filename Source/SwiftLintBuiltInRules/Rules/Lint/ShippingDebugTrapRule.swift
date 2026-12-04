@@ -37,7 +37,7 @@ struct ShippingDebugTrapRule: AnalyzerRule {
               let index = try? Request.index(file: path.filepath, arguments: compilerArguments).sendIfNotDisabled()
         else { return [] }
         let positions = SourceKittenDictionary(index).traverseEntitiesDepthFirst { _, entity -> AbsolutePosition? in
-            guard let usr = entity.usr, ["c:@F@raise", "c:@F@kill"].contains(usr),
+            guard let usr = entity.symbolIdentifier, ["c:@F@raise", "c:@F@kill"].contains(usr),
                   let line = entity.line, let column = entity.column else { return nil }
             return file.locationConverter.position(ofLine: Int(line), column: Int(column))
         }
