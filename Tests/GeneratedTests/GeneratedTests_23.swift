@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedStringAffixChecksRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedStringAffixChecksRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SetInsertLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShadowedStandardLibraryNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShadowedStandardLibraryNameRule.description)
     }
 }

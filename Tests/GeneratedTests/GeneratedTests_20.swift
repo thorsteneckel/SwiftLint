@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferStandardSwapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferStandardSwapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedFocusedTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedFocusedTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedPendingTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedPendingTestRule.description)
     }
 }

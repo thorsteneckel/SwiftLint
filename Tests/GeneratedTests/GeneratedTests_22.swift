@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantPrintArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantPrintArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantRemovalCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatedScalarConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatedScalarConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedStringAffixChecksRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedStringAffixChecksRule.description)
     }
 }

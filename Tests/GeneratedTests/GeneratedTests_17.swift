@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoEmptyBlockRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoEmptyBlockRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OffsetRandomRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OffsetRandomRangeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneDeclarationPerFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneDeclarationPerFileRule.description)
     }
 }

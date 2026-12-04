@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `deployment_ip_address` analyzer rule to detect
+  numeric client addresses that belong in deployment configuration.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `legacy_encryption_choice` analyzer rule for cipher and mode selections.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

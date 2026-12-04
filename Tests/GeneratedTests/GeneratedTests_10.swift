@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FilePathComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FixedPositionVersionCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FixedPositionVersionCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatConditionComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatConditionComplexityRule.description)
     }
 }

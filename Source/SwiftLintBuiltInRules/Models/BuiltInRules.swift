@@ -116,6 +116,7 @@ public let builtInRules: [any Rule.Type] = [
     DecimalFloatingPointLiteralRule.self,
     DelegateCompletionCountRule.self,
     DependentRuleMessageExpectationRule.self,
+    DeploymentIPAddressRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
     DescribingInterpolationRule.self,

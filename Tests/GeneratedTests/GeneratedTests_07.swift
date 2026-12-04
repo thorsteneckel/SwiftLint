@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCOuterWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCOuterWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCParagraphBoundaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EagerLogMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EagerLogMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCatchHandlerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCatchHandlerRule.description)
     }
 }

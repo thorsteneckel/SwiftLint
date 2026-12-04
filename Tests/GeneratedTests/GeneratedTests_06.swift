@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectoryEnumeratorEmptinessRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryEnumeratorEmptinessRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectoryListingOrderAssertionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCIndentedSectionHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCIndentedSectionHeadingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCOuterWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCOuterWhitespaceRule.description)
     }
 }

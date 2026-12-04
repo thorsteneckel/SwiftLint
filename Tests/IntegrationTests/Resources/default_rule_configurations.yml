@@ -599,6 +599,12 @@ dependent_rule_message_expectation:
   meta:
     opt-in: true
     correctable: false
+deployment_ip_address:
+  severity: warning
+  allowed_addresses: []
+  meta:
+    opt-in: true
+    correctable: false
 deployment_target:
   severity: warning
   iOSApplicationExtension_deployment_target: 7.0

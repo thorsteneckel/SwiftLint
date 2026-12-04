@@ -98,6 +98,14 @@ struct DependentRuleMessageExpectationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DeploymentIPAddressRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeploymentIPAddressRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectStringIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectStringIterationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectoryEnumeratorEmptinessRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectoryEnumeratorEmptinessRule.description)
     }
 }
