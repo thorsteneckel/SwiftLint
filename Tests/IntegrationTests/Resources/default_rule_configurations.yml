@@ -239,6 +239,13 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+docc_summary_capitalization:
+  severity: warning
+  language: en
+  allowed_starts: []
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
