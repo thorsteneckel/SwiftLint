@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IBInspectableInExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IBInspectableInExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidRegexPatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }

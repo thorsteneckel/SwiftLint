@@ -554,6 +554,11 @@ direct_string_iteration:
   meta:
     opt-in: true
     correctable: false
+directory_enumerator_emptiness:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 directory_resource_listing:
   severity: warning
   meta:

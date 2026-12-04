@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `directory_enumerator_emptiness` analyzer rule to detect materializing
+  a fresh Foundation directory enumerator only to check whether it is empty.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `uninformative_rule_description` analyzer rule to detect
   empty, placeholder or repeated-title SwiftLint rule summaries.  
   [thorsteneckel](https://github.com/thorsteneckel)

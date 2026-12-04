@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalXMLDocumentEntitiesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLParserPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLRegularFileCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLRegularFileCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLSymbolicLinkCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLSymbolicLinkCheckRule.description)
     }
 }
