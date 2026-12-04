@@ -1085,6 +1085,12 @@ multiline_call_trailing_comma:
   meta:
     opt-in: true
     correctable: false
+multiline_comma_placement:
+  severity: warning
+  position: trailing
+  meta:
+    opt-in: true
+    correctable: false
 multiline_dictionary_elements:
   severity: warning
   meta:
