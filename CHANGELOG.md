@@ -533,6 +533,8 @@
   assignments to a mutable iteration variable.  
 * Add the opt-in `prefer_dictionary_pair_iteration` rule for iterations that
   obtain a dictionary's keys and values separately.  
+* Add the opt-in `prefer_tuple_destructuring` rule for adjacent declarations
+  that extract all elements of an unnamed tuple.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
