@@ -1,29 +1,30 @@
 import Foundation
 import SwiftLintCore
-import SwiftParser
 import SwiftSyntax
 
-/// A direct integer literal passed as a mode argument or as Foundation's POSIX permissions attribute.
-struct POSIXPermissionLiteral {
-    let literal: TokenSyntax
-    let value: Int
+/// A verified POSIX mode argument or Foundation POSIX permissions attribute.
+struct POSIXPermissionArgument {
+    let expression: ExprSyntax
     let operation: String
 
-    static func find(in file: SwiftLintFile, arguments: [String]) -> [Self] {
-        guard let path = file.path else { return [] }
-        let visitor = Visitor(path: path, arguments: arguments)
-        visitor.walk(file.syntaxTree)
+    static func find(
+        in tree: SourceFileSyntax, at path: URL, arguments: [String], accepting: @escaping (ExprSyntax) -> Bool
+    ) -> [Self] {
+        let visitor = Visitor(path: path, arguments: arguments, accepting: accepting)
+        visitor.walk(tree)
         return visitor.permissions
     }
 }
 
-private extension POSIXPermissionLiteral {
+private extension POSIXPermissionArgument {
     final class Visitor: SyntaxVisitor {
         let path: URL
         let arguments: [String]
-        var permissions = [POSIXPermissionLiteral]()
+        let accepting: (ExprSyntax) -> Bool
+        var permissions = [POSIXPermissionArgument]()
 
-        init(path: URL, arguments: [String]) {
+        init(path: URL, arguments: [String], accepting: @escaping (ExprSyntax) -> Bool) {
+            self.accepting = accepting
             self.path = path
             self.arguments = arguments
             super.init(viewMode: .sourceAccurate)
@@ -36,17 +37,11 @@ private extension POSIXPermissionLiteral {
             if let index = modeIndex(operation: name.text, count: node.arguments.count),
                node.arguments.allSatisfy({ $0.label == nil }),
                let expression = node.arguments.dropFirst(index).first?.expression,
-               let mode = permission(expression, name: name), isPOSIX(name, arity: node.arguments.count) {
-                permissions.append(mode)
+               accepting(expression), isPOSIX(name, arity: node.arguments.count) {
+                permissions.append(POSIXPermissionArgument(expression: expression, operation: name.text))
             } else if let attributes = attributeDictionary(in: node, named: name.text) {
                 collect(attributes, method: name)
             }
-        }
-
-        private func permission(_ expression: ExprSyntax, name: TokenSyntax) -> POSIXPermissionLiteral? {
-            guard let integer = expression.as(IntegerLiteralExprSyntax.self),
-                  let value = integer.representedLiteralValue, (0...0o7777).contains(value) else { return nil }
-            return POSIXPermissionLiteral(literal: integer.literal, value: value, operation: name.text)
         }
 
         private func collect(_ attributes: DictionaryElementListSyntax, method: TokenSyntax) {
@@ -57,10 +52,10 @@ private extension POSIXPermissionLiteral {
             ]
             for element in attributes {
                 guard let member = element.key.as(MemberAccessExprSyntax.self)?.declName.baseName,
-                      member.text == "posixPermissions", let mode = permission(element.value, name: method),
+                      member.text == "posixPermissions", accepting(element.value),
                       foundation(member, owner: "FileAttributeKey", names: ["posixPermissions"]),
                       foundation(method, owner: "FileManager", names: methods) else { continue }
-                permissions.append(mode)
+                permissions.append(POSIXPermissionArgument(expression: element.value, operation: method.text))
             }
         }
 
