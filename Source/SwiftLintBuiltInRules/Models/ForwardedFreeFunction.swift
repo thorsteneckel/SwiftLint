@@ -20,7 +20,7 @@ enum ForwardedFreeFunction {
             guard candidate.isTupleMap(types) == (self == .tupleMap),
                   let symbol = candidate.symbol(of: name, in: path, arguments: compilerArguments),
                   symbol.kind == "source.lang.swift.ref.function.free", let usr = symbol.symbolIdentifier,
-                  symbol.value["key.filepath"] as? String == path.filepath,
+                  path.matchesSourceKitFilePath(symbol.value["key.filepath"] as? String),
                   let offset = symbol.value["key.offset"] as? Int64,
                   visitor.freeFunctions[Int(offset)] == candidate.arity,
                   let functionType = candidate.forwardedFunctionType(types),
