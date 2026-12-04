@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `paired_character_set_trim` analyzer rule to combine equivalent leading and trailing trims.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `standard_app_storage_directory` analyzer rule for Apple application storage.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

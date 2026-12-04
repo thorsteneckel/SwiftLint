@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferDateNowRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferDateNowRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferDictionaryPairIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateOutletRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateOverFilePrivateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateOverFilePrivateRule.description)
     }
 }

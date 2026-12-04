@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantVoidReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantVoidReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RegexCaptureIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReusedAnyIteratorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReusedAnyIteratorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ScalarIdentityConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ScalarIdentityConversionRule.description)
     }
 }

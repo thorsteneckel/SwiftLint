@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateOverFilePrivateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateOverFilePrivateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateStaticHelperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantCommentSlashesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantCommentSlashesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDecimalLiteralConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDecimalLiteralConversionRule.description)
     }
 }

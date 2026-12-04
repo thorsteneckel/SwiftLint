@@ -122,6 +122,14 @@ struct PackageResourceSourcePathRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PairedCharacterSetTrimRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PairedCharacterSetTrimRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ParameterMemberMutationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferConditionListRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferConditionListRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferDateNowRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferDateNowRule.description)
     }
 }

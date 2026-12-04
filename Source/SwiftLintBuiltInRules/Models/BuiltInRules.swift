@@ -419,6 +419,7 @@ public let builtInRules: [any Rule.Type] = [
     PackageDependencyRationaleRule.self,
     PackageReleaseRequirementRule.self,
     PackageResourceSourcePathRule.self,
+    PairedCharacterSetTrimRule.self,
     ParameterMemberMutationRule.self,
     PatternMatchingKeywordsRule.self,
     PeriodSpacingRule.self,

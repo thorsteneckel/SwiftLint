@@ -2283,6 +2283,11 @@ package_resource_source_path:
   meta:
     opt-in: true
     correctable: false
+paired_character_set_trim:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 parameter_member_mutation:
   severity: warning
   meta:
