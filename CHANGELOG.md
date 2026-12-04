@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `directory_enumerator_emptiness` analyzer rule to detect materializing
+  a fresh Foundation directory enumerator only to check whether it is empty.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
