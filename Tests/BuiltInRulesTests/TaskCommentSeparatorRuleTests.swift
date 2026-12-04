@@ -13,7 +13,7 @@ struct TaskCommentSeparatorRuleTests {
             ("// TODO:  ", 0),
             ("// TODO_legacy: message", 0),
             ("// TODOé: message", 0),
-            ("// fıxme: message", 0),
+            ("// f\u{0131}xme: message", 0),
             ("// TODO(user):message", 1),
             ("// TODO(#123): describe", 0),
             ("// TODO missing\r\nlet value = 1 // fixme: repair", 2),
