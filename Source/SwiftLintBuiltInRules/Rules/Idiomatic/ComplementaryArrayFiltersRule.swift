@@ -168,7 +168,7 @@ private extension ComplementaryArrayFiltersRule {
                 let types = SourceKitExpressionTypes(file: updated, compilerArguments: args)
                 let expected = "(falseElements: \(type), trueElements: \(type))"
                 return selected?.moduleName == "Algorithms" &&
-                    selected?.usr == Self.partitionedByUSR &&
+                    selected?.symbolIdentifier == Self.partitionedByUSR &&
                     types[baseOffset..<(baseOffset + call.utf8.count)] == expected
             }
         }
