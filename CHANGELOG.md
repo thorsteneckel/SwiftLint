@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `public_docc_field_order` analyzer rule to check structured public documentation fields.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `external_web_navigation` analyzer rule for registered WebKit decision methods.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

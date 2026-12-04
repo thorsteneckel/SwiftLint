@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RangePatternContainsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RangePatternContainsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RawQueryFragmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantObjcAttributeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantObjcAttributeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantPrintArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantPrintArgumentRule.description)
     }
 }

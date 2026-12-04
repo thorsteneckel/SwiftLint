@@ -146,6 +146,14 @@ struct PublicDefaultLiteralLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PublicDocCFieldOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDocCFieldOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicDocCSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RangePatternContainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RangePatternContainsRule.description)
     }
 }

@@ -2849,6 +2849,12 @@ public_default_literal_length:
   meta:
     opt-in: true
     correctable: false
+public_docc_field_order:
+  severity: warning
+  order: [parameters, returns, throws]
+  meta:
+    opt-in: true
+    correctable: false
 public_docc_summary:
   severity: warning
   meta:

@@ -522,6 +522,7 @@ public let builtInRules: [any Rule.Type] = [
     ProtocolPropertyAccessorsOrderRule.self,
     PublicAPIEdgeUnderscoreRule.self,
     PublicDefaultLiteralLengthRule.self,
+    PublicDocCFieldOrderRule.self,
     PublicDocCSummaryRule.self,
     PublicMethodCountRule.self,
     PublicResultDocumentationRule.self,
