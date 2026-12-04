@@ -174,6 +174,7 @@ public let builtInRules: [any Rule.Type] = [
     LastWhereRule.self,
     LeadingByteOrderMarkRule.self,
     LeadingWhitespaceRule.self,
+    LeadingZeroFileModeRule.self,
     LegacyCGGeometryFunctionsRule.self,
     LegacyConstantRule.self,
     LegacyConstructorRule.self,

@@ -186,6 +186,14 @@ struct LeadingWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LeadingZeroFileModeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingZeroFileModeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyCGGeometryFunctionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyConstantRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyConstructorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyConstructorRule.description)
     }
 }

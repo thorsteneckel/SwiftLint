@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ModifierOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ModifierOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineArgumentsBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NimbleOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NimbleOperatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoEmptyBlockRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoEmptyBlockRule.description)
     }
 }

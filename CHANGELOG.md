@@ -520,6 +520,8 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Report bidirectional Unicode controls with their code points in an opt-in rule.  
+* Add the opt-in `leading_zero_file_mode` rule to flag ambiguous decimal
+  file modes in Darwin and Glibc calls.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
