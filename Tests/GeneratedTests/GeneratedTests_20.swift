@@ -162,6 +162,14 @@ struct PropertyGetterMethodNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ProtectedPackageTargetNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProtectedPackageTargetNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct QuickDiscouragedFocusedTestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(QuickDiscouragedFocusedTestRule.description)
     }
 }

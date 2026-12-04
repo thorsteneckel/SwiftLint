@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `protected_package_target_name` analyzer rule for SwiftPM SDK naming policies.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `deployment_ip_address` analyzer rule to detect
   numeric client addresses that belong in deployment configuration.  
   [thorsteneckel](https://github.com/thorsteneckel)

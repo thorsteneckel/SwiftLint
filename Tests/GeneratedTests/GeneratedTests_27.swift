@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ToolchainPackageGraphRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ToolchainPackageGraphRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UncheckedProcessOutcomeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UncheckedProcessOutcomeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnclosedLocalFileHandleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnclosedLocalFileHandleRule.description)
     }
 }
