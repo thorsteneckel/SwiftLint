@@ -63,7 +63,7 @@ struct PlainTextInterpolation {
             let parenthesis = start + segment.parenthesis
             let operand = parenthesis + 1
             guard context.types[operand..<(operand + segment.name.utf8.count)] == segment.type,
-                  context.symbol(at: operand)?.usr == segment.identifier else { return false }
+                  context.identifier(at: operand) == segment.identifier else { return false }
             let append = standard + (segment.type == "Swift.String" ? "Rzs20TextOutputStreamableRzlF" : "RzlF")
             return !requireAppends || context.systemIdentifiers(at: parenthesis).contains(append)
         }
@@ -86,7 +86,7 @@ struct PlainTextInterpolation {
         }
         guard let reference = value.as(DeclReferenceExprSyntax.self)?.baseName,
               let type = context.types[value], inputs.contains(reference, in: context),
-              let identifier = context.symbol(at: reference.positionAfterSkippingLeadingTrivia.utf8Offset)?.usr
+              let identifier = context.identifier(at: reference.positionAfterSkippingLeadingTrivia.utf8Offset)
         else { return nil }
         return Segment(name: reference.text, type: type, identifier: identifier, parenthesis: parenthesis)
     }
