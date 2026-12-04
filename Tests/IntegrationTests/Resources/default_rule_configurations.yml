@@ -1629,6 +1629,11 @@ redundant_void_return:
   meta:
     opt-in: false
     correctable: true
+regex_control_character:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 repeat_while_true:
   severity: warning
   meta:

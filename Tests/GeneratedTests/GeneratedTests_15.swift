@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnavailableConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnavailableConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnavailableFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ValidIBInspectableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ValidIBInspectableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VariableShadowingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VariableShadowingRule.description)
     }
 }

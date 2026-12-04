@@ -474,6 +474,10 @@
 * Add the `environment_key_spelling` opt-in rule to check literal reads of
   explicitly configured environment variables.  
   [thorsteneckel](https://github.com/thorsteneckel)
+* Add the opt-in `regex_control_character` rule for raw and numerically
+  encoded control characters in static regular expressions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#120](https://github.com/thorsteneckel/SwiftLint/issues/120)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
