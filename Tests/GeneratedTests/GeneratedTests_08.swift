@@ -122,6 +122,14 @@ struct RequiredEnumCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RestrictedControlFlowLabelsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedControlFlowLabelsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReturnArrowWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
