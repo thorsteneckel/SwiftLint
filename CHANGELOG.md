@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_xml_document_entities` analyzer rule to detect
+  unconditional external entity loading on external XML documents.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `lazy_range_map_to_set` analyzer rule for pure transformations of large integer ranges.
   [thorsteneckel](https://github.com/thorsteneckel)
 

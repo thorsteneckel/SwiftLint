@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShortLiteralRangeLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShortLiteralRangeLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaleStreamResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaleStreamResultDocumentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StandardFileHandlesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StandardFileHandlesRule.description)
     }
 }

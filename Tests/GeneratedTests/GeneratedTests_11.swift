@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LabelVariableCollisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LabelVariableCollisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralMetatypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralMetatypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralPairTupleAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralPairTupleAssignmentRule.description)
     }
 }

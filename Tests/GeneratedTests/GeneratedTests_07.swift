@@ -194,17 +194,17 @@ struct ExtensionAccessModifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct FallthroughRuleGeneratedTests {
+struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FallthroughRule.description)
+        verifyRule(ExternalXMLDocumentEntitiesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct FatalErrorMessageRuleGeneratedTests {
+struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FatalErrorMessageRule.description)
+        verifyRule(FallthroughRule.description)
     }
 }
