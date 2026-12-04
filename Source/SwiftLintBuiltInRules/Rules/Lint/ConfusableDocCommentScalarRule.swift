@@ -36,24 +36,8 @@ private extension ConfusableDocCommentScalarRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
             guard !configuration.excludes(file) else { return .skipChildren }
-            let scanner = configuration.scanner
-            for token in node.tokens(viewMode: .sourceAccurate) {
-                inspect(token.leadingTrivia, at: token.position, with: scanner)
-                inspect(token.trailingTrivia, at: token.endPositionBeforeTrailingTrivia, with: scanner)
-            }
+            violations += configuration.scanner.findings(in: node, documentation: true)
             return .skipChildren
-        }
-
-        private func inspect(_ trivia: Trivia, at start: AbsolutePosition, with scanner: UnicodeConfusableScanner) {
-            var position = start
-            for piece in trivia {
-                defer { position += piece.sourceLength }
-                switch piece {
-                case let .docLineComment(text), let .docBlockComment(text):
-                    violations += scanner.findings(in: text, at: position)
-                default: break
-                }
-            }
         }
     }
 }
