@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectCollectionIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectCollectionIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectDataFileWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCEmptyHeadingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCEmptyHeadingRule.description)
     }
 }

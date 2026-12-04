@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TypedPathComponentAppendRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypedPathComponentAppendRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededParenthesesInClosureArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededSynthesizedInitializerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededSynthesizedInitializerRule.description)
     }
 }

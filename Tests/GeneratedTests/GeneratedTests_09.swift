@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyTaskCommentDescriptionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyTaskCommentDescriptionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyXCTestMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExternalShellCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExternalShellCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExternalWebNavigationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExternalWebNavigationRule.description)
     }
 }

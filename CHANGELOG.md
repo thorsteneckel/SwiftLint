@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `business_calendar_components_zone` analyzer rule to detect
+  use of device time zones for business calendar components.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_docc_field_order` analyzer rule to check structured public documentation fields.
   [thorsteneckel](https://github.com/thorsteneckel)
 

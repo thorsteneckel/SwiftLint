@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExternalWebNavigationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalWebNavigationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLDirectoryCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLDirectoryCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLLastPathComponentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLLastPathComponentRule.description)
     }
 }

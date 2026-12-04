@@ -218,6 +218,12 @@ business_bitwise_operation:
   meta:
     opt-in: true
     correctable: false
+business_calendar_components_zone:
+  severity: warning
+  business_types: []
+  meta:
+    opt-in: true
+    correctable: false
 business_current_day_calendar:
   severity: warning
   business_types: []

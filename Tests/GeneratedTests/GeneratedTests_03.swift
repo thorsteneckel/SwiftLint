@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosingBraceOnNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingBraceOnNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosingBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompilerProtocolInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ComplementaryArrayFiltersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ComplementaryArrayFiltersRule.description)
     }
 }

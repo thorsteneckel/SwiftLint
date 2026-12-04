@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSLocalizedStringRequireBundleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSLocalizedStringRequireBundleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoNestedTernaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoNestedTernaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceBeforeMemberOrSubscriptRule.description)
     }
 }

@@ -138,6 +138,14 @@ struct BusinessBitwiseOperationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BusinessCalendarComponentsZoneRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BusinessCalendarComponentsZoneRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BusinessCurrentDayCalendarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClassDelegateProtocolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosingBraceOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosingBraceOnNewlineRule.description)
     }
 }

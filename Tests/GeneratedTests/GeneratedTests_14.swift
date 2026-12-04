@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvisibleCharacterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvisibleCharacterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IsDisjointRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LetVarWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LetVarWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LexicalDotPathComponentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LexicalDotPathComponentRule.description)
     }
 }

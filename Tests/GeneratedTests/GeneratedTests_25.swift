@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SecretRandomnessSourceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SecretRandomnessSourceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleDistinctCollectionValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleDistinctCollectionValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleElementAppendRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleElementAppendRule.description)
     }
 }

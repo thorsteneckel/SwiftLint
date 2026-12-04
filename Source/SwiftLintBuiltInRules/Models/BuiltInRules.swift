@@ -46,6 +46,7 @@ public let builtInRules: [any Rule.Type] = [
     BlockingCooperativeCallRule.self,
     BlockingEventLoopCallRule.self,
     BusinessBitwiseOperationRule.self,
+    BusinessCalendarComponentsZoneRule.self,
     BusinessCurrentDayCalendarRule.self,
     BusinessProcessEnvironmentRule.self,
     BusinessTimestampDayCalendarRule.self,

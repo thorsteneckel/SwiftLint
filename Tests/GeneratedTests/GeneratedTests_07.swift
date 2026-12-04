@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCEmptyHeadingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCEmptyHeadingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCFieldCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateRegexCharacterClassElementRule.description)
     }
 }

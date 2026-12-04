@@ -52,7 +52,7 @@ struct UserCalendarDayCalls {
         return symbol.components.dropFirst().elementsEqual(expected)
     }
 
-    private func usesUserZone(_ expression: ExprSyntax) -> Bool {
+    func usesUserZone(_ expression: ExprSyntax) -> Bool {
         guard let value = immutableValue(expression) else { return false }
         if let name = value.as(MemberAccessExprSyntax.self)?.declName.baseName,
            ["current", "autoupdatingCurrent"].contains(name.text) {

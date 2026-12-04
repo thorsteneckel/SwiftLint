@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ComplementaryArrayFiltersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ComplementaryArrayFiltersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompoundExpectConjunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ContextualCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ContextualCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContextualEmptyInitializerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContextualEmptyInitializerRule.description)
     }
 }
