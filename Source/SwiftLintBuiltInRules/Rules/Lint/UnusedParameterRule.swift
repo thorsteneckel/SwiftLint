@@ -16,6 +16,7 @@ struct UnusedParameterRule: Rule {
             or replaced/shadowed by a wildcard '_' to indicate that they are being deliberately disregarded.
             """,
         kind: .lint,
+        // swiftlint:disable:next explicit_disable_rule_identifiers - The rule examples contain intentional violations.
         // swiftlint:disable all
         nonTriggeringExamples: [
             #example {
