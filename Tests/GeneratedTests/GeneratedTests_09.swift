@@ -162,6 +162,14 @@ struct InvalidSwiftLintCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvariantDictionaryLoopKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvariantDictionaryLoopKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LabelVariableCollisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LabelVariableCollisionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LargeTupleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LargeTupleRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `invariant_dictionary_loop_key` analyzer rule to detect a loop that repeatedly
+  writes its element to the same dictionary key.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `web_view_script_url` analyzer rule to detect
   literal javascript: navigations in WebKit.  
   [thorsteneckel](https://github.com/thorsteneckel)
