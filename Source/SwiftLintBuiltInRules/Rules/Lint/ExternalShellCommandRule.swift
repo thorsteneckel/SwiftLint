@@ -4,6 +4,10 @@ import SwiftSyntax
 struct ExternalShellCommandRule: AnalyzerRule {
     var configuration = ExternalShellCommandConfiguration()
 
+    private static var exampleSettings: [String: Any] {
+        ["external_parameters": [["function": "main.forward(_:)", "parameter": "value"]]]
+    }
+
     static let description = RuleDescription(
         identifier: "external_shell_command",
         name: "External Shell Command",
@@ -18,6 +22,24 @@ struct ExternalShellCommandRule: AnalyzerRule {
             an explicit set of strings also establishes a reviewed command choice.
             """,
         kind: .lint,
+        nonTriggeringExamples: #examples([
+            """
+            import Foundation
+            func forward(_ value: String) throws {
+                let shell = URL(fileURLWithPath: "/bin/sh")
+                _ = try Process.run(shell, arguments: ["-c", "pwd", "worker", value])
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
+        triggeringExamples: #examples([
+            """
+            import Foundation
+            func forward(_ value: String) throws {
+                let shell = URL(fileURLWithPath: "/bin/sh")
+                _ = try Process.run(shell, arguments: ["-c", ↓value])
+            }
+            """.asExample(configuration: Self.exampleSettings),
+        ]),
         requiresFileOnDisk: true
     )
 
