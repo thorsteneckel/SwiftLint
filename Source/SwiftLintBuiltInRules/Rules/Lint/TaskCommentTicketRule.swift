@@ -68,7 +68,7 @@ private extension TaskCommentTicketRule {
             let content = body[start...]
             for marker in ["TODO:", "FIXME:"] where content.starts(with: marker.unicodeScalars) {
                 let remainder = content.dropFirst(marker.unicodeScalars.count)
-                    .drop(while: { $0.properties.isWhitespace })
+                    .drop(while: \.properties.isWhitespace)
                 let token = remainder.prefix { !$0.properties.isWhitespace }
                 guard !hasValidTicket(token) else { return }
                 violations.append(offset.advanced(by: comment[..<start].utf8.count))
