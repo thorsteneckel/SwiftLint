@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `contextual_empty_initializer` analyzer rule to prefer an empty literal
+  for an explicitly typed standard string, array or dictionary.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
