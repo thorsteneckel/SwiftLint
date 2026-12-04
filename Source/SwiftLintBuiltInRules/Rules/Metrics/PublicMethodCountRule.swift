@@ -35,7 +35,7 @@ struct PublicMethodCountRule: Rule {
 private extension PublicMethodCountRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
-            var surface = ClassMethods()
+            var surface = PublicClassMethods()
             let declarations = node.statements.compactMap { $0.item.as(DeclSyntax.self) }
             for declaration in declarations {
                 surface.collect(declaration, within: [])
@@ -56,60 +56,61 @@ private extension PublicMethodCountRule {
             return .skipChildren
         }
     }
+}
 
-    struct ClassMethods {
-        // Swift identifiers compare by UTF-8 spelling, including canonically equivalent spellings.
-        typealias Name = [[UInt8]]
-        var classes = [Name: (name: TokenSyntax, count: Int)]()
+private struct PublicClassMethods {
+    // Swift identifiers compare by UTF-8 spelling, including canonically equivalent spellings.
+    typealias Name = [[UInt8]]
 
-        mutating func collect(_ declaration: DeclSyntax, within parent: Name) {
-            guard let group = declaration.asProtocol((any DeclGroupSyntax).self),
-                  !declaration.is(ProtocolDeclSyntax.self),
-                  let named = declaration.asProtocol((any NamedDeclSyntax).self),
-                  isPublic(group.modifiers, byDefault: false) else { return }
-            let name = parent + [spelling(named.name)]
-            if declaration.is(ClassDeclSyntax.self) {
-                classes[name] = (named.name, countMethods(in: group.memberBlock, byDefault: false))
-            }
-            for member in group.memberBlock.members {
-                collect(member.decl, within: name)
-            }
+    var classes = [Name: (name: TokenSyntax, count: Int)]()
+
+    mutating func collect(_ declaration: DeclSyntax, within parent: Name) {
+        guard let group = declaration.asProtocol((any DeclGroupSyntax).self),
+              !declaration.is(ProtocolDeclSyntax.self),
+              let named = declaration.asProtocol((any NamedDeclSyntax).self),
+              isPublic(group.modifiers, byDefault: false) else { return }
+        let name = parent + [spelling(named.name)]
+        if declaration.is(ClassDeclSyntax.self) {
+            classes[name] = (named.name, countMethods(in: group.memberBlock, byDefault: false))
         }
-
-        mutating func collect(_ declaration: ExtensionDeclSyntax) {
-            guard declaration.genericWhereClause == nil, let name = nameParts(declaration.extendedType) else { return }
-            let publicByDefault = isPublic(declaration.modifiers, byDefault: false)
-            if classes[name] != nil {
-                let count = countMethods(in: declaration.memberBlock, byDefault: publicByDefault)
-                classes[name]?.count += count
-            }
+        for member in group.memberBlock.members {
+            collect(member.decl, within: name)
         }
+    }
 
-        private func nameParts(_ type: TypeSyntax) -> Name? {
-            if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil {
-                return [spelling(simple.name)]
-            }
-            if let member = type.as(MemberTypeSyntax.self), member.genericArgumentClause == nil,
-               let base = nameParts(member.baseType) {
-                return base + [spelling(member.name)]
-            }
-            return nil
+    mutating func collect(_ declaration: ExtensionDeclSyntax) {
+        guard declaration.genericWhereClause == nil, let name = nameParts(declaration.extendedType) else { return }
+        let publicByDefault = isPublic(declaration.modifiers, byDefault: false)
+        if classes[name] != nil {
+            let count = countMethods(in: declaration.memberBlock, byDefault: publicByDefault)
+            classes[name]?.count += count
         }
+    }
 
-        private func spelling(_ token: TokenSyntax) -> [UInt8] {
-            Array(token.text.trimmingCharacters(in: CharacterSet(charactersIn: "`")).utf8)
+    private func nameParts(_ type: TypeSyntax) -> Name? {
+        if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil {
+            return [spelling(simple.name)]
         }
+        if let member = type.as(MemberTypeSyntax.self), member.genericArgumentClause == nil,
+           let base = nameParts(member.baseType) {
+            return base + [spelling(member.name)]
+        }
+        return nil
+    }
 
-        private func countMethods(in body: MemberBlockSyntax, byDefault publicByDefault: Bool) -> Int {
-            body.members.count { member in
-                guard let method = member.decl.as(FunctionDeclSyntax.self) else { return false }
-                return isPublic(method.modifiers, byDefault: publicByDefault)
-            }
-        }
+    private func spelling(_ token: TokenSyntax) -> [UInt8] {
+        Array(token.text.trimmingCharacters(in: CharacterSet(charactersIn: "`")).utf8)
+    }
 
-        private func isPublic(_ modifiers: DeclModifierListSyntax, byDefault defaultValue: Bool) -> Bool {
-            guard let modifier = modifiers.accessLevelModifier else { return defaultValue }
-            return modifier.name.tokenKind == .keyword(.open) || modifier.name.tokenKind == .keyword(.public)
+    private func countMethods(in body: MemberBlockSyntax, byDefault publicByDefault: Bool) -> Int {
+        body.members.count { member in
+            guard let method = member.decl.as(FunctionDeclSyntax.self) else { return false }
+            return isPublic(method.modifiers, byDefault: publicByDefault)
         }
+    }
+
+    private func isPublic(_ modifiers: DeclModifierListSyntax, byDefault defaultValue: Bool) -> Bool {
+        guard let modifier = modifiers.accessLevelModifier else { return defaultValue }
+        return modifier.name.tokenKind == .keyword(.open) || modifier.name.tokenKind == .keyword(.public)
     }
 }
