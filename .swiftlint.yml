@@ -102,6 +102,8 @@ disabled_rules:
   # Rule examples intentionally contain interpolation-like text in raw strings.
   - possible_raw_string_interpolation
   - prefer_nimble
+  # The rule examples intentionally exercise ordinary Swift string escaping.
+  - prefer_raw_string_for_quotes
   - prefixed_toplevel_constant
   # Property documentation in this project may begin with Returns.
   - property_doc_returns_prefix
