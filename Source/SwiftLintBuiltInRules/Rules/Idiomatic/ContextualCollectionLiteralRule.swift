@@ -75,11 +75,11 @@ private extension ContextualCollectionLiteralRule {
                 )
                 return (try? request.sendIfNotDisabled()).map(SourceKittenDictionary.init)
             }
-            guard let nominal = info(typeName), nominal.usr == (isSet ? "s:Sh" : "s:SD"),
+            guard let nominal = info(typeName), nominal.symbolIdentifier == (isSet ? "s:Sh" : "s:SD"),
                   let constructor = typeName.id == initializer.id ? nominal : info(initializer) else { return false }
             let usr = isSet ? "s:ShyShyxGqd__nc7ElementQyd__RszSTRd__lufc" :
                 "s:SD20uniqueKeysWithValuesSDyxq_Gqd__n_tcSTRd__x_q_t7ElementRtd__lufc"
-            return ([constructor] + constructor.secondarySymbols).contains { $0.usr == usr }
+            return ([constructor] + constructor.secondarySymbols).contains { $0.symbolIdentifier == usr }
         }
 
         func layout(
