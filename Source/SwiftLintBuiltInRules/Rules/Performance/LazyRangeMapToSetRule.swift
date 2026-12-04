@@ -143,8 +143,8 @@ private extension LazyRangeMapToSetRule {
             )
             guard let info = try? request.sendIfNotDisabled() else { return false }
             let symbol = SourceKittenDictionary(info)
-            return symbol.usr == "s:Sh" &&
-                symbol.secondarySymbols.contains { $0.usr == "s:ShyShyxGqd__nc7ElementQyd__RszSTRd__lufc" }
+            return symbol.symbolIdentifier == "s:Sh" &&
+                symbol.secondarySymbols.contains { $0.symbolIdentifier == "s:ShyShyxGqd__nc7ElementQyd__RszSTRd__lufc" }
         }
     }
 
