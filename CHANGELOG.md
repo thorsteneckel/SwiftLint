@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_symbolic_link_check` analyzer rule to read symbolic-link resource values from file URLs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `compact_map_class_cast` analyzer rule to combine an Array type filter
   followed by a forced cast to the same Swift subclass.  
   [thorsteneckel](https://github.com/thorsteneckel)

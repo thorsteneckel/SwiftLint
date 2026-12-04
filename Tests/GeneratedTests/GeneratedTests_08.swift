@@ -146,6 +146,14 @@ struct FileURLPathExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLSymbolicLinkCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLSymbolicLinkCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FilterOverIdentityCompactMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FixedPositionVersionCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FixedPositionVersionCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatConditionComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatConditionComplexityRule.description)
     }
 }
