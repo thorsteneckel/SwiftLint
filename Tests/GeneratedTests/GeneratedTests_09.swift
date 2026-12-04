@@ -26,6 +26,14 @@ struct FileURLRegularFileCheckRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLRegularSizeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLRegularSizeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLSymbolicLinkCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FunctionParameterCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct GenericTypeNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(GenericTypeNameRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_regular_size` analyzer rule to read the optional logical size of regular files.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `end_index_subscript` analyzer rule for element access with a collection’s own end index.
   [thorsteneckel](https://github.com/thorsteneckel)
 

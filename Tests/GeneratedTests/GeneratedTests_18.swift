@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct QuickDiscouragedFocusedTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(QuickDiscouragedFocusedTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantPrintArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantPrintArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantRemovalCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantRemovalCheckRule.description)
     }
 }

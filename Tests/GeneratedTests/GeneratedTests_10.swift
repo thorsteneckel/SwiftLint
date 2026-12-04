@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GenericTypeNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericTypeNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct HardcodedPasswordArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InterpolatedFormatTemplateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InterpolatedFormatTemplateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InterpolatedStringLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InterpolatedStringLiteralRule.description)
     }
 }
