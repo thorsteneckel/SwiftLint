@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_url_parent_directory` analyzer rule for equivalent Foundation parent-path operations.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `transport_date_formatter_time_zone` analyzer rule to detect
   missing time zones on formatters for configured wire formats.  
   [thorsteneckel](https://github.com/thorsteneckel)

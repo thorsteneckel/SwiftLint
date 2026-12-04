@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FirstConditionOnKeywordLineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FirstConditionOnKeywordLineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FirstMultilineElementIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdentityModuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdentityModuleAliasRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImmediatelyInvokedClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImmediatelyInvokedClosureRule.description)
     }
 }
