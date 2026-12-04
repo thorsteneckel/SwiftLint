@@ -3094,6 +3094,11 @@ stale_stream_result_documentation:
   meta:
     opt-in: true
     correctable: false
+standard_app_storage_directory:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 standard_file_handles:
   severity: warning
   meta:

@@ -130,6 +130,14 @@ struct StaleStreamResultDocumentationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StandardAppStorageDirectoryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StandardAppStorageDirectoryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StandardFileHandlesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticStringSplitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StreamedFileLineResultRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StreamedFileLineResultRule.description)
     }
 }

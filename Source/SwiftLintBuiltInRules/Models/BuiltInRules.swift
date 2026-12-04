@@ -570,6 +570,7 @@ public let builtInRules: [any Rule.Type] = [
     SplitRegexGraphemeClassRule.self,
     StaleActorStateWriteRule.self,
     StaleStreamResultDocumentationRule.self,
+    StandardAppStorageDirectoryRule.self,
     StandardFileHandlesRule.self,
     StatementAfterOpeningBraceRule.self,
     StatementCountRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedVoidExpressionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedVoidExpressionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ValidIBInspectableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

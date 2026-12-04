@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `standard_app_storage_directory` analyzer rule for Apple application storage.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `webkit_callback_error_result` analyzer rule to detect throwing WebKit wrappers
   that return a script evaluation error as a successful value.  
   [thorsteneckel](https://github.com/thorsteneckel)
