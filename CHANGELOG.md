@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `contains_over_equality_map` analyzer rule to suggest direct array membership
+  for a pure integer or Bool comparison followed by a search for true.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
