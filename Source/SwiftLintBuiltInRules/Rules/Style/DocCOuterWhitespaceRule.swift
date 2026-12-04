@@ -18,6 +18,18 @@ struct DocCOuterWhitespaceRule: AnalyzerRule {
             and interior whitespace. It offers a diagnostic without rewriting documentation.
             """,
         kind: .style,
+        nonTriggeringExamples: #examples([
+            """
+            /// Reads the value.
+            public func read() {}
+            """,
+        ]),
+        triggeringExamples: #examples([
+            """
+            /// ↓ Reads the value.
+            public func read() {}
+            """,
+        ]),
         requiresFileOnDisk: true
     )
 
