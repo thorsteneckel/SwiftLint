@@ -42,6 +42,14 @@ struct RedundantFinalRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantJumpLabelRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantJumpLabelRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
     }
 }

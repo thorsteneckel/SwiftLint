@@ -281,6 +281,7 @@ public let builtInRules: [any Rule.Type] = [
     ReduceIntoRule.self,
     RedundantDiscardableLetRule.self,
     RedundantFinalRule.self,
+    RedundantJumpLabelRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
     RedundantSelfRule.self,
