@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `plain_string_concatenation` analyzer rule that checks whether ordinary
+  text output can use Swift string interpolation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
