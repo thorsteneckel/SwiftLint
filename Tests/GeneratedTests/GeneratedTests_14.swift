@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LineLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LineLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LiteralExpressionEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MixedNumberedLocalNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MixedNumberedLocalNamesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MixedOperatorRangeBoundaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MixedOperatorRangeBoundaryRule.description)
     }
 }

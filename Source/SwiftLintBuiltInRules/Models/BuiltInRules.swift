@@ -106,6 +106,7 @@ public let builtInRules: [any Rule.Type] = [
     CurrentDirectoryPathRule.self,
     CurrentHomeTildeExpansionRule.self,
     CyclomaticComplexityRule.self,
+    DebugOnlyDecodingInvariantRule.self,
     DebugOnlyZipLengthCheckRule.self,
     DecimalExponentCaseRule.self,
     DecimalFloatingPointLiteralRule.self,

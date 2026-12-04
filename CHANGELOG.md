@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `debug_only_decoding_invariant` analyzer rule to detect a raw-value
+  constraint enforced only by an assertion when decoding an integer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `parameterized_test_default` analyzer rule for Swift Testing case parameters.
   [thorsteneckel](https://github.com/thorsteneckel)
 

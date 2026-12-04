@@ -18,6 +18,14 @@ struct CyclomaticComplexityRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DebugOnlyDecodingInvariantRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DebugOnlyDecodingInvariantRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DebugOnlyZipLengthCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedLocalFieldWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedLocalFieldWriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedLoopVariableAssignmentRule.description)
     }
 }

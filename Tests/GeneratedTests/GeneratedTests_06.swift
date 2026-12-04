@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedLoopVariableAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCSetextHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCSetextHeadingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCSummaryCapitalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCSummaryCapitalizationRule.description)
     }
 }
