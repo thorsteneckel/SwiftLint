@@ -546,6 +546,7 @@
 * Add an analyzer rule for redundant comparisons to Boolean literals.  
 * Add the opt-in `docc_field_capitalization` rule for the spelling of standard
   documentation fields on callable declarations.  
+* Add a `direct_object_identity` analyzer rule for immediate object identifier comparisons.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

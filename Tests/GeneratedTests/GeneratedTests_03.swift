@@ -130,6 +130,14 @@ struct DeprecatedInlineRuleAliasRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectObjectIdentityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectObjectIdentityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedNoneNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedNoneNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedObjectLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedObjectLiteralRule.description)
     }
 }

@@ -70,6 +70,7 @@ public let builtInRules: [any Rule.Type] = [
     DecimalExponentCaseRule.self,
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
+    DirectObjectIdentityRule.self,
     DirectReturnRule.self,
     DiscardedLoopVariableAssignmentRule.self,
     DiscardedNotificationCenterObserverRule.self,
