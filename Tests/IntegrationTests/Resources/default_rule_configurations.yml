@@ -1193,6 +1193,11 @@ superfluous_else:
   meta:
     opt-in: true
     correctable: true
+swiftlint_file_source_path:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 switch_case_alignment:
   severity: warning
   indented_cases: false
