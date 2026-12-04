@@ -94,7 +94,9 @@ struct TolerantFoundationIntegerParsingRule: AnalyzerRule {
             )
             guard let info = try? request.sendIfNotDisabled() else { return false }
             let symbol = SourceKittenDictionary(info)
-            return ([symbol] + symbol.secondarySymbols).contains { $0.usr == "s:s17FixedWidthIntegerPsEyxSgSScfc" }
+            return ([symbol] + symbol.secondarySymbols).contains {
+                $0.symbolIdentifier == "s:s17FixedWidthIntegerPsEyxSgSScfc"
+            }
         }
     }
 
