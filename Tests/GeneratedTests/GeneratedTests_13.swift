@@ -138,6 +138,14 @@ struct OptionalEnumCaseMatchingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct OrderIndependentSetIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OrderIndependentSetIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageResourceSourcePathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ParameterMemberMutationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ParameterMemberMutationRule.description)
     }
 }

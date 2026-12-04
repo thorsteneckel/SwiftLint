@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantDecimalLiteralConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantDecimalLiteralConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantDiscardableLetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredDeinitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RequiredEnumCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RequiredEnumCaseRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `order_independent_set_iteration` analyzer rule for redundant sets in commutative loops.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `suspicious_character_set_trim` analyzer rule to detect
   possible exact affixes used as unordered character sets for trimming.  
   [thorsteneckel](https://github.com/thorsteneckel)
