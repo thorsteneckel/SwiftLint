@@ -172,6 +172,7 @@ public let builtInRules: [any Rule.Type] = [
     PrivateUnitTestRule.self,
     ProhibitedInterfaceBuilderRule.self,
     ProhibitedSuperRule.self,
+    ProtectedPackageTargetNameRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
     QuickDiscouragedCallRule.self,
     QuickDiscouragedFocusedTestRule.self,

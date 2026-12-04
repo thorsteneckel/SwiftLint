@@ -991,6 +991,12 @@ prohibited_super_call:
   meta:
     opt-in: true
     correctable: false
+protected_package_target_name:
+  severity: warning
+  protected_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 protocol_property_accessors_order:
   severity: warning
   meta:
