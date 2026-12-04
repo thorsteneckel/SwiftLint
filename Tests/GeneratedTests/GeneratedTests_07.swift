@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExpiringTodoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExplicitACLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExplicitACLRule.description)
     }
 }

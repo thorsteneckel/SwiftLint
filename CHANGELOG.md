@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `debug_only_zip_length_check` analyzer rule to detect equal-length contracts
+  guarded only by a debug assertion before zipping arrays.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `manual_string_raw_representable` analyzer rule for exact hand-written String enum conversions.
   [thorsteneckel](https://github.com/thorsteneckel)
 

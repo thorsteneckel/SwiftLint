@@ -146,6 +146,14 @@ struct CyclomaticComplexityRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DebugOnlyZipLengthCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DebugOnlyZipLengthCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DecimalExponentCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DetachedTaskSharedFieldWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DetachedTaskSharedFieldWriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DictionaryIterationProjectionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DictionaryIterationProjectionRule.description)
     }
 }
