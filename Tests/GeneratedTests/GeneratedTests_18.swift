@@ -82,6 +82,14 @@ struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SimpleFormatInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SimpleFormatInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SourcePathLogGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SourcePathLogGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StandardFileHandlesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StandardFileHandlesRule.description)
     }
 }

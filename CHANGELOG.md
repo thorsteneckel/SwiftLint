@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `simple_format_interpolation` analyzer rule for plain, nonlocalized Foundation formatting.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `file_url_parent_directory` analyzer rule for equivalent Foundation parent-path operations.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

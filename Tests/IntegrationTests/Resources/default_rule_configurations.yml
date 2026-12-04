@@ -2385,6 +2385,11 @@ simple_extended_regex_delimiter:
   meta:
     opt-in: true
     correctable: false
+simple_format_interpolation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_bare_catch:
   severity: warning
   meta:

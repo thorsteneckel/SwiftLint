@@ -439,6 +439,7 @@ public let builtInRules: [any Rule.Type] = [
     SilentCatchContinueRule.self,
     SimpleBinaryContinuationIndentationRule.self,
     SimpleExtendedRegexDelimiterRule.self,
+    SimpleFormatInterpolationRule.self,
     SingleBareCatchRule.self,
     SingleCharacterRegexClassRule.self,
     SingleElementAppendRule.self,

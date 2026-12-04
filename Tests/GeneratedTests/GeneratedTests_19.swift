@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StandardFileHandlesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StandardFileHandlesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ToggleBoolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ToggleBoolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToolchainPackageGraphRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToolchainPackageGraphRule.description)
     }
 }
