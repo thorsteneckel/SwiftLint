@@ -154,6 +154,14 @@ struct GenericTypeNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct GroupedMultilineClosureChainRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GroupedMultilineClosureChainRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GuardedStringAffixRemovalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalLiteralRandomBoundsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalOperandsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalOperandsRule.description)
     }
 }

@@ -1467,6 +1467,11 @@ generic_type_name:
   meta:
     opt-in: false
     correctable: false
+grouped_multiline_closure_chain:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 guarded_string_affix_removal:
   severity: warning
   meta:

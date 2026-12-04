@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwitchForEqualityAlternativesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchForEqualityAlternativesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwitchForTypeChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TransportDateFormatterTimeZoneRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TransportDateFormatterTimeZoneRule.description)
     }
 }

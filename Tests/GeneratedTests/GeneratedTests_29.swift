@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct VariableShadowingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VariableShadowingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VerticalParameterAlignmentOnCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `grouped_multiline_closure_chain` analyzer rule to suggest a line break
+  between short methods after grouped multiline array transformations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `redundant_glob_result_sort` analyzer rule to detect
   duplicate Swift ordering of a single, already sorted glob result.  
   [thorsteneckel](https://github.com/thorsteneckel)

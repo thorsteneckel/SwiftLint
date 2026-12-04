@@ -273,6 +273,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctorCallStyleRule.self,
     GenericSelfReturnRule.self,
     GenericTypeNameRule.self,
+    GroupedMultilineClosureChainRule.self,
     GuardedStringAffixRemovalRule.self,
     HardcodedPasswordArgumentRule.self,
     HardcodedTemporaryPathRule.self,
