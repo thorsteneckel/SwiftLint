@@ -113,6 +113,7 @@ public let builtInRules: [any Rule.Type] = [
     DirectReturnRule.self,
     DirectStringIterationRule.self,
     DirectoryEnumeratorEmptinessRule.self,
+    DirectoryListingOrderAssertionRule.self,
     DirectoryResourceListingRule.self,
     DiscardedLocalFieldWriteRule.self,
     DiscardedLoopVariableAssignmentRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCEmptyHeadingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCEmptyHeadingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCFieldCapitalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DynamicInlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCatchHandlerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCatchHandlerRule.description)
     }
 }

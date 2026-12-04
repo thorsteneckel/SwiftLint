@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `directory_listing_order_assertion` analyzer rule to detect test expectations
+  that depend on the order of a Foundation directory listing.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `static_regex_literal` analyzer rule to detect
   fixed stored or returned regex patterns with a verified capture-preserving literal.  
   [thorsteneckel](https://github.com/thorsteneckel)

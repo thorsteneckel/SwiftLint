@@ -590,6 +590,11 @@ directory_enumerator_emptiness:
   meta:
     opt-in: true
     correctable: false
+directory_listing_order_assertion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 directory_resource_listing:
   severity: warning
   meta:

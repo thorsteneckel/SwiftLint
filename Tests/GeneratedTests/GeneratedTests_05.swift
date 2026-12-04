@@ -74,6 +74,14 @@ struct DirectoryEnumeratorEmptinessRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectoryListingOrderAssertionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryListingOrderAssertionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectoryResourceListingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCEmptyHeadingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCEmptyHeadingRule.description)
     }
 }
