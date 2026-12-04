@@ -135,7 +135,7 @@ struct IdentifierNameRuleTests {
         let violations = IdentifierNameRule().validate(file: example)
         #expect(
             violations.map(\.reason)
-                == ["Function name \'_abc(arg:)\' should start with a lowercase character"]
+                == ["Function name '_abc(arg:)' should start with a lowercase character"]
         )
     }
 }

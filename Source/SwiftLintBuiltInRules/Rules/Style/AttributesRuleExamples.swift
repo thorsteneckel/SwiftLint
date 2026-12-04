@@ -34,7 +34,7 @@ internal struct AttributesRuleExamples {
         """
         extension Property {
 
-            @available(*, unavailable, renamed: \"isOptional\")
+            @available(*, unavailable, renamed: "isOptional")
             public var optional: Bool { fatalError() }
         }
         """,

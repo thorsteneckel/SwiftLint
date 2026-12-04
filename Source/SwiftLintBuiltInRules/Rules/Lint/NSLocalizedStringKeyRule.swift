@@ -22,7 +22,7 @@ struct NSLocalizedStringKeyRule: Rule {
             """
             let format = NSLocalizedString("%@, %@.", comment: "Accessibility label for a post in the post list." +
             " The parameters are the title, and date respectively." +
-            " For example, \"Let it Go, 1 hour ago.\"")
+            " For example, "Let it Go, 1 hour ago."")
             """,
         ]),
         triggeringExamples: #examples([

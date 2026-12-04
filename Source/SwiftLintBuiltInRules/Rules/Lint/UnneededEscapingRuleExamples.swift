@@ -189,7 +189,7 @@ struct UnneededEscapingRuleExamples {
         """,
         """
         func reassignLocal(completion: ↓@escaping () -> Void) {
-            var local = { print(\"initial\") }
+            var local = { print("initial") }
             local = completion
             local()
         }

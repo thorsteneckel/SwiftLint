@@ -35,16 +35,16 @@ struct DuplicateConditionsRule: Rule {
                 """,
             """
                 switch x {
-                case \"a\":
+                case "a":
                     foo()
                     bar()
                 }
                 """,
             """
                 switch x {
-                case \"a\" where y == "s":
+                case "a" where y == "s":
                     foo()
-                case \"a\" where y == "t":
+                case "a" where y == "t":
                     bar()
                 }
                 """,
@@ -107,17 +107,17 @@ struct DuplicateConditionsRule: Rule {
                 """,
             """
                 switch x {
-                case ↓\"a\", \"b\":
+                case ↓"a", "b":
                     foo()
-                case \"c\", ↓\"a\":
+                case "c", ↓"a":
                     bar()
                 }
                 """,
             """
                 switch x {
-                case ↓\"a\" where y == "s":
+                case ↓"a" where y == "s":
                     foo()
-                case ↓\"a\" where y == "s":
+                case ↓"a" where y == "s":
                     bar()
                 }
                 """,

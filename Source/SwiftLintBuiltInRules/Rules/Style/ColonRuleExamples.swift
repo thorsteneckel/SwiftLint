@@ -199,7 +199,7 @@ internal struct ColonRuleExamples {
         class Foo {
             #if false
             #else
-                let bar = [\"key\"↓   : \"value\"]
+                let bar = ["key"↓   : "value"]
             #endif
         }
         """:
@@ -207,7 +207,7 @@ internal struct ColonRuleExamples {
             class Foo {
                 #if false
                 #else
-                    let bar = [\"key\": \"value\"]
+                    let bar = ["key": "value"]
                 #endif
             }
             """,
