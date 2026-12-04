@@ -1141,6 +1141,11 @@ single_test_class:
   meta:
     opt-in: true
     correctable: false
+sole_string_interpolation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 sorted_enum_cases:
   severity: warning
   meta:
