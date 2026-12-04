@@ -133,7 +133,7 @@ struct MixedNumberedLocalNamesRuleTests {
         #expect(MixedNumberedLocalNamesRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
 
-    @Test(arguments: [
+    private static let attributedDeclarationSources: [String] = [
         "struct S { @available(*, deprecated) var value: Int = { func inner() { " +
             "let frame1 = 1; let frame_2 = 2 }; return 0 }() }",
         "struct S { @available(*, deprecated) init() { func inner() { " +
@@ -144,7 +144,9 @@ struct MixedNumberedLocalNamesRuleTests {
             "let frame1 = 1; let frame_2 = 2 }; return 0 } } }",
         "class S { @available(*, deprecated) deinit { func inner() { " +
             "let frame1 = 1; let frame_2 = 2 } } }",
-    ])
+    ]
+
+    @Test(arguments: Self.attributedDeclarationSources)
     func ignoresAttributedDeclarationAncestors(source: String) {
         #expect(MixedNumberedLocalNamesRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
     }
