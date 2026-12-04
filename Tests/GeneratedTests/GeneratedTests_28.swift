@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ToggleBoolRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ToggleBoolRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TolerantFoundationIntegerParsingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnchangedInoutReductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnchangedInoutReductionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnchangedReduceAccumulatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnchangedReduceAccumulatorRule.description)
     }
 }

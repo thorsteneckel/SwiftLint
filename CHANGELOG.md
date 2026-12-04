@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `restricted_catch_scope` analyzer rule to detect
+  unrestricted error handling inside a function with a limited error contract.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `empty_public_doc_block` analyzer for empty documentation on public APIs.
   [thorsteneckel](https://github.com/thorsteneckel)
 

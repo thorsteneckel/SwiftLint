@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedCatchScopeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedCatchScopeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedControlFlowLabelsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ServerTrustDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ServerTrustDecisionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SetInsertLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SetInsertLoopRule.description)
     }
 }
