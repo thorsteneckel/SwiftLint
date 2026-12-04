@@ -28,6 +28,7 @@ struct PreferDictionaryPairIterationRule: Rule {
             "func f(_ d: [Int: Int]) { for k in d.keys { let d = [0: 0]; use(d[k]!) } }",
             "func f(_ d: inout [Int: Int]) { for k in d.keys { use(d[k]!) } }",
             "func f(_ d: Store) { for k in d.keys { use(d[k]!) } }",
+            "func f(@Wrapper _ d: [Int: Int]) { for k in d.keys { use(d[k]!) } }",
             "func f(_ d: [Int: Int]) { for (k, v) in zip(d.keys, d.values) {} }",
             "func f(_ d: [Int: Int]) { for pair in Swift.zip(d.keys, d.values) { use(pair) } }",
             "func f(_ d: [Int: Int]) { for var k in d.keys { k = next(); use(d[k]!) } }",
@@ -110,8 +111,8 @@ private extension ExprSyntax {
         guard let member = `as`(MemberAccessExprSyntax.self), member.declName.baseName.text == name,
               let reference = member.base?.as(DeclReferenceExprSyntax.self),
               let declaration = reference.declaration else { return nil }
-        if declaration.as(FunctionParameterSyntax.self)?.type.is(DictionaryTypeSyntax.self) == true {
-            return declaration
+        if let parameter = declaration.as(FunctionParameterSyntax.self) {
+            return parameter.attributes.isEmpty && parameter.type.is(DictionaryTypeSyntax.self) ? declaration : nil
         }
         guard let pattern = declaration.as(IdentifierPatternSyntax.self),
               let binding = pattern.parent?.as(PatternBindingSyntax.self), binding.accessorBlock == nil,
