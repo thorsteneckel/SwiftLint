@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `serial_independent_jobs` analyzer rule to detect
+  sequential awaits in explicitly configured throughput-sensitive batches of independent jobs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `symbolic_link_destination` analyzer rule for Foundation-compatible hand-written link readers.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

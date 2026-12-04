@@ -2758,6 +2758,12 @@ semicolon_spacing:
   meta:
     opt-in: true
     correctable: false
+serial_independent_jobs:
+  severity: warning
+  independent_batches: {}
+  meta:
+    opt-in: true
+    correctable: false
 set_insert_loop:
   severity: warning
   meta:
