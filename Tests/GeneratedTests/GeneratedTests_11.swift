@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NestedCallClosureDepthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NestedCallClosureDepthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ObjectLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneDeclarationPerFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneDeclarationPerFileRule.description)
     }
 }

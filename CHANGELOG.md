@@ -642,6 +642,8 @@
   SwiftPM branch, revision and configured mirror dependencies.  
 * Add the `empty_interpolated_string` analyzer rule to detect empty strings interpolated
   into ordinary string values.
+* Add the `interpolated_string_literal` analyzer rule to detect static text inside
+  a standard string interpolation.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

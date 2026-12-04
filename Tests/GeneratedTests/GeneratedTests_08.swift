@@ -66,6 +66,14 @@ struct InlineSwiftLintCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InterpolatedStringLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InterpolatedStringLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidFormatConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyMultipleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyNSGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyNSGeometryFunctionsRule.description)
     }
 }

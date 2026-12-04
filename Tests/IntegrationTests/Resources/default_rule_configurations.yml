@@ -1016,6 +1016,11 @@ inline_swiftlint_command:
   meta:
     opt-in: true
     correctable: false
+interpolated_string_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invalid_format_conversion:
   severity: warning
   meta:
