@@ -74,6 +74,14 @@ struct ReusedAnyIteratorRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SIMDClampRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SIMDClampRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShuffledFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShuffledFirstRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SideEffectOnlyReductionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SideEffectOnlyReductionRule.description)
     }
 }

@@ -3157,6 +3157,11 @@ silent_catch_continue:
   meta:
     opt-in: true
     correctable: false
+simd_clamp:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 simple_binary_continuation_indentation:
   severity: warning
   indentation_width: 4

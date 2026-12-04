@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `simd_clamp` analyzer rule to recognize equivalent lane-wise vector bounds.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `contextual_empty_initializer` analyzer rule to prefer an empty literal
   for an explicitly typed standard string, array or dictionary.  
   [thorsteneckel](https://github.com/thorsteneckel)

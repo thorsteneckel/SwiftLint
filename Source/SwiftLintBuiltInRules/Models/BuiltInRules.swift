@@ -563,6 +563,7 @@ public let builtInRules: [any Rule.Type] = [
     ReturnValueFromVoidFunctionRule.self,
     ReuseIterationElementRule.self,
     ReusedAnyIteratorRule.self,
+    SIMDClampRule.self,
     ScalarIdentityConversionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
