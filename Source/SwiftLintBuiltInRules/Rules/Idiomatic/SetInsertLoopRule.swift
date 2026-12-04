@@ -75,7 +75,8 @@ private struct SetInsertLoop {
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(item.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
-        guard let info = try? request.sendIfNotDisabled(), info["key.filepath"]?.isEqualTo(path.filepath) == true,
+        guard let info = try? request.sendIfNotDisabled(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               info["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
               info["key.offset"] as? Int64 == Int64(declaration.positionAfterSkippingLeadingTrivia.utf8Offset),
               isPlainSource(file: file, path: path, arguments: arguments) else { return nil }
