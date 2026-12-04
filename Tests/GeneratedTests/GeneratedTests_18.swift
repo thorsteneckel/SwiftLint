@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantArrayLiteralInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantArrayLiteralInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantBooleanComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantStringEscapeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantStringEscapeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantStringFormatRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantStringFormatRule.description)
     }
 }

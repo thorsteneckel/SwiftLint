@@ -130,6 +130,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLContentModificationDateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLContentModificationDateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLDirectoryCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FinalTestCaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FirstConditionOnKeywordLineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FirstConditionOnKeywordLineRule.description)
     }
 }

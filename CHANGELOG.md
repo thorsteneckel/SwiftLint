@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_content_modification_date` analyzer rule to read the modification date from file URLs.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `file_touch_content_rewrite` analyzer rule to detect touch helpers that
   write an existing regular file’s unchanged bytes back to the same URL.  
   [thorsteneckel](https://github.com/thorsteneckel)
