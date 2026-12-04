@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `stale_actor_state_write` analyzer rule to detect
+  actor state overwritten from a snapshot taken before a suspension.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `repeated_string_affix_checks` analyzer rule to detect long alternatives
   of literal prefixes or suffixes checked on the same Swift string.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ValidIBInspectableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ValidIBInspectableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

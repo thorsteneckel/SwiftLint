@@ -178,6 +178,14 @@ struct SourcePathLogGroupRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StaleActorStateWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaleActorStateWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaleStreamResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StatementAfterOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementCountRule.description)
     }
 }

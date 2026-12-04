@@ -526,6 +526,7 @@ public let builtInRules: [any Rule.Type] = [
     SortedImportsRule.self,
     SortedPackageDependencyURLsRule.self,
     SourcePathLogGroupRule.self,
+    StaleActorStateWriteRule.self,
     StaleStreamResultDocumentationRule.self,
     StandardFileHandlesRule.self,
     StatementAfterOpeningBraceRule.self,
