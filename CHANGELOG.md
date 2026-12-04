@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `deeply_immutable_constant` analyzer rule to check explicitly selected
+  public constants for exposed mutable reference state.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
