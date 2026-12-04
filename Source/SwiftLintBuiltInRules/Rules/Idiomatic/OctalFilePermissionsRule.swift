@@ -1,4 +1,6 @@
 import SwiftLintCore
+import SwiftParser
+import SwiftSyntax
 
 struct OctalFilePermissionsRule: AnalyzerRule {
     var configuration = SeverityConfiguration<Self>(.warning)
@@ -36,17 +38,21 @@ struct OctalFilePermissionsRule: AnalyzerRule {
     )
 
     func validate(file: SwiftLintFile, compilerArguments: [String]) -> [StyleViolation] {
+        guard let path = file.path else { return [] }
         guard !compilerArguments.isEmpty else {
-            if let path = file.path {
-                Issue.missingCompilerArguments(path: path, ruleID: Self.identifier).print()
-            }
+            Issue.missingCompilerArguments(path: path, ruleID: Self.identifier).print()
             return []
         }
-        return POSIXPermissionLiteral.find(in: file, arguments: compilerArguments).compactMap { mode in
-            guard mode.value != 0, !mode.literal.text.hasPrefix("0o") else { return nil }
-            let octal = String(mode.value, radix: 8)
-            let location = Location(file: file, position: mode.literal.positionAfterSkippingLeadingTrivia)
-            let reason = "Use 0o\(octal) to preserve the value of \(mode.literal.text) in \(mode.operation)"
+        let permissions = POSIXPermissionArgument.find(in: file.syntaxTree, at: path, arguments: compilerArguments) {
+            $0.is(IntegerLiteralExprSyntax.self)
+        }
+        return permissions.compactMap { mode in
+            guard let integer = mode.expression.as(IntegerLiteralExprSyntax.self),
+                  !integer.literal.text.hasPrefix("0o"), let value = integer.representedLiteralValue,
+                  (1...0o7777).contains(value) else { return nil }
+            let octal = String(value, radix: 8)
+            let location = Location(file: file, position: integer.literal.positionAfterSkippingLeadingTrivia)
+            let reason = "Use 0o\(octal) to preserve the value of \(integer.literal.text) in \(mode.operation)"
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: location, reason: reason)
         }
