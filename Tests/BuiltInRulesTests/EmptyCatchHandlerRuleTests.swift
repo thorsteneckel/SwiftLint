@@ -27,6 +27,29 @@ struct EmptyCatchHandlerRuleTests {
         #expect(EmptyCatchHandlerRule().validate(file: file).count == 1)
     }
 
+    @Test(arguments: [
+        "do { try work() } catch { _ = error }",
+        "do { try work() } catch let failure { _ = failure; _ = failure }",
+        "do { try work() } catch var `failure` { _ = failure }",
+    ])
+    func reportsDiscardingTheCaughtError(source: String) {
+        #expect(EmptyCatchHandlerRule().validate(file: SwiftLintFile(contents: source)).count == 1)
+    }
+
+    @Test(arguments: [
+        "do { try work() } catch { _ = error.localizedDescription }",
+        "do { try work() } catch { _ = record(error) }",
+        "do { try work() } catch { _ = error; recover() }",
+        "do { try work() } catch { let error = value; _ = error }",
+        "do { try work() } catch let failure where retry { _ = failure }",
+        "do { try work() } catch let failure as CancellationError { _ = failure }",
+        "do throws(CancellationError) { try work() } catch { _ = error }",
+        "do { try work() } catch { /* best effort */ _ = error }",
+    ])
+    func preservesInspectionSelectiveCatchesAndDocumentedIntent(source: String) {
+        #expect(EmptyCatchHandlerRule().validate(file: SwiftLintFile(contents: source)).isEmpty)
+    }
+
     @Test
     func checksEachCatchInAChain() {
         let source = "do { try work() } catch SomeError.first {} catch SomeError.second { recover() } catch {}"

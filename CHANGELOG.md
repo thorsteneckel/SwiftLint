@@ -1396,6 +1396,8 @@
 
 * Add the opt-in `empty_catch_handler` advisory for uncommented empty catch
   handlers.  
+* Add the opt-in `empty_catch_handler` advisory for uncommented catch handlers
+  that are empty or only discard the caught error.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `compact_short_function_signature` style advisory for simple
