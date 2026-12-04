@@ -102,7 +102,8 @@ private extension EmptyCollectionFactoryRule {
             if let call {
                 guard let callee = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName,
                       let info = symbolInfo(callee.positionAfterSkippingLeadingTrivia, in: path, arguments: arguments),
-                      info.value["key.filepath"] as? String == path.filepath, let usr = info.symbolIdentifier,
+                      path.matchesSourceKitFilePath(info.value["key.filepath"] as? String),
+                      let usr = info.symbolIdentifier,
                       let offset = info.value["key.offset"] as? Int64, let label = labels[Int(offset)]
                 else { return false }
                 symbol = (callee, usr)
