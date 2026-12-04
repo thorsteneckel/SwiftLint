@@ -77,7 +77,7 @@ struct VersionStringOrigins {
             "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc", "s:s17FixedWidthIntegerPsEyxSgSScfc",
         ]
         return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
-            guard entity.kind == "source.lang.swift.ref.function.constructor", let usr = entity.usr,
+            guard entity.kind == "source.lang.swift.ref.function.constructor", let usr = entity.symbolIdentifier,
                   initializers.contains(usr), let line = entity.line, let column = entity.column else { return nil }
             return file.locationConverter.position(ofLine: Int(line), column: Int(column))
         })
