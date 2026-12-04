@@ -144,9 +144,11 @@ private extension NestedDictionaryChainRule {
                     else { return false }
                     guard key.is(DeclReferenceExprSyntax.self) else { return true }
                     let keyPosition = key.positionAfterSkippingLeadingTrivia
-                    guard let original = symbol(keyPosition, in: path, arguments: arguments)?.usr
+                    guard let original = symbol(keyPosition, in: path, arguments: arguments)?.symbolIdentifier
                     else { return false }
-                    return symbol(AbsolutePosition(utf8Offset: position), in: url, arguments: args)?.usr == original
+                    return symbol(
+                        AbsolutePosition(utf8Offset: position), in: url, arguments: args
+                    )?.symbolIdentifier == original
                 }
             }
         }
