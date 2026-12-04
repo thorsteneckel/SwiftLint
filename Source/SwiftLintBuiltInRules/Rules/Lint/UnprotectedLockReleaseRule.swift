@@ -9,7 +9,7 @@ struct UnprotectedLockReleaseRule: Rule {
     static let description = RuleDescription(
         identifier: "unprotected_lock_release",
         name: "Unprotected Lock Release",
-        description: "Release a lock on the error path when invoking a throwing closure.",
+        description: "Release a lock on the error path when invoking a throwing closure",
         rationale: """
             A throwing callback can exit a lock helper before it reaches `unlock()`. Set up `defer` immediately
             after acquiring the lock, or use `withLock`. This rule checks straight-line helpers that acquire a
