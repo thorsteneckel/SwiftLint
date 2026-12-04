@@ -131,17 +131,18 @@ private extension ValueDataClassRule {
         }
 
         func hasOnlyFieldReads(_ context: Context) -> Bool {
-            guard let classID = context.symbol(type.name)?.usr,
+            guard let classID = context.symbol(type.name)?.symbolIdentifier,
                   let name = Identifier(type.name)?.name, !context.conditional.contains(name) else { return false }
             var properties = Set<String>()
             for field in fields {
-                guard context.isScalar(field.type), let usr = context.symbol(field.name)?.usr else { return false }
+                guard context.isScalar(field.type),
+                      let usr = context.symbol(field.name)?.symbolIdentifier else { return false }
                 properties.insert(usr)
             }
             var instantiated = false
             for token in context.tokens[name] ?? [] where token.id != type.name.id {
                 guard let symbol = context.symbol(token) else { return false }
-                guard symbol.usr == classID else { continue }
+                guard symbol.symbolIdentifier == classID else { continue }
                 guard let ref = token.parent?.as(DeclReferenceExprSyntax.self),
                       let call = ref.parent?.as(FunctionCallExprSyntax.self), call.calledExpression.id == ref.id,
                       terminalField(of: call, properties: properties, context: context) ||
@@ -155,7 +156,7 @@ private extension ValueDataClassRule {
             of expression: some ExprSyntaxProtocol, properties: Set<String>, context: Context
         ) -> Bool {
             guard let member = expression.parent?.as(MemberAccessExprSyntax.self), member.base?.id == expression.id,
-                  let usr = context.symbol(member.declName.baseName)?.usr else { return false }
+                  let usr = context.symbol(member.declName.baseName)?.symbolIdentifier else { return false }
             return properties.contains(usr)
         }
 
@@ -168,12 +169,12 @@ private extension ValueDataClassRule {
                   item.bindingSpecifier.tokenKind == .keyword(.let), item.modifiers.isEmpty,
                   item.parent?.parent?.parent?.is(CodeBlockSyntax.self) == true,
                   !context.conditional.contains(spelling),
-                  let usr = context.symbol(name)?.usr else { return false }
+                  let usr = context.symbol(name)?.symbolIdentifier else { return false }
             var read = false
             for token in context.tokens[spelling] ?? [] where token.id != name.id {
                 guard let ref = token.parent?.as(DeclReferenceExprSyntax.self) else { continue }
                 guard let symbol = context.symbol(token) else { return false }
-                guard symbol.usr == usr else { continue }
+                guard symbol.symbolIdentifier == usr else { continue }
                 guard terminalField(of: ref, properties: properties, context: context) else { return false }
                 read = true
             }
