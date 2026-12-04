@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `repeated_scalar_conversion` analyzer rule to detect redundant outer scalar conversions.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `loop_guard_bindings` analyzer rule to suggest an early continue when a loop
   unwraps multiple scalar values before its remaining work.  
   [thorsteneckel](https://github.com/thorsteneckel)

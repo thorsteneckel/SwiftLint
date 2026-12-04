@@ -186,6 +186,14 @@ struct RepeatedRegexSpacesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RepeatedScalarConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedScalarConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedStringAffixChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredDeinitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RequiredEnumCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RequiredEnumCaseRule.description)
     }
 }

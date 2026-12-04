@@ -91,6 +91,9 @@ enum StandardScalarConversion {
             path: URL,
             arguments: [String]
         ) -> Bool {
+            let nested = value.as(FunctionCallExprSyntax.self)
+            let operand = nested.flatMap { NestedOperand($0, types: types, path: path, arguments: arguments) }
+            guard nested == nil || operand != nil else { return false }
             let originalSymbols = enclosing.compactMap { identity($0.name, path: path, arguments: arguments) }
             let originalResults = enclosing.compactMap { types[$0.call] }
             let variable = value.as(DeclReferenceExprSyntax.self)?.baseName
@@ -112,7 +115,8 @@ enum StandardScalarConversion {
             guard let source = String(bytes: bytes, encoding: .utf8) else { return false }
             return SourceKitEditorPreview.verify(source, replacing: path, compilerArguments: arguments) { file, args in
                 let proposed = SourceKitExpressionTypes(file: file, compilerArguments: args)
-                guard proposed[value] == type else { return false }
+                guard proposed[value] == type,
+                      operand?.matches(types: proposed, path: file, arguments: args) != false else { return false }
                 if let variable, identity(variable, path: file, arguments: args) != variableID { return false }
                 return enclosing.enumerated().allSatisfy { index, context in
                     proposed[context.call] == originalResults[index] &&
@@ -126,6 +130,41 @@ enum StandardScalarConversion {
             let items = [primary] + primary.secondarySymbols
             let identities = items.compactMap(\.usr)
             return identities.count == items.count ? identities.sorted() : nil
+        }
+    }
+
+    private struct NestedOperand {
+        let input: DeclReferenceExprSyntax
+        let callee: TokenSyntax
+        let type: String
+        let parameter: String
+        let initializer: String
+
+        init?(_ call: FunctionCallExprSyntax, types: SourceKitExpressionTypes, path: URL, arguments: [String]) {
+            guard call.trailingClosure == nil, let argument = call.arguments.onlyElement, argument.label == nil,
+                  let input = argument.expression.as(DeclReferenceExprSyntax.self),
+                  let nominal = Visitor.nominal(call.calledExpression), let type = types[input],
+                  let parameter = symbol(input.baseName, in: path, arguments: arguments)?.usr,
+                  let reference = symbol(nominal.name, in: path, arguments: arguments),
+                  let initializer = Self.standardInitializer(reference) else { return nil }
+            self.input = input
+            callee = nominal.name
+            self.type = type
+            self.parameter = parameter
+            self.initializer = initializer
+        }
+
+        func matches(types: SourceKitExpressionTypes, path: URL, arguments: [String]) -> Bool {
+            guard types[input] == type, symbol(input.baseName, in: path, arguments: arguments)?.usr == parameter,
+                  let reference = symbol(callee, in: path, arguments: arguments) else { return false }
+            return Self.standardInitializer(reference) == initializer
+        }
+
+        private static func standardInitializer(_ reference: SourceKittenDictionary) -> String? {
+            let selected = ([reference] + reference.secondarySymbols).filter {
+                $0.moduleName == "Swift" && $0.name == "init(_:)"
+            }
+            return selected.onlyElement?.usr
         }
     }
 
@@ -143,7 +182,7 @@ enum StandardScalarConversion {
                                         qualifier: nominal.qualifier, value: argument.expression, enclosing: contexts))
         }
 
-        private static func nominal(_ expression: ExprSyntax) -> Nominal? {
+        static func nominal(_ expression: ExprSyntax) -> Nominal? {
             let explicit = expression.as(MemberAccessExprSyntax.self).flatMap {
                 $0.declName.baseName.tokenKind == .keyword(.`init`) ? $0 : nil
             }

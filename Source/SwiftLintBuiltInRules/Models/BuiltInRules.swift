@@ -527,6 +527,7 @@ public let builtInRules: [any Rule.Type] = [
     RepeatedDictionaryLookupRule.self,
     RepeatedLocalizedErrorRule.self,
     RepeatedRegexSpacesRule.self,
+    RepeatedScalarConversionRule.self,
     RepeatedStringAffixChecksRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
