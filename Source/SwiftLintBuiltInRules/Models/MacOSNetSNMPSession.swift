@@ -159,3 +159,7 @@ private extension MacOSNetSNMPSession {
         }
     }
 }
+
+private extension SourceKittenDictionary {
+    var usr: String? { value["key.usr"] as? String }
+}
