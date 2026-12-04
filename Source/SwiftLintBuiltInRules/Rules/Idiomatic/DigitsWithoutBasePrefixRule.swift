@@ -18,6 +18,21 @@ struct DigitsWithoutBasePrefixRule: AnalyzerRule {
             Width, precision, signs, locale and different argument widths may change the output.
             """,
         kind: .idiomatic,
+        nonTriggeringExamples: #examples([
+            """
+            func digits(_ value: UInt32) -> String {
+                String(value, radix: 16)
+            }
+            """,
+        ]),
+        triggeringExamples: #examples([
+            """
+            import Foundation
+            func digits(_ value: UInt32) -> String {
+                ↓String(String(format: "0x%x", value).dropFirst(2))
+            }
+            """,
+        ]),
         requiresFileOnDisk: true
     )
 
