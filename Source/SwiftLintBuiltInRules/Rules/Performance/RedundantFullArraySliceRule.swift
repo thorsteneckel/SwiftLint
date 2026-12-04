@@ -47,7 +47,8 @@ struct RedundantFullArraySliceRule: AnalyzerRule {
                   type.hasPrefix("Swift.Array<"), type == types[candidate.call],
                   isFullArraySubscript(candidate.slice, path: path, arguments: compilerArguments) else { return nil }
             return StyleViolation(
-                ruleDescription: Self.description, location: Location(file: file, position: candidate.position)
+                ruleDescription: Self.description, severity: configuration.severity,
+                location: Location(file: file, position: candidate.position)
             )
         }
     }

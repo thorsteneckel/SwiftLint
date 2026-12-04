@@ -6,7 +6,7 @@ import Testing
 struct RedundantFullArraySliceRuleTests {
     @Test
     func usesOnlyTheStandardFullSliceAndArrayInitializer() throws {
-        let config = try #require(makeConfig(nil, "redundant_full_array_slice"))
+        let config = try #require(makeConfig(["severity": "error"], "redundant_full_array_slice"))
         let source = #"""
             extension Array where Element == String {
                 subscript(_: UnboundedRange) -> ArraySlice<String> { self[0..<0] }
@@ -28,5 +28,6 @@ struct RedundantFullArraySliceRuleTests {
             """#
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         #expect(results.compactMap(\.location.line).sorted() == [8, 9])
+        #expect(results.allSatisfy { $0.severity == .error })
     }
 }
