@@ -14,7 +14,7 @@ struct MutableLocalBinding {
         )
         guard let symbol = try? request.sendIfNotDisabled(),
               symbol["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              symbol["key.filepath"]?.isEqualTo(path.filepath) == true,
+              path.matchesSourceKitFilePath(symbol["key.filepath"] as? String),
               let offset = symbol["key.offset"] as? Int64 else { return nil }
         position = AbsolutePosition(utf8Offset: Int(offset))
         guard let name = file.syntaxTree.token(at: position) else { return nil }
