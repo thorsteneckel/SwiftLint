@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SNMPSessionPrivacyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SNMPSessionPrivacyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleDistinctCollectionValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleDistinctCollectionValueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleElementAppendRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleElementAppendRule.description)
     }
 }

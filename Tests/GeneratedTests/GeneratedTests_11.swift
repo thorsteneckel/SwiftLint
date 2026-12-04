@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FirstWhereRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FirstWhereRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FixedPositionVersionCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct GuardedStringAffixRemovalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(GuardedStringAffixRemovalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct HardcodedPasswordArgumentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(HardcodedPasswordArgumentRule.description)
     }
 }

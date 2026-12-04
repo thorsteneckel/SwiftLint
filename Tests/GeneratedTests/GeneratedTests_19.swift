@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PackageResourceSourcePathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageResourceSourcePathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PairedCharacterSetTrimRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferNonzeroBitCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferNonzeroBitCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferRawStringForQuotesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferRawStringForQuotesRule.description)
     }
 }

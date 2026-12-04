@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `duplicate_guarded_catch` analyzer rule that detects repeated integer
+  payload matches on a concrete thrown enum.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `legacy_snmp_version` analyzer rule for macOS clients requiring SNMPv3.
   [thorsteneckel](https://github.com/thorsteneckel)
 

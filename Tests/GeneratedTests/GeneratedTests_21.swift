@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicAPIEdgeUnderscoreRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicDefaultLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantInitializerNilCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantInitializerNilCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantJoinedStringMapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantJoinedStringMapRule.description)
     }
 }

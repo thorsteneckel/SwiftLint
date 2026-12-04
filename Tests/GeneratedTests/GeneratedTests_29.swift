@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnqualifiedPrintCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnqualifiedPrintCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnreachableRegexBackreferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WeakDelegateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WeakDelegateRule.description)
     }
 }

@@ -138,6 +138,14 @@ struct DuplicateEnumCasesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DuplicateGuardedCatchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateGuardedCatchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DynamicFactoryReturnTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DynamicFactoryReturnTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DynamicInlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DynamicInlineRule.description)
     }
 }

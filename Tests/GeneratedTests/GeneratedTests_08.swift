@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DynamicInlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DynamicInlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EagerLogMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EventSourcePollingLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EventSourcePollingLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExcessiveFilePermissionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExcessiveFilePermissionsRule.description)
     }
 }

@@ -171,6 +171,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicateCharacterSetScalarRule.self,
     DuplicateConditionsRule.self,
     DuplicateEnumCasesRule.self,
+    DuplicateGuardedCatchRule.self,
     DuplicateImportsRule.self,
     DuplicateRegexCharacterClassElementRule.self,
     DuplicateSetLiteralElementRule.self,
