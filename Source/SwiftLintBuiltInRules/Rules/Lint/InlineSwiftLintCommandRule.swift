@@ -49,7 +49,7 @@ struct InlineSwiftLintCommandRule: OptInRule, SourceKitFreeRule {
 
     func validate(file: SwiftLintFile) -> [StyleViolation] {
         file.commands.compactMap { command in
-            guard (command.action == .disable || command.action == .enable),
+            guard command.action == .disable || command.action == .enable,
                   command.ruleIdentifiers.contains(where: {
                       !configuration.allowedRules.contains($0.stringRepresentation)
                   }) else { return nil }
