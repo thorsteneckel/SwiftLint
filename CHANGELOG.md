@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `mutable_task_local_default` analyzer rule to detect a TaskLocal
+  default that shares a directly mutable class instance across tasks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `confusable_string_scalar` rule to detect
   Unicode scalars resembling ASCII in Swift string literals.  
   [thorsteneckel](https://github.com/thorsteneckel)

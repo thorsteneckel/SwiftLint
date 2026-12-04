@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferKeyPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferKeyPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferLiteralLookupTableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProhibitedSuperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProhibitedSuperRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PropertyDocReturnsPrefixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PropertyDocReturnsPrefixRule.description)
     }
 }

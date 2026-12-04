@@ -305,6 +305,7 @@ public let builtInRules: [any Rule.Type] = [
     MultipleClosuresWithTrailingClosureRule.self,
     MultipleStatementsOnOneLineRule.self,
     MutableModuleVariableRule.self,
+    MutableTaskLocalDefaultRule.self,
     NSLocalizedStringKeyRule.self,
     NSLocalizedStringRequireBundleRule.self,
     NSNumberInitAsFunctionReferenceRule.self,

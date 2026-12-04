@@ -1648,6 +1648,11 @@ mutable_module_variable:
   meta:
     opt-in: true
     correctable: false
+mutable_task_local_default:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 natural_min_max_order:
   severity: warning
   meta:
