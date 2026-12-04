@@ -17,7 +17,8 @@ struct MultilineCallTrailingCommaRuleTests {
     func checksNestedCallsAndArgumentBoundaries() {
         let source = "outer(value: inner(\n  1\n),\n  second: 2\n)"
         let result = MultilineCallTrailingCommaRule().validate(file: SwiftLintFile(contents: source))
-        #expect(result.map(\.location.line) == [2, 3])
+        #expect(result.map(\.location.line) == [2, 4])
+        #expect(result.map(\.location.character) == [4, 12])
     }
 
     @Test(arguments: [
