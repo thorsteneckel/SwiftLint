@@ -979,6 +979,11 @@ private_unit_test:
   meta:
     opt-in: false
     correctable: true
+process_null_device:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prohibited_interface_builder:
   severity: warning
   meta:

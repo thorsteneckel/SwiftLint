@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `process_null_device` rule for Foundation process-stream
+  redirection to the null device.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
