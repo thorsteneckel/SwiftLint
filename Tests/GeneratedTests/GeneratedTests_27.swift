@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TimeoutCheckpointRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TimeoutCheckpointRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnavailableFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnavailableFunctionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnchangedInoutReductionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnchangedInoutReductionRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct HardcodedTemporaryPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(HardcodedTemporaryPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InsecurePackageDependencyTransportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InsecurePackageDependencyTransportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IntegerRangeConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IntegerRangeConditionRule.description)
     }
 }

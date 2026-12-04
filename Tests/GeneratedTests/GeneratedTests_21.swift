@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicDocCSummaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDocCSummaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicMethodCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantJumpLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantJumpLabelRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantMappedArrayRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantMappedArrayRule.description)
     }
 }

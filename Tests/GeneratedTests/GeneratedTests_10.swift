@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileNameNoSpaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileNameNoSpaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FixedPositionVersionCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FixedPositionVersionCheckRule.description)
     }
 }

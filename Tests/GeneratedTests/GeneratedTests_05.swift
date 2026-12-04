@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ControlStatementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ControlStatementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConvenienceTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectStringIterationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectStringIterationRule.description)
     }
 }

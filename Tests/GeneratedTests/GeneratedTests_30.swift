@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct WildcardListenerAddressRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WildcardListenerAddressRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct WrappedInitializerIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

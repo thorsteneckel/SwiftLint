@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExpiringTodoRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExpiringTodoRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerSymbolicLinkURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerSymbolicLinkURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileNameNoSpaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileNameNoSpaceRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCIndentedSectionHeadingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCIndentedSectionHeadingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCOuterWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DynamicInlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DynamicInlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EagerLogMessageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EagerLogMessageRule.description)
     }
 }

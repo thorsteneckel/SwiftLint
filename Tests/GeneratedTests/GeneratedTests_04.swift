@@ -18,6 +18,14 @@ struct ComputedFloatingPointEqualityRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConcatenatedTarReaderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConcatenatedTarReaderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionKeywordSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ControlFlowBodyDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ControlFlowBodyDepthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ControlStatementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ControlStatementRule.description)
     }
 }

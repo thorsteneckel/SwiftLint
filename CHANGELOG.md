@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `concatenated_tar_reader` analyzer rule to detect
+  explicit TAR concatenation without a verified bounded importer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `xml_resolver_resource_policy` analyzer rule for XML resource selections and resolver delegates.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

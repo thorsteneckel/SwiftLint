@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferShortCircuitOrRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicDefaultLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicDefaultLiteralLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicDocCSummaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicDocCSummaryRule.description)
     }
 }

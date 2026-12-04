@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StreamedFileLineResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StreamedFileLineResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestOnlyPackageProductRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestOnlyPackageProductRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TimeoutCheckpointRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TimeoutCheckpointRule.description)
     }
 }

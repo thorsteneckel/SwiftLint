@@ -81,6 +81,7 @@ public let builtInRules: [any Rule.Type] = [
     CompoundExpectConjunctionRule.self,
     ComputedAccessorsOrderRule.self,
     ComputedFloatingPointEqualityRule.self,
+    ConcatenatedTarReaderRule.self,
     ConditionKeywordSpacingRule.self,
     ConditionalAssignmentRule.self,
     ConditionalIntegerMinMaxRule.self,
