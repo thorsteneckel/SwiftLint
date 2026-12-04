@@ -19,17 +19,17 @@ struct IndentationWidthRule: OptInRule {
     }
 
     /// Parsed information about a line's leading whitespace.
-    private struct IndentationPrefix {
+    struct IndentationPrefix {
         let tabCount: Int
         let spaceCount: Int
 
         var combinedCount: Int { tabCount + spaceCount }
 
-        init(line: Line, length: Int) {
+        init(_ content: String) {
             var tabs = 0
             var spaces = 0
-            for char in line.content.prefix(length) {
-                if char == "\t" { tabs += 1 } else if char == " " { spaces += 1 }
+            for character in content {
+                if character == "\t" { tabs += 1 } else if character == " " { spaces += 1 } else { break }
             }
             self.tabCount = tabs
             self.spaceCount = spaces
@@ -96,15 +96,16 @@ struct IndentationWidthRule: OptInRule {
         var previousLineIndentations: [Indentation] = []
 
         let conditionContinuationInfo = multilineConditionInfo(in: file)
+        let chainLines = configuration.includeMultilineChains
+            ? ChainLineVisitor.continuationLines(in: file.syntaxTree, converter: file.locationConverter) : [:]
 
         for line in file.lines {
             // Skip whitespace-only lines, comments, compiler directives, multiline strings
-            let indentationCharacterCount = line.content.countOfLeadingCharacters(in: CharacterSet(charactersIn: " \t"))
-            if shouldSkipLine(line: line, indentationCharacterCount: indentationCharacterCount, in: file) { continue }
+            let prefix = IndentationPrefix(line.content)
+            if shouldSkipLine(line: line, indentationCharacterCount: prefix.combinedCount, in: file) { continue }
 
-            let prefix = IndentationPrefix(line: line, length: indentationCharacterCount)
-
-            if let expectedColumn = conditionContinuationInfo[line.index] {
+            let chain = chainLines[line.byteRange.location.value]
+            if chain == nil, let expectedColumn = conditionContinuationInfo[line.index] {
                 if let violation = checkMultilineConditionAlignment(
                     line: line, expectedColumn: expectedColumn, prefix: prefix, file: file
                 ) {
@@ -128,9 +129,14 @@ struct IndentationWidthRule: OptInRule {
                 continue
             }
 
-            if let violation = checkIndentationChange(
-                indentation: indentation, previousLineIndentations: previousLineIndentations, line: line, file: file
-            ) {
+            let violation = if let chain {
+                mixedViolation == nil ? checkChainIndentation(prefix: prefix, chain: chain, file: file) : nil
+            } else {
+                checkIndentationChange(
+                    indentation: indentation, previousLineIndentations: previousLineIndentations, line: line, file: file
+                )
+            }
+            if let violation {
                 violations.append(violation)
             }
 
@@ -149,6 +155,21 @@ struct IndentationWidthRule: OptInRule {
             ignoreCompilerDirective(line: line, in: file) ||
             ignoreComment(line: line, in: file) ||
             ignoreMultilineStrings(line: line, in: file)
+    }
+
+    private func checkChainIndentation(
+        prefix: IndentationPrefix, chain: ChainContinuation, file: SwiftLintFile
+    ) -> StyleViolation? {
+        let width = configuration.indentationWidth
+        let extraSpaces = prefix.spaceCount - chain.receiver.spaceCount
+        let extraTabs = prefix.tabCount - chain.receiver.tabCount
+        guard !extraSpaces.isMultiple(of: width) || extraTabs + extraSpaces / width != 1 else { return nil }
+        return StyleViolation(
+            ruleDescription: Self.description,
+            severity: configuration.severityConfiguration.severity,
+            location: Location(file: file.path, line: chain.line, character: 1),
+            reason: "Indent chained method calls one level past the receiver line"
+        )
     }
 
     private func checkIndentationChange(
