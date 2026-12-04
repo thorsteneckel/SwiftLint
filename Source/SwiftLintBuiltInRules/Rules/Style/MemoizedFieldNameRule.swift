@@ -53,7 +53,7 @@ struct MemoizedFieldNameRule: AnalyzerRule {
         let entries = SourceKittenDictionary(index)
         return visitor.sites.compactMap { site in
             guard let symbol = site.field.symbol(in: path, arguments: compilerArguments),
-                  let usr = symbol.usr, let module = symbol.moduleName,
+                  let usr = symbol.symbolIdentifier, let module = symbol.moduleName,
                   configuration.fields.contains(site.path) || configuration.fields.contains(module + "." + site.path),
                   site.hasExclusiveReferences(to: usr, index: entries, file: file),
                   site.body.verifiesLocals(path: path, arguments: compilerArguments),
@@ -111,7 +111,7 @@ private extension MemoizedFieldNameRule {
 
         func hasExclusiveReferences(to usr: String, index: SourceKittenDictionary, file: SwiftLintFile) -> Bool {
             let references = index.traverseEntitiesDepthFirst { _, entity -> ByteCount? in
-                guard entity.usr == usr, entity.kind == "source.lang.swift.ref.var.instance",
+                guard entity.symbolIdentifier == usr, entity.kind == "source.lang.swift.ref.var.instance",
                       let line = entity.line, let column = entity.column else { return nil }
                 return file.stringView.byteOffset(forLine: line, bytePosition: column)
             }
