@@ -154,6 +154,14 @@ struct ModifierOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ModuleAliasConventionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ModuleAliasConventionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineArgumentsBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }

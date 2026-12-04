@@ -120,6 +120,7 @@ public let builtInRules: [any Rule.Type] = [
     MarkRule.self,
     MissingDocsRule.self,
     ModifierOrderRule.self,
+    ModuleAliasConventionRule.self,
     MultilineArgumentsBracketsRule.self,
     MultilineArgumentsRule.self,
     MultilineCallArgumentsRule.self,

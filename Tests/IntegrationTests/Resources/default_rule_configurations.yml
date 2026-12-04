@@ -692,6 +692,12 @@ modifier_order:
   meta:
     opt-in: true
     correctable: true
+module_alias_convention:
+  severity: warning
+  module_aliases: []
+  meta:
+    opt-in: true
+    correctable: false
 multiline_arguments:
   severity: warning
   first_argument_location: any_line
