@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TodoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ToggleBoolRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ToggleBoolRule.description)
     }
 }

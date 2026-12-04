@@ -42,6 +42,14 @@ struct DocCImplicitVoidReturnsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCRedundantFunctionIntroductionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCRedundantFunctionIntroductionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCReturnBeforeParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyPrivateFinalClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyPrivateFinalClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptySourceFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptySourceFileRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateUnitTestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateUnitTestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ProhibitedInterfaceBuilderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegexCaptureIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegexCaptureIndexRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegexControlCharacterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegexControlCharacterRule.description)
     }
 }
