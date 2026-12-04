@@ -87,7 +87,8 @@ struct BusinessBitwiseOperationRule: AnalyzerRule {
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: arguments
             )
-            guard let info = try? request.sendIfNotDisabled(), info["key.filepath"] as? String == path.filepath,
+            guard let info = try? request.sendIfNotDisabled(),
+                  path.matchesSourceKitFilePath(info["key.filepath"] as? String),
                   let offset = info["key.offset"] as? Int64, visited.insert(Int(offset)).inserted else { return false }
             if parameters.contains(Int(offset)) { return true }
             guard let alias = constants.initializer(for: token, in: path, arguments: arguments) else { return false }
