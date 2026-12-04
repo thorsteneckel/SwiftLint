@@ -58,6 +58,14 @@ struct SNMPSessionPrivacyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SSHHostKeyDecisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SSHHostKeyDecisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ScalarIdentityConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SideEffectOnlyReductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SideEffectOnlyReductionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SilentCatchContinueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SilentCatchContinueRule.description)
     }
 }

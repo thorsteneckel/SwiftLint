@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `ssh_host_key_decision` analyzer rule for SwiftNIO SSH host-key validators.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_process_argument` analyzer rule to detect
   external values used as process executables or unapproved arguments.  
   [thorsteneckel](https://github.com/thorsteneckel)
