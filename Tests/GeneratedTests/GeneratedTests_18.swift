@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateOverFilePrivateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateOverFilePrivateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateSubjectRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantDiscardableLetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantDiscardableLetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDoScopeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDoScopeRule.description)
     }
 }

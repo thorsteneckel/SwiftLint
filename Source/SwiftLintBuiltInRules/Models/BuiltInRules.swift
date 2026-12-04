@@ -204,6 +204,7 @@ public let builtInRules: [any Rule.Type] = [
     FileNameRule.self,
     FilePathComponentsRule.self,
     FilePathIsAbsoluteRule.self,
+    FilePermissionAPIRule.self,
     FileResourceIDComparisonRule.self,
     FileTouchContentRewriteRule.self,
     FileTypesOrderRule.self,

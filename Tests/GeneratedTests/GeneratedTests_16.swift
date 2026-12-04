@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorLinebreakRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferCompactMapForNilFilterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferCompactMapForNilFilterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferConditionListRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferConditionListRule.description)
     }
 }

@@ -1090,6 +1090,12 @@ file_path_is_absolute:
   meta:
     opt-in: true
     correctable: false
+file_permission_api:
+  severity: warning
+  prefer_typed_chmod: false
+  meta:
+    opt-in: true
+    correctable: false
 file_resource_identifier_comparison:
   severity: warning
   meta:

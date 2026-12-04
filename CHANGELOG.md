@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_permission_api` analyzer rule for Foundation attributes and typed chmod access bits.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the configurable `error_type_suffix` analyzer rule for projects with a naming convention
   for error domains.
   [thorsteneckel](https://github.com/thorsteneckel)

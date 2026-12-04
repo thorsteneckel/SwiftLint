@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegularFileEmptinessReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegularFileEmptinessReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShippingDebugTrapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShippingDebugTrapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShortLiteralRangeLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShortLiteralRangeLoopRule.description)
     }
 }

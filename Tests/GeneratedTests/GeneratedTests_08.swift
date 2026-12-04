@@ -202,9 +202,9 @@ struct FilePathIsAbsoluteRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct FileResourceIDComparisonRuleGeneratedTests {
+struct FilePermissionAPIRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FileResourceIDComparisonRule.description)
+        verifyRule(FilePermissionAPIRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceTryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceTryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForceUnwrapOptionalChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitlyUnwrappedOptionalRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
     }
 }

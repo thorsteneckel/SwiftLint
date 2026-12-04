@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedOptionalBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedOptionalBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

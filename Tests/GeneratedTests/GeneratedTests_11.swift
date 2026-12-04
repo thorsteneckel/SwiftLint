@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImportsAtTopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImportsAtTopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InPlaceArrayReverseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LazyRangeMapToSetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LazyRangeMapToSetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingByteOrderMarkRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingByteOrderMarkRule.description)
     }
 }
