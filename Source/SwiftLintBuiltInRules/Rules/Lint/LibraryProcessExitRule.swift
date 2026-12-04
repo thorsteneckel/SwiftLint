@@ -1,4 +1,5 @@
 import SwiftLintCore
+import SwiftSyntax
 
 struct LibraryProcessExitRule: AnalyzerRule {
     var configuration = ProcessBoundaryConfiguration<Self>()
