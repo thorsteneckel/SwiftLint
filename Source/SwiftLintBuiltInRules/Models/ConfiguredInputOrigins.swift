@@ -156,7 +156,8 @@ struct ConfiguredInputOrigins {
                   appends.contains(ByteCount(part.leftParen.positionAfterSkippingLeadingTrivia)),
                   let initializer = StandardStringInterpolation.symbol(
                       at: part.backslash, path: path, compilerArguments: arguments
-                  ), initializer.usr == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc" else { return false }
+                  ), initializer.symbolIdentifier == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc"
+            else { return false }
             return reaches(argument.expression, parameters: parameters, visited: visited, depth: depth + 1)
         }
     }
