@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateOutletRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateOutletRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateOverFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RawValueForCamelCasedCodableEnumRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReadUnusedPrefixedVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReadUnusedPrefixedVariableRule.description)
     }
 }

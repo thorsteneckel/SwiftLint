@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blank_line_at_type_boundary` rule to detect
+  missing blank lines between type declarations and neighboring functions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `public_result_documentation` analyzer rule to check documented public function results.
   [thorsteneckel](https://github.com/thorsteneckel)
 

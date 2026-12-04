@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExternalXMLParserPolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalXMLParserPolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FTPTransportPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLMetadataDatesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLMetadataDatesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLParentDirectoryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLParentDirectoryRule.description)
     }
 }

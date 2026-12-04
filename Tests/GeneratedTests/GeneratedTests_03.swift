@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosingBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosingCallParenthesisIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComplementaryArrayFiltersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComplementaryArrayFiltersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompoundExpectConjunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompoundExpectConjunctionRule.description)
     }
 }

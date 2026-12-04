@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MixedNumberedLocalNamesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedNumberedLocalNamesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MixedOperatorRangeBoundaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NSNumberInitAsFunctionReferenceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NSObjectPreferIsEqualRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NSObjectPreferIsEqualRule.description)
     }
 }

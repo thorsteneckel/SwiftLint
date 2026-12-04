@@ -35,6 +35,7 @@ public let builtInRules: [any Rule.Type] = [
     BlankLineAfterFileDirectiveRule.self,
     BlankLineAfterGuardRule.self,
     BlankLineAfterMultilineConditionRule.self,
+    BlankLineAtTypeBoundaryRule.self,
     BlankLineBeforeCommentGroupRule.self,
     BlankLineBeforeReturnRule.self,
     BlankLineBetweenCallArgumentsRule.self,

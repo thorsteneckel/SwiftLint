@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyXCTestMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyXCTestMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EndIndexSubscriptRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExternalXMLDocumentEntitiesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExternalXMLParserPolicyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExternalXMLParserPolicyRule.description)
     }
 }

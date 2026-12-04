@@ -156,6 +156,11 @@ blank_line_after_multiline_condition:
   meta:
     opt-in: true
     correctable: false
+blank_line_at_type_boundary:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_before_comment_group:
   severity: warning
   meta:

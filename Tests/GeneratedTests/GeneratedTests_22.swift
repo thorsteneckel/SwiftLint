@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReadUnusedPrefixedVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReadUnusedPrefixedVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantScalarLiteralInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantScalarLiteralInitializerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSelfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSelfRule.description)
     }
 }

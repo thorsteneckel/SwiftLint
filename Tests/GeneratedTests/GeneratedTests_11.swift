@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLParentDirectoryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLParentDirectoryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLPathExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForwardedOptionalSelectorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForwardedOptionalSelectorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FoundationRawRegexPatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FoundationRawRegexPatternRule.description)
     }
 }

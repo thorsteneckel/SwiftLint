@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FoundationRawRegexPatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FoundationRawRegexPatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FreshLockForSharedStateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitOptionalInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitOptionalInitializationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitReturnRule.description)
     }
 }

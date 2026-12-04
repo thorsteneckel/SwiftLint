@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectDataFileWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectDataFileWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectForwardedFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCEmptyHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCEmptyHeadingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCFieldCapitalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCFieldCapitalizationRule.description)
     }
 }

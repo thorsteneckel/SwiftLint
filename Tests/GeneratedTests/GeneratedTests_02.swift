@@ -50,6 +50,14 @@ struct BlankLineAfterMultilineConditionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAtTypeBoundaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAtTypeBoundaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBeforeCommentGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosingBraceOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosingBraceOnNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosingBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosingBraceRule.description)
     }
 }
