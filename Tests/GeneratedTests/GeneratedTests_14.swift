@@ -186,6 +186,14 @@ struct RedundantSetAccessControlRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantSortedArrayRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantSortedArrayRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantStringEnumValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantStringFormatRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantStringFormatRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantTypeAnnotationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantTypeAnnotationRule.description)
     }
 }
