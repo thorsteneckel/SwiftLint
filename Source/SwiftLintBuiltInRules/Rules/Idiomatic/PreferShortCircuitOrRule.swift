@@ -113,7 +113,6 @@ private extension Syntax {
 
 private extension TernaryExprSyntax {
     func selectsStandardOr(in source: String, path: URL, arguments: [String]) -> Bool {
-        guard arguments.contains(path.filepath) else { return false }
         let start = positionAfterSkippingLeadingTrivia.utf8Offset
         let end = endPositionBeforeTrailingTrivia.utf8Offset
         let bytes = source.utf8
@@ -123,33 +122,15 @@ private extension TernaryExprSyntax {
         var contents = source
         contents.replaceSubrange(lower..<upper, with: prefix + "|| (" + elseExpression.trimmedDescription + "))")
 
-        // Give the edited buffer its own SourceKit document and retain the original basename, including main.swift.
-        let virtual = path.deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
-            .appendingPathComponent(path.lastPathComponent).filepath
-        let inputs = arguments.map { $0 == path.filepath ? virtual : $0 }
-        let open = Request.customRequest(request: [
-            "key.request": UID("source.request.editor.open"), "key.name": virtual, "key.sourcefile": virtual,
-            "key.sourcetext": contents, "key.compilerargs": inputs,
-        ])
-        guard (try? open.sendIfNotDisabled()) != nil else { return false }
-        defer {
-            _ = try? Request.customRequest(request: [
-                "key.request": UID("source.request.editor.close"), "key.name": virtual,
-            ]).sendIfNotDisabled()
+        return path.withTypeCheckedBuffer(contents: contents, compilerArguments: arguments) { virtual, inputs in
+            let cursor = Request.cursorInfoWithoutSymbolGraph(
+                file: virtual.filepath, offset: ByteCount(start + prefix.utf8.count), arguments: inputs
+            )
+            guard let symbol = try? cursor.sendIfNotDisabled() else { return false }
+            return symbol["key.kind"]?.isEqualTo("source.lang.swift.ref.function.operator.infix") == true &&
+                symbol["key.name"]?.isEqualTo("||(_:_:)") == true &&
+                symbol["key.modulename"]?.isEqualTo("Swift") == true &&
+                symbol["key.is_system"]?.isEqualTo(true) == true
         }
-        let cursor = Request.cursorInfoWithoutSymbolGraph(file: virtual, offset: ByteCount(start + prefix.utf8.count),
-                                                          arguments: inputs)
-        guard let symbol = try? cursor.sendIfNotDisabled(),
-              symbol["key.kind"]?.isEqualTo("source.lang.swift.ref.function.operator.infix") == true,
-              symbol["key.name"]?.isEqualTo("||(_:_:)") == true, symbol["key.modulename"]?.isEqualTo("Swift") == true,
-              symbol["key.is_system"]?.isEqualTo(true) == true else { return false }
-
-        let diagnostics = Request.customRequest(request: [
-            "key.request": UID("source.request.diagnostics"), "key.name": virtual, "key.sourcefile": virtual,
-            "key.compilerargs": inputs,
-        ])
-        guard let response = try? diagnostics.sendIfNotDisabled(),
-              let entries = response["key.diagnostics"] as? [[String: any SourceKitRepresentable]] else { return false }
-        return !entries.contains { $0["key.severity"]?.isEqualTo("source.diagnostic.severity.error") == true }
     }
 }
