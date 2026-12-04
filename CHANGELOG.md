@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `mutable_task_local_default` analyzer rule to detect a TaskLocal
+  default that shares a directly mutable class instance across tasks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
