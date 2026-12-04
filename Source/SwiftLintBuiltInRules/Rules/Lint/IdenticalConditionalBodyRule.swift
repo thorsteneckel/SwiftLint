@@ -195,7 +195,7 @@ private final class BranchSymbols {
             if let binding = bindings[usr] {
                 references.append(binding)
             } else if path.matchesSourceKitFilePath(info["key.filepath"] as? String),
-            let offset = info["key.offset"] as? Int64,
+                      let offset = info["key.offset"] as? Int64,
                       let local = positions[Int(offset)] {
                 references.append("local:\(local)")
             } else {
