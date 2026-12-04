@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoEmptyBlockRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoEmptyBlockRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OperatorLinebreakRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OperatorLinebreakRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OperatorUsageWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OperatorUsageWhitespaceRule.description)
     }
 }

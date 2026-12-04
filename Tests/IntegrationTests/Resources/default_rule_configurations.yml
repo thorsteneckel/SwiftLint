@@ -999,6 +999,11 @@ inline_swiftlint_command:
   meta:
     opt-in: true
     correctable: false
+invalid_format_conversion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invalid_regex_pattern:
   severity: warning
   meta:

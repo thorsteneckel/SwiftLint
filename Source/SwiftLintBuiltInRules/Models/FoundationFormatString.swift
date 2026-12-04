@@ -11,8 +11,15 @@ struct FoundationFormatString {
 
     init?(_ literal: String) {
         var parser = Parser(input: literal.unicodeScalars[...])
-        guard !literal.unicodeScalars.contains("\0"), parser.parse() else { return nil }
+        guard !literal.unicodeScalars.contains("\0"), parser.parse(), parser.canCheckArguments else { return nil }
         arguments = parser.arguments
+    }
+
+    static func unknownConversion(in literal: String) -> Unicode.Scalar? {
+        guard !literal.unicodeScalars.contains("\0") else { return nil }
+        var parser = Parser(input: literal.unicodeScalars[...])
+        _ = parser.parse()
+        return parser.unknownConversion
     }
 }
 
@@ -22,6 +29,8 @@ private extension FoundationFormatString {
     struct Parser {
         var input: Substring.UnicodeScalarView
         var arguments = [Argument]()
+        var unknownConversion: Unicode.Scalar?
+        var canCheckArguments = true
         private var mode: Mode?
 
         init(input: Substring.UnicodeScalarView) {
@@ -46,7 +55,8 @@ private extension FoundationFormatString {
                 length = String(input.removeFirst())
                 if ["h", "l"].contains(modifier), consume(modifier) { length += String(modifier) }
             }
-            guard let conversion = input.popFirst(), isSupported(conversion, length: length) else { return false }
+            guard let conversion = input.popFirst() else { return false }
+            guard isSupported(conversion, length: length) else { return handleOtherConversion(conversion) }
             // Foundation uses %#@name@ for a stringsdict substitution with its own value type.
             guard conversion != "@" || !flags.contains("#") else { return false }
             return record(valuePosition, conversion: conversion, length: length)
@@ -89,6 +99,19 @@ private extension FoundationFormatString {
             let digits = input.prefix { (48...57).contains($0.value) }
             input = input[digits.endIndex...]
             return digits
+        }
+
+        private mutating func handleOtherConversion(_ conversion: Unicode.Scalar) -> Bool {
+            // %P (Pascal string), %n and nonstandard modifiers on known conversions have no type model here.
+            if "@DdiUuOoXxCcSsPpnFfEeGgAa".unicodeScalars.contains(conversion) {
+                canCheckArguments = false
+                return true
+            }
+            if (33...126).contains(conversion.value),
+               !"%#-+.*0123456789$[]hlLqztj".unicodeScalars.contains(conversion) {
+                unknownConversion = conversion
+            }
+            return false
         }
 
         private func isSupported(_ conversion: Unicode.Scalar, length: String) -> Bool {
