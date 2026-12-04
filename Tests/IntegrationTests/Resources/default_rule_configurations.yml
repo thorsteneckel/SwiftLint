@@ -2116,6 +2116,11 @@ redundant_discardable_let:
   meta:
     opt-in: false
     correctable: true
+redundant_do_scope:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_final:
   severity: warning
   meta:

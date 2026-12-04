@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShortLiteralRangeLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShortLiteralRangeLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StatementAfterOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StatementCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StatementCountRule.description)
     }
 }

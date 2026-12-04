@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `redundant_do_scope` analyzer rule to detect standalone do blocks containing
+  only simple control transfers or assignments to ordinary scalar locals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `dictionary_value_transformation` analyzer rule for preserving keys while mapping values.
   [thorsteneckel](https://github.com/thorsteneckel)
 
