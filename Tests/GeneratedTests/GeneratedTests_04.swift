@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContainsOverFilterCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverFilterCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContainsOverFilterIsEmptyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectoryResourceListingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectoryResourceListingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedLocalFieldWriteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedLocalFieldWriteRule.description)
     }
 }

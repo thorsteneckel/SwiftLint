@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SimpleFormatInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SimpleFormatInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticStringSplitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticStringSplitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StrictFilePrivateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StrictFilePrivateRule.description)
     }
 }

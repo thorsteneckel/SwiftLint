@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImportsAtTopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImportsAtTopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InPlaceArrayReverseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LeadingZeroFileModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LeadingZeroFileModeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyCGGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyCGGeometryFunctionsRule.description)
     }
 }

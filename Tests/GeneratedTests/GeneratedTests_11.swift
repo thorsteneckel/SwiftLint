@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyCGGeometryFunctionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyCGGeometryFunctionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LowerACLThanParentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MalformedFormatSpecifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MalformedFormatSpecifierRule.description)
     }
 }

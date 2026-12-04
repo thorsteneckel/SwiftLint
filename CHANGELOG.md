@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `confusable_comment_scalar` rule to detect
+  Unicode scalars resembling ASCII in ordinary Swift comments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `confusable_doc_comment_scalar` rule to detect
   Unicode scalars resembling ASCII in Swift documentation comments.  
   [thorsteneckel](https://github.com/thorsteneckel)

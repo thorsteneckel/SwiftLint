@@ -73,6 +73,7 @@ public let builtInRules: [any Rule.Type] = [
     ConditionalLiteralReturnRule.self,
     ConditionalReturnsOnNewlineRule.self,
     ConditionalSelfAssignmentBranchRule.self,
+    ConfusableCommentScalarRule.self,
     ConfusableDocCommentScalarRule.self,
     ConfusableStringScalarRule.self,
     ConsecutiveArrayAppendsRule.self,
