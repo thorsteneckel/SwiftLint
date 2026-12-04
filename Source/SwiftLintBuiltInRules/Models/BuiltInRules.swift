@@ -496,6 +496,7 @@ public let builtInRules: [any Rule.Type] = [
     SwiftScriptShebangRule.self,
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,
+    SwitchForEqualityAlternativesRule.self,
     SyntacticSugarRule.self,
     TaskCommentAuthorRule.self,
     TaskCommentMarkerRule.self,

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `switch_for_equality_alternatives` analyzer rule for disjunctions of literal comparisons.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `typed_path_component_append` analyzer rule to append one component to an existing file URL or FilePath.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
