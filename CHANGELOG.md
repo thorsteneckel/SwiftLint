@@ -571,6 +571,10 @@
   of keys in constant lookup tables.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the `redundant_string_format` analyzer rule to suggest a plain String literal
+  when Foundation has no format processing to perform.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

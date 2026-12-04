@@ -162,6 +162,14 @@ struct RedundantStringEnumValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantStringFormatRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantStringFormatRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantTypeAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatWhileTrueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatWhileTrueRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedRegexSpacesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedRegexSpacesRule.description)
     }
 }
