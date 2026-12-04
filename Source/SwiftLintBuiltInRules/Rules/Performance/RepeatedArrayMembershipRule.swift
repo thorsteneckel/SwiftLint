@@ -52,7 +52,7 @@ struct RepeatedArrayMembershipRule: AnalyzerRule {
             guard let element = candidate.elementType(types),
                   let symbol = path.member(at: candidate.name.positionAfterSkippingLeadingTrivia.utf8Offset,
                                            arguments: compilerArguments),
-                  let usr = symbol.usr, let kind = symbol.kind,
+                  let usr = symbol.symbolIdentifier, let kind = symbol.kind,
                   ["source.lang.swift.decl.var.global", "source.lang.swift.decl.var.static"].contains(kind),
                   let uses = index[usr], uses.count >= max(2, configuration.minimumUses) else { return nil }
             let methods = uses.compactMap { receiver in visitor.calls[receiver].map { (receiver, $0) } }
@@ -79,7 +79,7 @@ struct RepeatedArrayMembershipRule: AnalyzerRule {
             return entity
         }
         for entity in entries {
-            guard let usr = entity.usr, let line = entity.line, let column = entity.column,
+            guard let usr = entity.symbolIdentifier, let line = entity.line, let column = entity.column,
                   let byte = file.stringView.byteOffset(forLine: line, bytePosition: column) else { return nil }
             references[usr, default: []].insert(byte.value)
         }
@@ -154,7 +154,7 @@ private extension RepeatedArrayMembershipRule {
             let arrayContains = "s:STsSQ7ElementRpzrlE8containsySbABF"
             guard calls.allSatisfy({ call in
                 let symbol = path.member(at: call.method, arguments: arguments)
-                guard symbol?.moduleName == "Swift", let usr = symbol?.usr else { return false }
+                guard symbol?.moduleName == "Swift", let usr = symbol?.symbolIdentifier else { return false }
                 return usr == arrayContains || usr.hasPrefix(arrayContains + "::SYNTHESIZED::")
             }) else { return false }
             let after = name.endPositionBeforeTrailingTrivia.utf8Offset
@@ -166,14 +166,15 @@ private extension RepeatedArrayMembershipRule {
             guard let source = String(bytes: bytes, encoding: .utf8) else { return false }
             return path.withTypeCheckedBuffer(contents: source, compilerArguments: arguments) { virtual, inputs in
                 let definition = name.positionAfterSkippingLeadingTrivia.utf8Offset
-                guard let usr = virtual.member(at: definition, arguments: inputs)?.usr else { return false }
+                guard let usr = virtual.member(at: definition, arguments: inputs)?
+                        .symbolIdentifier else { return false }
                 func adjusted(_ position: Int) -> Int {
                     position < start ? position : position + replacement.utf8.count - (end - start)
                 }
                 return calls.allSatisfy { call in
                     let selected = virtual.member(at: adjusted(call.method), arguments: inputs)
-                    return selected?.moduleName == "Swift" && selected?.usr == "s:Sh8containsySbxF" &&
-                        virtual.member(at: adjusted(call.receiver), arguments: inputs)?.usr == usr
+                    return selected?.moduleName == "Swift" && selected?.symbolIdentifier == "s:Sh8containsySbxF" &&
+                        virtual.member(at: adjusted(call.receiver), arguments: inputs)?.symbolIdentifier == usr
                 }
             }
         }
