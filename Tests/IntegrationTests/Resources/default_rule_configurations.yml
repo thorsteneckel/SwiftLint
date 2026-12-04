@@ -1078,6 +1078,11 @@ redundant_type_annotation:
   meta:
     opt-in: true
     correctable: true
+redundant_violation_reason:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_void_return:
   severity: warning
   include_closures: true
