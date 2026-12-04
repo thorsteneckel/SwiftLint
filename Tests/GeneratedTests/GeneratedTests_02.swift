@@ -34,6 +34,14 @@ struct CatchOnlyTestAssertionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CheckoutSourceDirectoryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CheckoutSourceDirectoryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompilerProtocolInitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CompoundExpectConjunctionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CompoundExpectConjunctionRule.description)
     }
 }

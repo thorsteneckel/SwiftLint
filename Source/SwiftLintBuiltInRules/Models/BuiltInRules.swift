@@ -33,6 +33,7 @@ public let builtInRules: [any Rule.Type] = [
     BusinessProcessEnvironmentRule.self,
     CaptureVariableRule.self,
     CatchOnlyTestAssertionRule.self,
+    CheckoutSourceDirectoryRule.self,
     ClassDelegateProtocolRule.self,
     ClosingBraceOnNewlineRule.self,
     ClosingBraceRule.self,

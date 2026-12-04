@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSNumberInitAsFunctionReferenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSObjectPreferIsEqualRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInsideSubscriptsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NonOptionalStringDataConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NonOptionalStringDataConversionRule.description)
     }
 }

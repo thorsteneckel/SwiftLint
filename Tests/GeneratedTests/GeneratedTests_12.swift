@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NonOptionalStringDataConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NonOptionalStringDataConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonOverridableClassDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PackageResourceSourcePathRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ParameterMemberMutationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ParameterMemberMutationRule.description)
     }
 }
