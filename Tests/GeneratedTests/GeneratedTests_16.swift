@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedFirstLastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedFirstLastRule.description)
     }
 }

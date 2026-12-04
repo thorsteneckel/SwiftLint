@@ -366,6 +366,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantSetAccessControlRule.self,
     RedundantSortedArrayRule.self,
     RedundantStringEnumValueRule.self,
+    RedundantStringEscapeRule.self,
     RedundantStringFormatRule.self,
     RedundantTypeAnnotationRule.self,
     RedundantVoidReturnRule.self,

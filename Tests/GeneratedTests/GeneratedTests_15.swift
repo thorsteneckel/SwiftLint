@@ -98,6 +98,14 @@ struct RedundantStringEnumValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantStringEscapeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantStringEscapeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantStringFormatRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedGlobalSymbolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedGlobalSymbolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedImportsRule.description)
     }
 }

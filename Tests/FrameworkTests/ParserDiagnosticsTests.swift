@@ -16,7 +16,7 @@ struct ParserDiagnosticsTests {
         let contents = """
 			print(CGPointZero))
 			""".asExample()
-        #expect(SwiftLintFile(contents: contents.code).parserDiagnostics == ["unexpected code \')\' in source file"])
+        #expect(SwiftLintFile(contents: contents.code).parserDiagnostics == ["unexpected code ')' in source file"])
 
         let ruleDescription = LegacyConstantRule.description
             .with(corrections: #corrections([contents: contents]))

@@ -68,7 +68,7 @@ struct LineLengthRuleTests {
         """
         @freestanding(expression)
         public macro obfuscate(_ value: String) -> String \
-        = #externalMacro(module: \"ObfuscatedStringMacros\", type: \"ObfuscationMacro\")
+        = #externalMacro(module: "ObfuscatedStringMacros", type: "ObfuscationMacro")
         """,
     ])
 
