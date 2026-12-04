@@ -138,6 +138,14 @@ struct DirectReturnRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DiscardedLoopVariableAssignmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedLoopVariableAssignmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedOptionalBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedOptionalBooleanRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedOptionalCollectionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedOptionalCollectionRule.description)
     }
 }

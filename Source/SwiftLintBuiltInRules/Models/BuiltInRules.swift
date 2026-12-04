@@ -68,6 +68,7 @@ public let builtInRules: [any Rule.Type] = [
     DeploymentTargetRule.self,
     DeprecatedInlineRuleAliasRule.self,
     DirectReturnRule.self,
+    DiscardedLoopVariableAssignmentRule.self,
     DiscardedNotificationCenterObserverRule.self,
     DiscardedTuplePatternRule.self,
     DiscouragedAssertRule.self,

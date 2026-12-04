@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VerticalWhitespaceBetweenCasesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VerticalWhitespaceClosingBracesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
