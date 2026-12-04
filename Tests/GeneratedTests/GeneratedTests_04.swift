@@ -130,6 +130,14 @@ struct DirectCollectionIterationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DirectForwardedFunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectForwardedFunctionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectObjectIdentityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedAssertRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedDefaultParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedDefaultParameterRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferShortCircuitOrRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RangePatternContainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RangePatternContainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MixedLogicalOperatorsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MixedLogicalOperatorsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MixedNumberedLocalNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NaturalMinMaxOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NaturalMinMaxOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NaturalSortedOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NaturalSortedOrderRule.description)
     }
 }

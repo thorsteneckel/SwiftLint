@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExcessiveFilePermissionsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExcessiveFilePermissionsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileNameNoSpaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileNameRule.description)
     }
 }

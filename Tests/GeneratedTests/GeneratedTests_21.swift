@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TernaryConditionParensRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TernaryConditionParensRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UninitializedLocalVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UninitializedLocalVariableRule.description)
     }
 }

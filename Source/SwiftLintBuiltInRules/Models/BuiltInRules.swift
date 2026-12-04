@@ -95,6 +95,7 @@ public let builtInRules: [any Rule.Type] = [
     DictionaryIterationProjectionRule.self,
     DictionaryValueTransformationRule.self,
     DirectCollectionIterationRule.self,
+    DirectForwardedFunctionRule.self,
     DirectObjectIdentityRule.self,
     DirectReturnRule.self,
     DirectStringIterationRule.self,

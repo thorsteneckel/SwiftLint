@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateRegexCharacterClassElementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EnvironmentKeySpellingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EnvironmentKeySpellingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExcessiveFilePermissionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExcessiveFilePermissionsRule.description)
     }
 }
