@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedPackageSourceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedPackageSourceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedXMLEntityScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandOperatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOptionalBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOptionalBindingRule.description)
     }
 }

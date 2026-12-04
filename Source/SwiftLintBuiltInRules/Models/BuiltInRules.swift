@@ -580,6 +580,7 @@ public let builtInRules: [any Rule.Type] = [
     RestrictedImportsRule.self,
     RestrictedKVCKeyRule.self,
     RestrictedLocalVariableNamesRule.self,
+    RestrictedPackageSourceRule.self,
     RestrictedXMLEntityScopeRule.self,
     ReturnArrowWhitespaceRule.self,
     ReturnCountRule.self,

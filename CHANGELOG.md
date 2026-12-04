@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `restricted_package_source` analyzer rule to detect
+  explicitly prohibited SwiftPM dependency sources in a package manifest.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `unchecked_record_chunks` analyzer rule to detect a short final chunk
   in an API that documents a fixed record width.  
   [thorsteneckel](https://github.com/thorsteneckel)

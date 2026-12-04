@@ -3167,6 +3167,14 @@ restricted_local_variable_names:
   meta:
     opt-in: true
     correctable: false
+restricted_package_source:
+  severity: warning
+  source_urls: []
+  registry_ids: []
+  local_paths: []
+  meta:
+    opt-in: true
+    correctable: false
 restricted_xml_entity_scope:
   severity: warning
   untrusted_inputs: []

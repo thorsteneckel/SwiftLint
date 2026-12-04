@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SplitRegexGraphemeClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SplitRegexGraphemeClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaleActorStateWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchForEqualityAlternativesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchForEqualityAlternativesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SwitchForTypeChecksRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SwitchForTypeChecksRule.description)
     }
 }
