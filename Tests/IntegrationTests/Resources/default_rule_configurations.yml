@@ -482,6 +482,12 @@ convenience_type:
   meta:
     opt-in: true
     correctable: false
+cooperative_descriptor_wait:
+  severity: warning
+  dedicated_executors: []
+  meta:
+    opt-in: true
+    correctable: false
 current_directory_path:
   severity: warning
   meta:

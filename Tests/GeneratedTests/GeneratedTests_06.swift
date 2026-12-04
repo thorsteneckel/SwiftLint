@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCFieldCapitalizationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCFieldCapitalizationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionFactoryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionFactoryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCollectionLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionLiteralRule.description)
     }
 }

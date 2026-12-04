@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `cooperative_descriptor_wait` analyzer rule to detect
+  potentially blocking POSIX readiness waits in tasks, main actors and SwiftNIO event loops.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `inconsistent_hashable_fields` analyzer rule to detect hashing of an independent
   field or raw spelling that a custom equality operator ignores.
   [thorsteneckel](https://github.com/thorsteneckel)

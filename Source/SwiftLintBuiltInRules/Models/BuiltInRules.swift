@@ -94,6 +94,7 @@ public let builtInRules: [any Rule.Type] = [
     ControlFlowBodyDepthRule.self,
     ControlStatementRule.self,
     ConvenienceTypeRule.self,
+    CooperativeDescriptorWaitRule.self,
     CurrentDirectoryPathRule.self,
     CyclomaticComplexityRule.self,
     DecimalExponentCaseRule.self,

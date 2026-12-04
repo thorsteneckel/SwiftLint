@@ -122,6 +122,14 @@ struct ConvenienceTypeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CooperativeDescriptorWaitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CooperativeDescriptorWaitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DictionaryIterationProjectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DictionaryIterationProjectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DictionaryValueTransformationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DictionaryValueTransformationRule.description)
     }
 }
