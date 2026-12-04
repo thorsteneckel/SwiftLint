@@ -2599,6 +2599,11 @@ unavailable_function:
   meta:
     opt-in: true
     correctable: false
+unchanged_inout_reduction:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unchanged_reduce_accumulator:
   severity: warning
   meta:

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unchanged_inout_reduction` analyzer rule for reductions that leave their inout seed unchanged.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `toolchain_package_graph` analyzer rule to detect
   undocumented toolchain-conditional additions to a Swift package graph.  
   [thorsteneckel](https://github.com/thorsteneckel)

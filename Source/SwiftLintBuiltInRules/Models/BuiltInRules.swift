@@ -473,6 +473,7 @@ public let builtInRules: [any Rule.Type] = [
     URLSessionTimeoutBudgetRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
+    UnchangedInoutReductionRule.self,
     UnchangedReduceAccumulatorRule.self,
     UnhandledThrowingTaskRule.self,
     UninitializedLocalVariableRule.self,
