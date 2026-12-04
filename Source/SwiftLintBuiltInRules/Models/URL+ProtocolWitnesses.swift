@@ -19,7 +19,7 @@ extension URL {
         let index = SourceKittenDictionary(response)
         return Set(index.traverseEntitiesDepthFirst { _, entity -> String? in
             guard entity.value["key.related"] != nil, accepts(entity) else { return nil }
-            return entity.compilerSymbolIdentifier
+            return entity.symbolIdentifier
         })
     }
 }
