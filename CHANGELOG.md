@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `syntax_kind_group` analyzer rule to detect
+  complete SwiftSyntax kind lists covered by a configured open category.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `simd_clamp` analyzer rule to recognize equivalent lane-wise vector bounds.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

@@ -18,6 +18,14 @@ struct SyntacticSugarRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SyntaxKindGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntaxKindGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SyntaxNodeRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrivialPrivateAccessorMethodsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TupleMapForwardingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TupleMapForwardingRule.description)
     }
 }
