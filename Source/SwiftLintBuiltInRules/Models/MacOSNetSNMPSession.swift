@@ -99,15 +99,16 @@ private extension MacOSNetSNMPSession {
             let usr = constructor.text == "netsnmp_session" ? "c:@T@netsnmp_session" : "c:@S@snmp_session"
             let zeroInit = "s:So12snmp_sessionVABycfc"
             guard isHeaderSymbol(constructor, usr: usr, file: "types.h"),
-                  symbol(constructor)?.secondarySymbols.contains(where: { $0.usr == zeroInit }) == true,
-                  let local = symbol(name), local.kind == "source.lang.swift.decl.var.local", let binding = local.usr
+                  symbol(constructor)?.secondarySymbols.contains(where: { $0.symbolIdentifier == zeroInit }) == true,
+                  let local = symbol(name), local.kind == "source.lang.swift.decl.var.local",
+                  let binding = local.symbolIdentifier
             else { return nil }
             return State(binding: binding)
         }
 
         private func matches(_ name: TokenSyntax, _ state: State) -> Bool {
             let local = symbol(name)
-            return local?.kind == "source.lang.swift.ref.var.local" && local?.usr == state.binding
+            return local?.kind == "source.lang.swift.ref.var.local" && local?.symbolIdentifier == state.binding
         }
 
         private func writing(_ field: TokenSyntax, value: ExprSyntax, to state: State) -> State? {
@@ -134,8 +135,8 @@ private extension MacOSNetSNMPSession {
             if let call = value.as(FunctionCallExprSyntax.self) {
                 let conversion = "s:SZss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc"
                 guard let name = NetSNMPSessionOperation.reference(call.calledExpression), let target = symbol(name),
-                      target.usr == "s:Si", target.moduleName == "Swift", call.trailingClosure == nil,
-                      target.secondarySymbols.contains(where: { $0.usr == conversion }),
+                      target.symbolIdentifier == "s:Si", target.moduleName == "Swift", call.trailingClosure == nil,
+                      target.secondarySymbols.contains(where: { $0.symbolIdentifier == conversion }),
                       let argument = call.arguments.onlyElement, argument.label == nil else { return nil }
                 expression = argument.expression
             }
@@ -145,7 +146,8 @@ private extension MacOSNetSNMPSession {
         }
 
         private func isHeaderSymbol(_ token: TokenSyntax, usr: String, file: String) -> Bool {
-            guard let info = symbol(token), info.usr == usr, let location = info.value["key.filepath"] as? String
+            guard let info = symbol(token), info.symbolIdentifier == usr,
+                  let location = info.value["key.filepath"] as? String
             else { return false }
             let source = URL(fileURLWithPath: location).resolvingSymlinksInPath()
             return source.path == headers.appendingPathComponent(file).path
@@ -158,8 +160,4 @@ private extension MacOSNetSNMPSession {
             return (try? request.sendIfNotDisabled()).map(SourceKittenDictionary.init)
         }
     }
-}
-
-private extension SourceKittenDictionary {
-    var usr: String? { value["key.usr"] as? String }
 }
