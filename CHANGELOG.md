@@ -108,7 +108,8 @@
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add a `dictionary_pair_construction` analyzer rule that preserves duplicate-key
-  behavior when replacing a simple reduction over key-value pairs.  
+  behavior when replacing a simple reduction over key-value pairs or removing an
+  identity map before an existing dictionary initializer.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the `xml_reader_contract` analyzer rule for registered XML reader APIs.  
