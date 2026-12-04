@@ -11,7 +11,7 @@ enum FoundationDateInitializers {
         let constructors = ["s:10Foundation4DateVACycfc", "s:20FoundationEssentials4DateVACycfc"]
         return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
             guard entity.kind == "source.lang.swift.ref.function.constructor",
-                  let usr = entity.usr, constructors.contains(usr),
+                  let usr = entity.symbolIdentifier, constructors.contains(usr),
                   let line = entity.line, let column = entity.column else { return nil }
             return file.locationConverter.position(ofLine: Int(line), column: Int(column))
         })
