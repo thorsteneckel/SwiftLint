@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `unreachable_regex_backreference` analyzer rule to detect
+  backreferences whose capture cannot have completed on that matching path.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `repeated_array_membership` analyzer rule to review reused private selections for Set membership.
   [thorsteneckel](https://github.com/thorsteneckel)
 

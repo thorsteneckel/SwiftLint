@@ -114,6 +114,14 @@ struct UnqualifiedPrintCallRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnreachableRegexBackreferenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnreachableRegexBackreferenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedVoidExpressionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
     }
 }

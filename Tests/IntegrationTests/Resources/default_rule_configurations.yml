@@ -3512,6 +3512,11 @@ unqualified_print_call:
   meta:
     opt-in: true
     correctable: false
+unreachable_regex_backreference:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 untyped_error_in_catch:
   severity: warning
   meta:
