@@ -88,6 +88,7 @@ public let builtInRules: [any Rule.Type] = [
     IBInspectableInExtensionRule.self,
     IdenticalOperandsRule.self,
     IdentifierNameRule.self,
+    ImmediatelyCaughtEnumErrorRule.self,
     ImplicitGetterRule.self,
     ImplicitOptionalInitializationRule.self,
     ImplicitReturnRule.self,
