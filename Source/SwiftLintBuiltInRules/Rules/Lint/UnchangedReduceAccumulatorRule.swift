@@ -11,8 +11,8 @@ struct UnchangedReduceAccumulatorRule: AnalyzerRule {
         description: "A reduction that only returns its accumulator yields the initial value",
         rationale: """
             A reduction over an array should normally combine the next element with the accumulated value.
-            The analyzer checks the standard reduce method, the scalar accumulator type and the identity of
-            the returned closure parameter. A closure that updates a reference or performs another operation
+            The analyzer checks the standard reduce method, the accumulator’s value type and the identity
+            of the returned closure parameter. A closure that updates a reference or performs another operation
             can have observable effects.
             """,
         kind: .lint,

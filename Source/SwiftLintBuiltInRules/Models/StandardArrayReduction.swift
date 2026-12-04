@@ -3,7 +3,7 @@ import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
-/// Locate standard Array reductions of scalar seeds whose result is returned, passed on or read from a binding.
+/// Find standard Array reductions whose value-type result is returned, passed on or read from a binding.
 enum StandardArrayReduction {
     static func positions(
         in file: SwiftLintFile,
@@ -19,7 +19,7 @@ enum StandardArrayReduction {
         return visitor.candidates.compactMap { candidate in
             guard candidate.seed.label?.text == seedLabel,
                   let array = types[candidate.base], array.hasPrefix("Swift.Array<"),
-                  let seed = types[candidate.seed.expression], scalarTypes.contains(seed),
+                  let seed = types[candidate.seed.expression], isStandardValueType(seed),
                   types[candidate.call] == seed,
                   candidate.name.refersToStandardLibrarySymbol(
                       named: "reduce(" + (seedLabel ?? "_") + ":_:)", in: path, compilerArguments: compilerArguments
@@ -34,6 +34,12 @@ enum StandardArrayReduction {
         "Bool", "String", "Character", "Int", "UInt", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32",
         "Int64", "UInt64", "Int128", "UInt128", "Float", "Double",
     ].map { "Swift.\($0)" })
+
+    private static func isStandardValueType(_ type: String) -> Bool {
+        scalarTypes.contains(type) || ["Swift.Array<", "Swift.Set<", "Swift.Dictionary<"].contains {
+            type.hasPrefix($0)
+        }
+    }
 
     static func symbol(_ token: TokenSyntax, in path: URL, arguments: [String]) -> String? {
         let request = Request.cursorInfoWithoutSymbolGraph(
