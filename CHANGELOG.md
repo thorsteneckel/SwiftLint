@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `weak_protection_digest` analyzer rule for new integrity and authentication records.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `complementary_array_filters` analyzer rule for targets using Apple Swift Algorithms.
   [thorsteneckel](https://github.com/thorsteneckel)
 
