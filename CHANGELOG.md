@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `redundant_module_qualifier` analyzer rule for module prefixes that preserve name resolution.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `relative_file_url_base` analyzer rule for file URL resolvers that ignore their supplied base.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

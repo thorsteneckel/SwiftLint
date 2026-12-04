@@ -162,6 +162,14 @@ struct RedundantMappedArrayRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantModuleQualifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantModuleQualifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantScalarLiteralInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantScalarLiteralInitializerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSelfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSelfRule.description)
     }
 }

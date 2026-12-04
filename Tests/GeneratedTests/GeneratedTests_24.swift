@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TolerantFoundationIntegerParsingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TolerantFoundationIntegerParsingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ToolchainPackageGraphRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UninformativeRuleDescriptionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UninformativeRuleDescriptionRule.description)
     }
 }

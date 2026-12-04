@@ -474,6 +474,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantJoinedStringMapRule.self,
     RedundantJumpLabelRule.self,
     RedundantMappedArrayRule.self,
+    RedundantModuleQualifierRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
     RedundantPrintArgumentRule.self,

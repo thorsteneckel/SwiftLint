@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SingleCharacterRegexClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SingleCharacterRegexClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SingleDistinctCollectionValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticPackageMetadataRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticPackageMetadataRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaticRegexLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaticRegexLiteralRule.description)
     }
 }
