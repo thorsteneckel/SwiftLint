@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `restricted_xml_entity_scope` analyzer rule for restricted external XML policies.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

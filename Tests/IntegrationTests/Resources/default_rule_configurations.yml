@@ -1096,6 +1096,12 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_xml_entity_scope:
+  severity: warning
+  untrusted_inputs: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
