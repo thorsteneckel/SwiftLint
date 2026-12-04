@@ -158,7 +158,7 @@ private extension DigitsWithoutBasePrefixRule {
             )
             guard let info = try? request.sendIfNotDisabled() else { return [] }
             let symbol = SourceKittenDictionary(info)
-            return Set(([symbol] + symbol.secondarySymbols).compactMap(\.usr))
+            return Set(([symbol] + symbol.secondarySymbols).compactMap(\.symbolIdentifier))
         }
     }
 }
