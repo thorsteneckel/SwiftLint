@@ -54,7 +54,8 @@ struct FormatArgumentTypeRule: AnalyzerRule {
                     reason: "Argument \(argument.position) of type \(type) is incompatible with \(directive)"
                 )
             }
-            guard !findings.isEmpty, call.resolvesToFoundation(in: file, compilerArguments: compilerArguments)
+            guard !findings.isEmpty,
+                  call.initializer.resolvesToFoundation(in: file, compilerArguments: compilerArguments)
             else { return [] }
             return findings
         }

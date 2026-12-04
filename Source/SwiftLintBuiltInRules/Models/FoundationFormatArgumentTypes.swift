@@ -29,7 +29,8 @@ struct FoundationFormatArgumentTypes {
         }
         extendedFloatIsDistinct = ["x86_64", "x86_64h", "i386", "i686"].contains(architecture) &&
             (target?.contains("apple") == true || target?.contains("linux") == true)
-        longBits = target?.contains("windows") == true ? 32 : wordBits
+        // Foundation implementations and the native Windows printf ABI can disagree on long.
+        longBits = target?.contains("windows") == true ? nil : wordBits
     }
 
     func isIncompatible(_ type: String, with argument: FoundationFormatString.Argument) -> Bool {
