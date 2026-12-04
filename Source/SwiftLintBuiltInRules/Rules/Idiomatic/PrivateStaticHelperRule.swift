@@ -279,7 +279,7 @@ private struct ResolvedSymbol {
               let kind = info["key.kind"] as? String else { return nil }
         self.usr = usr
         self.kind = kind
-        if info["key.filepath"]?.isEqualTo(path.filepath) == true, let value = info["key.offset"] as? Int64 {
+        if path.matchesSourceKitFilePath(info["key.filepath"] as? String), let value = info["key.offset"] as? Int64 {
             definition = Int(value)
         } else {
             definition = nil
