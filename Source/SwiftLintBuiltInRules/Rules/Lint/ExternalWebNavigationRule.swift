@@ -15,6 +15,17 @@ struct ExternalWebNavigationRule: AnalyzerRule {
             It reports a reachable allow decision in WKNavigationDelegate or WebPage.NavigationDeciding.
             Other views can intentionally permit script navigation. Unknown application helpers, response
             callbacks and asynchronously transferred completion handlers require separate review.
+
+            For the example delegate named `Fixture` in module `main`, use this `.swiftlint.yml`.
+            For another target, use the implementation's SourceKit USR (`key.usr`).
+
+            ```yaml
+            analyzer_rules:
+              - external_web_navigation
+            external_web_navigation:
+              restricted_decider_usrs:
+                - 'c:@M@main@objc(cs)Fixture(im)webView:decidePolicyForNavigationAction:decisionHandler:'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
