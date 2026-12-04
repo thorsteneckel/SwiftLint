@@ -1,9 +1,11 @@
+import Foundation
+import SourceKittenFramework
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
 import TestHelpers
 import Testing
 
-@Suite(.rulesRegistered)
+@Suite(.rulesRegistered, .temporaryDirectory, .sourceKitRequestsWithoutRule)
 struct DirectForwardedFunctionRuleTests {
     @Test
     func checksFunctionIdentityAndForwardingOrder() throws {
@@ -21,6 +23,25 @@ struct DirectForwardedFunctionRuleTests {
             """)
         let findings = violations(file, config: config, requiresFileOnDisk: true)
         #expect(findings.compactMap(\.location.line) == [4, 5])
+    }
+
+    @Test(.enabled(if: !Request.disableSourceKit))
+    func detectsForwardedFunctionsThroughSymlinkedSourcePath() throws {
+        let source = URL.cwd.appending(path: "ForwardedOriginal.swift")
+        let alias = URL.cwd.appending(path: "ForwardedLink.swift")
+        try """
+            func twice(_ value: Int) -> Int { value * 2 }
+            func check(_ input: [Int]) {
+                _ = input.map { return twice($0) }
+            }
+            """.write(to: source, atomically: true, encoding: .utf8)
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: source)
+        for path in [source, alias] {
+            let file = try #require(SwiftLintFile(path: path, isTestFile: true))
+            let args = ["-module-name", "App", "-sdk", sdkPath(), path.filepath]
+            let findings = DirectForwardedFunctionRule().validate(file: file, compilerArguments: args)
+            #expect(findings.compactMap(\.location.line) == [3])
+        }
     }
 
     @Test
