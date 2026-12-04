@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SetInsertLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SetInsertLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShadowedStandardLibraryNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SoleStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SoleStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedDictionaryLiteralKeysRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedDictionaryLiteralKeysRule.description)
     }
 }

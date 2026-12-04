@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ProtocolPropertyAccessorsOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantJumpLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantJumpLabelRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantMappedArrayRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantMappedArrayRule.description)
     }
 }

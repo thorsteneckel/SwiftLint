@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `functor_call_style` opt-in analyzer rule for calls to values that implement `callAsFunction`.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `foundation_raw_regex_pattern` analyzer rule to detect
   unnecessary layers of escaping in a static Foundation regex.  
   [thorsteneckel](https://github.com/thorsteneckel)

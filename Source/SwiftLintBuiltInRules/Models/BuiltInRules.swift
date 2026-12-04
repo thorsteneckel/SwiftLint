@@ -263,6 +263,7 @@ public let builtInRules: [any Rule.Type] = [
     FunctionDefaultParameterAtEndRule.self,
     FunctionNameWhitespaceRule.self,
     FunctionParameterCountRule.self,
+    FunctorCallStyleRule.self,
     GenericSelfReturnRule.self,
     GenericTypeNameRule.self,
     GuardedStringAffixRemovalRule.self,

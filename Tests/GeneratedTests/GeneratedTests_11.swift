@@ -74,6 +74,14 @@ struct FunctionParameterCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FunctorCallStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FunctorCallStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericSelfReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitOptionalInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitOptionalInitializationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitReturnRule.description)
     }
 }

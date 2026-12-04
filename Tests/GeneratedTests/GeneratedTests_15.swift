@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineBlockCommentStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineBlockCommentStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NegativeZeroComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NegativeZeroComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestedCallClosureDepthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestedCallClosureDepthRule.description)
     }
 }
