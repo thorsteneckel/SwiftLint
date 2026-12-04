@@ -1,4 +1,3 @@
-import SwiftLintCore
 import SwiftSyntax
 
 /// Straight-line statements that can contribute to one system Net-SNMP session.
