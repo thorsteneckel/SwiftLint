@@ -163,6 +163,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicateToolDirectiveRule.self,
     DuplicateTupleAssignmentTargetRule.self,
     DuplicatedKeyInDictionaryLiteralRule.self,
+    DynamicFactoryReturnTypeRule.self,
     DynamicInlineRule.self,
     EmptyCatchHandlerRule.self,
     EmptyCollectionFactoryRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrefixedTopLevelConstantRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrefixedTopLevelConstantRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReduceIntoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReduceIntoRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantArrayLiteralInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantArrayLiteralInitRule.description)
     }
 }

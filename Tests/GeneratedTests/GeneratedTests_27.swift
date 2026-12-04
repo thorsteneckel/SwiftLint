@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedEnumeratedRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedEnumeratedRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct YodaConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(YodaConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ZeroDurationTaskSleepRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ZeroDurationTaskSleepRule.description)
     }
 }

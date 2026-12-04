@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileURLSymbolicLinkCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLSymbolicLinkCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FilterOverIdentityCompactMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(GenericTypeNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct GuardedStringAffixRemovalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(GuardedStringAffixRemovalRule.description)
     }
 }

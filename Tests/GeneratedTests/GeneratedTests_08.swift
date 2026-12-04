@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyXCTestMethodRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyXCTestMethodRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EndIndexSubscriptRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileExistencePreconditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileExistencePreconditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileHandleReadingURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileHandleReadingURLRule.description)
     }
 }

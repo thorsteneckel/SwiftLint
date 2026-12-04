@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct GuardedStringAffixRemovalRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GuardedStringAffixRemovalRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct HardcodedPasswordArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InsecurePackageDependencyTransportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InsecurePackageDependencyTransportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IntegerRangeConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IntegerRangeConditionRule.description)
     }
 }

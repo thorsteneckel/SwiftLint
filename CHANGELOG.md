@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `dynamic_factory_return_type` analyzer rule to suggest a Self result when
+  a file-private class factory already constructs the receiving subclass.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `unchecked_process_outcome` analyzer rule for checked process execution.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileHandleReadingURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileHandleReadingURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLRegularSizeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLRegularSizeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLSymbolicLinkCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLSymbolicLinkCheckRule.description)
     }
 }
