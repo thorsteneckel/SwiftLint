@@ -1,5 +1,4 @@
 import Foundation
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftParser
 import SwiftSyntax
@@ -65,13 +64,11 @@ private struct ArrayReversal {
         guard let array = types[target], array.hasPrefix("Swift.Array<"), types[base] == array,
               types[assignment.rightOperand] == array, types[assignment] == "()",
               reversed.refersToStandardLibrarySymbol(named: "reversed()", in: path, compilerArguments: arguments),
-              let local = localOffset(target, path: path, arguments: arguments),
-              localOffset(base, path: path, arguments: arguments) == local,
-              let name = file.syntaxTree.token(at: local),
-              let binding = name.parent?.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
-              binding.accessorBlock == nil, let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self),
-              declaration.bindingSpecifier.tokenKind == .keyword(.var), declaration.attributes.isEmpty,
-              declaration.modifiers.isEmpty else { return false }
+              let targetBinding = MutableLocalBinding(target, file: file, path: path, arguments: arguments),
+              let declaration = targetBinding.variable,
+              let baseBinding = MutableLocalBinding(base, file: file, path: path, arguments: arguments),
+              baseBinding.position == targetBinding.position
+        else { return false }
         // Replacing a copy with mutation can preserve spare capacity or the address of a unique buffer.
         var scope = declaration.parent
         while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) { scope = node.parent }
@@ -82,17 +79,6 @@ private struct ArrayReversal {
             "withUnsafeBytes", "withUnsafeMutableBytes",
         ]
         return !scope.tokens(viewMode: .sourceAccurate).contains { storageAPIs.contains($0.text) }
-    }
-
-    private func localOffset(_ value: DeclReferenceExprSyntax, path: URL, arguments: [String]) -> AbsolutePosition? {
-        let request = Request.cursorInfoWithoutSymbolGraph(
-            file: path.filepath, offset: ByteCount(value.positionAfterSkippingLeadingTrivia), arguments: arguments
-        )
-        guard let symbol = try? request.sendIfNotDisabled(),
-              symbol["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              symbol["key.filepath"]?.isEqualTo(path.filepath) == true,
-              let offset = symbol["key.offset"] as? Int64 else { return nil }
-        return AbsolutePosition(utf8Offset: Int(offset))
     }
 
     func resolvesReverse(bytes: [UInt8], path: URL, arguments: [String]) -> Bool {
