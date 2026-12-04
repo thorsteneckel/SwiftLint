@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OverrideInExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OverrideInExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverwrittenPackagePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferSelfInStaticReferencesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferSelfInStaticReferencesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
     }
 }

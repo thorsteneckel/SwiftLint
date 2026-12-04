@@ -892,6 +892,11 @@ file_name_no_space:
   meta:
     opt-in: true
     correctable: false
+file_path_components:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_path_is_absolute:
   severity: warning
   meta:

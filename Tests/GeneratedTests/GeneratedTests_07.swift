@@ -130,6 +130,14 @@ struct FileNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FilePathComponentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FilePathComponentsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FilePathIsAbsoluteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FlatConditionComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FlatConditionComplexityRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FlatConditionComplexityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FlatConditionComplexityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitOptionalInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitOptionalInitializationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitReturnRule.description)
     }
 }

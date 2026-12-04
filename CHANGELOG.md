@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_path_components` analyzer rule for filesystem components rebuilt from split strings.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `prefer_standard_swap` analyzer rule to detect three-statement swaps of
   independent locals or distinct elements of an array.  
   [thorsteneckel](https://github.com/thorsteneckel)
