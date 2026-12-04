@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PrivateSwiftUIStatePropertyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PrivateUnitTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantVoidReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegexCaptureIndexRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegexCaptureIndexRule.description)
     }
 }

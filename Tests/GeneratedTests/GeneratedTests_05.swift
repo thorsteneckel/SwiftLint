@@ -74,6 +74,14 @@ struct ExplicitACLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitDisableRuleIdentifiersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitDisableRuleIdentifiersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitEmptyClosureParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileTypesOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FinalBareReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FinalBareReturnRule.description)
     }
 }

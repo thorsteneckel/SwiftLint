@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OptionalEnumCaseMatchingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OptionalEnumCaseMatchingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateSubjectRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateSubjectRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateSwiftUIStatePropertyRule.description)
     }
 }

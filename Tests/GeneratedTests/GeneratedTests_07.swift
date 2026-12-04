@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImplicitGetterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImplicitGetterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitOptionalInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyMultipleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyNSGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyNSGeometryFunctionsRule.description)
     }
 }

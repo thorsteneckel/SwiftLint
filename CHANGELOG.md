@@ -505,6 +505,8 @@
 * Add the opt-in `shuffled_first` rule for selecting a single random array
   element without shuffling the entire array.  
 * Add the `docc_redundant_function_introduction` opt-in rule for simple English API summaries.  
+* Add the opt-in `explicit_disable_rule_identifiers` rule to flag blanket
+  suppression of every rule, including line-scoped commands.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

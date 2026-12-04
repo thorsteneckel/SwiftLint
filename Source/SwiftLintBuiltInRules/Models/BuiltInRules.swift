@@ -110,6 +110,7 @@ public let builtInRules: [any Rule.Type] = [
     EnvironmentKeySpellingRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
+    ExplicitDisableRuleIdentifiersRule.self,
     ExplicitEmptyClosureParametersRule.self,
     ExplicitEnumRawValueRule.self,
     ExplicitInitRule.self,
