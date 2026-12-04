@@ -1,4 +1,3 @@
-import SwiftLintCore
 import SwiftSyntax
 
 /// Facts established before a complete file read; each property and operator is subsequently resolved with SourceKit.
