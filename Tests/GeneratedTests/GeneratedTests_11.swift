@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FirstMultilineElementIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FirstMultilineElementIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct GroupedMultilineClosureChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(GroupedMultilineClosureChainRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct GuardedStringAffixRemovalRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(GuardedStringAffixRemovalRule.description)
     }
 }

@@ -1085,6 +1085,12 @@ excessive_file_permissions:
   meta:
     opt-in: true
     correctable: false
+expanding_process_wildcard:
+  severity: warning
+  glob_options: []
+  meta:
+    opt-in: true
+    correctable: false
 expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error

@@ -18,6 +18,14 @@ struct ExcessiveFilePermissionsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExpandingProcessWildcardRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExpandingProcessWildcardRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerMoveURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerMoveURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileManagerRemoveURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileManagerRemoveURLRule.description)
     }
 }

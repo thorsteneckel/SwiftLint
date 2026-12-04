@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `expanding_process_wildcard` analyzer rule to detect
+  filename wildcards passed to a shell or a configured glob-consuming option.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `duplicate_guarded_catch` analyzer rule that detects repeated integer
   payload matches on a concrete thrown enum.  
   [thorsteneckel](https://github.com/thorsteneckel)

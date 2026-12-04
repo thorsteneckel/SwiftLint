@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TaskCommentSeparatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TaskCommentSeparatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TaskCommentTicketRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TypedLocalKVCPropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TypedLocalKVCPropertyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TypedPathComponentAppendRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TypedPathComponentAppendRule.description)
     }
 }

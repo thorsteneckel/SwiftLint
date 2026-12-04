@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferNonzeroBitCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferNonzeroBitCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferRawStringForQuotesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ProtectedPackageTargetNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ProtectedPackageTargetNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ProtocolPropertyAccessorsOrderRule.description)
     }
 }

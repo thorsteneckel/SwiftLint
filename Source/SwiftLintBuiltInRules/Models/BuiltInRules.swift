@@ -206,6 +206,7 @@ public let builtInRules: [any Rule.Type] = [
     ErrorTypeSuffixRule.self,
     EventSourcePollingLoopRule.self,
     ExcessiveFilePermissionsRule.self,
+    ExpandingProcessWildcardRule.self,
     ExpiringTodoRule.self,
     ExplicitACLRule.self,
     ExplicitDisableRuleIdentifiersRule.self,
