@@ -194,17 +194,17 @@ struct UnavailableFunctionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
+struct UnchangedWhileConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
+        verifyRule(UnchangedWhileConditionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
+struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
+        verifyRule(UnhandledThrowingTaskRule.description)
     }
 }
