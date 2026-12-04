@@ -38,10 +38,14 @@ struct RedundantSortedArrayRuleTests {
             struct ArrayBox {
                 init(_ values: [Int]) {}
             }
+            func factory() -> [Int].Type { print("factory"); return [Int].self }
+            var metatype: [Int].Type { print("getter"); return [Int].self }
             func show(_ xs: [Int], _ words: Words) {
                 let descending = Array(xs.sorted().reversed())
                 let text = Array(words.sorted())
                 let box = ArrayBox(xs.sorted())
+                _ = factory().init(xs.sorted())
+                _ = metatype.init(xs.sorted().reversed())
                 _ = (descending, text, box)
             }
             """#
