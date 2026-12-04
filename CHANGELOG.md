@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `typed_path_component_append` analyzer rule to append one component to an existing file URL or FilePath.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_outer_whitespace` analyzer rule to detect
   surplus documentation padding with identical compiler-rendered markup.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -114,6 +114,14 @@ struct TypeNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TypedPathComponentAppendRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TypedPathComponentAppendRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypesafeArrayInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededExtendedStringDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededExtendedStringDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededOverrideRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededOverrideRule.description)
     }
 }

@@ -518,6 +518,7 @@ public let builtInRules: [any Rule.Type] = [
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,
+    TypedPathComponentAppendRule.self,
     TypesafeArrayInitRule.self,
     URLSessionTimeoutBudgetRule.self,
     UnavailableConditionRule.self,
