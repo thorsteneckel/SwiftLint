@@ -200,6 +200,11 @@ discarded_notification_center_observer:
   meta:
     opt-in: true
     correctable: false
+discarded_void_map:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 discouraged_assert:
   severity: warning
   meta:
