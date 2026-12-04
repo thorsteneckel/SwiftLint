@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PossibleRawStringInterpolationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PossibleRawStringInterpolationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferAssetSymbolsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferTypeCheckingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferZeroOverExplicitInitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferZeroOverExplicitInitRule.description)
     }
 }

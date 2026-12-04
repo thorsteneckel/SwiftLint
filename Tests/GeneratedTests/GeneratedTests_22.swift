@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TestCaseAccessibilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TestCaseAccessibilityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TestOnlyPackageProductRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnchangedWhileConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnchangedWhileConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UndocumentedStreamElementsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UndocumentedStreamElementsRule.description)
     }
 }

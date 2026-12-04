@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `file_touch_content_rewrite` analyzer rule to detect touch helpers that
+  write an existing regular file’s unchanged bytes back to the same URL.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_xml_document_entities` analyzer rule to detect
   unconditional external entity loading on external XML documents.  
   [thorsteneckel](https://github.com/thorsteneckel)

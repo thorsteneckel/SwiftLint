@@ -114,6 +114,14 @@ struct FilePathIsAbsoluteRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileTouchContentRewriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileTouchContentRewriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstConditionOnKeywordLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstConditionOnKeywordLineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FirstMultilineElementIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FirstMultilineElementIndentationRule.description)
     }
 }

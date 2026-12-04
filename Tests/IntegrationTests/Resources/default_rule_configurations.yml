@@ -1025,6 +1025,11 @@ file_path_is_absolute:
   meta:
     opt-in: true
     correctable: false
+file_touch_content_rewrite:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_types_order:
   severity: warning
   order: [[supporting_type], [main_type], [extension], [preview_provider], [library_content_provider]]
