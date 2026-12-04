@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PackageResourceSourcePathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageResourceSourcePathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ParameterMemberMutationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferShortCircuitOrRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferShortCircuitOrRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferStandardSwapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferStandardSwapRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_content_access_date` analyzer rule to read access dates using typed URL resource values.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_xml_parser_policy` analyzer rule to detect
   unrestricted Foundation entity resolution when parsing an external XML input.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -1047,6 +1047,11 @@ file_types_order:
   meta:
     opt-in: true
     correctable: false
+file_url_content_access_date:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_url_content_modification_date:
   severity: warning
   meta:

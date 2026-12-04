@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvariantDictionaryLoopKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvariantDictionaryLoopKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LexicographicVersionComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LexicographicVersionComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LibraryProcessExitRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LibraryProcessExitRule.description)
     }
 }

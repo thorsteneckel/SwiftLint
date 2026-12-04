@@ -146,6 +146,14 @@ struct FileTypesOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLContentAccessDateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLContentAccessDateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLContentModificationDateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLSymbolicLinkCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLSymbolicLinkCheckRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FilterOverIdentityCompactMapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FilterOverIdentityCompactMapRule.description)
     }
 }

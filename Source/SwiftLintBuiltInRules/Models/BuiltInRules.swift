@@ -197,6 +197,7 @@ public let builtInRules: [any Rule.Type] = [
     FilePathIsAbsoluteRule.self,
     FileTouchContentRewriteRule.self,
     FileTypesOrderRule.self,
+    FileURLContentAccessDateRule.self,
     FileURLContentModificationDateRule.self,
     FileURLDirectoryCheckRule.self,
     FileURLLastPathComponentRule.self,
