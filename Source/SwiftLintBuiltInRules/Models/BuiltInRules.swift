@@ -99,6 +99,7 @@ public let builtInRules: [any Rule.Type] = [
     ContainsOverFirstNotNilRule.self,
     ContainsOverRangeNilComparisonRule.self,
     ContextualCollectionLiteralRule.self,
+    ContextualEmptyInitializerRule.self,
     ContrastedOpeningBraceRule.self,
     ControlFlowBodyDepthRule.self,
     ControlStatementRule.self,

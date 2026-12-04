@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `contextual_empty_initializer` analyzer rule to prefer an empty literal
+  for an explicitly typed standard string, array or dictionary.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `adjacent_pair_iteration` analyzer rule for targets using Apple Swift Algorithms.
   [thorsteneckel](https://github.com/thorsteneckel)
 

@@ -508,6 +508,11 @@ contextual_collection_literal:
   meta:
     opt-in: true
     correctable: false
+contextual_empty_initializer:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 contrasted_opening_brace:
   severity: warning
   meta:

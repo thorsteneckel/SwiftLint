@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct CurrentDirectoryPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CurrentDirectoryPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CurrentHomeTildeExpansionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectoryPathPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectoryPathPrefixRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectoryResourceListingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectoryResourceListingRule.description)
     }
 }

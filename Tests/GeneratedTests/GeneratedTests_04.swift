@@ -162,6 +162,14 @@ struct ContextualCollectionLiteralRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ContextualEmptyInitializerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContextualEmptyInitializerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContrastedOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CooperativeDescriptorWaitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CooperativeDescriptorWaitRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CurrentDirectoryPathRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CurrentDirectoryPathRule.description)
     }
 }

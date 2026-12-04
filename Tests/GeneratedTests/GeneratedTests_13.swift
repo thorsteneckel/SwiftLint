@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidatedArrayLoopIndexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidatedArrayLoopIndexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvariantDictionaryLoopKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LexicalDotPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LexicalDotPathComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LexicographicVersionComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LexicographicVersionComparisonRule.description)
     }
 }
