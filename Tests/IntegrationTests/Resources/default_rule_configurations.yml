@@ -59,6 +59,12 @@ capture_variable:
   meta:
     opt-in: true
     correctable: false
+checkout_source_directory:
+  severity: warning
+  checkout_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 class_delegate_protocol:
   severity: warning
   meta:
