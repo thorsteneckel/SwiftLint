@@ -1,5 +1,4 @@
 import Foundation
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftParser
 import SwiftSyntax
@@ -42,7 +41,7 @@ struct ManualVersionComponentsRule: AnalyzerRule {
         visitor.walk(file.syntaxTree)
         guard !visitor.candidates.isEmpty else { return [] }
         let resolver = VersionStringOrigins(path: path, arguments: compilerArguments, constants: visitor.constants)
-        let integers = integerInitializers(in: file, path: path, arguments: compilerArguments)
+        let integers = resolver.integerInitializers(in: file)
         return visitor.candidates.compactMap { candidate in
             guard integers.contains(candidate.constructor.positionAfterSkippingLeadingTrivia),
                   resolver.operand(candidate.source) == .version,
@@ -53,19 +52,6 @@ struct ManualVersionComponentsRule: AnalyzerRule {
                 ruleDescription: Self.description, severity: configuration.severity, location: location
             )
         }
-    }
-
-    private func integerInitializers(in file: SwiftLintFile, path: URL, arguments: [String]) -> Set<AbsolutePosition> {
-        guard let response = try? Request.index(file: path.filepath, arguments: arguments).sendIfNotDisabled()
-        else { return [] }
-        let initializers = [
-            "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc", "s:s17FixedWidthIntegerPsEyxSgSScfc",
-        ]
-        return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
-            guard entity.kind == "source.lang.swift.ref.function.constructor", let usr = entity.usr,
-                  initializers.contains(usr), let line = entity.line, let column = entity.column else { return nil }
-            return file.locationConverter.position(ofLine: Int(line), column: Int(column))
-        })
     }
 }
 
