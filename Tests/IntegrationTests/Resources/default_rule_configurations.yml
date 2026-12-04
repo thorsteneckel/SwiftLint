@@ -1157,6 +1157,11 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+stale_actor_state_write:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default
