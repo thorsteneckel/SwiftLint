@@ -452,6 +452,7 @@ public let builtInRules: [any Rule.Type] = [
     StrictFilePrivateRule.self,
     StrongIBOutletRule.self,
     SuperfluousElseRule.self,
+    SuspiciousCharacterSetTrimRule.self,
     SwiftScriptShebangRule.self,
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,

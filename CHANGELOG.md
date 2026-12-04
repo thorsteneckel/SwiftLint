@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `suspicious_character_set_trim` analyzer rule to detect
+  possible exact affixes used as unordered character sets for trimming.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `file_manager_move_url` analyzer rule for file moves between known local URLs.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
