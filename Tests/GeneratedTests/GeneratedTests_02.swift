@@ -10,6 +10,70 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosingBraceOnNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingBraceOnNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosingBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosingCallParenthesisIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingCallParenthesisIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosureBodyLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureBodyLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosureEndIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureEndIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosureParameterInSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureParameterInSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosureParameterPositionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureParameterPositionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ClosureSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CollectionAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -66,6 +130,22 @@ struct CommentedOutCodeRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CompactEmptyTypeBodyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactEmptyTypeBodyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct CompactLiteralRangeSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompactLiteralRangeSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompactShortFunctionSignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -78,6 +158,14 @@ struct CompilerProtocolInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CompilerProtocolInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct CompoundExpectConjunctionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CompoundExpectConjunctionRule.description)
     }
 }
 
@@ -98,6 +186,14 @@ struct ConditionKeywordSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ConditionalLiteralReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalLiteralReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionalReturnsOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -110,101 +206,5 @@ struct ConstantBooleanConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConstantBooleanConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverFilterCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverFilterCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverFilterIsEmptyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverFilterIsEmptyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverFirstNotNilRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverFirstNotNilRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContainsOverRangeNilComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContainsOverRangeNilComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ContrastedOpeningBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ContrastedOpeningBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ControlFlowBodyDepthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ControlFlowBodyDepthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ControlStatementRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ControlStatementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConvenienceTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConvenienceTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct CyclomaticComplexityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(CyclomaticComplexityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DecimalExponentCaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DecimalExponentCaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DeploymentTargetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DeploymentTargetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectReturnRule.description)
     }
 }

@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct FlatMapOverMapReduceRuleGeneratedTests {
+struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FlatMapOverMapReduceRule.description)
+        verifyRule(EnumCaseAssociatedValuesLengthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
+struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
+        verifyRule(ExpiringTodoRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForceCastRuleGeneratedTests {
+struct ExplicitACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForceCastRule.description)
+        verifyRule(ExplicitACLRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForceTryRuleGeneratedTests {
+struct ExplicitEmptyClosureParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForceTryRule.description)
+        verifyRule(ExplicitEmptyClosureParametersRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForceUnwrapOptionalChainRuleGeneratedTests {
+struct ExplicitEnumRawValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForceUnwrapOptionalChainRule.description)
+        verifyRule(ExplicitEnumRawValueRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForceUnwrappingRuleGeneratedTests {
+struct ExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForceUnwrappingRule.description)
+        verifyRule(ExplicitInitRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct FunctionBodyLengthRuleGeneratedTests {
+struct ExplicitPublicAnySignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FunctionBodyLengthRule.description)
+        verifyRule(ExplicitPublicAnySignatureRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct FunctionDefaultParameterAtEndRuleGeneratedTests {
+struct ExplicitSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FunctionDefaultParameterAtEndRule.description)
+        verifyRule(ExplicitSelfRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct FunctionNameWhitespaceRuleGeneratedTests {
+struct ExplicitTopLevelACLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FunctionNameWhitespaceRule.description)
+        verifyRule(ExplicitTopLevelACLRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct FunctionParameterCountRuleGeneratedTests {
+struct ExplicitTypeInterfaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FunctionParameterCountRule.description)
+        verifyRule(ExplicitTypeInterfaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct GenericTypeNameRuleGeneratedTests {
+struct ExponentialNotationStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(GenericTypeNameRule.description)
+        verifyRule(ExponentialNotationStyleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IBInspectableInExtensionRuleGeneratedTests {
+struct ExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IBInspectableInExtensionRule.description)
+        verifyRule(ExtensionAccessModifierRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
+struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IdenticalBooleanReturnBranchesRule.description)
+        verifyRule(FallthroughRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IdenticalOperandsRuleGeneratedTests {
+struct FatalErrorMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IdenticalOperandsRule.description)
+        verifyRule(FatalErrorMessageRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IdentifierNameRuleGeneratedTests {
+struct FileHeaderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IdentifierNameRule.description)
+        verifyRule(FileHeaderRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IdentityModuleAliasRuleGeneratedTests {
+struct FileLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IdentityModuleAliasRule.description)
+        verifyRule(FileLengthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ImplicitGetterRuleGeneratedTests {
+struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ImplicitGetterRule.description)
+        verifyRule(FileNameNoSpaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ImplicitOptionalInitializationRuleGeneratedTests {
+struct FileNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ImplicitOptionalInitializationRule.description)
+        verifyRule(FileNameRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ImplicitReturnRuleGeneratedTests {
+struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ImplicitReturnRule.description)
+        verifyRule(FileTypesOrderRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
+struct FinalBareReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ImplicitlyUnwrappedOptionalRule.description)
+        verifyRule(FinalBareReturnRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ImportsAtTopRuleGeneratedTests {
+struct FinalTestCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ImportsAtTopRule.description)
+        verifyRule(FinalTestCaseRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct InclusiveLanguageRuleGeneratedTests {
+struct FirstConditionOnKeywordLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InclusiveLanguageRule.description)
+        verifyRule(FirstConditionOnKeywordLineRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
+struct FirstMultilineElementIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IncompatibleConcurrencyAnnotationRule.description)
+        verifyRule(FirstMultilineElementIndentationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IndentationWidthRuleGeneratedTests {
+struct FirstWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IndentationWidthRule.description)
+        verifyRule(FirstWhereRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct InlineStatementCommentRuleGeneratedTests {
+struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InlineStatementCommentRule.description)
+        verifyRule(FlatConditionComplexityRule.description)
     }
 }

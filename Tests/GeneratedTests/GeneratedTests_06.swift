@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
+struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
+        verifyRule(FlatMapOverMapReduceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct InvisibleCharacterRuleGeneratedTests {
+struct ForWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(InvisibleCharacterRule.description)
+        verifyRule(ForWhereRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct IsDisjointRuleGeneratedTests {
+struct ForceCastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(IsDisjointRule.description)
+        verifyRule(ForceCastRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct JoinedDefaultParameterRuleGeneratedTests {
+struct ForceTryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(JoinedDefaultParameterRule.description)
+        verifyRule(ForceTryRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LargeTupleRuleGeneratedTests {
+struct ForceUnwrapOptionalChainRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LargeTupleRule.description)
+        verifyRule(ForceUnwrapOptionalChainRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LastWhereRuleGeneratedTests {
+struct ForceUnwrappingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LastWhereRule.description)
+        verifyRule(ForceUnwrappingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
+struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
+        verifyRule(FunctionBodyLengthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyCGGeometryFunctionsRuleGeneratedTests {
+struct FunctionDefaultParameterAtEndRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyCGGeometryFunctionsRule.description)
+        verifyRule(FunctionDefaultParameterAtEndRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyConstantRuleGeneratedTests {
+struct FunctionNameWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyConstantRule.description)
+        verifyRule(FunctionNameWhitespaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyConstructorRuleGeneratedTests {
+struct FunctionParameterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyConstructorRule.description)
+        verifyRule(FunctionParameterCountRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyHashingRuleGeneratedTests {
+struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyHashingRule.description)
+        verifyRule(GenericTypeNameRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyMultipleRuleGeneratedTests {
+struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyMultipleRule.description)
+        verifyRule(IBInspectableInExtensionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyNSGeometryFunctionsRuleGeneratedTests {
+struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyNSGeometryFunctionsRule.description)
+        verifyRule(IdenticalBooleanReturnBranchesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyObjcTypeRuleGeneratedTests {
+struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyObjcTypeRule.description)
+        verifyRule(IdenticalLiteralRandomBoundsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyRandomRuleGeneratedTests {
+struct IdenticalOperandsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyRandomRule.description)
+        verifyRule(IdenticalOperandsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacySwiftUIAspectRatioRuleGeneratedTests {
+struct IdentifierNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacySwiftUIAspectRatioRule.description)
+        verifyRule(IdentifierNameRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LegacyUIGraphicsFunctionRuleGeneratedTests {
+struct IdentityModuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LegacyUIGraphicsFunctionRule.description)
+        verifyRule(IdentityModuleAliasRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LetVarWhitespaceRuleGeneratedTests {
+struct ImmediatelyInvokedClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LetVarWhitespaceRule.description)
+        verifyRule(ImmediatelyInvokedClosureRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LineLengthRuleGeneratedTests {
+struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LineLengthRule.description)
+        verifyRule(ImplicitGetterRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LiteralExpressionEndIndentationRuleGeneratedTests {
+struct ImplicitOptionalInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LiteralExpressionEndIndentationRule.description)
+        verifyRule(ImplicitOptionalInitializationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LocalBindingCountRuleGeneratedTests {
+struct ImplicitReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LocalBindingCountRule.description)
+        verifyRule(ImplicitReturnRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LocalDocCommentRuleGeneratedTests {
+struct ImplicitlyUnwrappedOptionalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LocalDocCommentRule.description)
+        verifyRule(ImplicitlyUnwrappedOptionalRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct LowerACLThanParentRuleGeneratedTests {
+struct ImportsAtTopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LowerACLThanParentRule.description)
+        verifyRule(ImportsAtTopRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MarkRuleGeneratedTests {
+struct InclusiveLanguageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MarkRule.description)
+        verifyRule(InclusiveLanguageRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MissingDocsRuleGeneratedTests {
+struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MissingDocsRule.description)
+        verifyRule(IncompatibleConcurrencyAnnotationRule.description)
     }
 }

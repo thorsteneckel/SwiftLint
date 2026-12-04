@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct MixedLogicalOperatorsRuleGeneratedTests {
+struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MixedLogicalOperatorsRule.description)
+        verifyRule(IndentationWidthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MixedOperatorRangeBoundaryRuleGeneratedTests {
+struct InlineStatementCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MixedOperatorRangeBoundaryRule.description)
+        verifyRule(InlineStatementCommentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ModifierOrderRuleGeneratedTests {
+struct InlineSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ModifierOrderRule.description)
+        verifyRule(InlineSwiftLintCommandRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineArgumentsBracketsRuleGeneratedTests {
+struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineArgumentsBracketsRule.description)
+        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineArgumentsRuleGeneratedTests {
+struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineArgumentsRule.description)
+        verifyRule(InvisibleCharacterRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineArrayElementsRuleGeneratedTests {
+struct IsDisjointRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineArrayElementsRule.description)
+        verifyRule(IsDisjointRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineBlockCommentStyleRuleGeneratedTests {
+struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineBlockCommentStyleRule.description)
+        verifyRule(JoinedDefaultParameterRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineCallArgumentsRuleGeneratedTests {
+struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineCallArgumentsRule.description)
+        verifyRule(LargeTupleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineDictionaryElementsRuleGeneratedTests {
+struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineDictionaryElementsRule.description)
+        verifyRule(LastWhereRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineFunctionChainsRuleGeneratedTests {
+struct LeadingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineFunctionChainsRule.description)
+        verifyRule(LeadingWhitespaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineLiteralBracketsRuleGeneratedTests {
+struct LegacyCGGeometryFunctionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineLiteralBracketsRule.description)
+        verifyRule(LegacyCGGeometryFunctionsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineParametersBracketsRuleGeneratedTests {
+struct LegacyConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineParametersBracketsRule.description)
+        verifyRule(LegacyConstantRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
+struct LegacyConstructorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
+        verifyRule(LegacyConstructorRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultilineTernaryExpressionRuleGeneratedTests {
+struct LegacyHashingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultilineTernaryExpressionRule.description)
+        verifyRule(LegacyHashingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
+struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultipleClosuresWithTrailingClosureRule.description)
+        verifyRule(LegacyMultipleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MultipleStatementsOnOneLineRuleGeneratedTests {
+struct LegacyNSGeometryFunctionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MultipleStatementsOnOneLineRule.description)
+        verifyRule(LegacyNSGeometryFunctionsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct MutableModuleVariableRuleGeneratedTests {
+struct LegacyObjcTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(MutableModuleVariableRule.description)
+        verifyRule(LegacyObjcTypeRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NSLocalizedStringKeyRuleGeneratedTests {
+struct LegacyRandomRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NSLocalizedStringKeyRule.description)
+        verifyRule(LegacyRandomRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NSLocalizedStringRequireBundleRuleGeneratedTests {
+struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NSLocalizedStringRequireBundleRule.description)
+        verifyRule(LegacySwiftUIAspectRatioRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
+struct LegacyUIGraphicsFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NSNumberInitAsFunctionReferenceRule.description)
+        verifyRule(LegacyUIGraphicsFunctionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NSObjectPreferIsEqualRuleGeneratedTests {
+struct LetVarWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NSObjectPreferIsEqualRule.description)
+        verifyRule(LetVarWhitespaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NegatedIdentifierIfElseRuleGeneratedTests {
+struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NegatedIdentifierIfElseRule.description)
+        verifyRule(LineLengthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NestedCallClosureDepthRuleGeneratedTests {
+struct LiteralExpressionEndIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NestedCallClosureDepthRule.description)
+        verifyRule(LiteralExpressionEndIndentationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NestingRuleGeneratedTests {
+struct LiteralIdentifierConcatenationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NestingRule.description)
+        verifyRule(LiteralIdentifierConcatenationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NimbleOperatorRuleGeneratedTests {
+struct LiteralPairTupleAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NimbleOperatorRule.description)
+        verifyRule(LiteralPairTupleAssignmentRule.description)
     }
 }

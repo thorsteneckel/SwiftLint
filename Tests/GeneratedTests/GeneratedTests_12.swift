@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct TodoRuleGeneratedTests {
+struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TodoRule.description)
+        verifyRule(RedundantNilCoalescingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ToggleBoolRuleGeneratedTests {
+struct RedundantObjcAttributeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ToggleBoolRule.description)
+        verifyRule(RedundantObjcAttributeRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingClosureRuleGeneratedTests {
+struct RedundantSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingClosureRule.description)
+        verifyRule(RedundantSelfRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingCommaRuleGeneratedTests {
+struct RedundantSendableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingCommaRule.description)
+        verifyRule(RedundantSendableRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingCommentSpacingRuleGeneratedTests {
+struct RedundantSetAccessControlRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingCommentSpacingRule.description)
+        verifyRule(RedundantSetAccessControlRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingNewlineRuleGeneratedTests {
+struct RedundantStringEnumValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingNewlineRule.description)
+        verifyRule(RedundantStringEnumValueRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingSemicolonRuleGeneratedTests {
+struct RedundantTypeAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingSemicolonRule.description)
+        verifyRule(RedundantTypeAnnotationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TrailingWhitespaceRuleGeneratedTests {
+struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TrailingWhitespaceRule.description)
+        verifyRule(RedundantVoidReturnRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TypeBodyLengthRuleGeneratedTests {
+struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypeBodyLengthRule.description)
+        verifyRule(RequiredDeinitRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TypeContentsOrderRuleGeneratedTests {
+struct RequiredEnumCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypeContentsOrderRule.description)
+        verifyRule(RequiredEnumCaseRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TypeNameRuleGeneratedTests {
+struct RestrictedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypeNameRule.description)
+        verifyRule(RestrictedImportsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TypesafeArrayInitRuleGeneratedTests {
+struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TypesafeArrayInitRule.description)
+        verifyRule(RestrictedLocalVariableNamesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnavailableConditionRuleGeneratedTests {
+struct ReturnArrowWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnavailableConditionRule.description)
+        verifyRule(ReturnArrowWhitespaceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnavailableFunctionRuleGeneratedTests {
+struct ReturnCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnavailableFunctionRule.description)
+        verifyRule(ReturnCountRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
+struct ReturnValueFromVoidFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
+        verifyRule(ReturnValueFromVoidFunctionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UninitializedLocalVariableRuleGeneratedTests {
+struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UninitializedLocalVariableRule.description)
+        verifyRule(SelfBindingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
+struct SelfInPropertyInitializationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
+        verifyRule(SelfInPropertyInitializationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededEscapingRuleGeneratedTests {
+struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededEscapingRule.description)
+        verifyRule(SemicolonSpacingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededOverrideRuleGeneratedTests {
+struct ShortLiteralRangeLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededOverrideRule.description)
+        verifyRule(ShortLiteralRangeLoopRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededParenthesesInClosureArgumentRuleGeneratedTests {
+struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededParenthesesInClosureArgumentRule.description)
+        verifyRule(ShorthandArgumentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededSynthesizedInitializerRuleGeneratedTests {
+struct ShorthandOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededSynthesizedInitializerRule.description)
+        verifyRule(ShorthandOperatorRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnneededThrowsRuleGeneratedTests {
+struct ShorthandOptionalBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededThrowsRule.description)
+        verifyRule(ShorthandOptionalBindingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnownedVariableCaptureRuleGeneratedTests {
+struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnownedVariableCaptureRule.description)
+        verifyRule(SilentCatchContinueRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UntypedErrorInCatchRuleGeneratedTests {
+struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UntypedErrorInCatchRule.description)
+        verifyRule(SimpleBinaryContinuationIndentationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedClosureParameterRuleGeneratedTests {
+struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedClosureParameterRule.description)
+        verifyRule(SimpleExtendedRegexDelimiterRule.description)
     }
 }

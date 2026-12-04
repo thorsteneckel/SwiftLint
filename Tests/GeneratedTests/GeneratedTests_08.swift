@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct NoEmptyBlockRuleGeneratedTests {
+struct LocalBindingCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoEmptyBlockRule.description)
+        verifyRule(LocalBindingCountRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoExtensionAccessModifierRuleGeneratedTests {
+struct LocalDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoExtensionAccessModifierRule.description)
+        verifyRule(LocalDocCommentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoFallthroughOnlyRuleGeneratedTests {
+struct LocalTypedClosureBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoFallthroughOnlyRule.description)
+        verifyRule(LocalTypedClosureBindingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoGroupingExtensionRuleGeneratedTests {
+struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoGroupingExtensionRule.description)
+        verifyRule(LowerACLThanParentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoMagicNumbersRuleGeneratedTests {
+struct MarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoMagicNumbersRule.description)
+        verifyRule(MarkRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoNestedTernaryRuleGeneratedTests {
+struct MemberAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoNestedTernaryRule.description)
+        verifyRule(MemberAfterOpeningBraceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
+struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceBeforeMemberOrSubscriptRule.description)
+        verifyRule(MissingDocsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInMethodCallRuleGeneratedTests {
+struct MixedCaseRegexRangeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInMethodCallRule.description)
+        verifyRule(MixedCaseRegexRangeRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
+struct MixedLogicalOperatorsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideArrayLiteralRule.description)
+        verifyRule(MixedLogicalOperatorsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
+struct MixedNumberedLocalNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
+        verifyRule(MixedNumberedLocalNamesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInsideParensRuleGeneratedTests {
+struct MixedOperatorRangeBoundaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideParensRule.description)
+        verifyRule(MixedOperatorRangeBoundaryRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
+struct ModifierOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideStringInterpolationRule.description)
+        verifyRule(ModifierOrderRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NoSpaceInsideSubscriptsRuleGeneratedTests {
+struct MultilineArgumentsBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideSubscriptsRule.description)
+        verifyRule(MultilineArgumentsBracketsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NonOptionalStringDataConversionRuleGeneratedTests {
+struct MultilineArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NonOptionalStringDataConversionRule.description)
+        verifyRule(MultilineArgumentsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NonOverridableClassDeclarationRuleGeneratedTests {
+struct MultilineArrayElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NonOverridableClassDeclarationRule.description)
+        verifyRule(MultilineArrayElementsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NotificationCenterDetachmentRuleGeneratedTests {
+struct MultilineBlockCommentStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NotificationCenterDetachmentRule.description)
+        verifyRule(MultilineBlockCommentStyleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct NumberSeparatorRuleGeneratedTests {
+struct MultilineCallArgumentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(NumberSeparatorRule.description)
+        verifyRule(MultilineCallArgumentsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ObjectLiteralRuleGeneratedTests {
+struct MultilineCallTrailingCommaRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ObjectLiteralRule.description)
+        verifyRule(MultilineCallTrailingCommaRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OneDeclarationPerFileRuleGeneratedTests {
+struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OneDeclarationPerFileRule.description)
+        verifyRule(MultilineDictionaryElementsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OneVariablePerDeclarationRuleGeneratedTests {
+struct MultilineFunctionChainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OneVariablePerDeclarationRule.description)
+        verifyRule(MultilineFunctionChainsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OpeningBraceRuleGeneratedTests {
+struct MultilineLiteralBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OpeningBraceRule.description)
+        verifyRule(MultilineLiteralBracketsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OperatorLinebreakRuleGeneratedTests {
+struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OperatorLinebreakRule.description)
+        verifyRule(MultilineParametersBracketsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OperatorUsageWhitespaceRuleGeneratedTests {
+struct MultilineParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OperatorUsageWhitespaceRule.description)
+        verifyRule(MultilineParametersRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OppositeBooleanReturnBranchesRuleGeneratedTests {
+struct MultilineTernaryExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OppositeBooleanReturnBranchesRule.description)
+        verifyRule(MultilineTernaryExpressionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OptionalChainLengthRuleGeneratedTests {
+struct MultipleClosuresWithTrailingClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OptionalChainLengthRule.description)
+        verifyRule(MultipleClosuresWithTrailingClosureRule.description)
     }
 }

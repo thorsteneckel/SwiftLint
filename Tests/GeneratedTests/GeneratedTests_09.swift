@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct OptionalDataStringConversionRuleGeneratedTests {
+struct MultipleStatementsOnOneLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OptionalDataStringConversionRule.description)
+        verifyRule(MultipleStatementsOnOneLineRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OptionalEnumCaseMatchingRuleGeneratedTests {
+struct MutableModuleVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OptionalEnumCaseMatchingRule.description)
+        verifyRule(MutableModuleVariableRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OrphanedDocCommentRuleGeneratedTests {
+struct NSLocalizedStringKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OrphanedDocCommentRule.description)
+        verifyRule(NSLocalizedStringKeyRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OuterLoopContinueRuleGeneratedTests {
+struct NSLocalizedStringRequireBundleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OuterLoopContinueRule.description)
+        verifyRule(NSLocalizedStringRequireBundleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
+struct NSNumberInitAsFunctionReferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
+        verifyRule(NSNumberInitAsFunctionReferenceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct OverrideInExtensionRuleGeneratedTests {
+struct NSObjectPreferIsEqualRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(OverrideInExtensionRule.description)
+        verifyRule(NSObjectPreferIsEqualRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PatternMatchingKeywordsRuleGeneratedTests {
+struct NegatedIdentifierIfElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PatternMatchingKeywordsRule.description)
+        verifyRule(NegatedIdentifierIfElseRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PeriodSpacingRuleGeneratedTests {
+struct NestedCallClosureDepthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PeriodSpacingRule.description)
+        verifyRule(NestedCallClosureDepthRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferAssetSymbolsRuleGeneratedTests {
+struct NestingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferAssetSymbolsRule.description)
+        verifyRule(NestingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferConditionListRuleGeneratedTests {
+struct NimbleOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferConditionListRule.description)
+        verifyRule(NimbleOperatorRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferElseIfRuleGeneratedTests {
+struct NoEmptyBlockRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferElseIfRule.description)
+        verifyRule(NoEmptyBlockRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferKeyPathRuleGeneratedTests {
+struct NoExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferKeyPathRule.description)
+        verifyRule(NoExtensionAccessModifierRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferNimbleRuleGeneratedTests {
+struct NoFallthroughOnlyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferNimbleRule.description)
+        verifyRule(NoFallthroughOnlyRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferSelfInStaticReferencesRuleGeneratedTests {
+struct NoGroupingExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferSelfInStaticReferencesRule.description)
+        verifyRule(NoGroupingExtensionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
+struct NoMagicNumbersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
+        verifyRule(NoMagicNumbersRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferTypeCheckingRuleGeneratedTests {
+struct NoNestedTernaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferTypeCheckingRule.description)
+        verifyRule(NoNestedTernaryRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PreferZeroOverExplicitInitRuleGeneratedTests {
+struct NoSpaceBeforeMemberOrSubscriptRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PreferZeroOverExplicitInitRule.description)
+        verifyRule(NoSpaceBeforeMemberOrSubscriptRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrefixedTopLevelConstantRuleGeneratedTests {
+struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrefixedTopLevelConstantRule.description)
+        verifyRule(NoSpaceInMethodCallRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateActionRuleGeneratedTests {
+struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateActionRule.description)
+        verifyRule(NoSpaceInsideArrayLiteralRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateOutletRuleGeneratedTests {
+struct NoSpaceInsideDictionaryLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateOutletRule.description)
+        verifyRule(NoSpaceInsideDictionaryLiteralRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateOverFilePrivateRuleGeneratedTests {
+struct NoSpaceInsideParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateOverFilePrivateRule.description)
+        verifyRule(NoSpaceInsideParensRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateSubjectRuleGeneratedTests {
+struct NoSpaceInsideStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateSubjectRule.description)
+        verifyRule(NoSpaceInsideStringInterpolationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
+struct NoSpaceInsideSubscriptsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateSwiftUIStatePropertyRule.description)
+        verifyRule(NoSpaceInsideSubscriptsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct PrivateUnitTestRuleGeneratedTests {
+struct NonOptionalStringDataConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(PrivateUnitTestRule.description)
+        verifyRule(NonOptionalStringDataConversionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ProhibitedInterfaceBuilderRuleGeneratedTests {
+struct NonOverridableClassDeclarationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ProhibitedInterfaceBuilderRule.description)
+        verifyRule(NonOverridableClassDeclarationRule.description)
     }
 }

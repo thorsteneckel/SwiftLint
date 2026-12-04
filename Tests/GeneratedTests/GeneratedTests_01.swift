@@ -50,6 +50,14 @@ struct ArrayInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AsciiDeclarationIdentifiersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AsciiDeclarationIdentifiersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AsyncWithoutAwaitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -82,6 +90,22 @@ struct BalancedXCTestLifecycleRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BareCatchRethrowRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BareCatchRethrowRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct BinaryOperatorParameterNamesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BinaryOperatorParameterNamesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterConditionalImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -98,6 +122,14 @@ struct BlankLineAfterGuardRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterMultilineConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterMultilineConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineBeforeCommentGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -110,6 +142,14 @@ struct BlankLineBeforeReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(BlankLineBeforeReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct BlankLineBetweenCallArgumentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineBetweenCallArgumentsRule.description)
     }
 }
 
@@ -166,45 +206,5 @@ struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClassDelegateProtocolRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosingBraceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosingBraceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureBodyLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureBodyLengthRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureEndIndentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureEndIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureParameterPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureParameterPositionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureSpacingRule.description)
     }
 }

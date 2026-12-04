@@ -12,6 +12,187 @@
 
 ### Enhancements
 
+* Add an opt-in advisory for non-ASCII declaration and import identifiers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for a bare catch that only rethrows `error`.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for binary operator parameter names.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for blank lines after multiline conditions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for blank lines between call arguments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `closing_brace_on_newline` rule for callable bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for hanging call-parenthesis indentation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `closure_parameter_in_spacing` rule for spacing before `in`
+  in simple closure signatures.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for multiline empty type and extension bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for compact spelling of selected integer ranges.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for outer conjunctions in `#expect` arguments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for conditional returns of simple literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `deprecated_inline_rule_alias` rule to review deprecated
+  aliases in source commands.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for multiline documentation block closing markers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for a simple function signature repeated in its
+  documentation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for a lone empty DocC heading.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `docc_heading_without_blank_line` advisory for simple
+  documentation headings.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for simple return documentation on implicit Void
+  functions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for selected DocC return and parameter field
+  ordering.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for selected unmatched DocC parameter names.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `duplicate_regex_character_class_element` rule for repeated
+  elements in simple regex character classes.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `duplicate_tuple_assignment_target` rule to report repeated
+  local tuple-assignment targets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `empty_doc_line_comment` advisory for empty documentation
+  line-comment groups on declarations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for compact empty private final classes.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `first_condition_on_keyword_line` rule for control-flow
+  conditions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for written random calls with identical literal
+  bounds.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for immediately invoked closure literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for SwiftLint enable and disable commands in source
+  comments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for simple literal and identifier concatenation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for tuple assignments of two integer literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for selected local typed closure bindings.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `member_after_opening_brace` rule for multiline type and
+  extension bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `mixed_case_regex_range` advisory for simple mixed-case regex
+  ranges.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for mixed numbered local name styles in function
+  bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `multiline_call_trailing_comma` advisory for multiline calls
+  without a trailing argument comma.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in rule for styles of trailing numbers in identifier
+  declarations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `one_sided_range_line_break` advisory for one-sided ranges
+  followed by a call on the next line.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `possible_raw_string_interpolation` advisory for extended
+  string literals.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `prefer_module_import` rule for reviewing configured
+  selective imports.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for property documentation starting with Returns.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for configured restricted local variable names.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `simple_extended_regex_delimiter` advisory for simple
+  extended regex delimiters.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `single_character_regex_class` rule for reviewing simple
+  ASCII regex classes.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `single_occurrence_regex_quantifier` rule for exactly-once
+  quantifiers in simple regex patterns.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for ordering simple package dependency URLs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `statement_count` rule for syntactic statement counts in
+  callable bodies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for author handles in selected task comments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for configured task comment markers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for configured task-comment ticket identifiers.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for parenthesized ternary conditions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add the opt-in `unneeded_extended_string_delimiter` advisory for simple
+  extended string delimiters.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Add an opt-in advisory for direct unqualified print calls.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `blank_line_after_guard` rule for spacing after guard clauses.  
   [thorsteneckel](https://github.com/thorsteneckel)
 

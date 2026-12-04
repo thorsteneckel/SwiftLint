@@ -10,6 +10,110 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ContainsOverFilterCountRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverFilterCountRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ContainsOverFilterIsEmptyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverFilterIsEmptyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ContainsOverFirstNotNilRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverFirstNotNilRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ContainsOverRangeNilComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverRangeNilComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ContrastedOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContrastedOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ControlFlowBodyDepthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ControlFlowBodyDepthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ControlStatementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ControlStatementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct ConvenienceTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConvenienceTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct CyclomaticComplexityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CyclomaticComplexityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct DecimalExponentCaseRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DecimalExponentCaseRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct DeploymentTargetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeploymentTargetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct DeprecatedInlineRuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeprecatedInlineRuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct DirectReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscardedNotificationCenterObserverRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -74,137 +178,33 @@ struct DiscouragedOptionalCollectionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct DuplicateConditionsRuleGeneratedTests {
+struct DocBlockClosingNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(DuplicateConditionsRule.description)
+        verifyRule(DocBlockClosingNewlineRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct DuplicateEnumCasesRuleGeneratedTests {
+struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(DuplicateEnumCasesRule.description)
+        verifyRule(DocCEmptyFunctionSignatureSummaryRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct DuplicateImportsRuleGeneratedTests {
+struct DocCEmptyHeadingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(DuplicateImportsRule.description)
+        verifyRule(DocCEmptyHeadingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct DuplicateTestLiteralArgumentRuleGeneratedTests {
+struct DocCHeadingWithoutBlankLineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(DuplicateTestLiteralArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicatedKeyInDictionaryLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicatedKeyInDictionaryLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DynamicInlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DynamicInlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCatchHandlerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCatchHandlerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCollectionLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyEnumArgumentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyEnumArgumentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyLineCommentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyLineCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyMultilineStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyMultilineStringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyParenthesesWithTrailingClosureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptySourceFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptySourceFileRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyStringRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyTaskCommentDescriptionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyTaskCommentDescriptionRule.description)
+        verifyRule(DocCHeadingWithoutBlankLineRule.description)
     }
 }

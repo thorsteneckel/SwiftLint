@@ -23,6 +23,13 @@ array_init:
   meta:
     opt-in: true
     correctable: false
+ascii_declaration_identifiers:
+  severity: warning
+  allowed_identifiers: []
+  check_imports: true
+  meta:
+    opt-in: true
+    correctable: false
 async_without_await:
   severity: warning
   meta:
@@ -47,6 +54,17 @@ balanced_xctest_lifecycle:
   meta:
     opt-in: true
     correctable: false
+bare_catch_rethrow:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+binary_operator_parameter_names:
+  severity: warning
+  excluded_operators: []
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_after_conditional_imports:
   severity: warning
   meta:
@@ -57,12 +75,22 @@ blank_line_after_guard:
   meta:
     opt-in: true
     correctable: false
+blank_line_after_multiline_condition:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 blank_line_before_comment_group:
   severity: warning
   meta:
     opt-in: true
     correctable: false
 blank_line_before_return:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+blank_line_between_call_arguments:
   severity: warning
   meta:
     opt-in: true
@@ -104,6 +132,18 @@ closing_brace:
   meta:
     opt-in: false
     correctable: true
+closing_brace_on_newline:
+  severity: warning
+  allow_single_line: true
+  allow_empty: true
+  meta:
+    opt-in: true
+    correctable: false
+closing_call_parenthesis_indentation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 closure_body_length:
   warning: 30
   error: 100
@@ -115,6 +155,11 @@ closure_end_indentation:
   meta:
     opt-in: true
     correctable: true
+closure_parameter_in_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 closure_parameter_position:
   severity: warning
   meta:
@@ -164,6 +209,16 @@ commented_out_code:
   meta:
     opt-in: true
     correctable: false
+compact_empty_type_body:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+compact_literal_range_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compact_short_function_signature:
   severity: warning
   max_line_length: 120
@@ -175,6 +230,11 @@ compiler_protocol_init:
   meta:
     opt-in: false
     correctable: false
+compound_expect_conjunction:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 computed_accessors_order:
   severity: warning
   order: get_set
@@ -182,6 +242,11 @@ computed_accessors_order:
     opt-in: false
     correctable: false
 condition_keyword_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+conditional_literal_return:
   severity: warning
   meta:
     opt-in: true
@@ -265,6 +330,11 @@ deployment_target:
   meta:
     opt-in: false
     correctable: false
+deprecated_inline_rule_alias:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_return:
   severity: warning
   meta:
@@ -314,6 +384,41 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+doc_block_closing_newline:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_empty_function_signature_summary:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_empty_heading:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_heading_without_blank_line:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_implicit_void_returns:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_return_before_parameter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+docc_unmatched_single_parameter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
@@ -329,7 +434,17 @@ duplicate_imports:
   meta:
     opt-in: false
     correctable: true
+duplicate_regex_character_class_element:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_test_literal_argument:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+duplicate_tuple_assignment_target:
   severity: warning
   meta:
     opt-in: true
@@ -360,6 +475,11 @@ empty_count:
   meta:
     opt-in: true
     correctable: true
+empty_doc_line_comment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_enum_arguments:
   severity: warning
   meta:
@@ -385,6 +505,11 @@ empty_parentheses_with_trailing_closure:
   meta:
     opt-in: false
     correctable: true
+empty_private_final_class:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_source_file:
   severity: warning
   allow_comment_only: true
@@ -538,6 +663,11 @@ final_test_case:
   meta:
     opt-in: true
     correctable: true
+first_condition_on_keyword_line:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 first_multiline_element_indentation:
   severity: warning
   indentation_width: 4
@@ -637,6 +767,11 @@ identical_boolean_return_branches:
   meta:
     opt-in: true
     correctable: false
+identical_literal_random_bounds:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 identical_operands:
   severity: warning
   meta:
@@ -658,6 +793,11 @@ identifier_name:
     opt-in: false
     correctable: false
 identity_module_alias:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+immediately_invoked_closure:
   severity: warning
   meta:
     opt-in: true
@@ -714,6 +854,12 @@ indentation_width:
     correctable: false
 inline_statement_comment:
   severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+inline_swiftlint_command:
+  severity: warning
+  allowed_rules: []
   meta:
     opt-in: true
     correctable: false
@@ -829,6 +975,16 @@ literal_expression_end_indentation:
   meta:
     opt-in: true
     correctable: true
+literal_identifier_concatenation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+literal_pair_tuple_assignment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 local_binding_count:
   warning: 10
   error: 15
@@ -836,6 +992,11 @@ local_binding_count:
     opt-in: true
     correctable: false
 local_doc_comment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+local_typed_closure_binding:
   severity: warning
   meta:
     opt-in: true
@@ -850,6 +1011,11 @@ mark:
   meta:
     opt-in: false
     correctable: true
+member_after_opening_brace:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 missing_docs:
   warning: [open, public]
   excludes_extensions: true
@@ -859,8 +1025,19 @@ missing_docs:
   meta:
     opt-in: true
     correctable: false
+mixed_case_regex_range:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 mixed_logical_operators:
   severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+mixed_numbered_local_names:
+  severity: warning
+  excluded_stems: []
   meta:
     opt-in: true
     correctable: false
@@ -903,6 +1080,11 @@ multiline_call_arguments:
   meta:
     opt-in: true
     correctable: true
+multiline_call_trailing_comma:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 multiline_dictionary_elements:
   severity: warning
   meta:
@@ -1091,6 +1273,14 @@ number_separator:
   meta:
     opt-in: true
     correctable: true
+numbered_identifier_style:
+  severity: warning
+  enforced_style: normalcase
+  allowed_identifiers: []
+  check_methods: true
+  meta:
+    opt-in: true
+    correctable: false
 object_literal:
   severity: warning
   image_literal: true
@@ -1099,6 +1289,11 @@ object_literal:
     opt-in: true
     correctable: false
 one_declaration_per_file:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+one_sided_range_line_break:
   severity: warning
   meta:
     opt-in: true
@@ -1185,6 +1380,11 @@ period_spacing:
   meta:
     opt-in: true
     correctable: true
+possible_raw_string_interpolation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_asset_symbols:
   severity: warning
   meta:
@@ -1207,6 +1407,12 @@ prefer_key_path:
   meta:
     opt-in: true
     correctable: true
+prefer_module_import:
+  severity: warning
+  modules: []
+  meta:
+    opt-in: true
+    correctable: false
 prefer_nimble:
   severity: warning
   meta:
@@ -1280,6 +1486,11 @@ prohibited_super_call:
   severity: warning
   excluded: []
   included: ["*"]
+  meta:
+    opt-in: true
+    correctable: false
+property_doc_returns_prefix:
+  severity: warning
   meta:
     opt-in: true
     correctable: false
@@ -1399,6 +1610,12 @@ restricted_imports:
   meta:
     opt-in: true
     correctable: false
+restricted_local_variable_names:
+  severity: warning
+  restricted_names: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
@@ -1464,7 +1681,22 @@ simple_binary_continuation_indentation:
   meta:
     opt-in: true
     correctable: false
+simple_extended_regex_delimiter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_bare_catch:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+single_character_regex_class:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
+single_occurrence_regex_quantifier:
   severity: warning
   meta:
     opt-in: true
@@ -1496,6 +1728,11 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+sorted_package_dependency_urls:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 statement_after_opening_brace:
   severity: warning
   check_conditionals: true
@@ -1505,6 +1742,11 @@ statement_after_opening_brace:
   allow_compact_guard: true
   allow_compact_closures: true
   ignore_conditional_returns: false
+  meta:
+    opt-in: true
+    correctable: false
+statement_count:
+  warning: 20
   meta:
     opt-in: true
     correctable: false
@@ -1561,6 +1803,29 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+task_comment_author:
+  severity: warning
+  markers: []
+  meta:
+    opt-in: true
+    correctable: false
+task_comment_marker:
+  severity: warning
+  allowed_markers: [TODO]
+  meta:
+    opt-in: true
+    correctable: false
+task_comment_ticket:
+  severity: warning
+  ticket_prefixes: []
+  meta:
+    opt-in: true
+    correctable: false
+ternary_condition_parens:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 test_case_accessibility:
   severity: warning
   allowed_prefixes: []
@@ -1683,6 +1948,11 @@ unneeded_escaping:
   meta:
     opt-in: true
     correctable: true
+unneeded_extended_string_delimiter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 unneeded_override:
   severity: warning
   affect_initializers: false
@@ -1708,6 +1978,11 @@ unneeded_throws_rethrows:
 unowned_variable_capture:
   severity: warning
   allow_explicit_unsafe_unowned: false
+  meta:
+    opt-in: true
+    correctable: false
+unqualified_print_call:
+  severity: warning
   meta:
     opt-in: true
     correctable: false

@@ -22,14 +22,19 @@ disabled_rules:
   - anonymous_argument_in_multiline_closure
   # This project commonly keeps guard clauses adjacent to their next item.
   - blank_line_after_guard
+  # Conflicts with vertical_whitespace_opening_braces in this project.
+  - blank_line_after_multiline_condition
   # The project keeps some explanatory comments adjacent to statements.
   - blank_line_before_comment_group
   # The project commonly keeps return statements adjacent to preceding code.
   - blank_line_before_return
+  # The reporter registration uses a different call-parenthesis indentation.
+  - closing_call_parenthesis_indentation
   # The registry and rule examples intentionally contain large collections.
   - collection_literal_length
   - commented_out_code
   - compact_short_function_signature
+  - compound_expect_conjunction
   # Existing code uses extra horizontal spacing after control-flow keywords.
   - condition_keyword_spacing
   - conditional_returns_on_newline
@@ -40,6 +45,8 @@ disabled_rules:
   - discouraged_default_parameter
   - discouraged_optional_collection
   - empty_catch_handler
+  # Keep the optional documentation policy disabled until self-lint is verified.
+  - empty_doc_line_comment
   - explicit_acl
   - explicit_enum_raw_value
   - explicit_public_any_signature
@@ -47,22 +54,33 @@ disabled_rules:
   - explicit_type_interface
   - exponential_notation_style
   - file_types_order
+  # SwiftLint uses multiline guard conditions throughout its source.
+  - first_condition_on_keyword_line
   - first_multiline_element_indentation
   # The proposed flat-condition threshold is not calibrated for this project.
   - flat_condition_complexity
   - force_unwrapping
   - function_default_parameter_at_end
+  # The project uses immediately invoked closures for scoped initialization.
+  - immediately_invoked_closure
   - indentation_width
   # The project intentionally uses inline comments to explain statements.
   - inline_statement_comment
+  # SwiftLint itself uses inline rule exceptions throughout the source.
+  - inline_swiftlint_command
+  # The project intentionally combines literals and values in paths and configuration keys.
+  - literal_identifier_concatenation
   # The proposed local binding thresholds are not calibrated for this project.
   - local_binding_count
+  - local_typed_closure_binding
   - missing_docs
   - mixed_operator_range_boundary
   - multiline_arguments
   - multiline_arguments_brackets
   - multiline_block_comment_style
   - multiline_call_arguments
+  # Keep the optional comma style disabled until repository self-lint is verified.
+  - multiline_call_trailing_comma
   - multiline_function_chains
   - multiline_parameters_brackets
   # SwiftLint intentionally uses multiline ternary expressions.
@@ -79,22 +97,32 @@ disabled_rules:
   - operator_linebreak
   # The proposed chain threshold is not calibrated for this project.
   - optional_chain_length
+  # Rule examples intentionally contain interpolation-like text in raw strings.
+  - possible_raw_string_interpolation
   - prefer_nimble
   - prefixed_toplevel_constant
+  # Property documentation in this project may begin with Returns.
+  - property_doc_returns_prefix
   - required_deinit
   # Guard exits and exhaustive switches commonly use multiple returns.
   - return_count
   - semicolon_spacing
+  - simple_binary_continuation_indentation
   # Broad catches intentionally report failures at project boundaries.
   - single_bare_catch
-  - simple_binary_continuation_indentation
   - sorted_enum_cases
+  # Existing SwiftLint callable bodies can exceed this optional threshold.
+  - statement_count
   - strict_fileprivate
   - switch_case_on_newline
+  # SwiftLint contains parenthesized ternary conditions.
+  - ternary_condition_parens
   - todo
   - trailing_closure
   - type_contents_order
   - uninitialized_local_variable
+  # SwiftLint intentionally prints command output.
+  - unqualified_print_call
   - variable_shadowing
   - vertical_whitespace_between_cases
   - wrapped_initializer_indentation
@@ -113,6 +141,9 @@ closure_body_length:
     warning: 50
     error: 100
 empty_xctest_method: *unit_test_configuration
+# The => configuration DSL benefits from descriptive key and value names.
+binary_operator_parameter_names:
+  excluded_operators: ["=>"]
 file_name:
   excluded:
     - Exports.swift

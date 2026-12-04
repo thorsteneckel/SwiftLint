@@ -10,185 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct UnusedControlFlowLabelRuleGeneratedTests {
+struct SingleBareCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedControlFlowLabelRule.description)
+        verifyRule(SingleBareCatchRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedDeclarationRuleGeneratedTests {
+struct SingleCharacterRegexClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedDeclarationRule.description)
+        verifyRule(SingleCharacterRegexClassRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedEnumeratedRuleGeneratedTests {
+struct SingleOccurrenceRegexQuantifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedEnumeratedRule.description)
+        verifyRule(SingleOccurrenceRegexQuantifierRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedImportRuleGeneratedTests {
+struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedImportRule.description)
+        verifyRule(SingleTestClassRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedOptionalBindingRuleGeneratedTests {
+struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedOptionalBindingRule.description)
+        verifyRule(SoleNestedIfRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedParameterRuleGeneratedTests {
+struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedParameterRule.description)
+        verifyRule(SortedEnumCasesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedSetterValueRuleGeneratedTests {
+struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedSetterValueRule.description)
+        verifyRule(SortedFirstLastRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct UnusedVoidExpressionRuleGeneratedTests {
+struct SortedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnusedVoidExpressionRule.description)
+        verifyRule(SortedImportsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
+struct SortedPackageDependencyURLsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
+        verifyRule(SortedPackageDependencyURLsRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VariableShadowingRuleGeneratedTests {
+struct StatementAfterOpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VariableShadowingRule.description)
+        verifyRule(StatementAfterOpeningBraceRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalParameterAlignmentOnCallRuleGeneratedTests {
+struct StatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalParameterAlignmentOnCallRule.description)
+        verifyRule(StatementCountRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalParameterAlignmentRuleGeneratedTests {
+struct StatementPositionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalParameterAlignmentRule.description)
+        verifyRule(StatementPositionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
+struct StaticOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceBetweenCasesRule.description)
+        verifyRule(StaticOperatorRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalWhitespaceClosingBracesRuleGeneratedTests {
+struct StaticOverFinalClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceClosingBracesRule.description)
+        verifyRule(StaticOverFinalClassRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalWhitespaceOpeningBracesRuleGeneratedTests {
+struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceOpeningBracesRule.description)
+        verifyRule(StrictFilePrivateRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VerticalWhitespaceRuleGeneratedTests {
+struct StrongIBOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceRule.description)
+        verifyRule(StrongIBOutletRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VoidFunctionInTernaryConditionRuleGeneratedTests {
+struct SuperfluousElseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VoidFunctionInTernaryConditionRule.description)
+        verifyRule(SuperfluousElseRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
+struct SwitchCaseAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
+        verifyRule(SwitchCaseAlignmentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct WeakDelegateRuleGeneratedTests {
+struct SwitchCaseOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(WeakDelegateRule.description)
+        verifyRule(SwitchCaseOnNewlineRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct WrappedInitializerIndentationRuleGeneratedTests {
+struct SyntacticSugarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(WrappedInitializerIndentationRule.description)
+        verifyRule(SyntacticSugarRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct XCTFailMessageRuleGeneratedTests {
+struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(XCTFailMessageRule.description)
+        verifyRule(TaskCommentAuthorRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct XCTSpecificMatcherRuleGeneratedTests {
+struct TaskCommentMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(XCTSpecificMatcherRule.description)
+        verifyRule(TaskCommentMarkerRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct YodaConditionRuleGeneratedTests {
+struct TaskCommentTicketRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(YodaConditionRule.description)
+        verifyRule(TaskCommentTicketRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct TernaryConditionParensRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TernaryConditionParensRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
+struct TestCaseAccessibilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TestCaseAccessibilityRule.description)
     }
 }

@@ -10,201 +10,201 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
-struct SelfInPropertyInitializationRuleGeneratedTests {
+struct PreferModuleImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SelfInPropertyInitializationRule.description)
+        verifyRule(PreferModuleImportRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SemicolonSpacingRuleGeneratedTests {
+struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SemicolonSpacingRule.description)
+        verifyRule(PreferNimbleRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ShortLiteralRangeLoopRuleGeneratedTests {
+struct PreferSelfInStaticReferencesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShortLiteralRangeLoopRule.description)
+        verifyRule(PreferSelfInStaticReferencesRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ShorthandArgumentRuleGeneratedTests {
+struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShorthandArgumentRule.description)
+        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
+struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
+        verifyRule(PreferTypeCheckingRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ShorthandOptionalBindingRuleGeneratedTests {
+struct PreferZeroOverExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ShorthandOptionalBindingRule.description)
+        verifyRule(PreferZeroOverExplicitInitRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SilentCatchContinueRuleGeneratedTests {
+struct PrefixedTopLevelConstantRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SilentCatchContinueRule.description)
+        verifyRule(PrefixedTopLevelConstantRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
+struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SimpleBinaryContinuationIndentationRule.description)
+        verifyRule(PrivateActionRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SingleBareCatchRuleGeneratedTests {
+struct PrivateOutletRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleBareCatchRule.description)
+        verifyRule(PrivateOutletRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SingleTestClassRuleGeneratedTests {
+struct PrivateOverFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SingleTestClassRule.description)
+        verifyRule(PrivateOverFilePrivateRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SoleNestedIfRuleGeneratedTests {
+struct PrivateSubjectRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SoleNestedIfRule.description)
+        verifyRule(PrivateSubjectRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SortedEnumCasesRuleGeneratedTests {
+struct PrivateSwiftUIStatePropertyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SortedEnumCasesRule.description)
+        verifyRule(PrivateSwiftUIStatePropertyRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SortedFirstLastRuleGeneratedTests {
+struct PrivateUnitTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SortedFirstLastRule.description)
+        verifyRule(PrivateUnitTestRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
+struct ProhibitedInterfaceBuilderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
+        verifyRule(ProhibitedInterfaceBuilderRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StatementAfterOpeningBraceRuleGeneratedTests {
+struct ProhibitedSuperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StatementAfterOpeningBraceRule.description)
+        verifyRule(ProhibitedSuperRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StatementPositionRuleGeneratedTests {
+struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StatementPositionRule.description)
+        verifyRule(PropertyDocReturnsPrefixRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StaticOperatorRuleGeneratedTests {
+struct ProtocolPropertyAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StaticOperatorRule.description)
+        verifyRule(ProtocolPropertyAccessorsOrderRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StaticOverFinalClassRuleGeneratedTests {
+struct QuickDiscouragedCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StaticOverFinalClassRule.description)
+        verifyRule(QuickDiscouragedCallRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StrictFilePrivateRuleGeneratedTests {
+struct QuickDiscouragedFocusedTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StrictFilePrivateRule.description)
+        verifyRule(QuickDiscouragedFocusedTestRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct StrongIBOutletRuleGeneratedTests {
+struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(StrongIBOutletRule.description)
+        verifyRule(QuickDiscouragedPendingTestRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SuperfluousElseRuleGeneratedTests {
+struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SuperfluousElseRule.description)
+        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SwitchCaseAlignmentRuleGeneratedTests {
+struct ReduceBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SwitchCaseAlignmentRule.description)
+        verifyRule(ReduceBooleanRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SwitchCaseOnNewlineRuleGeneratedTests {
+struct ReduceIntoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SwitchCaseOnNewlineRule.description)
+        verifyRule(ReduceIntoRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct SyntacticSugarRuleGeneratedTests {
+struct RedundantDiscardableLetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(SyntacticSugarRule.description)
+        verifyRule(RedundantDiscardableLetRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct TestCaseAccessibilityRuleGeneratedTests {
+struct RedundantFinalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(TestCaseAccessibilityRule.description)
+        verifyRule(RedundantFinalRule.description)
     }
 }
