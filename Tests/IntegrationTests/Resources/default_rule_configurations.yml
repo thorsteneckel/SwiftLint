@@ -831,6 +831,11 @@ number_separator:
   meta:
     opt-in: true
     correctable: true
+object_identifier_table_key:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 object_literal:
   severity: warning
   image_literal: true
