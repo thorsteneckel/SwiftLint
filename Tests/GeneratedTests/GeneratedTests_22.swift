@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedImportsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedImportsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleBinaryContinuationIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SimpleExtendedRegexDelimiterRule.description)
     }
 }

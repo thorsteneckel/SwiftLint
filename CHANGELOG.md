@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `redundant_syntax_node_conversion` analyzer rule to detect
+  concrete syntax nodes erased and immediately recovered as their original type.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `syntax_node_range` analyzer rule to detect
   manually reconstructed source ranges for the same SwiftSyntax node.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -2755,6 +2755,11 @@ redundant_string_format:
   meta:
     opt-in: true
     correctable: false
+redundant_syntax_node_conversion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_type_annotation:
   severity: warning
   ignore_attributes: ["IBInspectable"]
