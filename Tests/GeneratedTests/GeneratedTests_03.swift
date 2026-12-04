@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionalReturnsOnNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalReturnsOnNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConstantBooleanConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DoCatchStatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DoCatchStatementCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocBlockClosingNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocBlockClosingNewlineRule.description)
     }
 }

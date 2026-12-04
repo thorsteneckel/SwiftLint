@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantVoidReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantVoidReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RegexCaptureIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SimpleExtendedRegexDelimiterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SimpleExtendedRegexDelimiterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SingleBareCatchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SingleBareCatchRule.description)
     }
 }

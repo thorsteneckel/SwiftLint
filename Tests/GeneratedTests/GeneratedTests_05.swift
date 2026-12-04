@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyPrivateFinalClassRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyPrivateFinalClassRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptySourceFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileTypesOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileTypesOrderRule.description)
     }
 }

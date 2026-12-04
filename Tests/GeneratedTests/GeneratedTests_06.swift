@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileTypesOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileTypesOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FinalBareReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdentityModuleAliasRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdentityModuleAliasRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImmediatelyInvokedClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImmediatelyInvokedClosureRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineArgumentsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineArgumentsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineArrayElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoExtensionAccessModifierRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoFallthroughOnlyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoFallthroughOnlyRule.description)
     }
 }

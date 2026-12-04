@@ -50,6 +50,7 @@ public let builtInRules: [any Rule.Type] = [
     CompoundExpectConjunctionRule.self,
     ComputedAccessorsOrderRule.self,
     ConditionKeywordSpacingRule.self,
+    ConditionalAssignmentRule.self,
     ConditionalLiteralReturnRule.self,
     ConditionalReturnsOnNewlineRule.self,
     ConstantBooleanConditionRule.self,

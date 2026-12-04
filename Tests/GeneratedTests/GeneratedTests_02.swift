@@ -194,17 +194,17 @@ struct ConditionKeywordSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ConditionalLiteralReturnRuleGeneratedTests {
+struct ConditionalAssignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ConditionalLiteralReturnRule.description)
+        verifyRule(ConditionalAssignmentRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
+struct ConditionalLiteralReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
+        verifyRule(ConditionalLiteralReturnRule.description)
     }
 }

@@ -507,6 +507,8 @@
 * Add the `docc_redundant_function_introduction` opt-in rule for simple English API summaries.  
 * Add the opt-in `explicit_disable_rule_identifiers` rule to flag blanket
   suppression of every rule, including line-scoped commands.  
+* Add the opt-in `conditional_assignment` rule to find branches that assign
+  values to the same local variable.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

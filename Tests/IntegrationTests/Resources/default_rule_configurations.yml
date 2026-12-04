@@ -251,6 +251,11 @@ condition_keyword_spacing:
   meta:
     opt-in: true
     correctable: false
+conditional_assignment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 conditional_literal_return:
   severity: warning
   meta:
