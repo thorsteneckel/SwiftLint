@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `symbolic_link_destination` analyzer rule for Foundation-compatible hand-written link readers.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `optional_try_for_ignored_error` analyzer rule for single calls with a
   documented intent to discard a known error domain.
   [thorsteneckel](https://github.com/thorsteneckel)

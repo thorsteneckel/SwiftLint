@@ -3025,6 +3025,11 @@ switch_for_type_checks:
   meta:
     opt-in: true
     correctable: false
+symbolic_link_destination:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 syntactic_sugar:
   severity: warning
   meta:
