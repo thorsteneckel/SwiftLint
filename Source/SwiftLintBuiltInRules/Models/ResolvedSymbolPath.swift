@@ -45,7 +45,7 @@ struct ResolvedSymbolPath {
             (symbol.spi == nil || symbol.spi?.value == false)
         isIndependentDeclarationAtToken = info["key.decl_lang"] as? String == "source.lang.swift" &&
             (info["key.kind"] as? String)?.hasPrefix("source.lang.swift.decl.") == true &&
-            info["key.filepath"] as? String == file.filepath &&
+            file.matchesSourceKitFilePath(info["key.filepath"] as? String) &&
             info["key.offset"] as? Int64 == Int64(token.positionAfterSkippingLeadingTrivia.utf8Offset) &&
             info["key.overrides"] == nil
         fragments = symbol.declarationFragments?.value ?? []
