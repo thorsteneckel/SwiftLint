@@ -127,7 +127,7 @@ private extension SourcePathLogGroupRule {
                       standardAppends.contains(ByteCount(segment.leftParen.positionAfterSkippingLeadingTrivia)),
                       let selected = StandardStringInterpolation.symbol(
                         at: segment.backslash, path: path, compilerArguments: arguments
-                      ), selected.usr == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc",
+                      ), selected.symbolIdentifier == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc",
                       hasSourcePath(item.expression, visited: &visited) else { continue }
                 return true
             }

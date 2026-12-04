@@ -28,7 +28,7 @@ struct StandardStringInterpolation {
               standardAppends.contains(ByteCount(segment.leftParen.positionAfterSkippingLeadingTrivia.utf8Offset)),
               let initializer = Self.symbol(at: segment.backslash, path: path, compilerArguments: compilerArguments)
         else { return false }
-        return initializer.usr == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc"
+        return initializer.symbolIdentifier == "s:SS19stringInterpolationSSs013DefaultStringB0V_tcfc"
     }
 
     /// The compiler indexes implicit interpolation calls even inside variable initializers.
@@ -39,7 +39,7 @@ struct StandardStringInterpolation {
         let standardStringAppend = "s:s26DefaultStringInterpolationV06appendC0yyxs06CustomB11Convertible" +
             "Rzs20TextOutputStreamableRzlF"
         return Set(index.traverseEntitiesDepthFirst { _, entity -> ByteCount? in
-            guard entity.usr == standardStringAppend,
+            guard entity.symbolIdentifier == standardStringAppend,
                   let line = entity.line, let column = entity.column else { return nil }
             return file.stringView.byteOffset(forLine: line, bytePosition: column)
         })
