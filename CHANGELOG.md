@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `streamed_file_line_result` analyzer rule for bounded-space file line aggregation.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `restricted_export_name` analyzer rule to detect
   new public Swift API names that conflict with documented project restrictions.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -572,6 +572,7 @@ public let builtInRules: [any Rule.Type] = [
     StaticPackageMetadataRule.self,
     StaticRegexLiteralRule.self,
     StaticStringSplitRule.self,
+    StreamedFileLineResultRule.self,
     StrictFilePrivateRule.self,
     StringSplitEndFieldRule.self,
     StrongIBOutletRule.self,

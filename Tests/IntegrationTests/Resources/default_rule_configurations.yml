@@ -3109,6 +3109,11 @@ static_string_split:
   meta:
     opt-in: true
     correctable: false
+streamed_file_line_result:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 strict_fileprivate:
   severity: warning
   meta:

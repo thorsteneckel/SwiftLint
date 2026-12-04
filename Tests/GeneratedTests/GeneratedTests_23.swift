@@ -146,6 +146,14 @@ struct StaticStringSplitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StreamedFileLineResultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StreamedFileLineResultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwiftScriptShebangRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwiftScriptShebangRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SwitchCaseAlignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SwitchCaseAlignmentRule.description)
     }
 }
