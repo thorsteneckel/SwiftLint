@@ -45,10 +45,13 @@ struct FileURLPathExtensionRuleTests {
                 _ = space.path.components(separatedBy: ".").last ?? ""
                 _ = (arbitrary.path as NSString).pathExtension
                 _ = unknown.path.components(separatedBy: ".").last ?? ""
+                let root = URL(fileURLWithPath: "/")
+                _ = (root.path as NSString).pathExtension
+                _ = root.path.components(separatedBy: ".").last ?? ""
             }
             """#
         let result = violations(Example(code: source), config: config, requiresFileOnDisk: true)
-        #expect(result.compactMap(\.location.line) == [11])
+        #expect(result.compactMap(\.location.line) == [11, 16])
     }
 
     @Test
