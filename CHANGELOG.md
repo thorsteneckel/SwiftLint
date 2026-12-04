@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `underlying_error_key_literal` analyzer rule to detect a caught NSError cause
+  stored under the literal name of the Foundation key.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `docc_field_separator` analyzer rule to detect
   misplaced DocC field separators verified against compiler-rendered documentation.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -3371,6 +3371,11 @@ unclosed_local_file_handle:
   meta:
     opt-in: true
     correctable: false
+underlying_error_key_literal:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 undocumented_stream_elements:
   severity: warning
   meta:
