@@ -13,6 +13,11 @@ anonymous_argument_in_multiline_closure:
   meta:
     opt-in: true
     correctable: false
+array_first_access:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 array_init:
   severity: warning
   meta:
