@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SourcePathLogGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SourcePathLogGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StaleActorStateWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TaskCommentAuthorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TaskCommentMarkerRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TaskCommentMarkerRule.description)
     }
 }

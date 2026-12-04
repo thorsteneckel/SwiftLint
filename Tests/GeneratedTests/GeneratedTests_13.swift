@@ -18,6 +18,14 @@ struct LocalTypedClosureBindingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LongEventWaitSleepRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LongEventWaitSleepRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LoopClosureCapturesChangingValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineFunctionChainsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineFunctionChainsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineLiteralBracketsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineLiteralBracketsRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `long_event_wait_sleep` analyzer rule to detect
+  fixed sleeps beyond the configured threshold in functions that wait for an event.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `file_permission_api` analyzer rule for Foundation attributes and typed chmod access bits.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

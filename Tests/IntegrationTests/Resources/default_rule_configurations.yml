@@ -1663,6 +1663,13 @@ local_typed_closure_binding:
   meta:
     opt-in: true
     correctable: false
+long_event_wait_sleep:
+  severity: warning
+  event_wait_functions: []
+  minimum_seconds: 86400
+  meta:
+    opt-in: true
+    correctable: false
 loop_closure_captures_changing_value:
   severity: warning
   meta:
