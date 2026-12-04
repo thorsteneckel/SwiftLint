@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `reused_any_iterator` analyzer rule to detect adjacent array constructions
+  that consume the same single-pass Swift iterator.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
