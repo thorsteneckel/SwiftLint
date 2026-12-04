@@ -1286,6 +1286,11 @@ type_name:
   meta:
     opt-in: false
     correctable: false
+typed_path_component_append:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 typesafe_array_init:
   severity: warning
   meta:
