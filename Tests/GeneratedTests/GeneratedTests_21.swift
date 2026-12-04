@@ -82,6 +82,14 @@ struct RedundantFullArraySliceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantGlobResultSortRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantGlobResultSortRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantISOUTCNormalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantSortedArrayRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantSortedArrayRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantSplitDefaultsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantSplitDefaultsRule.description)
     }
 }

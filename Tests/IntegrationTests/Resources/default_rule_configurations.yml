@@ -2780,6 +2780,12 @@ redundant_full_array_slice:
   meta:
     opt-in: true
     correctable: false
+redundant_glob_result_sort:
+  severity: warning
+  glob_sources: {}
+  meta:
+    opt-in: true
+    correctable: false
 redundant_initializer_nil_check:
   severity: warning
   meta:

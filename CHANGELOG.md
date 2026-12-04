@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `redundant_glob_result_sort` analyzer rule to detect
+  duplicate Swift ordering of a single, already sorted glob result.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `combined_integer_extrema` analyzer rule for targets using Apple Swift Algorithms.
   [thorsteneckel](https://github.com/thorsteneckel)
 
