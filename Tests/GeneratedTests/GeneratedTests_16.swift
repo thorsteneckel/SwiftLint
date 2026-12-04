@@ -114,6 +114,14 @@ struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ReadUnusedPrefixedVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReadUnusedPrefixedVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReassignedCatchBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFloatingPointRoundingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFloatingPointRoundingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantFullArraySliceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantFullArraySliceRule.description)
     }
 }

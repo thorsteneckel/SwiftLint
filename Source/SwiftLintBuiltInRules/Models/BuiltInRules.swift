@@ -393,6 +393,7 @@ public let builtInRules: [any Rule.Type] = [
     QuickDiscouragedPendingTestRule.self,
     RangePatternContainsRule.self,
     RawValueForCamelCasedCodableEnumRule.self,
+    ReadUnusedPrefixedVariableRule.self,
     ReassignedCatchBindingRule.self,
     ReduceBooleanRule.self,
     ReduceIntoRule.self,

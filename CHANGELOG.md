@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `read_unused_prefixed_variable` analyzer rule for reads of locals named as unused.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `loop_closure_captures_changing_value` analyzer rule to detect stored closures
   reading an outer scalar that is updated later in the loop.  
   [thorsteneckel](https://github.com/thorsteneckel)
