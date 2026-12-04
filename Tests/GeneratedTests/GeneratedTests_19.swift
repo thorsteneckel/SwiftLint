@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TaskCommentAuthorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TaskCommentAuthorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TaskCommentMarkerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnchangedReduceAccumulatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnchangedReduceAccumulatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnhandledThrowingTaskRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnhandledThrowingTaskRule.description)
     }
 }

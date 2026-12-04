@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `duplicate_character_set_scalar` analyzer rule to detect
+  repeated Unicode scalar values in Foundation character sets.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `single_iteration_loop` opt-in rule for loop bodies that cannot reach a second iteration.
   [thorsteneckel](https://github.com/thorsteneckel)
 
