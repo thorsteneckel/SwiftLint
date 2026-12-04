@@ -5,21 +5,21 @@ import SwiftSyntax
 
 /// Work with the same Foundation date key and error mode through the typed URL resource API.
 struct FileURLResourceDate {
-    let name: String
+    let names: Set<String>
 
     func positions(in file: SwiftLintFile, compilerArguments: [String]) -> [AbsolutePosition] {
         guard let path = file.path, AppleCompilerTarget.matches(compilerArguments), let tree = file.foldedSyntaxTree
         else { return [] }
         let finder = DateQueryVisitor(viewMode: .sourceAccurate)
         finder.walk(tree)
-        let candidates = finder.candidates.filter { $0.key.text == name + "Key" }
+        let candidates = finder.candidates.filter { names.contains($0.resourceName) }
         guard !candidates.isEmpty else { return [] }
         let symbols = FoundationFileSymbols(path: path, arguments: compilerArguments)
         let types = SourceKitExpressionTypes(file: path, compilerArguments: compilerArguments)
         let bytes = Array(file.contents.utf8)
         return candidates.compactMap { candidate in
             guard candidate.resolves(file: symbols, constants: finder.constants, types: types),
-                  candidate.verify(name, bytes: bytes, file: symbols) else { return nil }
+                  candidate.verify(candidate.resourceName, bytes: bytes, file: symbols) else { return nil }
             return candidate.call.positionAfterSkippingLeadingTrivia
         }
     }
@@ -37,6 +37,8 @@ private struct ResourceDateQuery {
     let constructor: TokenSyntax?
     let key: TokenSyntax
     let optional: Bool
+
+    var resourceName: String { String(key.text.dropLast(3)) }
 
     init?(_ node: ReturnStmtSyntax) {
         guard let cast = node.expression?.as(AsExprSyntax.self), cast.questionOrExclamationMark?.text == "?",
@@ -60,7 +62,8 @@ private struct ResourceDateQuery {
               let pointer = firstArg.expression.as(InOutExprSyntax.self)?.expression.as(DeclReferenceExprSyntax.self),
               pointer.baseName.text == output.baseName.text,
               let field = call.arguments.last, field.label?.text == "forKey",
-              let key = field.expression.as(MemberAccessExprSyntax.self), key.base == nil else { return nil }
+              let key = field.expression.as(MemberAccessExprSyntax.self), key.base == nil,
+              key.declName.baseName.text.hasSuffix("Key") else { return nil }
         if let tuple = receiver.as(TupleExprSyntax.self), let child = tuple.elements.onlyElement,
            let bridge = child.expression.as(AsExprSyntax.self), bridge.questionOrExclamationMark == nil {
             url = bridge.expression

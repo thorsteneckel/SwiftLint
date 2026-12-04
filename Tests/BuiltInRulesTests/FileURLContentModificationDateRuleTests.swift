@@ -64,6 +64,28 @@ struct FileURLContentModificationDateRuleTests {
         }
 
         @Test
+        func preservesTheErrorContractOfAnNSURLContentDateRead() throws {
+            let config = try #require(makeConfig(nil, "file_url_content_modification_date"))
+            let source = #"""
+                import Foundation
+                func logged() throws -> Date? {
+                    let url = URL(fileURLWithPath: "/tmp/example")
+                    var raw: AnyObject?
+                    try (url as NSURL).getResourceValue(&raw, forKey: .contentModificationDateKey)
+                    return raw as? Date
+                }
+                func copied() -> Date? {
+                    let url = URL(fileURLWithPath: "/tmp/example")
+                    var raw: AnyObject?
+                    try? NSURL(fileURLWithPath: url.path).getResourceValue(&raw, forKey: .contentModificationDateKey)
+                    return raw as? Date
+                }
+                """#
+            let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
+            #expect(results.compactMap(\.location.line).sorted() == [5, 11])
+        }
+
+        @Test
         func checksOriginalAndReplacementMembers() throws {
             let config = try #require(makeConfig(nil, "file_url_content_modification_date"))
             let source = #"""

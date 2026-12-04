@@ -1,6 +1,5 @@
 import Foundation
 import SwiftLintCore
-import SwiftParser
 import SwiftSyntax
 
 /// A Foundation file attribute whose optional Date has an equivalent URL resource value.
@@ -94,37 +93,10 @@ private struct AttributeDateRead {
     }
 
     func verify(resource: String, bytes: [UInt8], file: FoundationFileSymbols) -> Bool {
-        let begin = (hasBinding ? Syntax(firstItem) : Syntax(result)).positionAfterSkippingLeadingTrivia.utf8Offset
-        let prefix = hasBinding ? "return " : ""
-        let start = begin + prefix.utf8.count
+        let start = (hasBinding ? Syntax(firstItem) : Syntax(result)).positionAfterSkippingLeadingTrivia.utf8Offset
         let end = result.endPositionBeforeTrailingTrivia.utf8Offset
-        let url = url.trimmedDescription
-        let query = "try? \(url).resourceValues(forKeys: [.\(resource)Key]).\(resource)"
-        guard end <= bytes.count,
-              let item = Parser.parse(source: query).statements.onlyElement?.item.as(ExprSyntax.self)
-        else { return false }
-        let proposed = item.detached.with(\.leadingTrivia, .spaces(start))
-        var preview = bytes
-        preview.replaceSubrange(begin..<end, with: (prefix + query).utf8)
-        guard let source = String(bytes: preview, encoding: .utf8) else { return false }
-        let arguments = file.arguments
-        return SourceKitEditorPreview.verify(source, replacing: file.path, compilerArguments: arguments) { path, args in
-            let revised = SourceKitExpressionTypes(file: path, compilerArguments: args)
-            guard revised[proposed] == "Swift.Optional<Foundation.Date>" else { return false }
-            let offset = start + "try? ".utf8.count + url.utf8.count
-            let tokens = proposed.tokens(viewMode: .sourceAccurate).filter {
-                $0.positionAfterSkippingLeadingTrivia.utf8Offset >= offset
-            }
-            let symbols = FoundationFileSymbols(path: path, arguments: args)
-            guard let read = tokens.first(where: { $0.text == "resourceValues" }),
-                  symbols.isFoundation(read, owner: .url, matching: { $0 == "resourceValues(forKeys:)" }),
-                  let key = tokens.first(where: { $0.text == resource + "Key" }),
-                  let value = tokens.first(where: { $0.text == resource }) else { return false }
-            return key.refersToSystemSymbol(named: key.text, inModules: ["Foundation.NSURL", "Foundation"],
-                                            in: path, compilerArguments: args) &&
-                value.refersToSystemSymbol(named: resource, inModules: ["Foundation", "FoundationEssentials"],
-                                           in: path, compilerArguments: args)
-        }
+        let preview = FileURLDatePreview(file: file, bytes: bytes)
+        return preview.verify(resource, from: url, suppressingErrors: true, replacing: start..<end, returns: hasBinding)
     }
 }
 
