@@ -34,6 +34,14 @@ struct LegacyConstructorRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LegacyEncryptionChoiceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyEncryptionChoiceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyHashingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }

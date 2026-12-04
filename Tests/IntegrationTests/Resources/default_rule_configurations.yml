@@ -603,6 +603,13 @@ legacy_constructor:
   meta:
     opt-in: false
     correctable: true
+legacy_encryption_choice:
+  severity: warning
+  unauthenticated_writer_usrs: []
+  compatibility_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 legacy_hashing:
   severity: warning
   meta:
