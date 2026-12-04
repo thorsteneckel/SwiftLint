@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OuterLoopContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OuterLoopContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OverriddenSuperCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateActionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateActionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateOutletRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateOutletRule.description)
     }
 }
