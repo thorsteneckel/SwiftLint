@@ -1,5 +1,3 @@
-import Foundation
-import SourceKittenFramework
 import SwiftLintCore
 import SwiftParser
 import SwiftSyntax
@@ -43,25 +41,14 @@ struct PreferNonzeroBitCountRule: AnalyzerRule {
         let types = SourceKitExpressionTypes(file: path, compilerArguments: compilerArguments)
         return visitor.candidates.compactMap { candidate in
             guard let type = types[candidate.operand], Self.unsignedTypes.contains(type),
-                  candidate.symbols.allSatisfy({ isStandard($0, file: path, compilerArguments: compilerArguments) })
+                  candidate.symbols.allSatisfy({ symbol in
+                      symbol.token.refersToStandardLibrarySymbol(named: symbol.name, in: path,
+                                                                 compilerArguments: compilerArguments)
+                  })
             else { return nil }
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: candidate.start))
         }
-    }
-
-    private func isStandard(
-        _ symbol: (token: TokenSyntax, name: String),
-        file: URL,
-        compilerArguments: [String]
-    ) -> Bool {
-        let offset = ByteCount(symbol.token.positionAfterSkippingLeadingTrivia.utf8Offset)
-        let request = Request.cursorInfoWithoutSymbolGraph(
-            file: file.filepath, offset: offset, arguments: compilerArguments
-        )
-        guard let info = try? request.sendIfNotDisabled() else { return false }
-        return info["key.is_system"]?.isEqualTo(true) == true &&
-            info["key.modulename"]?.isEqualTo("Swift") == true && info["key.name"]?.isEqualTo(symbol.name) == true
     }
 
     private static let unsignedTypes: Set<String> = [
