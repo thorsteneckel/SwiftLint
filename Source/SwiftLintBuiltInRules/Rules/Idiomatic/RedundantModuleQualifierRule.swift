@@ -105,8 +105,9 @@ private extension RedundantModuleQualifierRule {
         let secondary: [String]
 
         init?(_ info: SourceKittenDictionary) {
-            guard let usr = info.usr, let kind = info.kind, let module = info.moduleName else { return nil }
-            let secondary = info.secondarySymbols.compactMap(\.usr)
+            guard let usr = info.value["key.usr"] as? String, let kind = info.kind,
+                  let module = info.moduleName else { return nil }
+            let secondary = info.secondarySymbols.compactMap { $0.value["key.usr"] as? String }
             guard secondary.count == info.secondarySymbols.count else { return nil }
             self.usr = usr
             self.kind = kind
