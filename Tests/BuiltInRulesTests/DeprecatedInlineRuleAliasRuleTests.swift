@@ -38,6 +38,13 @@ struct DeprecatedInlineRuleAliasRuleTests {
     }
 
     @Test
+    func ignoresUnknownRuleIdentifiers() {
+        let source = "// swiftlint:disable:next unknown_rule"
+        let file = SwiftLintFile(contents: source)
+        #expect(DeprecatedInlineRuleAliasRule().validate(file: file).isEmpty)
+    }
+
+    @Test
     func multipleAliasesAreReportedOncePerCommand() {
         let source = "// swiftlint:disable if_let_shadowing variable_name"
         let violations = DeprecatedInlineRuleAliasRule().validate(file: SwiftLintFile(contents: source))
