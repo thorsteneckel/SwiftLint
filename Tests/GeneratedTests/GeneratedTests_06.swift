@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DirectoryListingOrderAssertionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DirectoryListingOrderAssertionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectoryPathPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocCOuterWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocCOuterWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocCParagraphBoundaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocCParagraphBoundaryRule.description)
     }
 }

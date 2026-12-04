@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferZeroOverExplicitInitRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferZeroOverExplicitInitRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferredStringMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReadUnusedPrefixedVariableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReadUnusedPrefixedVariableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReassignedCatchBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReassignedCatchBindingRule.description)
     }
 }

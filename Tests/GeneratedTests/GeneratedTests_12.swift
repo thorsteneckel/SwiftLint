@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalLiteralRandomBoundsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalOperandsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidFormatConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidFormatConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidRegexPatternRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidRegexPatternRule.description)
     }
 }

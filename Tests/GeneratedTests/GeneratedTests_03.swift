@@ -186,6 +186,14 @@ struct CompilerProtocolInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ComplementaryArrayFiltersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ComplementaryArrayFiltersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CompoundExpectConjunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ComputedFloatingPointEqualityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ComputedFloatingPointEqualityRule.description)
     }
 }

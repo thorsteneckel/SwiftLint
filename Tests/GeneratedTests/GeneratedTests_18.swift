@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OperatorLinebreakRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OperatorLinebreakRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OperatorUsageWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PossibleRawStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PossibleRawStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PredicateMethodNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PredicateMethodNameRule.description)
     }
 }

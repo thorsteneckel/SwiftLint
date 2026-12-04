@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MemberAfterOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemberAfterOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MemoizedFieldNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MutableFoundationArrayEnumerationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MutableFoundationArrayEnumerationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MutableModuleVariableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MutableModuleVariableRule.description)
     }
 }

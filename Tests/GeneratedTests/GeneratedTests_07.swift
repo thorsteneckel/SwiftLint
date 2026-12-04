@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocCParagraphBoundaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCParagraphBoundaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCRedundantFunctionIntroductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCatchHandlerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCatchHandlerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCollectionFactoryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionFactoryRule.description)
     }
 }

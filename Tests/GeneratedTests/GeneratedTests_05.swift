@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConvenienceTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConvenienceTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CooperativeDescriptorWaitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DirectoryEnumeratorEmptinessRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DirectoryEnumeratorEmptinessRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DirectoryListingOrderAssertionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DirectoryListingOrderAssertionRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the opt-in `complementary_array_filters` analyzer rule for targets using Apple Swift Algorithms.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `key_generation_profile` analyzer rule for Apple key generation.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

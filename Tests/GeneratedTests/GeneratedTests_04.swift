@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ComputedFloatingPointEqualityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ComputedFloatingPointEqualityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConditionKeywordSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ControlStatementRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ControlStatementRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConvenienceTypeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConvenienceTypeRule.description)
     }
 }

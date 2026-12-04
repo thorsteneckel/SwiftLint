@@ -382,6 +382,11 @@ compiler_protocol_init:
   meta:
     opt-in: false
     correctable: false
+complementary_array_filters:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compound_expect_conjunction:
   severity: warning
   meta:

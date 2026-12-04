@@ -77,6 +77,7 @@ public let builtInRules: [any Rule.Type] = [
     CompactMapClassCastRule.self,
     CompactShortFunctionSignatureRule.self,
     CompilerProtocolInitRule.self,
+    ComplementaryArrayFiltersRule.self,
     CompoundExpectConjunctionRule.self,
     ComputedAccessorsOrderRule.self,
     ComputedFloatingPointEqualityRule.self,
