@@ -50,6 +50,14 @@ struct TrailingWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TransportDateFormatterTimeZoneRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TransportDateFormatterTimeZoneRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TypeBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnownedVariableCaptureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnownedVariableCaptureRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnprotectedLockReleaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnprotectedLockReleaseRule.description)
     }
 }

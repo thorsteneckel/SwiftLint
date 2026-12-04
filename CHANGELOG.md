@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `transport_date_formatter_time_zone` analyzer rule to detect
+  missing time zones on formatters for configured wire formats.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_do_scope` analyzer rule to detect standalone do blocks containing
   only simple control transfers or assignments to ordinary scalar locals.  
   [thorsteneckel](https://github.com/thorsteneckel)
