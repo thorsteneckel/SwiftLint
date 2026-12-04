@@ -16,6 +16,18 @@ struct ServerTrustDecisionRule: AnalyzerRule {
             not evaluate the trust. Unrecognized checks request review. The analyzer follows direct delegate
             completions, explicit async tuple returns, immutable aliases and if/guard paths in session and
             task challenges.
+
+            For `func validateLocally(_ candidate: SecTrust) -> Bool` in module `main`, this `.swiftlint.yml`
+            records the exact helper after review has established that it checks `candidate` and returns the
+            result. For another target, obtain that declaration's SourceKit USR (`key.usr`).
+
+            ```yaml
+            analyzer_rules:
+              - server_trust_decision
+            server_trust_decision:
+              trusted_validator_usrs:
+                - 's:4main15validateLocallyySbSo11SecTrustRefaF'
+            ```
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
