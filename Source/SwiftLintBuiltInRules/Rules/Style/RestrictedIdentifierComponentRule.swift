@@ -4,7 +4,7 @@ import SwiftLintCore
 import SwiftSyntax
 
 struct RestrictedIdentifierComponentRule: AnalyzerRule {
-    var configuration = IdentifierComponentConfiguration()
+    var configuration = RestrictedIdentifierComponentConfiguration()
 
     private static let exampleConfig = ["terms": ["legacy"]]
 
