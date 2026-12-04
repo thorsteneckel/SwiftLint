@@ -208,6 +208,7 @@ public let builtInRules: [any Rule.Type] = [
     StrictFilePrivateRule.self,
     StrongIBOutletRule.self,
     SuperfluousElseRule.self,
+    SwiftLintFileSourcePathRule.self,
     SwitchCaseAlignmentRule.self,
     SwitchCaseOnNewlineRule.self,
     SyntacticSugarRule.self,

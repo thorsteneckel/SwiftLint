@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `swiftlint_file_source_path` analyzer rule to detect
+  indirect source path access through SourceKitten or a newly constructed diagnostic location.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
