@@ -129,6 +129,13 @@ computed_accessors_order:
   meta:
     opt-in: false
     correctable: false
+concatenated_tar_reader:
+  severity: warning
+  archive_modules: ["CArchive"]
+  bounded_readers: []
+  meta:
+    opt-in: true
+    correctable: false
 conditional_returns_on_newline:
   severity: warning
   if_only: false

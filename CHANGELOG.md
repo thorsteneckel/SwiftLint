@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `concatenated_tar_reader` analyzer rule to detect
+  explicit TAR concatenation without a verified bounded importer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
