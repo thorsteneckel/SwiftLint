@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an `unchecked_record_chunks` analyzer rule to detect a short final chunk
+  in an API that documents a fixed record width.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
