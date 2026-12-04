@@ -231,8 +231,7 @@ private extension TokenSyntax {
         )
         guard let info = try? request.sendIfNotDisabled(),
               info["key.kind"]?.isEqualTo("source.lang.swift.ref.var.static") == true,
-              let source = info["key.filepath"] as? String, source == file.filepath ||
-                  URL(fileURLWithPath: source).resolvingSymlinksInPath() == file.resolvingSymlinksInPath(),
+              file.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let offset = info["key.offset"] as? Int64 else { return nil }
         return Int(offset)
     }
