@@ -34,6 +34,14 @@ struct RedundantDiscardableLetRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantDoScopeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantDoScopeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantFinalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }

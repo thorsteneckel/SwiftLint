@@ -180,6 +180,7 @@ public let builtInRules: [any Rule.Type] = [
     ReduceBooleanRule.self,
     ReduceIntoRule.self,
     RedundantDiscardableLetRule.self,
+    RedundantDoScopeRule.self,
     RedundantFinalRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
