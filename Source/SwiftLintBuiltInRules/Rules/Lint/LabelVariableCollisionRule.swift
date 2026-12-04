@@ -10,7 +10,7 @@ struct LabelVariableCollisionRule: Rule {
     static let description = RuleDescription(
         identifier: "label_variable_collision",
         name: "Label Variable Collision",
-        description: "A jump label should be distinct from the local variables visible at the jump.",
+        description: "A jump label should be distinct from the local variables visible at the jump",
         rationale: """
             A label identifies the target of a `break` or `continue`. Giving a local variable or parameter the \
             same name can make it harder to distinguish the two when reading the jump. This rule checks the \
