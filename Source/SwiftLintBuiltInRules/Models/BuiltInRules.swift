@@ -211,6 +211,7 @@ public let builtInRules: [any Rule.Type] = [
     FileURLMetadataDatesRule.self,
     FileURLParentDirectoryRule.self,
     FileURLPathExtensionRule.self,
+    FileURLReachabilityRule.self,
     FileURLRegularFileCheckRule.self,
     FileURLRegularSizeRule.self,
     FileURLSymbolicLinkCheckRule.self,

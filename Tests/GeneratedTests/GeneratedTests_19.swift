@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantJoinedStringMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantJoinedStringMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJumpLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RequiredEnumCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RequiredEnumCaseRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RequiredEnvironmentValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RequiredEnvironmentValueRule.description)
     }
 }

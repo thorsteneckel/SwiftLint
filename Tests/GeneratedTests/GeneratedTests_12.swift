@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyHashingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyHashingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyMultipleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ManualVersionComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ManualVersionComponentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MarkRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MarkRule.description)
     }
 }

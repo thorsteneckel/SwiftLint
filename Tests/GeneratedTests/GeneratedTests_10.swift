@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FormatArgumentPositioningRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FormatArgumentPositioningRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FormatArgumentTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IncompatibleConcurrencyAnnotationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IndentationWidthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IndentationWidthRule.description)
     }
 }

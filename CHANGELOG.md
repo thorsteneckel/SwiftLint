@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `file_url_reachability` analyzer rule for file status checks that explicitly include symbolic links.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `blocking_event_loop_call` analyzer rule to detect
   blocking waits and synchronous I/O in SwiftNIO handler callbacks and event-loop tasks.  
   [thorsteneckel](https://github.com/thorsteneckel)

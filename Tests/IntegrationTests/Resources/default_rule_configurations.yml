@@ -1122,6 +1122,11 @@ file_url_path_extension:
   meta:
     opt-in: true
     correctable: false
+file_url_reachability:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_url_regular_file_check:
   severity: warning
   meta:

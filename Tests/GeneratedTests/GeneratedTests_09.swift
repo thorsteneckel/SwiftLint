@@ -58,6 +58,14 @@ struct FileURLPathExtensionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileURLReachabilityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileURLReachabilityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileURLRegularFileCheckRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FormatArgumentCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FormatArgumentCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FormatArgumentPositioningRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FormatArgumentPositioningRule.description)
     }
 }
