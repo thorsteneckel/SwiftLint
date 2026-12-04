@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct URLSessionTimeoutBudgetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(URLSessionTimeoutBudgetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnavailableConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedVoidExpressionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ValidIBInspectableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ValidIBInspectableRule.description)
     }
 }

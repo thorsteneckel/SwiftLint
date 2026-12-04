@@ -398,6 +398,7 @@ public let builtInRules: [any Rule.Type] = [
     ReturnArrowWhitespaceRule.self,
     ReturnCountRule.self,
     ReturnValueFromVoidFunctionRule.self,
+    ScalarIdentityConversionRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
     SemicolonSpacingRule.self,

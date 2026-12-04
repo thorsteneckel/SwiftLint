@@ -720,6 +720,7 @@
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
 * Add the `redundant_scalar_literal_initializer` analyzer rule for redundant type names around scalar literals.
+* Add the `scalar_identity_conversion` analyzer rule for redundant standard same-type scalar initializers.
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

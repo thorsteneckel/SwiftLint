@@ -154,6 +154,14 @@ struct ReturnValueFromVoidFunctionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ScalarIdentityConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ScalarIdentityConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandOperatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOptionalBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOptionalBindingRule.description)
     }
 }
