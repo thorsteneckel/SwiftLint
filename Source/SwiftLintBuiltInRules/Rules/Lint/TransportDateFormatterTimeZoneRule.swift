@@ -21,6 +21,27 @@ struct TransportDateFormatterTimeZoneRule: AnalyzerRule {
             epoch timestamps and reads of the current time can have other requirements.
             """,
         kind: .lint,
+        nonTriggeringExamples: [
+            """
+            import Foundation
+            func parse(_ text: String) {
+                let formatter = DateFormatter()
+                formatter.timeZone = TimeZone(secondsFromGMT: 0)
+                formatter.dateFormat = "yyyy-MM-dd HH:mm"
+                _ = formatter.date(from: text)
+            }
+            """.asExample(configuration: ["transport_formats": ["yyyy-MM-dd HH:mm"]]),
+        ],
+        triggeringExamples: [
+            """
+            import Foundation
+            func parse(_ text: String) {
+                let formatter = DateFormatter()
+                formatter.dateFormat = "yyyy-MM-dd HH:mm"
+                _ = formatter.↓date(from: text)
+            }
+            """.asExample(configuration: ["transport_formats": ["yyyy-MM-dd HH:mm"]]),
+        ],
         requiresFileOnDisk: true
     )
 
