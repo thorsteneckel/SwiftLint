@@ -449,6 +449,7 @@ public let builtInRules: [any Rule.Type] = [
     PrivateActionRule.self,
     PrivateOutletRule.self,
     PrivateOverFilePrivateRule.self,
+    PrivateStaticHelperRule.self,
     PrivateSubjectRule.self,
     PrivateSwiftUIStatePropertyRule.self,
     PrivateUnitTestRule.self,

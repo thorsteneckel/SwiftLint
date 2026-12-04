@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SourceFileChildPathRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SourceFileChildPathRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SourcePathLogGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SymbolicLinkDestinationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SymbolicLinkDestinationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SyntacticSugarRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SyntacticSugarRule.description)
     }
 }

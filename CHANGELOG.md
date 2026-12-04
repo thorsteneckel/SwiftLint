@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `private_static_helper` analyzer rule to identify private scalar helpers
+  whose direct call sites can all use a static method.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `direct_data_file_write` analyzer rule for complete Foundation data writes.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 
