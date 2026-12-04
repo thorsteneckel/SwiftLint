@@ -138,6 +138,14 @@ struct UnavailableFunctionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnchangedReduceAccumulatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnchangedReduceAccumulatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnneededSynthesizedInitializerRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnneededSynthesizedInitializerRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededThrowsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededThrowsRule.description)
     }
 }

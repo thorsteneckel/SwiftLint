@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unchanged_reduce_accumulator` analyzer rule for reductions that only return their accumulator.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `static_package_metadata` analyzer rule to detect
   static graph assignments immediately after a Swift package initializer.  
   [thorsteneckel](https://github.com/thorsteneckel)
