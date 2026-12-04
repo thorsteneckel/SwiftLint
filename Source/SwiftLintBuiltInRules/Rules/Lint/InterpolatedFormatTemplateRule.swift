@@ -127,7 +127,7 @@ private extension InterpolatedFormatTemplateRule {
                 } else {
                     let info = StandardStringInterpolation.symbol(at: reference, path: path, compilerArguments: args)
                     guard info?.kind == "source.lang.swift.ref.var.local",
-                          info?.value["key.filepath"] as? String == path.filepath,
+                          path.matchesSourceKitFilePath(info?.value["key.filepath"] as? String),
                           let offset = info?.value["key.offset"] as? Int64,
                           let name = file.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset)))
                     else { return false }
