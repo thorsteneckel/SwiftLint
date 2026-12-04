@@ -18,8 +18,8 @@ struct ASCIIScalarCharacterGroupRuleTests {
                 _ = set.contains(scalar)
                 _ = CharacterSet(charactersIn: "0123456789ABCDEFabcdef").contains(scalar)
                 _ = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz").contains(scalar)
-                _ = CharacterSet(charactersIn: "0123456789０").contains(scalar)
-                _ = CharacterSet(charactersIn: "abcdefghijklmnopqrsſuvwxyz").contains(scalar)
+                _ = CharacterSet(charactersIn: "0123456789\u{FF10}").contains(scalar)
+                _ = CharacterSet(charactersIn: "abcdefghijklmnopqrs\u{017F}uvwxyz").contains(scalar)
                 _ = CharacterSet.decimalDigits.contains(scalar)
                 _ = "0123456789".contains(Character(scalar))
             }
