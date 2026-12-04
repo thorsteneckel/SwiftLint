@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(FoundationXML)
-import FoundationXML
-#endif
 import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
@@ -11,13 +8,14 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
 
     static let description = RuleDescription(
         identifier: "debug_only_zip_length_check",
-        name: "Debug-Only Zip Length Check",
+        name: "Unchecked Zip Length Contract",
         description: "Use a production check for the documented equal-length requirement before zipping these arrays",
         rationale: """
             Swift's zip stops at the shorter input. A debug assertion cannot validate a documented equal-length
             precondition in a normal optimized build. Use precondition or validate the input and report an error.
             This analyzer checks public functions whose two array parameters are compared in a DocC Precondition,
-            checked with assert and then returned as a zip sequence, an array of pairs or a dictionary.
+            checked with assert and then zipped. It also checks direct zip-map returns that omit the length check.
+            A mapped zip still truncates before the transformation gets a chance to process unmatched elements.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
@@ -38,6 +36,12 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
                 return Array(zip(keys, values))
             }
             """,
+            """
+            /// - Precondition: lhs.count == rhs.count.
+            public func sum(_ lhs: [Int], _ rhs: [Int]) -> [Int] {
+                return ↓zip(lhs, rhs).map { $0 + $1 }
+            }
+            """,
         ]),
         requiresFileOnDisk: true
     )
@@ -56,7 +60,7 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
         return visitor.functions.compactMap { function in
             guard function.requiresEqualLengths(types: types, path: path, arguments: compilerArguments)
             else { return nil }
-            let position = function.assertion.positionAfterSkippingLeadingTrivia
+            let position = function.diagnostic.positionAfterSkippingLeadingTrivia
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: position))
         }
@@ -73,53 +77,54 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
 
 private struct PairingFunction {
     let name: TokenSyntax
-    let assertion: TokenSyntax
-    let left: MemberAccessExprSyntax
-    let right: MemberAccessExprSyntax
-    let equality: TokenSyntax
-    let zip: TokenSyntax
-    let output: (type: TokenSyntax, initializer: String)?
+    let parameters: Set<String>
+    let check: DebugCountCheck?
+    let pair: PairingResult
+
+    var diagnostic: TokenSyntax { check?.assertion ?? pair.zip }
 
     init?(_ function: FunctionDeclSyntax) {
-        let parameters = function.signature.parameterClause.parameters
+        let inputs = function.signature.parameterClause.parameters
+        let names = Set(inputs.map { ($0.secondName ?? $0.firstName).text })
         guard function.modifiers.contains(keyword: .public),
-              function.parent?.parent?.parent?.is(SourceFileSyntax.self) == true,
-              parameters.count == 2, let body = function.body?.statements, body.count == 2,
-              let check = body.first?.item.as(FunctionCallExprSyntax.self),
-              let assertion = check.calledExpression.lastToken(viewMode: .sourceAccurate), assertion.text == "assert",
-              let condition = check.arguments.first?.expression.as(InfixOperatorExprSyntax.self),
-              let left = condition.leftOperand.as(MemberAccessExprSyntax.self), left.declName.baseName.text == "count",
-              let right = condition.rightOperand.as(MemberAccessExprSyntax.self),
-              right.declName.baseName.text == "count",
-              let lhs = left.base?.as(DeclReferenceExprSyntax.self)?.baseName.text,
-              let rhs = right.base?.as(DeclReferenceExprSyntax.self)?.baseName.text, lhs != rhs,
-              Set(parameters.map { ($0.secondName ?? $0.firstName).text }) == Set([lhs, rhs]),
-              let comparison = condition.operator.as(BinaryOperatorExprSyntax.self)?.operator, comparison.text == "==",
-              let result = body.last?.item.as(ReturnStmtSyntax.self)?.expression?.as(FunctionCallExprSyntax.self),
-              let pair = PairingResult(result, inputs: [lhs, rhs]) else { return nil }
+              function.parent?.parent?.parent?.is(SourceFileSyntax.self) == true, inputs.count == 2, names.count == 2,
+              let body = function.body?.statements, let last = body.last?.item,
+              let expression = last.as(ReturnStmtSyntax.self)?.expression ?? last.as(ExprSyntax.self),
+              let result = expression.as(FunctionCallExprSyntax.self),
+              let pair = PairingResult(result, inputs: names) else { return nil }
+        if body.count == 2, let first = body.first?.item.as(FunctionCallExprSyntax.self),
+           let check = DebugCountCheck(first, inputs: names), pair.map == nil || first.arguments.count == 1 {
+            self.check = check
+        } else if body.count == 1, pair.map != nil, function.attributes.isEmpty,
+                  inputs.allSatisfy({ $0.attributes.isEmpty && !$0.type.is(AttributedTypeSyntax.self) }) {
+            check = nil
+        } else {
+            return nil
+        }
         name = function.name
-        self.assertion = assertion
-        self.left = left
-        self.right = right
-        equality = comparison
-        zip = pair.zip
-        output = pair.output
+        parameters = names
+        self.pair = pair
+    }
+
+    private func hasContract(in xml: String) -> Bool {
+        let operands = Set(parameters.map { $0 + ".count" })
+        return DocCommentPreconditions.paragraphs(in: xml).contains { text in
+            let parts = text.components(separatedBy: "==").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            return parts.count == 2 && Set(parts) == operands
+        }
     }
 
     func requiresEqualLengths(types: SourceKitExpressionTypes, path: URL, arguments: [String]) -> Bool {
-        guard let lhs = left.base, let rhs = right.base,
-              types[lhs]?.hasPrefix("Swift.Array<") == true, types[rhs]?.hasPrefix("Swift.Array<") == true,
-              [left.declName.baseName, right.declName.baseName].allSatisfy({
-                  $0.refersToStandardLibrarySymbol(named: "count", in: path, compilerArguments: arguments)
-              }),
-              equality.refersToStandardLibrarySymbol(named: "==(_:_:)", in: path, compilerArguments: arguments),
-              assertion.refersToStandardLibrarySymbol(named: "assert(_:_:file:line:)", in: path,
-                                                      compilerArguments: arguments),
-              zip.refersToStandardLibrarySymbol(named: "zip(_:_:)", in: path, compilerArguments: arguments),
+        guard pair.inputs.allSatisfy({ types[$0]?.hasPrefix("Swift.Array<") == true }),
+              pair.zip.refersToStandardLibrarySymbol(named: "zip(_:_:)", in: path, compilerArguments: arguments),
               let xml = name.symbol(in: path, arguments: arguments)?["key.doc.full_as_xml"] as? String,
-              EqualLengthContract.matches(xml, names: [lhs.trimmedDescription, rhs.trimmedDescription])
+              hasContract(in: xml),
+              check?.isStandard(path: path, arguments: arguments) != false
         else { return false }
-        guard let output else { return true }
+        if let map = pair.map {
+            return map.refersToStandardLibrarySymbol(named: "map(_:)", in: path, compilerArguments: arguments)
+        }
+        guard let output = pair.output else { return true }
         let info = output.type.symbol(in: path, arguments: arguments)
         guard info?["key.is_system"]?.isEqualTo(true) == true, info?["key.modulename"]?.isEqualTo("Swift") == true,
               let selected = info?["key.secondary_symbols"] as? [[String: any SourceKitRepresentable]]
@@ -132,78 +137,76 @@ private struct PairingFunction {
     }
 }
 
+private struct DebugCountCheck {
+    let assertion: TokenSyntax
+    let equality: TokenSyntax
+    let counts: [TokenSyntax]
+
+    init?(_ check: FunctionCallExprSyntax, inputs: Set<String>) {
+        guard let assertion = check.calledExpression.lastToken(viewMode: .sourceAccurate), assertion.text == "assert",
+              let condition = check.arguments.first?.expression.as(InfixOperatorExprSyntax.self),
+              let left = condition.leftOperand.as(MemberAccessExprSyntax.self), left.declName.baseName.text == "count",
+              let right = condition.rightOperand.as(MemberAccessExprSyntax.self),
+              right.declName.baseName.text == "count",
+              let lhs = left.base?.as(DeclReferenceExprSyntax.self)?.baseName.text,
+              let rhs = right.base?.as(DeclReferenceExprSyntax.self)?.baseName.text, Set([lhs, rhs]) == inputs,
+              let comparison = condition.operator.as(BinaryOperatorExprSyntax.self)?.operator, comparison.text == "=="
+        else { return nil }
+        self.assertion = assertion
+        equality = comparison
+        counts = [left.declName.baseName, right.declName.baseName]
+    }
+
+    func isStandard(path: URL, arguments: [String]) -> Bool {
+        let standardCounts = counts.allSatisfy {
+            $0.refersToStandardLibrarySymbol(named: "count", in: path, compilerArguments: arguments)
+        }
+        return standardCounts &&
+            equality.refersToStandardLibrarySymbol(named: "==(_:_:)", in: path, compilerArguments: arguments) &&
+            assertion.refersToStandardLibrarySymbol(named: "assert(_:_:file:line:)", in: path,
+                                                    compilerArguments: arguments)
+    }
+}
+
 private struct PairingResult {
     let zip: TokenSyntax
+    let inputs: [ExprSyntax]
+    let map: TokenSyntax?
     let output: (type: TokenSyntax, initializer: String)?
 
     init?(_ result: FunctionCallExprSyntax, inputs: Set<String>) {
-        guard let name = result.calledExpression.lastToken(viewMode: .sourceAccurate), result.trailingClosure == nil
-        else { return nil }
+        guard let name = result.calledExpression.lastToken(viewMode: .sourceAccurate) else { return nil }
         let zipped: FunctionCallExprSyntax
-        if name.text == "zip" {
+        if let member = result.calledExpression.as(MemberAccessExprSyntax.self), name.text == "map",
+           let call = member.base?.as(FunctionCallExprSyntax.self),
+           let transform = result.trailingClosure ??
+             result.arguments.onlyElement?.expression.as(ClosureExprSyntax.self),
+           result.additionalTrailingClosures.isEmpty, result.trailingClosure == nil || result.arguments.isEmpty,
+           transform.signature?.capture == nil, transform.signature?.attributes.isEmpty != false {
+            map = name
+            output = nil
+            zipped = call
+        } else if name.text == "zip", result.trailingClosure == nil {
+            map = nil
             output = nil
             zipped = result
         } else {
-            guard let argument = result.arguments.onlyElement,
-                  let call = argument.expression.as(FunctionCallExprSyntax.self)
-            else { return nil }
+            guard result.trailingClosure == nil, let argument = result.arguments.onlyElement,
+                  let call = argument.expression.as(FunctionCallExprSyntax.self) else { return nil }
             switch (name.text, argument.label?.text) {
             case ("Array", nil): output = (name, "init(_:)")
             case ("Dictionary", "uniqueKeysWithValues"): output = (name, "init(uniqueKeysWithValues:)")
             default: return nil
             }
+            map = nil
             zipped = call
         }
         let names = zipped.arguments.compactMap { $0.expression.as(DeclReferenceExprSyntax.self)?.baseName.text }
         guard let zip = zipped.calledExpression.lastToken(viewMode: .sourceAccurate), zip.text == "zip",
-              zipped.arguments.count == 2, zipped.arguments.allSatisfy({ $0.label == nil }),
-              Set(names) == inputs
+              zipped.arguments.count == 2, zipped.arguments.allSatisfy({ $0.label == nil }), Set(names) == inputs
         else { return nil }
         self.zip = zip
-    }
-}
-
-private final class EqualLengthContract: NSObject, XMLParserDelegate {
-    private var elements = [String]()
-    private var paragraph: String?
-    private var found = false
-    private let operands: Set<String>
-
-    private init(names: Set<String>) { operands = Set(names.map { $0 + ".count" }) }
-
-    static func matches(_ xml: String, names: Set<String>) -> Bool {
-        let delegate = EqualLengthContract(names: names)
-        let parser = XMLParser(data: Data(xml.utf8))
-        parser.delegate = delegate
-        return parser.parse() && delegate.found
-    }
-
-    func parser(
-        _: XMLParser,
-        didStartElement name: String,
-        namespaceURI _: String?,
-        qualifiedName _: String?,
-        attributes _: [String: String]
-    ) {
-        elements.append(name)
-        if elements.suffix(4) == ["CommentParts", "Discussion", "Precondition", "Para"] {
-            paragraph = ""
-        } else if name != "codeVoice" {
-            paragraph = nil
-        }
-    }
-
-    func parser(_: XMLParser, foundCharacters characters: String) { paragraph?.append(characters) }
-
-    func parser(_: XMLParser, didEndElement name: String, namespaceURI _: String?, qualifiedName _: String?) {
-        if name == "Para", var text = paragraph {
-            text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            if text.last == "." { text.removeLast() }
-            let parts = text.components(separatedBy: "==").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            found = found || (parts.count == 2 && Set(parts) == operands)
-            paragraph = nil
-        }
-        elements.removeLast()
+        self.inputs = zipped.arguments.map(\.expression)
     }
 }
 
