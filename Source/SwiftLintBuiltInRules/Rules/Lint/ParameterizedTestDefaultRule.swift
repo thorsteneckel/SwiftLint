@@ -1,6 +1,7 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
+import SwiftParser
 import SwiftSyntax
 
 struct ParameterizedTestDefaultRule: AnalyzerRule {
@@ -115,9 +116,9 @@ private extension ParameterizedTestDefaultRule {
         }
 
         func verifiesCalls(_ references: [DeclReferenceExprSyntax], context: Context) -> Bool {
-            guard let usr = context.symbol(declaration.name)?.usr else { return false }
+            guard let usr = context.symbol(declaration.name)?.symbolIdentifier else { return false }
             return references.allSatisfy { reference in
-                guard let used = context.symbol(reference.baseName)?.usr else { return false }
+                guard let used = context.symbol(reference.baseName)?.symbolIdentifier else { return false }
                 if usr != used { return true }
                 let expression = reference.parent?.as(MemberAccessExprSyntax.self).map(ExprSyntax.init) ??
                     ExprSyntax(reference)
@@ -134,7 +135,7 @@ private extension ParameterizedTestDefaultRule {
                 guard parameter.modifiers.isEmpty, parameter.ellipsis == nil, parameter.attributes.isEmpty,
                       let name = parameter.type.as(IdentifierTypeSyntax.self)?.name ??
                           parameter.type.as(MemberTypeSyntax.self)?.name,
-                      let type = context.symbol(name)?.usr else { return false }
+                      let type = context.symbol(name)?.symbolIdentifier else { return false }
                 return literals.allSatisfy { Self.literalType($0) == type } &&
                     parameter.defaultValue.map { Self.literalType($0.value) == type } != false
             }
