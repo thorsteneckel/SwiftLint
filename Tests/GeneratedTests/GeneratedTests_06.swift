@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DiscouragedNoneNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscouragedNoneNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateImportsRule.description)
     }
 }

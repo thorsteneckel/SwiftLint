@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IBInspectableInExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IBInspectableInExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InterpolatedStringLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InterpolatedStringLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidFopenModeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidFopenModeRule.description)
     }
 }

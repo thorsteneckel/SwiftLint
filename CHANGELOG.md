@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `ambiguous_multiline_closure_call` analyzer rule to detect
+  aligned, immediately invoked trailing closures with a second valid statement boundary.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `shared_dictionary_counter` analyzer rule to detect an expectation of independent
   values when two dictionary keys point to the same mutable counter.  
   [thorsteneckel](https://github.com/thorsteneckel)

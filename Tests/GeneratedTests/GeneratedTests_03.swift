@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ClosureParameterPositionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosureParameterPositionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ConditionalReturnsOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ConditionalReturnsOnNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalSelfAssignmentBranchRule.description)
     }
 }

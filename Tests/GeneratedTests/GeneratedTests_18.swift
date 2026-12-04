@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferElseIfRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferElseIfRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferEnumeratedCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PrivateStaticHelperRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PrivateStaticHelperRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PrivateSubjectRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PrivateSubjectRule.description)
     }
 }

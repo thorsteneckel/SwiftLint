@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ConditionalSelfAssignmentBranchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ConditionalSelfAssignmentBranchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ConfusableCommentScalarRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DependentRuleMessageExpectationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DependentRuleMessageExpectationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DeploymentTargetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DeploymentTargetRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct BlankLineAfterGuardRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(BlankLineAfterGuardRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct BlankLineAfterMultilineConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ClosureParameterInSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ClosureParameterInSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ClosureParameterPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ClosureParameterPositionRule.description)
     }
 }

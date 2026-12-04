@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MemoizedFieldNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemoizedFieldNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NSLocalizedStringKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NSLocalizedStringKeyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NSLocalizedStringRequireBundleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NSLocalizedStringRequireBundleRule.description)
     }
 }

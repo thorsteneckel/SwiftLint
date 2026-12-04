@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileLengthRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileLengthRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileManagerCreateDirectoryURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilterOverIdentityCompactMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilterOverIdentityCompactMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FinalBareReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FinalBareReturnRule.description)
     }
 }
