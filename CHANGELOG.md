@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_paragraph_boundary` analyzer rule to detect
+  a configured documentation paragraph joined to preceding prose.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `forwarded_optional_selector` analyzer rule to check Objective-C delegate proxies.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

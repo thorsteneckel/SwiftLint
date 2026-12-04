@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedStringAffixChecksRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedStringAffixChecksRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredDeinitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SharedDictionaryCounterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SharedDictionaryCounterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SharedTestDateProviderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SharedTestDateProviderRule.description)
     }
 }

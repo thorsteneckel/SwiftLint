@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineCommaPlacementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineCommaPlacementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NestedMinMaxRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NestedMinMaxRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NestingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NestingRule.description)
     }
 }

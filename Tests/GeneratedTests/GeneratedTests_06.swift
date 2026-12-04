@@ -138,6 +138,14 @@ struct DocCOuterWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocCParagraphBoundaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocCParagraphBoundaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCRedundantFunctionIntroductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DocumentWindowAlertSheetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DocumentWindowAlertSheetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DoubleBooleanNegationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DoubleBooleanNegationRule.description)
     }
 }

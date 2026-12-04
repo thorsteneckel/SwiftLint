@@ -762,6 +762,12 @@ docc_outer_whitespace:
   meta:
     opt-in: true
     correctable: false
+docc_paragraph_boundary:
+  severity: warning
+  paragraph_starts: []
+  meta:
+    opt-in: true
+    correctable: false
 docc_redundant_function_introduction:
   severity: warning
   meta:

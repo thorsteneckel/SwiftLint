@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyParenthesesWithTrailingClosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyPrivateFinalClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExponentialNotationStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExponentialNotationStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExtensionAccessModifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExtensionAccessModifierRule.description)
     }
 }

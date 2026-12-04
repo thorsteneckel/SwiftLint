@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExtensionAccessModifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExtensionAccessModifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalXMLDocumentEntitiesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLLastPathComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLLastPathComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLMetadataDatesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLMetadataDatesRule.description)
     }
 }

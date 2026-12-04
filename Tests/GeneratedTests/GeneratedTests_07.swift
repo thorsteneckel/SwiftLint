@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DoubleBooleanNegationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DoubleBooleanNegationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DoubleCollectionReversalRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyParenthesesWithTrailingClosureRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyParenthesesWithTrailingClosureRule.description)
     }
 }
