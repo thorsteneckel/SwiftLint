@@ -1258,6 +1258,12 @@ trailing_whitespace:
   meta:
     opt-in: false
     correctable: true
+transport_utc_time_zone:
+  severity: warning
+  utc_formats: []
+  meta:
+    opt-in: true
+    correctable: false
 type_body_length:
   warning: 250
   error: 350
