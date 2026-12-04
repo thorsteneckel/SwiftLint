@@ -9,7 +9,7 @@ struct ReassignedCatchBindingRule: Rule {
     static let description = RuleDescription(
         identifier: "reassigned_catch_binding",
         name: "Reassigned Catch Binding",
-        description: "Preserve the error captured by a catch binding when deriving a replacement value.",
+        description: "Preserve the error captured by a catch binding when deriving a replacement value",
         rationale: """
             Assigning a different error to a `catch var` binding can obscure the original failure. A new local \
             can make normalization explicit. This advisory concerns direct assignment to the caught value, \
