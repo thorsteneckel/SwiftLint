@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InconsistentHashableFieldsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InconsistentHashableFieldsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IndentationWidthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LeadingZeroFileModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LeadingZeroFileModeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyCGGeometryFunctionsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyCGGeometryFunctionsRule.description)
     }
 }

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `generic_self_return` analyzer rule for private methods limited to one final concrete result.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `commutative_integer_literal_order` analyzer rule to prefer a literal on the
   right of a verified commutative integer operation.  
   [thorsteneckel](https://github.com/thorsteneckel)

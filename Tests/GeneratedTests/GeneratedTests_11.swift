@@ -34,6 +34,14 @@ struct FunctionParameterCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct GenericSelfReturnRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(GenericSelfReturnRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct GenericTypeNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IncompatibleConcurrencyAnnotationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InconsistentHashableFieldsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InconsistentHashableFieldsRule.description)
     }
 }
