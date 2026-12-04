@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NSLocalizedStringKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NSLocalizedStringKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSLocalizedStringRequireBundleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoSpaceInMethodCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoSpaceInMethodCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoSpaceInsideArrayLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoSpaceInsideArrayLiteralRule.description)
     }
 }

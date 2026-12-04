@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateEnumCasesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateEnumCasesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyXCTestMethodRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyXCTestMethodRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EndIndexSubscriptRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EndIndexSubscriptRule.description)
     }
 }

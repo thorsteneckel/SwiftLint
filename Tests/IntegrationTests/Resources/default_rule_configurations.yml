@@ -784,6 +784,11 @@ document_replacement_policy:
   meta:
     opt-in: true
     correctable: false
+document_window_alert_sheet:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 double_boolean_negation:
   severity: warning
   meta:

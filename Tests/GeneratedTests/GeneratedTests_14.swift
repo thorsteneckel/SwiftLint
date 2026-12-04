@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MemberAfterOpeningBraceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemberAfterOpeningBraceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MemoizedFieldNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MutableTaskLocalDefaultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MutableTaskLocalDefaultRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NSLocalizedStringKeyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NSLocalizedStringKeyRule.description)
     }
 }

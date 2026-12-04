@@ -170,6 +170,14 @@ struct DocumentReplacementPolicyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DocumentWindowAlertSheetRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocumentWindowAlertSheetRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DoubleBooleanNegationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateConditionsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateConditionsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateEnumCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateEnumCasesRule.description)
     }
 }

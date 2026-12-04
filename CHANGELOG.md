@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `document_window_alert_sheet` analyzer rule to suggest an AppKit sheet when
+  a document action already has its window and handles the alert response there.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `shadowed_standard_library_name` analyzer rule to review protected public Swift names.
   [thorsteneckel](https://github.com/thorsteneckel)
 
