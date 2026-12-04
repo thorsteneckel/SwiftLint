@@ -183,8 +183,7 @@ private extension TokenSyntax {
     func localDeclaration(in path: URL, arguments: [String]) -> Int? {
         guard let info = cursor(in: path, arguments: arguments),
               info["key.kind"]?.isEqualTo("source.lang.swift.ref.var.local") == true,
-              let file = info["key.filepath"] as? String, file == path.filepath ||
-                  URL(fileURLWithPath: file).resolvingSymlinksInPath() == path.resolvingSymlinksInPath(),
+              path.matchesSourceKitFilePath(info["key.filepath"] as? String),
               let declaration = info["key.offset"] as? Int64 else { return nil }
         return Int(declaration)
     }
