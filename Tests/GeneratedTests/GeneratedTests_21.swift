@@ -42,6 +42,14 @@ struct SetInsertLoopRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SharedTestDateProviderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SharedTestDateProviderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShippingDebugTrapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SoleStringInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SoleStringInterpolationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedDictionaryLiteralKeysRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedDictionaryLiteralKeysRule.description)
     }
 }

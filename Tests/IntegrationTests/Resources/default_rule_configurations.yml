@@ -2769,6 +2769,11 @@ set_insert_loop:
   meta:
     opt-in: true
     correctable: false
+shared_test_date_provider:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 shipping_debug_trap:
   severity: warning
   shipping_modules: []

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `shared_test_date_provider` analyzer rule to detect overlapping fixed-date
+  overrides in parallel Swift Testing tests.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `serial_independent_jobs` analyzer rule to detect
   sequential awaits in explicitly configured throughput-sensitive batches of independent jobs.  
   [thorsteneckel](https://github.com/thorsteneckel)
