@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOptionalBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOptionalBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShuffledFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaticOperatorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaticOperatorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaticOverFinalClassRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaticOverFinalClassRule.description)
     }
 }

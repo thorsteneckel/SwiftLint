@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `file_manager_symbolic_link_url` analyzer rule for file URL link and destination arguments.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `manual_version_components` analyzer rule to detect
   integer-mapping pipelines applied to dotted release version strings.  
   [thorsteneckel](https://github.com/thorsteneckel)

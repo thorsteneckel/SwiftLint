@@ -114,6 +114,14 @@ struct FileManagerRemoveURLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FileManagerSymbolicLinkURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileManagerSymbolicLinkURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileNameNoSpaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FirstMultilineElementIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FirstMultilineElementIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FirstWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FirstWhereRule.description)
     }
 }

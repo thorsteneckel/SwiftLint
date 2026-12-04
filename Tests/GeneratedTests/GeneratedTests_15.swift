@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferRawStringForQuotesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferRawStringForQuotesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferSelfInStaticReferencesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RangePatternContainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RangePatternContainsRule.description)
     }
 }

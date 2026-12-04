@@ -49,9 +49,8 @@ private struct FileURLParameter {
         let suffixStart = url.endPositionBeforeTrailingTrivia.utf8Offset
         let suffixEnd = property.endPositionBeforeTrailingTrivia.utf8Offset
         let keep = start + replacement.utf8.count
-        guard label.text.hasPrefix(replacement), keep <= end, end <= suffixStart, suffixEnd <= bytes.count else {
-            return false
-        }
+        guard keep <= end, end <= suffixStart, suffixEnd <= bytes.count else { return false }
+        bytes.replaceSubrange(start..<keep, with: replacement.utf8)
         bytes.replaceSubrange(keep..<end, with: repeatElement(32, count: end - keep))
         bytes.replaceSubrange(suffixStart..<suffixEnd, with: repeatElement(32, count: suffixEnd - suffixStart))
         return true

@@ -875,6 +875,11 @@ file_manager_remove_url:
   meta:
     opt-in: true
     correctable: false
+file_manager_symbolic_link_url:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 file_name:
   severity: warning
   excluded: ["LinuxMain.swift", "main.swift"]
