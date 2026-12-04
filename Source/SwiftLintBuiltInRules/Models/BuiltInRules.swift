@@ -89,6 +89,7 @@ public let builtInRules: [any Rule.Type] = [
     DeprecatedInlineRuleAliasRule.self,
     DescribingInterpolationRule.self,
     DictionaryIterationProjectionRule.self,
+    DictionaryValueTransformationRule.self,
     DirectCollectionIterationRule.self,
     DirectObjectIdentityRule.self,
     DirectReturnRule.self,

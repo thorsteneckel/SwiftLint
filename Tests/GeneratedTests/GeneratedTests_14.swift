@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OrphanedDocCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OrphanedDocCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OuterLoopContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferNimbleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferNonzeroBitCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferNonzeroBitCountRule.description)
     }
 }

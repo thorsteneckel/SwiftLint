@@ -82,6 +82,14 @@ struct DictionaryIterationProjectionRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DictionaryValueTransformationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DictionaryValueTransformationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DirectCollectionIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedOptionalCollectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedOptionalCollectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DoCatchStatementCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DoCatchStatementCountRule.description)
     }
 }

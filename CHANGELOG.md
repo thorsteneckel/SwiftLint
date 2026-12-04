@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `dictionary_value_transformation` analyzer rule for preserving keys while mapping values.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `required_environment_value` analyzer rule to detect
   force unwraps and empty fallbacks for configured environment keys.  
   [thorsteneckel](https://github.com/thorsteneckel)

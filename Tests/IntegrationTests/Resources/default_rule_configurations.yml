@@ -450,6 +450,11 @@ dictionary_iteration_projection:
   meta:
     opt-in: true
     correctable: false
+dictionary_value_transformation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 direct_collection_iteration:
   severity: warning
   meta:
