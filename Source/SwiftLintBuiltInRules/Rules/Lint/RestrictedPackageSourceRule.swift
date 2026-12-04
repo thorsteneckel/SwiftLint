@@ -20,6 +20,30 @@ struct RestrictedPackageSourceRule: AnalyzerRule {
             The analyzer checks PackageDescription declarations in ordinary and version-specific manifests
             and follows immutable local aliases. The package name and the scheme of its repository URL
             do not identify the application's transfer protocol.
+
+            Configure the analyzer in `.swiftlint.yml`:
+
+            ```yaml
+            analyzer_rules:
+              - restricted_package_source
+            restricted_package_source:
+              source_urls: ["https://example.invalid/Tools.git"]
+              registry_ids: ["example.tools"]
+              local_paths: ["Vendor/Tools"]
+            ```
+
+            In this `Package.swift`, the first dependency matches the configured registry ID.
+            The second dependency is allowed.
+
+            ```swift
+            // swift-tools-version: 6.0
+            import PackageDescription
+
+            let package = Package(name: "App", dependencies: [
+                .package(id: "example.Tools", from: "1.0.0"),
+                .package(id: "other.tools", from: "1.0.0"),
+            ])
+            ```
             """,
         kind: .lint,
         requiresFileOnDisk: true
