@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantNilCoalescingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantNilCoalescingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantObjcAttributeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RepeatedLocalizedErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RepeatedLocalizedErrorRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RepeatedRegexSpacesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RepeatedRegexSpacesRule.description)
     }
 }

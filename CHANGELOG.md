@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `inexact_integer_metric` analyzer rule to detect
+  integer conversions that round a configured exact metric argument.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an `unread_local_write` analyzer rule to find individual local scalar writes
   that never reach a reader.  
   [thorsteneckel](https://github.com/thorsteneckel)

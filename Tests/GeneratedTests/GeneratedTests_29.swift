@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedDeclarationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedDeclarationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedEnumeratedRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WrappedInitializerIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WrappedInitializerIndentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct XCTFailMessageRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(XCTFailMessageRule.description)
     }
 }

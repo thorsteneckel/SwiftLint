@@ -300,6 +300,7 @@ public let builtInRules: [any Rule.Type] = [
     InconsistentHashableFieldsRule.self,
     InconsistentOptionalConditionRule.self,
     IndentationWidthRule.self,
+    InexactIntegerMetricRule.self,
     InlineStatementCommentRule.self,
     InlineSwiftLintCommandRule.self,
     InsecurePackageDependencyTransportRule.self,

@@ -170,6 +170,14 @@ struct IndentationWidthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InexactIntegerMetricRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InexactIntegerMetricRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InlineStatementCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IntegerRangeConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IntegerRangeConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InterpolatedFormatTemplateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InterpolatedFormatTemplateRule.description)
     }
 }
