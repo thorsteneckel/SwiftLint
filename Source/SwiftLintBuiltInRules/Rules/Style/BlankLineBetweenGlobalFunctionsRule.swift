@@ -59,7 +59,7 @@ private extension BlankLineBetweenGlobalFunctionsRule {
                 guard previous.item.is(FunctionDeclSyntax.self),
                       let second = next.item.as(FunctionDeclSyntax.self),
                       !previous.hasError, !next.hasError, second.funcKeyword.presence == .present,
-                      !hasSeparatingBlankLine(previous.trailingTrivia + next.leadingTrivia) else { continue }
+                      !(previous.trailingTrivia + next.leadingTrivia).hasBlankLineBeforeDocumentation else { continue }
                 violations.append(second.funcKeyword.positionAfterSkippingLeadingTrivia)
             }
         }
@@ -78,25 +78,6 @@ private extension BlankLineBetweenGlobalFunctionsRule {
                 ancestor = current.parent
             }
             return false
-        }
-
-        private func hasSeparatingBlankLine(_ trivia: Trivia) -> Bool {
-            var consecutiveNewlines = 0
-            var foundBlankLine = false
-            for piece in trivia {
-                switch piece {
-                case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
-                    consecutiveNewlines += count
-                    foundBlankLine = foundBlankLine || consecutiveNewlines >= 2
-                case .spaces, .tabs:
-                    break
-                case .docLineComment, .docBlockComment:
-                    return foundBlankLine
-                default:
-                    consecutiveNewlines = 0
-                }
-            }
-            return foundBlankLine
         }
     }
 }
