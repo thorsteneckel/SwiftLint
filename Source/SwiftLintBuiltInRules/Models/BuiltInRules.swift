@@ -75,6 +75,7 @@ public let builtInRules: [any Rule.Type] = [
     FileTypesOrderRule.self,
     FinalTestCaseRule.self,
     FirstWhereRule.self,
+    FixedPositionVersionCheckRule.self,
     FlatMapOverMapReduceRule.self,
     ForWhereRule.self,
     ForceCastRule.self,
