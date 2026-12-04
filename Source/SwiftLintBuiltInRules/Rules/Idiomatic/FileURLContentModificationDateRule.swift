@@ -11,6 +11,7 @@ struct FileURLContentModificationDateRule: AnalyzerRule {
             Foundation's file modification attribute and the URL content modification resource describe the same date.
             The rule recognizes a single optional Date read from a fresh file URL. It preserves missing values,
             propagated errors, and separate reads of creation dates, attribute-change times or POSIX timestamps.
+            A Foundation NSURL out parameter explicitly fetching contentModificationDateKey is also supported.
             """,
         kind: .idiomatic,
         nonTriggeringExamples: #examples([
@@ -40,7 +41,10 @@ struct FileURLContentModificationDateRule: AnalyzerRule {
             return []
         }
         let query = FileAttributeDate(attribute: "modificationDate", resource: "contentModificationDate")
-        return query.positions(in: file, compilerArguments: compilerArguments).map { position in
+        let bridge = FileURLResourceDate(names: ["contentModificationDate"])
+        let positions = query.positions(in: file, compilerArguments: compilerArguments) +
+            bridge.positions(in: file, compilerArguments: compilerArguments)
+        return positions.sorted().map { position in
             StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                            location: Location(file: file, position: position))
         }
