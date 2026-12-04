@@ -504,6 +504,11 @@ current_directory_path:
   meta:
     opt-in: true
     correctable: false
+current_home_tilde_expansion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 cyclomatic_complexity:
   warning: 10
   error: 20

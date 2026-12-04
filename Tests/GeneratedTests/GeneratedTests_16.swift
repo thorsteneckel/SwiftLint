@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoSpaceInsideSubscriptsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoSpaceInsideSubscriptsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NonAtomicTemporaryNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OptionalEnumCaseMatchingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OptionalEnumCaseMatchingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalTryForIgnoredErrorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalTryForIgnoredErrorRule.description)
     }
 }

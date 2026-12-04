@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `current_home_tilde_expansion` analyzer rule for Foundation home-directory paths.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add the `private_static_helper` analyzer rule to identify private scalar helpers
   whose direct call sites can all use a static method.  
   [thorsteneckel](https://github.com/thorsteneckel)

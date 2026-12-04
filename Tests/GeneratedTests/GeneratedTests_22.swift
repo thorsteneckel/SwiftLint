@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShippingDebugTrapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShippingDebugTrapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShortLiteralRangeLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedPackageDependencyURLsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedPackageDependencyURLsRule.description)
     }
 }

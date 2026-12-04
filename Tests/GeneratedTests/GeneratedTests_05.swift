@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DeprecatedInlineRuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DeprecatedInlineRuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DescribingInterpolationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscouragedNoneNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscouragedNoneNameRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscouragedObjectLiteralRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscouragedObjectLiteralRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SortedPackageDependencyURLsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SortedPackageDependencyURLsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SourceFileChildPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchForTypeChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchForTypeChecksRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SymbolicLinkDestinationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SymbolicLinkDestinationRule.description)
     }
 }

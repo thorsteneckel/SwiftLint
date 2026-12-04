@@ -154,6 +154,14 @@ struct CurrentDirectoryPathRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CurrentHomeTildeExpansionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CurrentHomeTildeExpansionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CyclomaticComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DeploymentTargetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DeploymentTargetRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DeprecatedInlineRuleAliasRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DeprecatedInlineRuleAliasRule.description)
     }
 }

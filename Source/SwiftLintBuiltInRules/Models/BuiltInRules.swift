@@ -98,6 +98,7 @@ public let builtInRules: [any Rule.Type] = [
     ConvenienceTypeRule.self,
     CooperativeDescriptorWaitRule.self,
     CurrentDirectoryPathRule.self,
+    CurrentHomeTildeExpansionRule.self,
     CyclomaticComplexityRule.self,
     DebugOnlyZipLengthCheckRule.self,
     DecimalExponentCaseRule.self,

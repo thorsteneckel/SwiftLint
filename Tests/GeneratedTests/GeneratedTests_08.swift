@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ErrorTypeSuffixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ErrorTypeSuffixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EventSourcePollingLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileManagerCreateDirectoryURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileManagerCreateDirectoryURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileManagerMoveURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileManagerMoveURLRule.description)
     }
 }

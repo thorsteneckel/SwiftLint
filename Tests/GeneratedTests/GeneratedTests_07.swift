@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateSetLiteralElementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateSetLiteralElementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateTestLiteralArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EnvironmentKeySpellingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EnvironmentKeySpellingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ErrorTypeSuffixRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ErrorTypeSuffixRule.description)
     }
 }
