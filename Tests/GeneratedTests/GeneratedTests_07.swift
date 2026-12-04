@@ -42,6 +42,14 @@ struct FormatArgumentCountRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct FormatArgumentTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FormatArgumentTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FunctionBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IncompatibleConcurrencyAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IncompatibleConcurrencyAnnotationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IndentationWidthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IndentationWidthRule.description)
     }
 }

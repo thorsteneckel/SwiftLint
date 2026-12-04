@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoFallthroughOnlyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoFallthroughOnlyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoGroupingExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OppositeBooleanReturnBranchesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OppositeBooleanReturnBranchesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OptionalChainLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OptionalChainLengthRule.description)
     }
 }

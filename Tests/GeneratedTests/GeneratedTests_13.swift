@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferTypeCheckingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferTypeCheckingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferZeroOverExplicitInitRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantCommentSlashesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantCommentSlashesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDiscardableLetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDiscardableLetRule.description)
     }
 }
