@@ -161,6 +161,7 @@ public let builtInRules: [any Rule.Type] = [
     PreferNimbleRule.self,
     PreferSelfInStaticReferencesRule.self,
     PreferSelfTypeOverTypeOfSelfRule.self,
+    PreferShortCircuitOrRule.self,
     PreferTypeCheckingRule.self,
     PreferZeroOverExplicitInitRule.self,
     PrefixedTopLevelConstantRule.self,
