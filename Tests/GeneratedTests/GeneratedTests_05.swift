@@ -122,6 +122,14 @@ struct LocalDocCommentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LongEventWaitSleepRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LongEventWaitSleepRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LowerACLThanParentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
