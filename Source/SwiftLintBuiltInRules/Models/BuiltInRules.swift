@@ -649,6 +649,7 @@ public let builtInRules: [any Rule.Type] = [
     SyntaxKindGroupRule.self,
     SyntaxNodeRangeRule.self,
     SyntaxNodeTypePredicateRule.self,
+    TarExtractionSafeguardsRule.self,
     TaskCommentAuthorRule.self,
     TaskCommentMarkerRule.self,
     TaskCommentSeparatorRule.self,

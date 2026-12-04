@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `tar_extraction_safeguards` analyzer rule to detect
+  missing libarchive path protections in an untrusted TAR importer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `snmp_session_privacy` analyzer rule for macOS Net-SNMP clients requiring privacy.
   [thorsteneckel](https://github.com/thorsteneckel)
 

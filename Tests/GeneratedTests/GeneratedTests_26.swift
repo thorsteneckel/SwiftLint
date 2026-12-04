@@ -162,6 +162,14 @@ struct SyntaxNodeTypePredicateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TarExtractionSafeguardsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TarExtractionSafeguardsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TaskCommentAuthorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TernaryConditionParensRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TernaryConditionParensRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestCaseAccessibilityRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestCaseAccessibilityRule.description)
     }
 }

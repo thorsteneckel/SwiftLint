@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnavailableConditionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnavailableConditionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnavailableFunctionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnreachableRegexBackreferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnreachableRegexBackreferenceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnreadLocalWriteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnreadLocalWriteRule.description)
     }
 }
