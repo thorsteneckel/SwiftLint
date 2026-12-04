@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferConditionListRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferConditionListRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferElseIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ReduceBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ReduceBooleanRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReduceIntoRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReduceIntoRule.description)
     }
 }

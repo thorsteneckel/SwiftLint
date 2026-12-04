@@ -82,6 +82,14 @@ struct LastWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LeadingByteOrderMarkRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LeadingByteOrderMarkRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LeadingWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LiteralIdentifierConcatenationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LiteralIdentifierConcatenationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LiteralPairTupleAssignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LiteralPairTupleAssignmentRule.description)
     }
 }

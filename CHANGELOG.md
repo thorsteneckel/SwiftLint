@@ -443,6 +443,9 @@
 * Add the `parameter_member_mutation` opt-in rule to report writes through
   parameters in APIs that treat inputs as read-only.  
   [thorsteneckel](https://github.com/thorsteneckel)
+* Add the opt-in `leading_byte_order_mark` rule for UTF-8 Swift sources.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#53](https://github.com/thorsteneckel/SwiftLint/issues/53)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing

@@ -8,6 +8,7 @@ private struct FileCacheEntry: Codable {
     let violations: [StyleViolation]
     let lastModification: Date
     let swiftVersion: SwiftVersion
+    let hasByteOrderMark: Bool?
 }
 
 private struct FileCache: Codable {
@@ -57,7 +58,8 @@ public final class LinterCache {
         self.swiftVersion = swiftVersion
     }
 
-    internal func cache(violations: [StyleViolation], forFile file: URL, configuration: Configuration) {
+    internal func cache(violations: [StyleViolation], forFile file: URL, configuration: Configuration,
+                        hasByteOrderMark: Bool? = nil) {
         guard let lastModification = fileManager.modificationDate(forFileAtPath: file) else {
             return
         }
@@ -69,17 +71,20 @@ public final class LinterCache {
         filesCache.entries[file.filepath] = FileCacheEntry(
             violations: violations,
             lastModification: lastModification,
-            swiftVersion: swiftVersion
+            swiftVersion: swiftVersion,
+            hasByteOrderMark: hasByteOrderMark
         )
         writeCache[configurationDescription] = filesCache
         writeCacheLock.unlock()
     }
 
-    internal func violations(forFile file: URL, configuration: Configuration) -> [StyleViolation]? {
+    internal func violations(forFile file: URL, configuration: Configuration,
+                             hasByteOrderMark: Bool? = nil) -> [StyleViolation]? {
         guard let lastModification = fileManager.modificationDate(forFileAtPath: file),
               let entry = fileCache(cacheDescription: configuration.cacheDescription).entries[file.filepath],
               entry.lastModification == lastModification,
-              entry.swiftVersion == swiftVersion
+              entry.swiftVersion == swiftVersion,
+              entry.hasByteOrderMark == hasByteOrderMark
         else {
             return nil
         }

@@ -126,6 +126,19 @@ final class LinterCacheTests {
 
     // MARK: Cache Reuse
 
+    @Test
+    func byteOrderMarkChangeInvalidatesEntryWithSameModificationDate() {
+        let helper = makeCacheTestHelper(dict: ["only_rules": ["mock"]])
+        let file = "foo.swift".url()
+        let violations = helper.makeViolations(file: file)
+        cache.cache(violations: violations, forFile: file, configuration: helper.configuration, hasByteOrderMark: true)
+        cache = cache.flushed()
+
+        #expect(cache.violations(forFile: file, configuration: helper.configuration, hasByteOrderMark: true)
+            == violations)
+        #expect(cache.violations(forFile: file, configuration: helper.configuration, hasByteOrderMark: false) == nil)
+    }
+
     // Two subsequent lints with no changes reuses cache
     @Test
     func unchangedFilesReusesCache() {

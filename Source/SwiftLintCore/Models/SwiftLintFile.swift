@@ -56,6 +56,30 @@ public final class SwiftLintFile: Sendable {
         self.init(file: File(contents: contents), isTestFile: isTestFile, isVirtual: true)
     }
 
+    /// Decodes valid UTF-8 while retaining a signature that Foundation may consume.
+    package static func decodePreservingByteOrderMark(_ data: Data) -> String? {
+        guard let decoded = String(data: data, encoding: .utf8) else { return nil }
+        if data.starts(with: "\u{FEFF}".utf8), decoded.utf8.count != data.count {
+            return "\u{FEFF}" + decoded
+        }
+        return decoded
+    }
+
+    /// Reads a strict UTF-8 snapshot, including any leading byte order mark.
+    /// The path is retained for diagnostics; the snapshot's source and regions are both derived from these bytes.
+    package func utf8Snapshot() -> SwiftLintFile? {
+        guard let path, !isVirtual else { return self }
+        guard let data = try? Data(contentsOf: path), let text = Self.decodePreservingByteOrderMark(data) else {
+            return nil
+        }
+        return SwiftLintFile(file: File(contents: text), path: path, isTestFile: isTestFile, isVirtual: true)
+    }
+
+    /// Whether this source text starts with the UTF-8 encoding of U+FEFF.
+    package var hasLeadingByteOrderMark: Bool {
+        contents.utf8.starts(with: "\u{FEFF}".utf8)
+    }
+
     /// The file's contents.
     public var contents: String {
         file.contents
