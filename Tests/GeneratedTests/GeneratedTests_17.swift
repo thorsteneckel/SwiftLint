@@ -82,6 +82,14 @@ struct RequiredEnumCaseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RequiredEnvironmentValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RequiredEnvironmentValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RequiredImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ShorthandArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ShorthandArgumentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShorthandOperatorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShorthandOperatorRule.description)
     }
 }

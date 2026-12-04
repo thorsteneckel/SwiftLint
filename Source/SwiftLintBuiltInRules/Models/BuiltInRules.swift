@@ -414,6 +414,7 @@ public let builtInRules: [any Rule.Type] = [
     RepeatedRegexSpacesRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
+    RequiredEnvironmentValueRule.self,
     RequiredImportsRule.self,
     RestrictedAPIMemberRule.self,
     RestrictedControlFlowLabelsRule.self,

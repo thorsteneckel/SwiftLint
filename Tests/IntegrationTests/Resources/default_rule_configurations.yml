@@ -2241,6 +2241,12 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+required_environment_value:
+  severity: warning
+  required_keys: []
+  meta:
+    opt-in: true
+    correctable: false
 required_imports:
   severity: warning
   modules: []
