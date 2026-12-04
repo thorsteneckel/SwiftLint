@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferModuleImportRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferModuleImportRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferNimbleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PropertyDocReturnsPrefixRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PropertyGetterMethodNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PropertyGetterMethodNameRule.description)
     }
 }

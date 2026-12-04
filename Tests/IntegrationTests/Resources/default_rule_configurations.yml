@@ -467,6 +467,11 @@ constant_radix_integer:
   meta:
     opt-in: true
     correctable: false
+contains_over_equality_map:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 contains_over_filter_count:
   severity: warning
   meta:

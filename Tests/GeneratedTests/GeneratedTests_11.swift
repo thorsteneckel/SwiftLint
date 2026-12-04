@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FormatArgumentTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FormatArgumentTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForwardedLogSourceLocationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImplicitGetterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImplicitOptionalInitializationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImplicitOptionalInitializationRule.description)
     }
 }

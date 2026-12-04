@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `contains_over_equality_map` analyzer rule to suggest direct array membership
+  for a pure integer or Bool comparison followed by a search for true.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `restricted_kvc_key` analyzer rule to enforce documented Foundation KVC key access.  
   [Thorsten Eckel](https://github.com/thorsteneckel)
 

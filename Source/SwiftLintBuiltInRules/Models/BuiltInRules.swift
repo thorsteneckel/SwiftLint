@@ -91,6 +91,7 @@ public let builtInRules: [any Rule.Type] = [
     ConstantBooleanConditionRule.self,
     ConstantBooleanOperatorResultRule.self,
     ConstantRadixIntegerRule.self,
+    ContainsOverEqualityMapRule.self,
     ContainsOverFilterCountRule.self,
     ContainsOverFilterIsEmptyRule.self,
     ContainsOverFirstNotNilRule.self,

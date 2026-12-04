@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DebugOnlyZipLengthCheckRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DebugOnlyZipLengthCheckRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DecimalExponentCaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DiscardedTuplePatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DiscardedTuplePatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DiscardedVoidMapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DiscardedVoidMapRule.description)
     }
 }

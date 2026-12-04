@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RepeatedDictionaryLookupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RepeatedDictionaryLookupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RepeatedLocalizedErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfRetainingMethodCacheRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfRetainingMethodCacheRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SemicolonSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SemicolonSpacingRule.description)
     }
 }

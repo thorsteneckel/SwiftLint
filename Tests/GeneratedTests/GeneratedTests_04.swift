@@ -98,6 +98,14 @@ struct ConstantRadixIntegerRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ContainsOverEqualityMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ContainsOverEqualityMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ContainsOverFilterCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct CyclomaticComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(CyclomaticComplexityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DebugOnlyZipLengthCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DebugOnlyZipLengthCheckRule.description)
     }
 }

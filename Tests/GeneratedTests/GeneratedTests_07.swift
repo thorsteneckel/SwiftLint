@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocumentReplacementPolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocumentReplacementPolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocumentWindowAlertSheetRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyLineCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyLineCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyMultilineStringRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyMultilineStringRule.description)
     }
 }
