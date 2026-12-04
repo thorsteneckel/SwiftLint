@@ -103,7 +103,7 @@ private extension AdjacentPairIterationRule {
                 let method = SwiftAlgorithmsContext.symbol(at: offset, in: updated, arguments: inputs)
                 let types = SourceKitExpressionTypes(file: updated, compilerArguments: inputs)
                 return method?.moduleName == "Algorithms" &&
-                    method?.usr == "s:Sl10AlgorithmsE13adjacentPairsAA08AdjacentC10CollectionVyxGyF" &&
+                    method?.symbolIdentifier == "s:Sl10AlgorithmsE13adjacentPairsAA08AdjacentC10CollectionVyxGyF" &&
                     types[start..<(start + replacement.utf8.count)] == "Algorithms.AdjacentPairsCollection<\(array)>"
             }
         }
