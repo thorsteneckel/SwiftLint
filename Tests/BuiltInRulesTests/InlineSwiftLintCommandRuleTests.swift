@@ -46,6 +46,17 @@ struct InlineSwiftLintCommandRuleTests {
         #expect(rule.validate(file: mixed).count == 1)
     }
 
+    @Test
+    func linterSuppressesCommandAdvisoryWhenTheSameCommandDisablesAll() throws {
+        let source = "// swiftlint:disable:this unused_import all"
+        let direct = InlineSwiftLintCommandRule().validate(file: SwiftLintFile(contents: source))
+        #expect(direct.count == 1)
+
+        let config = try #require(makeConfig(nil, InlineSwiftLintCommandRule.identifier,
+                                             skipDisableCommandTests: true))
+        #expect(TestHelpers.violations(Example(code: source), config: config).isEmpty)
+    }
+
     @Test(arguments: ["inline_swiftlint_command", "all"])
     func linterRespectsDisableAndReenable(disabledIdentifier: String) throws {
         let source = """
