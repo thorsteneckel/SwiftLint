@@ -12,12 +12,18 @@
 
 ### Enhancements
 
+* Add an opt-in advisory for compact empty private final classes.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
   [GandaLF2006](https://github.com/GandaLF2006)
 
 ### Bug Fixes
+
+* Correct diagnostic line positions after CRLF line breaks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
 
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
