@@ -118,6 +118,11 @@ comment_spacing:
   meta:
     opt-in: false
     correctable: true
+commented_out_code:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compiler_protocol_init:
   severity: warning
   meta:
