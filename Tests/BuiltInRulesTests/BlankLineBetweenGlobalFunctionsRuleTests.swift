@@ -13,7 +13,7 @@ struct BlankLineBetweenGlobalFunctionsRuleTests {
         #expect(!file.syntaxTree.hasError)
         let result = BlankLineBetweenGlobalFunctionsRule().validate(file: file)
         #expect(result.count == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 3)
         }
         #expect(result.first?.location.character == 1)
@@ -86,7 +86,7 @@ struct BlankLineBetweenGlobalFunctionsRuleTests {
         let result = BlankLineBetweenGlobalFunctionsRule().validate(file: file)
         #expect(result.count == 1)
         #expect(result.first?.location.character == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 4)
         }
     }
@@ -133,6 +133,7 @@ struct BlankLineBetweenGlobalFunctionsRuleTests {
         let source = "let emoji = \"😀\"\r\nfunc first() {}\r\nfunc second() {}"
         let result = BlankLineBetweenGlobalFunctionsRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
         #expect(result.first?.location.character == 1)
     }
 
