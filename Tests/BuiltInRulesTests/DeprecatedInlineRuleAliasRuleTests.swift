@@ -56,6 +56,7 @@ struct DeprecatedInlineRuleAliasRuleTests {
         let source = "let emoji = \"😀\" // swiftlint:disable:this if_let_shadowing"
         let violations = DeprecatedInlineRuleAliasRule().validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
+        #expect(violations.first?.location.character == 21)
     }
 
     @Test(arguments: ["deprecated_inline_rule_alias", "all"])
