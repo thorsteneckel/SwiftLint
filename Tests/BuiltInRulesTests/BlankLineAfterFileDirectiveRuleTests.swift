@@ -11,6 +11,10 @@ struct BlankLineAfterFileDirectiveRuleTests {
         let config = try #require(makeConfig(nil, BlankLineAfterFileDirectiveRule.identifier))
         let example = Example(code: "#!/usr/bin/env swift\nprint(1)")
         #expect(violations(example, config: config, requiresFileOnDisk: true).compactMap(\.location.line) == [2])
+        let conditional = "#if canImport(Foundation)\nimport Foundation\n#endif\nstruct Service {}"
+        #expect(violations(Example(code: conditional), config: config, requiresFileOnDisk: true).isEmpty)
+        let script = Example(code: "#!/usr/bin/env swift\n" + conditional)
+        #expect(violations(script, config: config, requiresFileOnDisk: true).compactMap(\.location.line) == [2])
     }
 
     @Test(.temporaryDirectory, arguments: [
