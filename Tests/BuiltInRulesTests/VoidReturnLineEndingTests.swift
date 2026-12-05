@@ -36,6 +36,37 @@ struct VoidReturnLineEndingTests {
         #expect(resultAgain == expected)
     }
 
+    @Test(arguments: ["\n", "\r\n"])
+    func preservesDisabledReturnAndCorrectsEnabledReturnWithSameLineEndings(newline: String) {
+        let source = [
+            "// swiftlint:disable return_value_from_void_function",
+            "func disabled() {",
+            "    return print(\"disabled\")",
+            "}",
+            "// swiftlint:enable return_value_from_void_function",
+            "func enabled() {",
+            "    return print(\"enabled\")",
+            "}",
+        ].joined(separator: newline)
+        let expected = [
+            "// swiftlint:disable return_value_from_void_function",
+            "func disabled() {",
+            "    return print(\"disabled\")",
+            "}",
+            "// swiftlint:enable return_value_from_void_function",
+            "func enabled() {",
+            "    print(\"enabled\")",
+            "    return",
+            "}",
+        ].joined(separator: newline)
+        let (_, result, count) = lintAndCorrect(source)
+        #expect(count == 1)
+        #expect(result == expected)
+        let (_, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
+
     @Test(arguments: [
         "func f() {\r\n    return print(\"value\")\n}",
         "func f() {\r    return print(\"value\")\r\n}",
