@@ -264,6 +264,11 @@ dynamic_inline:
   meta:
     opt-in: false
     correctable: false
+empty_catch_handler:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_collection_literal:
   severity: warning
   meta:
