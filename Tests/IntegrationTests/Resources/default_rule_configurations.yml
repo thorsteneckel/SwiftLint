@@ -1047,6 +1047,11 @@ redundant_objc_attribute:
   meta:
     opt-in: false
     correctable: true
+redundant_removal_check:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_self:
   severity: warning
   keep_in_initializers: false
