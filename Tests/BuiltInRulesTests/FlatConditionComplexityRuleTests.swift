@@ -116,6 +116,7 @@ struct FlatConditionComplexityRuleTests {
         let source = "let s = \"😀\"; if a && b && c {}\r\nwhile d && e && f {}"
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 2)
+        #expect(result.map(\.location.line) == [1, 2])
         #expect(result.compactMap(\.location.character).sorted() == [1, 15])
     }
 
