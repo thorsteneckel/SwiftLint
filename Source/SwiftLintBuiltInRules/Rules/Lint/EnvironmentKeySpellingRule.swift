@@ -104,7 +104,7 @@ private extension EnvironmentKeySpellingRule {
                 if result.names.isNotEmpty {
                     return false
                 }
-                if case let .lookForMembers(scope) = result, let group = scope.asProtocol(DeclGroupSyntax.self),
+                if case let .lookForMembers(scope) = result, let group = scope.asProtocol((any DeclGroupSyntax).self),
                    group.memberBlock.members.contains(where: { $0.decl.environmentLookupNames.contains(root.text) }) {
                     return false
                 }
@@ -140,7 +140,7 @@ private extension ExprSyntax {
 
 private extension DeclSyntax {
     var environmentLookupNames: [String] {
-        if let name = asProtocol(NamedDeclSyntax.self)?.name.text {
+        if let name = asProtocol((any NamedDeclSyntax).self)?.name.text {
             return [name]
         }
         if let conditional = `as`(IfConfigDeclSyntax.self) {
