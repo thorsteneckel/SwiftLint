@@ -1135,6 +1135,11 @@ shorthand_optional_binding:
   meta:
     opt-in: true
     correctable: true
+silent_catch_continue:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 single_test_class:
   severity: warning
   test_parent_classes: ["QuickSpec", "XCTestCase"]
