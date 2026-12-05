@@ -1084,6 +1084,13 @@ redundant_void_return:
   meta:
     opt-in: false
     correctable: true
+repeated_array_membership:
+  severity: warning
+  minimum_elements: 8
+  minimum_uses: 3
+  meta:
+    opt-in: true
+    correctable: false
 required_deinit:
   severity: warning
   meta:
