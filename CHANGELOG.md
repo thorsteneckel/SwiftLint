@@ -24,6 +24,9 @@
 
 ### Bug Fixes
 
+* Correct diagnostic line positions after CRLF line breaks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)

@@ -82,6 +82,15 @@ struct FinalBareReturnRuleTests {
     }
 
     @Test
+    func reportsUTF16ColumnAfterEmojiOnCRLFLine() {
+        let source = "// header\r\nfunc f() { let emoji = \"😀\"; return }\r\n"
+        let result = FinalBareReturnRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 30)
+    }
+
+    @Test
     func severityCanBeConfigured() throws {
         let rule = try FinalBareReturnRule(configuration: ["severity": "error"])
         let file = SwiftLintFile(contents: "func f() { work(); return }")
