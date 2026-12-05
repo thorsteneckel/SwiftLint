@@ -81,8 +81,19 @@ struct UncheckedSendableStorage {
 
     private static func isValueType(_ type: String) -> Bool {
         let scalars: Set<String> = [
-            "Swift.Bool", "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.UInt",
-            "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.Float", "Swift.Double",
+            "Swift.Bool",
+            "Swift.Int",
+            "Swift.Int8",
+            "Swift.Int16",
+            "Swift.Int32",
+            "Swift.Int64",
+            "Swift.UInt",
+            "Swift.UInt8",
+            "Swift.UInt16",
+            "Swift.UInt32",
+            "Swift.UInt64",
+            "Swift.Float",
+            "Swift.Double",
             "Swift.String",
         ]
         if scalars.contains(type) { return true }
@@ -98,7 +109,9 @@ struct UncheckedSendableStorage {
 private extension URL {
     func hasNoProbeWarnings(after line: Int, arguments: [String]) -> Bool {
         let request = Request.customRequest(request: [
-            "key.request": UID("source.request.diagnostics"), "key.name": filepath, "key.sourcefile": filepath,
+            "key.request": UID("source.request.diagnostics"),
+            "key.name": filepath,
+            "key.sourcefile": filepath,
             "key.compilerargs": arguments,
         ])
         guard let info = try? request.sendIfNotDisabled(),

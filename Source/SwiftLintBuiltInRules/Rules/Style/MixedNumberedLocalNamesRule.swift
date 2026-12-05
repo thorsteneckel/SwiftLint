@@ -163,6 +163,7 @@ private extension MixedNumberedLocalNamesRule {
         }
 
         override func visit(_: CodeBlockSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
         override func visit(_: ClosureExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
     }
 }

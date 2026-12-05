@@ -52,7 +52,12 @@ struct PreferNonzeroBitCountRule: AnalyzerRule {
     }
 
     private static let unsignedTypes: Set<String> = [
-        "Swift.UInt", "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.UInt128",
     ]
 }
 

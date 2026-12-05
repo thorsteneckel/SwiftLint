@@ -96,7 +96,9 @@ struct LoopClosureCapturesChangingValueRule: AnalyzerRule {
         var captures = [Capture]()
 
         override func visitPost(_ node: ForStmtSyntax) { collect(node.body) }
+
         override func visitPost(_ node: WhileStmtSyntax) { collect(node.body) }
+
         override func visitPost(_ node: RepeatStmtSyntax) { collect(node.body) }
 
         private func collect(_ body: CodeBlockSyntax) {

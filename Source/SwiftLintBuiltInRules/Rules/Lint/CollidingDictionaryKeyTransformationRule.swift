@@ -69,7 +69,13 @@ private extension FunctionCallExprSyntax {
     func callsStandardDictionary(conversion: String) -> Bool {
         guard let name = calledExpression.dictionaryConstructorName else { return false }
         let shadowable = [
-            name, "String", "StringLiteralType", "ArrayLiteralType", "DictionaryLiteralType", "map", conversion,
+            name,
+            "String",
+            "StringLiteralType",
+            "ArrayLiteralType",
+            "DictionaryLiteralType",
+            "map",
+            conversion,
         ]
         return !root.tokens(viewMode: .sourceAccurate).contains { token in
             guard shadowable.contains(String(token.text.filter { $0 != "`" })),

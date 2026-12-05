@@ -74,7 +74,8 @@ struct VersionStringOrigins {
         guard let response = try? Request.index(file: path.filepath, arguments: arguments).sendIfNotDisabled()
         else { return [] }
         let initializers = [
-            "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc", "s:s17FixedWidthIntegerPsEyxSgSScfc",
+            "s:s17FixedWidthIntegerPsE_5radixxSgqd___SitcSyRd__lufc",
+            "s:s17FixedWidthIntegerPsEyxSgSScfc",
         ]
         return Set(SourceKittenDictionary(response).traverseEntitiesDepthFirst { _, entity in
             guard entity.kind == "source.lang.swift.ref.function.constructor", let usr = entity.symbolIdentifier,

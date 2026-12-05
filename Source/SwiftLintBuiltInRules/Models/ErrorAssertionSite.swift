@@ -128,7 +128,10 @@ extension ExprSyntax {
               let base = member.base else { return nil }
         let tokens = Array(base.tokens(viewMode: .sourceAccurate))
         let forms = [
-            ["Error"], ["Swift", ".", "Error"], ["(", "any", "Error", ")"], ["(", "any", "Swift", ".", "Error", ")"],
+            ["Error"],
+            ["Swift", ".", "Error"],
+            ["(", "any", "Error", ")"],
+            ["(", "any", "Swift", ".", "Error", ")"],
         ]
         return forms.contains(tokens.map(\.text)) ? tokens.first { $0.text == "Error" } : nil
     }
@@ -152,8 +155,12 @@ extension MacroExpansionExprSyntax {
 private extension URL {
     func thrownSymbol(_ usr: String, arguments: [String]) -> SourceKittenDictionary? {
         let request = Request.customRequest(request: [
-            "key.request": UID("source.request.cursorinfo"), "key.name": filepath, "key.sourcefile": filepath,
-            "key.usr": usr, "key.compilerargs": arguments, "key.retrieve_symbol_graph": 0,
+            "key.request": UID("source.request.cursorinfo"),
+            "key.name": filepath,
+            "key.sourcefile": filepath,
+            "key.usr": usr,
+            "key.compilerargs": arguments,
+            "key.retrieve_symbol_graph": 0,
         ])
         guard let info = try? request.sendIfNotDisabled(), info["key.usr"] as? String == usr else { return nil }
         return SourceKittenDictionary(info)

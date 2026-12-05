@@ -87,9 +87,22 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
             ("ARCHIVE_EXTRACT_SECURE_SYMLINKS", 0x0100),
         ]
         private static let ordinary: Set<String> = [
-            "OWNER", "PERM", "TIME", "NO_OVERWRITE", "UNLINK", "ACL", "FFLAGS", "XATTR", "NO_AUTODIR",
-            "NO_OVERWRITE_NEWER", "SPARSE", "MAC_METADATA", "NO_HFS_COMPRESSION", "HFS_COMPRESSION_FORCED",
-            "CLEAR_NOCHANGE_FFLAGS", "SAFE_WRITES",
+            "OWNER",
+            "PERM",
+            "TIME",
+            "NO_OVERWRITE",
+            "UNLINK",
+            "ACL",
+            "FFLAGS",
+            "XATTR",
+            "NO_AUTODIR",
+            "NO_OVERWRITE_NEWER",
+            "SPARSE",
+            "MAC_METADATA",
+            "NO_HFS_COMPRESSION",
+            "HFS_COMPRESSION_FORCED",
+            "CLEAR_NOCHANGE_FFLAGS",
+            "SAFE_WRITES",
         ]
 
         func flags(for use: Use) -> UInt32? {

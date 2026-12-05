@@ -50,9 +50,21 @@ struct DuplicateSetLiteralElementRule: AnalyzerRule {
     }
 
     private static let elementTypes: Set<String> = [
-        "Swift.Bool", "Swift.Character", "Swift.String", "Swift.Int", "Swift.UInt",
-        "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-        "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
+        "Swift.Bool",
+        "Swift.Character",
+        "Swift.String",
+        "Swift.Int",
+        "Swift.UInt",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.Int128",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.UInt128",
     ]
 }
 

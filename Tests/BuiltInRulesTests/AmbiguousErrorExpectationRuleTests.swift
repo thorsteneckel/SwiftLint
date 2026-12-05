@@ -27,9 +27,12 @@ struct AmbiguousErrorExpectationRuleTests {
         let sdk = URL(fileURLWithPath: sdkPath())
         let developer = sdk.deletingLastPathComponent().deletingLastPathComponent()
         let arguments = [
-            "-sdk", sdk.filepath,
-            "-F", developer.appendingPathComponent("Library/Frameworks").filepath,
-            "-I", developer.appendingPathComponent("usr/lib").filepath,
+            "-sdk",
+            sdk.filepath,
+            "-F",
+            developer.appendingPathComponent("Library/Frameworks").filepath,
+            "-I",
+            developer.appendingPathComponent("usr/lib").filepath,
             url.filepath,
         ]
         let violations = AmbiguousErrorExpectationRule().validate(file: file, compilerArguments: arguments)

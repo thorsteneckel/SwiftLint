@@ -189,8 +189,20 @@ private extension TypeSyntax {
         let spelling = trimmedDescription
         let name = spelling.hasPrefix("Swift.") ? String(spelling.dropFirst("Swift.".count)) : spelling
         let values = [
-            "Bool", "String", "Int", "UInt", "Int8", "Int16", "Int32", "Int64",
-            "UInt8", "UInt16", "UInt32", "UInt64", "Float", "Double",
+            "Bool",
+            "String",
+            "Int",
+            "UInt",
+            "Int8",
+            "Int16",
+            "Int32",
+            "Int64",
+            "UInt8",
+            "UInt16",
+            "UInt32",
+            "UInt64",
+            "Float",
+            "Double",
         ]
         return values.contains(name) && hasUnshadowedRoot(self) ? name : nil
     }

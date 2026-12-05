@@ -142,6 +142,7 @@ struct NamedRegexMatchCapturesRule: AnalyzerRule {
         var accesses = [Access]()
 
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
         override func visitPost(_ node: OptionalBindingConditionSyntax) { constants.record(node) }
 
         override func visitPost(_ node: MemberAccessExprSyntax) {

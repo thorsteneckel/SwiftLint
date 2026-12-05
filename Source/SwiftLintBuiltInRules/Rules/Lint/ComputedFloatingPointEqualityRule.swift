@@ -59,7 +59,12 @@ struct ComputedFloatingPointEqualityRule: AnalyzerRule {
     }
 
     private static let floatTypes: Set<String> = [
-        "Swift.Float16", "Swift.Float", "Swift.Double", "Swift.Float80", "CoreFoundation.CGFloat", "Foundation.CGFloat",
+        "Swift.Float16",
+        "Swift.Float",
+        "Swift.Double",
+        "Swift.Float80",
+        "CoreFoundation.CGFloat",
+        "Foundation.CGFloat",
     ]
 }
 

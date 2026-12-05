@@ -125,6 +125,7 @@ private final class DateVisitor: SyntaxVisitor {
     }
 
     override func visitPost(_ node: ReturnStmtSyntax) { record(node.expression) }
+
     override func visitPost(_ node: OptionalBindingConditionSyntax) { record(node.initializer?.value) }
 
     private func record(_ expression: ExprSyntax?) {

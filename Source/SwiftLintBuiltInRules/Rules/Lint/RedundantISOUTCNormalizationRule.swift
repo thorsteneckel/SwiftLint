@@ -63,7 +63,9 @@ private extension RedundantISOUTCNormalizationRule {
                   let first = call.arguments.first, first.label?.text == "of", literal(first.expression) == "Z",
                   let last = call.arguments.last, last.label?.text == "with", literal(last.expression) == "+00:00",
                   resolved(member.declName.baseName) == [
-                      "Foundation", "StringProtocol", "replacingOccurrences(of:with:options:range:)",
+                      "Foundation",
+                      "StringProtocol",
+                      "replacingOccurrences(of:with:options:range:)",
                   ] else { return nil }
             return (member.declName.baseName, input)
         }

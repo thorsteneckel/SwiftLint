@@ -6,11 +6,20 @@ import Testing
 @Suite(.rulesRegistered)
 struct LeadingZeroFileModeRuleTests {
     @Test(arguments: [
-        "chmod(path, 0755)", "fchmod(fd, 0755)", "lchmod(path, 0755)",
-        "mkdir(path, 0755)", "mkfifo(path, 0755)", "creat(path, 0755)", "umask(0755)",
-        "mknod(path, 0755, device)", "mknodat(fd, path, 0755, device)",
-        "mkdirat(fd, path, 0755)", "mkfifoat(fd, path, 0755)", "fchmodat(fd, path, 0755, 0)",
-        "open(path, flags, 0755)", "openat(fd, path, flags, 0755)",
+        "chmod(path, 0755)",
+        "fchmod(fd, 0755)",
+        "lchmod(path, 0755)",
+        "mkdir(path, 0755)",
+        "mkfifo(path, 0755)",
+        "creat(path, 0755)",
+        "umask(0755)",
+        "mknod(path, 0755, device)",
+        "mknodat(fd, path, 0755, device)",
+        "mkdirat(fd, path, 0755)",
+        "mkfifoat(fd, path, 0755)",
+        "fchmodat(fd, path, 0755, 0)",
+        "open(path, flags, 0755)",
+        "openat(fd, path, flags, 0755)",
     ])
     func reportsTheModeArgument(call: String) {
         for module in ["Darwin", "Glibc"] {

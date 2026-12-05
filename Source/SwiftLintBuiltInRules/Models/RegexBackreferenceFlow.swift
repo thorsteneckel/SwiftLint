@@ -64,7 +64,7 @@ struct RegexBackreferenceFlow {
     }
 
     private mutating func openGroup(at start: Int) -> Bool {
-        guard peek != "*" else { return false } // Backtracking directives.
+        guard peek != "*" else { return false }  // Backtracking directives.
         var name: String?
         if consume("?") {
             if consume(":") {

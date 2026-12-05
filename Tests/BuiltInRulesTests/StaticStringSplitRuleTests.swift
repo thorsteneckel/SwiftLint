@@ -20,8 +20,14 @@ struct StaticStringSplitRuleTests {
             """#
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         let expected = [
-            #"["a", "", "b", ""]"#, #"["", "a,,b,"]"#, #"["a", "b"]"#, #"["a", "b", "", ""]"#,
-            #"["α", "β"]"#, #"["a/b"]"#, "[]", #"["a\"", "b\\c"]"#,
+            #"["a", "", "b", ""]"#,
+            #"["", "a,,b,"]"#,
+            #"["a", "b"]"#,
+            #"["a", "b", "", ""]"#,
+            #"["α", "β"]"#,
+            #"["a/b"]"#,
+            "[]",
+            #"["a\"", "b\\c"]"#,
         ]
         #expect(results.compactMap(\.location.line) == Array(2...9))
         #expect(results.map(\.reason) == expected.map { "Replace this static split with \($0)" })

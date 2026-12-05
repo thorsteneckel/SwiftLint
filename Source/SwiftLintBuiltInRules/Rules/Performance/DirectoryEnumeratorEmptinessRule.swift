@@ -137,7 +137,9 @@ private struct Site {
     func resolves(in path: URL, arguments: [String]) -> Bool {
         let foundation: Set<String> = ["Foundation", "FoundationEssentials", "Foundation.NSFileManager"]
         let references = [
-            (type, "FileManager", foundation), (singleton, "default", foundation), (method, signature, foundation),
+            (type, "FileManager", foundation),
+            (singleton, "default", foundation),
+            (method, signature, foundation),
             (allObjects, "allObjects", ["Foundation", "Foundation.NSEnumerator"]),
             (empty, "isEmpty", ["Swift"]),
         ]

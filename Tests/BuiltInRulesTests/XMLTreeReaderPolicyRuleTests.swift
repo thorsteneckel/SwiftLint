@@ -9,7 +9,8 @@ struct XMLTreeReaderPolicyRuleTests {
         @Test
         func checksTheReaderUsedByAConcreteTreeBuilder() throws {
             let config = try #require(makeConfig([
-                "severity": "error", "untrusted_inputs": ["main.Tree.read(_:).input"],
+                "severity": "error",
+                "untrusted_inputs": ["main.Tree.read(_:).input"],
             ], "xml_tree_reader_policy"))
             let source = #"""
                 import Foundation

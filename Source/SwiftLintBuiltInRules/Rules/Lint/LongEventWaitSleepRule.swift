@@ -75,6 +75,7 @@ struct LongEventWaitSleepRule: AnalyzerRule {
         var calls = [FunctionCallExprSyntax]()
 
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
         override func visitPost(_ node: FunctionCallExprSyntax) {
             if node.calledExpression.lastToken(viewMode: .sourceAccurate)?.text == "sleep" { calls.append(node) }
         }

@@ -8,7 +8,8 @@ struct UnrestrictedArchiveDecoderRuleTests {
     @Test
     func distinguishesTheActualExternalMethodInputsFromLocalFixtures() throws {
         let config = try #require(makeConfig([
-            "severity": "error", "external_data_inputs": ["main.inspect(_:local:).sample"],
+            "severity": "error",
+            "external_data_inputs": ["main.inspect(_:local:).sample"],
         ], "unrestricted_archive_decoder"))
         let source = #"""
             import Foundation

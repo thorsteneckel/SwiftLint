@@ -9,7 +9,8 @@ struct PreferredStringMethodRule: AnalyzerRule {
     private static let exampleConfig = [
         "method_pairs": [
             [
-                "receiver": "Swift.String", "original": "main.String.hasStart(_:)",
+                "receiver": "Swift.String",
+                "original": "main.String.hasStart(_:)",
                 "preferred": "Swift.String.hasPrefix(_:)",
             ],
         ],

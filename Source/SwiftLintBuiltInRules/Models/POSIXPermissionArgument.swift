@@ -46,7 +46,8 @@ private extension POSIXPermissionArgument {
 
         private func collect(_ attributes: DictionaryElementListSyntax, method: TokenSyntax) {
             let methods: Set<String> = [
-                "setAttributes(_:ofItemAtPath:)", "createFile(atPath:contents:attributes:)",
+                "setAttributes(_:ofItemAtPath:)",
+                "createFile(atPath:contents:attributes:)",
                 "createDirectory(at:withIntermediateDirectories:attributes:)",
                 "createDirectory(atPath:withIntermediateDirectories:attributes:)",
             ]

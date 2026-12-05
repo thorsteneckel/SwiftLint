@@ -85,9 +85,12 @@ private extension ShadowedStandardLibraryNameRule {
         let source = file.contents + suffix
         // The one-shot request supplies its own source and does not open or modify the caller's editor document.
         let request = Request.customRequest(request: [
-            "key.request": UID("source.request.codecomplete"), "key.name": path.filepath,
-            "key.sourcefile": path.filepath, "key.compilerargs": compilerArguments,
-            "key.sourcetext": source, "key.offset": Int64(source.utf8.count),
+            "key.request": UID("source.request.codecomplete"),
+            "key.name": path.filepath,
+            "key.sourcefile": path.filepath,
+            "key.compilerargs": compilerArguments,
+            "key.sourcetext": source,
+            "key.offset": Int64(source.utf8.count),
         ])
         guard let response = try? request.sendIfNotDisabled(),
               let results = response["key.results"] as? [[String: any SourceKitRepresentable]] else { return [:] }

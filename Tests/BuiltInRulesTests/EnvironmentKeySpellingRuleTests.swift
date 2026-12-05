@@ -14,7 +14,8 @@ struct EnvironmentKeySpellingRuleTests {
     ])
     func reportsTheConfiguredSpelling(source: String) throws {
         let rule = try EnvironmentKeySpellingRule(configuration: [
-            "expected_keys": ["SERVER_PORT"], "severity": "error",
+            "expected_keys": ["SERVER_PORT"],
+            "severity": "error",
         ])
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.map(\.severity) == [.error])

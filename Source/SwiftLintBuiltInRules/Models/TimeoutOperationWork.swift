@@ -81,9 +81,13 @@ private final class OperationExitVisitor: SyntaxVisitor {
     override func visit(_: FunctionDeclSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
     override func visitPost(_: IfConfigDeclSyntax) { mayExit = true }
+
     override func visitPost(_: ReturnStmtSyntax) { mayExit = true }
+
     override func visitPost(_: ThrowStmtSyntax) { mayExit = true }
+
     override func visitPost(_: BreakStmtSyntax) { mayExit = true }
+
     override func visitPost(_: ContinueStmtSyntax) { if !unbounded { mayExit = true } }
 
     override func visitPost(_ node: TryExprSyntax) {

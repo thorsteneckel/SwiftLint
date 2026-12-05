@@ -68,6 +68,7 @@ private extension DocCThrowsContractRule {
         }
 
         override func visit(_: DeinitializerDeclSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
         override func visit(_: ClosureExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
         private func check(_ node: some SyntaxProtocol, throwsClause: ThrowsClauseSyntax?) {

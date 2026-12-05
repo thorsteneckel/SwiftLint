@@ -32,7 +32,9 @@ struct ErrorTypeSuffixRuleTests {
     @Test
     func honorsConfiguredSuffixesExceptionsAndPublicOptIn() throws {
         let config = try #require(makeConfig([
-            "suffixes": ["Fault", "Problem"], "excluded_names": ["Legacy.TypeName"], "include_public": true,
+            "suffixes": ["Fault", "Problem"],
+            "excluded_names": ["Legacy.TypeName"],
+            "include_public": true,
         ], "error_type_suffix"))
         let source = """
             public enum NewAPI: Error {}

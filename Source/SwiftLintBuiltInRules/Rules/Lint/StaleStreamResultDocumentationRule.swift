@@ -59,9 +59,20 @@ struct StaleStreamResultDocumentationRule: AnalyzerRule {
     }
 
     private static let scalarIDs = [
-        "Void": "s:s4Voida", "Bool": "s:Sb", "Int": "s:Si", "UInt": "s:Su", "Float": "s:Sf", "Double": "s:Sd",
-        "Int8": "s:s4Int8V", "Int16": "s:s5Int16V", "Int32": "s:s5Int32V", "Int64": "s:s5Int64V",
-        "UInt8": "s:s5UInt8V", "UInt16": "s:s6UInt16V", "UInt32": "s:s6UInt32V", "UInt64": "s:s6UInt64V",
+        "Void": "s:s4Voida",
+        "Bool": "s:Sb",
+        "Int": "s:Si",
+        "UInt": "s:Su",
+        "Float": "s:Sf",
+        "Double": "s:Sd",
+        "Int8": "s:s4Int8V",
+        "Int16": "s:s5Int16V",
+        "Int32": "s:s5Int32V",
+        "Int64": "s:s5Int64V",
+        "UInt8": "s:s5UInt8V",
+        "UInt16": "s:s6UInt16V",
+        "UInt32": "s:s6UInt32V",
+        "UInt64": "s:s6UInt64V",
     ]
 }
 
@@ -104,12 +115,18 @@ private final class StreamResultProse: NSObject, XMLParserDelegate {
             let sentence = text.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
             let result = path[2] == "ResultDiscussion"
             let promises = [
-                "returns a stream of ", "returns an async stream of ", "returns an asynchronous stream of ",
-                "liefert einen stream von ", "liefert eine folge von ",
+                "returns a stream of ",
+                "returns an async stream of ",
+                "returns an asynchronous stream of ",
+                "liefert einen stream von ",
+                "liefert eine folge von ",
             ]
             let nouns = [
-                "a stream of ", "an async stream of ", "an asynchronous stream of ",
-                "ein stream von ", "eine folge von ",
+                "a stream of ",
+                "an async stream of ",
+                "an asynchronous stream of ",
+                "ein stream von ",
+                "eine folge von ",
             ]
             found = found || promises.contains(where: sentence.hasPrefix) ||
                 (result && nouns.contains(where: sentence.hasPrefix))

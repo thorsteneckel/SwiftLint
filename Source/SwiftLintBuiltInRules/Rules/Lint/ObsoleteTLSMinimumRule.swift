@@ -80,7 +80,8 @@ private extension ObsoleteTLSMinimumRule {
 
     final class Visitor: SyntaxVisitor {
         private static let minimumSetters: Set<String> = [
-            "sec_protocol_options_set_min_tls_protocol_version", "sec_protocol_options_set_tls_min_version",
+            "sec_protocol_options_set_min_tls_protocol_version",
+            "sec_protocol_options_set_tls_min_version",
             "SSLSetProtocolVersionMin",
         ]
         var settings = [Setting]()

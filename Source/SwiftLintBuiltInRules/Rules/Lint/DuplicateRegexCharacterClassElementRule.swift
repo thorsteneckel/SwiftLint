@@ -65,8 +65,8 @@ private extension DuplicateRegexCharacterClassElementRule {
                   case let .regexLiteralPattern(pattern) = node.regex.tokenKind else { return }
 
             let bytes = Array(pattern.utf8)
-            var index = bytes.first == 94 ? 1 : 0 // ^
-            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count // $
+            var index = bytes.first == 94 ? 1 : 0  // ^
+            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count  // $
             guard index < end else { return }
 
             var offsets: [Int] = []
@@ -75,9 +75,9 @@ private extension DuplicateRegexCharacterClassElementRule {
                     index += 1
                     continue
                 }
-                guard bytes[index] == 91 else { return } // [
+                guard bytes[index] == 91 else { return }  // [
                 index += 1
-                if index < end, bytes[index] == 94 { index += 1 } // ^
+                if index < end, bytes[index] == 94 { index += 1 }  // ^
                 let classStart = index
                 var seen = Set<UInt8>()
                 while index < end, isASCIIAlphanumeric(bytes[index]) {
@@ -86,7 +86,7 @@ private extension DuplicateRegexCharacterClassElementRule {
                     }
                     index += 1
                 }
-                guard index > classStart, index < end, bytes[index] == 93 else { return } // ]
+                guard index > classStart, index < end, bytes[index] == 93 else { return }  // ]
                 index += 1
             }
             violations.append(contentsOf: offsets.map {

@@ -9,7 +9,8 @@ struct XMLReaderContractRuleTests {
         let config = try #require(makeConfig([
             "severity": "error",
             "reader_inputs": [
-                "1|s:4main7xmlRead_5flagsySS_SitF", "2|s:4main7xmlRead_5bytesySi_SStF",
+                "1|s:4main7xmlRead_5flagsySS_SitF",
+                "2|s:4main7xmlRead_5bytesySi_SStF",
             ],
             "restricted_reader_usrs": ["s:4main7xmlRead_5bytesySi_SStF"],
             "untrusted_inputs": ["main.consume(_:local:).payload"],
@@ -36,7 +37,8 @@ struct XMLReaderContractRuleTests {
         let initializer = "s:4main13PackageReaderV4dataACSays5UInt8VG_tcfc"
         let method = "s:4main13PackageReaderV4readyySays5UInt8VGF"
         let config = try #require(makeConfig([
-            "reader_inputs": ["1|" + initializer, "1|" + method], "unrestricted_reader_usrs": [method],
+            "reader_inputs": ["1|" + initializer, "1|" + method],
+            "unrestricted_reader_usrs": [method],
             "untrusted_inputs": ["main.consume(_:).payload"],
         ], "xml_reader_contract"))
         let source = #"""

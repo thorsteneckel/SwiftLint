@@ -56,8 +56,16 @@ struct HardcodedTemporaryPathRule: AnalyzerRule {
 private extension HardcodedTemporaryPathRule {
     final class Visitor: SyntaxVisitor {
         private static let labels: Set<String> = [
-            "at", "atPath", "to", "toPath", "toFile", "contentsOf", "contentsOfFile",
-            "forReadingFrom", "forWritingTo", "forUpdating",
+            "at",
+            "atPath",
+            "to",
+            "toPath",
+            "toFile",
+            "contentsOf",
+            "contentsOfFile",
+            "forReadingFrom",
+            "forWritingTo",
+            "forUpdating",
         ]
 
         var constants = FileLocalConstants()
@@ -85,8 +93,15 @@ private extension HardcodedTemporaryPathRule {
             switch parts[1] {
             case "FileManager":
                 return [
-                    "attributesOfItem", "contentsOfDirectory", "copyItem", "createDirectory", "createFile",
-                    "fileExists", "linkItem", "moveItem", "removeItem",
+                    "attributesOfItem",
+                    "contentsOfDirectory",
+                    "copyItem",
+                    "createDirectory",
+                    "createFile",
+                    "fileExists",
+                    "linkItem",
+                    "moveItem",
+                    "removeItem",
                 ].contains(method)
             case "FileHandle":
                 return ["init(forReadingFrom:)", "init(forWritingTo:)", "init(forUpdating:)"].contains(parts[2])
@@ -124,7 +139,8 @@ private extension HardcodedTemporaryPathRule {
                 guard let member = call.calledExpression.as(MemberAccessExprSyntax.self), let base = member.base,
                       let parts = symbol(member.declName.baseName), parts[1] == "URL",
                       [
-                          "appendingPathComponent(_:)", "appendingPathComponent(_:isDirectory:)",
+                          "appendingPathComponent(_:)",
+                          "appendingPathComponent(_:isDirectory:)",
                           "appending(path:directoryHint:)",
                       ].contains(parts[2]), let component = literal(first.expression),
                       !component.isEmpty, !component.hasPrefix("/") else { return nil }

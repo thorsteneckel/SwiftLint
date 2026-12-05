@@ -165,8 +165,10 @@ private struct CounterExpectation {
         self.read = read
         snapshot = saved?.1
         operations = [
-            (operation, operation.text + "(_:_:)"), (equality, "==(_:_:)"),
-            (function, function.text + "(_:_:file:line:)"), (table.leftSquare, "init(dictionaryLiteral:)"),
+            (operation, operation.text + "(_:_:)"),
+            (equality, "==(_:_:)"),
+            (function, function.text + "(_:_:file:line:)"),
+            (table.leftSquare, "init(dictionaryLiteral:)"),
         ]
     }
 

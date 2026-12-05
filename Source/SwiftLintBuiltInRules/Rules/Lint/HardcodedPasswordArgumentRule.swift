@@ -28,7 +28,8 @@ struct HardcodedPasswordArgumentRule: Rule {
             #"Foundation.URLCredential(user: user, password: "", persistence: .none)"#.asExample(),
             #"Service.login(password: "sample")"#.asExample(),
             #"Service.login(password: "<fixture>")"#.asExample(configuration: [
-                "additional_calls": ["Service.login"], "allowed_placeholders": ["<fixture>"],
+                "additional_calls": ["Service.login"],
+                "allowed_placeholders": ["<fixture>"],
             ]),
         ],
         triggeringExamples: [

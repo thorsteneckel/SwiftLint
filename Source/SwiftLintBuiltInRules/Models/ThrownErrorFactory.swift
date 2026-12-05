@@ -59,13 +59,17 @@ struct ThrownErrorFactory {
         )
         guard let info = try? request.sendIfNotDisabled(), let kind = info["key.kind"] as? String else { return false }
         let functions = [
-            "source.lang.swift.ref.function.free", "source.lang.swift.ref.function.method.static",
-            "source.lang.swift.ref.function.method.class", "source.lang.swift.ref.function.method.instance",
+            "source.lang.swift.ref.function.free",
+            "source.lang.swift.ref.function.method.static",
+            "source.lang.swift.ref.function.method.class",
+            "source.lang.swift.ref.function.method.instance",
             "source.lang.swift.ref.function.constructor",
         ]
         if functions.contains(kind), let usr = info["key.usr"] as? String { return usrs.contains(usr) }
         let types = [
-            "source.lang.swift.ref.struct", "source.lang.swift.ref.class", "source.lang.swift.ref.enum",
+            "source.lang.swift.ref.struct",
+            "source.lang.swift.ref.class",
+            "source.lang.swift.ref.enum",
             "source.lang.swift.ref.typealias",
         ]
         guard types.contains(kind),

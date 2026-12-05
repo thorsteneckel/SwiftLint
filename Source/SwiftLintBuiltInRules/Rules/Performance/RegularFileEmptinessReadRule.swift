@@ -173,7 +173,8 @@ private struct FileCheck {
         else { return nil }
         path = url
         references = [
-            Reference(equality, "==(_:_:)", modules: ["Swift"]), Reference(property.declName.baseName, "isRegularFile"),
+            Reference(equality, "==(_:_:)", modules: ["Swift"]),
+            Reference(property.declName.baseName, "isRegularFile"),
             Reference(method.declName.baseName, "resourceValues(forKeys:)"),
             Reference(key, "isRegularFileKey", modules: ["Foundation", "Foundation.NSURL", "FoundationEssentials"]),
         ]
@@ -217,7 +218,8 @@ private struct EmptinessRead {
         self.type = type
         let property = member.declName.baseName
         references = checks + [
-            Reference(type, "Data"), Reference(label, "init(contentsOf:options:)"),
+            Reference(type, "Data"),
+            Reference(label, "init(contentsOf:options:)"),
             Reference(property, property.text, modules: ["Swift", "Foundation", "FoundationEssentials"]),
         ]
     }

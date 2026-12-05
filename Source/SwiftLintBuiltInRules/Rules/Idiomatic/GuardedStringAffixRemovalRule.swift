@@ -170,8 +170,10 @@ private extension GuardedStringAffixRemovalRule {
             else { return nil }
             self.count = count
             symbols = [
-                (operation, operation.text + "(_:)"), (member.declName.baseName, "index(_:offsetBy:)"),
-                (edge.declName.baseName, edge.declName.baseName.text), (count.declName.baseName, "count"),
+                (operation, operation.text + "(_:)"),
+                (member.declName.baseName, "index(_:offsetBy:)"),
+                (edge.declName.baseName, edge.declName.baseName.text),
+                (count.declName.baseName, "count"),
             ] + (negation.map { [($0.operator, "-(_:)")] } ?? [])
         }
     }

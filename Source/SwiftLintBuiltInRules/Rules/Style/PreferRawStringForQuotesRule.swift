@@ -43,11 +43,11 @@ private extension PreferRawStringForQuotesRule {
             var requiredHashes = 1
             while let byte = bytes.next() {
                 switch byte {
-                case 92: // backslash
+                case 92:  // backslash
                     guard bytes.next() == 34 else { return false }
                     quoteCount += 1
                     hashesAfterQuote = 0
-                case 35: // number sign
+                case 35:  // number sign
                     if let count = hashesAfterQuote {
                         hashesAfterQuote = count + 1
                         requiredHashes = max(requiredHashes, count + 2)

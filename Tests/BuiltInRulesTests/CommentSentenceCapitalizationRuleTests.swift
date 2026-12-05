@@ -22,6 +22,7 @@ struct CommentSentenceCapitalizationRuleTests {
             """)
         #expect(violations(example, config: config).compactMap(\.location.line) == [1, 5, 9])
     }
+
     @Test
     func directivesSeparateProseAndDoNotMaskDisableCommands() throws {
         let source = "// swiftlint:disable:next comment_sentence_capitalization\n// this reads the value."

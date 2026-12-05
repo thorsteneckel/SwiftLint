@@ -159,9 +159,14 @@ private struct PublicReferences {
     }
 
     private static let mutableFoundationClasses: Set<String> = [
-        "NSMutableArray", "NSMutableDictionary", "NSMutableSet",
-        "NSMutableOrderedSet", "NSMutableString", "NSMutableData",
-        "NSMutableIndexSet", "NSMutableCharacterSet",
+        "NSMutableArray",
+        "NSMutableDictionary",
+        "NSMutableSet",
+        "NSMutableOrderedSet",
+        "NSMutableString",
+        "NSMutableData",
+        "NSMutableIndexSet",
+        "NSMutableCharacterSet",
     ]
 }
 

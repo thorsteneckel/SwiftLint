@@ -164,8 +164,21 @@ private struct Swap {
         guard let element = types[first.expression], types[second.expression] == element else { return nil }
         if subscripts.isEmpty {
             let scalars = [
-                "Bool", "Character", "String", "Int", "UInt", "Int8", "Int16", "Int32", "Int64",
-                "UInt8", "UInt16", "UInt32", "UInt64", "Float", "Double",
+                "Bool",
+                "Character",
+                "String",
+                "Int",
+                "UInt",
+                "Int8",
+                "Int16",
+                "Int32",
+                "Int64",
+                "UInt8",
+                "UInt16",
+                "UInt32",
+                "UInt64",
+                "Float",
+                "Double",
             ]
             guard scalars.contains(where: { "Swift." + $0 == element }) else { return nil }
             let arguments = "(&\(first.expression.trimmedDescription), &\(second.expression.trimmedDescription))"

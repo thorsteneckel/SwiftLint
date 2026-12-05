@@ -63,9 +63,12 @@ struct ManualStringRawRepresentableRule: AnalyzerRule {
 private extension StringRawValueMapping {
     func hasSimpleRawConformance(path: URL, arguments: [String]) -> Bool {
         let request = Request.customRequest(request: [
-            "key.request": UID("source.request.cursorinfo"), "key.name": path.filepath, "key.sourcefile": path.filepath,
+            "key.request": UID("source.request.cursorinfo"),
+            "key.name": path.filepath,
+            "key.sourcefile": path.filepath,
             "key.offset": Int64(declaration.name.positionAfterSkippingLeadingTrivia.utf8Offset),
-            "key.compilerargs": arguments, "key.retrieve_symbol_graph": 1,
+            "key.compilerargs": arguments,
+            "key.retrieve_symbol_graph": 1,
         ])
         guard let info = try? request.sendIfNotDisabled(), let usr = info["key.usr"] as? String,
               let data = info["key.symbol_graph"] as? String,

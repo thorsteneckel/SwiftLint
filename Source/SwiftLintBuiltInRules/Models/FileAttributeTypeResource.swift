@@ -168,6 +168,7 @@ private final class AttributeVisitor: SyntaxVisitor {
     }
 
     override func visitPost(_ node: ReturnStmtSyntax) { record(node.expression) }
+
     override func visitPost(_ node: ConditionElementSyntax) { record(node.condition.as(ExprSyntax.self)) }
 
     private func record(_ expression: ExprSyntax?) {

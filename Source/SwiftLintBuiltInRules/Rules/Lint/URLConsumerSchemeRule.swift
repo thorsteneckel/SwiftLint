@@ -78,8 +78,12 @@ struct URLConsumerSchemeRule: AnalyzerRule {
         switch (target[0], target[1]) {
         case ("Foundation", "URLSession"), ("FoundationNetworking", "URLSession"):
             let methods = [
-                "data(from:delegate:)", "download(from:delegate:)", "dataTask(with:)", "downloadTask(with:)",
-                "dataTask(with:completionHandler:)", "downloadTask(with:completionHandler:)",
+                "data(from:delegate:)",
+                "download(from:delegate:)",
+                "dataTask(with:)",
+                "downloadTask(with:)",
+                "dataTask(with:completionHandler:)",
+                "downloadTask(with:completionHandler:)",
             ]
             guard methods.contains(target[2]) else { return [] }
             allowed = configuration.networkSchemes

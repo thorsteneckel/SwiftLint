@@ -287,18 +287,35 @@ private struct Site {
     }
 
     private static let integerTypes: Set<String> = [
-        "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-        "Swift.UInt", "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
+        "Swift.Int",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.Int128",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.UInt128",
     ]
 
     private static let foundationOptions: [String: Set<String>] = [
         "Foundation.NSString.CompareOptions": [
-            "caseInsensitive", "literal", "backwards", "anchored", "numeric", "diacriticInsensitive",
+            "caseInsensitive",
+            "literal",
+            "backwards",
+            "anchored",
+            "numeric",
+            "diacriticInsensitive",
             "widthInsensitive",
         ],
         "Foundation.NSData.WritingOptions": ["atomic", "withoutOverwriting"],
         "Foundation.FileManager.DirectoryEnumerationOptions": [
-            "skipsSubdirectoryDescendants", "skipsPackageDescendants", "skipsHiddenFiles",
+            "skipsSubdirectoryDescendants",
+            "skipsPackageDescendants",
+            "skipsHiddenFiles",
         ],
     ]
 }

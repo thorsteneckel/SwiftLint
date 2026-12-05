@@ -8,7 +8,8 @@ struct RestrictedXMLEntityScopeRuleTests {
         @Test
         func distinguishesDataAndURLPoliciesAtTheParseCall() throws {
             let config = try #require(makeConfig([
-                "severity": "error", "untrusted_inputs": ["main.read(_:local:).payload", "main.readURL(_:).url"],
+                "severity": "error",
+                "untrusted_inputs": ["main.read(_:local:).payload", "main.readURL(_:).url"],
             ], "restricted_xml_entity_scope"))
             let source = #"""
                 import Foundation

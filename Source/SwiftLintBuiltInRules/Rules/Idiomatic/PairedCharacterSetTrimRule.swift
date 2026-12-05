@@ -227,7 +227,8 @@ private extension SourceKittenDictionary {
         guard value["key.is_system"]?.isEqualTo(true) == true else { return false }
         if moduleName == "Swift" {
             let identifiers = [
-                "String": "s:SS", "UnicodeScalarView": "s:SS17UnicodeScalarViewV",
+                "String": "s:SS",
+                "UnicodeScalarView": "s:SS17UnicodeScalarViewV",
                 "unicodeScalars": "s:SS14unicodeScalarsSS17UnicodeScalarViewVvp",
             ]
             if let expected = identifiers[spelling] { return symbolIdentifier == expected }

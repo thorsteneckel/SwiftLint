@@ -81,11 +81,15 @@ struct EnumKeyedOptionsRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: ExtensionDeclSyntax) { excluded.insert(node.extendedType.trimmedDescription) }
+
         override func visitPost(_ node: IfConfigDeclSyntax) {
             excluded.formUnion(node.tokens(viewMode: .sourceAccurate).map(\.text))
         }
+
         override func visitPost(_: MacroExpansionExprSyntax) { hasGeneratedUses = true }
+
         override func visitPost(_: MacroExpansionDeclSyntax) { hasGeneratedUses = true }
+
         override func visitPost(_ node: AttributeSyntax) {
             if node.parent?.parent?.is(ImportDeclSyntax.self) != true { hasGeneratedUses = true }
         }

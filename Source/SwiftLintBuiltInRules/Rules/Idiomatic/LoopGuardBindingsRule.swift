@@ -80,9 +80,23 @@ struct LoopGuardBindingsRule: AnalyzerRule {
 
 private struct GuardedIteration {
     static let scalarTypes: Set<String> = [
-        "Swift.Bool", "Swift.String", "Swift.Character", "Swift.Float", "Swift.Double",
-        "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-        "Swift.UInt", "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
+        "Swift.Bool",
+        "Swift.String",
+        "Swift.Character",
+        "Swift.Float",
+        "Swift.Double",
+        "Swift.Int",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.Int128",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.UInt128",
     ]
 
     let branch: IfExprSyntax
@@ -161,9 +175,13 @@ private final class GuardReferences: SyntaxVisitor {
     }
 
     override func visitPost(_ node: BinaryOperatorExprSyntax) { operators.append(node.operator) }
+
     override func visitPost(_ node: PrefixOperatorExprSyntax) { operators.append(node.operator) }
+
     override func visitPost(_ node: PostfixOperatorExprSyntax) { operators.append(node.operator) }
+
     override func visitPost(_: ClosureExprSyntax) { hasNestedScope = true }
+
     override func visitPost(_: MacroExpansionExprSyntax) { hasNestedScope = true }
 }
 

@@ -45,6 +45,7 @@ private extension ABCSizeRule {
         }
 
         override func visit(_: MacroExpansionExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
         override func visit(_: MacroExpansionDeclSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
         override func visitPost(_ node: FunctionDeclSyntax) {

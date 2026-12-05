@@ -10,7 +10,8 @@ struct OptionalTryForIgnoredErrorRuleTests {
     @Test
     func checksACompleteTypedErrorDomainAndConfiguredIntent() throws {
         let config = try #require(makeConfig([
-            "intent_comments": ["best effort", "bewusst ignoriert"], "severity": "error",
+            "intent_comments": ["best effort", "bewusst ignoriert"],
+            "severity": "error",
         ], "optional_try_for_ignored_error"))
         let source = """
             enum CacheMiss: Error { case absent, expired }

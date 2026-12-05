@@ -48,8 +48,11 @@ struct URLSessionTimeoutBudgetRuleTests {
     func rejectsInvalidAndAmbiguousBudgets() {
         let good: [String: Any] = ["client": "App.Client", "resource_seconds": 30]
         let invalid: [[[String: Any]]] = [
-            [good, good], [["client": "App.Client"]], [["client": "Client", "resource_seconds": 15]],
-            [["client": "App.Client", "request_idle_seconds": 0]], [["client": "App.Client", "unknown": 10]],
+            [good, good],
+            [["client": "App.Client"]],
+            [["client": "Client", "resource_seconds": 15]],
+            [["client": "App.Client", "request_idle_seconds": 0]],
+            [["client": "App.Client", "unknown": 10]],
         ]
         for entries in invalid {
             #expect(throws: SwiftLintCore.Issue.self) {

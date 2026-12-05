@@ -79,7 +79,9 @@ struct FoundationFileSymbols {
         var selected = [response]
         // A constructor spelled as a type name is the secondary symbol of that type reference.
         let typeReferences = [
-            "source.lang.swift.ref.class", "source.lang.swift.ref.struct", "source.lang.swift.ref.typealias",
+            "source.lang.swift.ref.class",
+            "source.lang.swift.ref.struct",
+            "source.lang.swift.ref.typealias",
         ]
         if let kind = response["key.kind"] as? String, typeReferences.contains(kind),
            let secondary = response["key.secondary_symbols"] as? [[String: any SourceKitRepresentable]] {

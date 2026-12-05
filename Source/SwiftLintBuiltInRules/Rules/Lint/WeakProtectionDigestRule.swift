@@ -73,8 +73,16 @@ private extension WeakProtectionDigestRule {
         var calls = [FunctionCallExprSyntax]()
         var returnedReferences = [ExprSyntax]()
         private static let candidateNames: Set<String> = [
-            "SecKeyCreateSignature", "authenticationCode", "finalize", "hash", "CC_MD5", "CC_MD5_Final",
-            "CC_SHA1", "CC_SHA1_Final", "CCHmac", "CCHmacInit",
+            "SecKeyCreateSignature",
+            "authenticationCode",
+            "finalize",
+            "hash",
+            "CC_MD5",
+            "CC_MD5_Final",
+            "CC_SHA1",
+            "CC_SHA1_Final",
+            "CCHmac",
+            "CCHmacInit",
         ]
         var constants = FileLocalConstants()
 

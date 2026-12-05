@@ -32,7 +32,7 @@ struct TolerantFoundationIntegerParsingTests {
     @Test
     func distinguishesZeroPrefixesAndRangeOverflow() {
         func foundationInteger(_ value: String) -> Int {
-            (value as NSString).integerValue // swiftlint:disable:this legacy_objc_type
+            (value as NSString).integerValue  // swiftlint:disable:this legacy_objc_type
         }
         #expect(foundationInteger("invalid") == 0)
         #expect(Int("invalid") == nil)

@@ -55,7 +55,11 @@ struct RangePatternContainsRule: AnalyzerRule {
     }
 
     private static let rangeNames = [
-        "Range", "ClosedRange", "PartialRangeFrom", "PartialRangeUpTo", "PartialRangeThrough",
+        "Range",
+        "ClosedRange",
+        "PartialRangeFrom",
+        "PartialRangeUpTo",
+        "PartialRangeThrough",
     ]
 }
 

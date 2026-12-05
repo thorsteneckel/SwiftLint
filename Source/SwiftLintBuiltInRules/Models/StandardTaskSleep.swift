@@ -36,7 +36,9 @@ struct StandardTaskSleep {
               let symbol = resolved(name), symbol.count == 3, symbol.prefix(2) == ["Swift", "Duration"],
               let argument = factory.arguments.onlyElement?.expression else { return false }
         let scales: [String: UInt64] = [
-            "seconds(_:)": 1, "milliseconds(_:)": 1000, "microseconds(_:)": 1_000_000,
+            "seconds(_:)": 1,
+            "milliseconds(_:)": 1000,
+            "microseconds(_:)": 1_000_000,
             "nanoseconds(_:)": 1_000_000_000,
         ]
         guard let scale = scales[symbol[2]] else { return false }

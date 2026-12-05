@@ -69,6 +69,7 @@ private final class SourceChildVisitor: SyntaxVisitor {
     }
 
     override func visitPost(_: PoundSourceLocationSyntax) { remapsLocation = true }
+
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {

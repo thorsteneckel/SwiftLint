@@ -47,8 +47,12 @@ enum StandardArrayInitializers {
     }
 
     private static let typeReferences: Set<String> = [
-        "source.lang.swift.ref.module", "source.lang.swift.ref.struct", "source.lang.swift.ref.class",
-        "source.lang.swift.ref.enum", "source.lang.swift.ref.protocol", "source.lang.swift.ref.typealias",
+        "source.lang.swift.ref.module",
+        "source.lang.swift.ref.struct",
+        "source.lang.swift.ref.class",
+        "source.lang.swift.ref.enum",
+        "source.lang.swift.ref.protocol",
+        "source.lang.swift.ref.typealias",
         "source.lang.swift.ref.generic_type_param",
     ]
 }

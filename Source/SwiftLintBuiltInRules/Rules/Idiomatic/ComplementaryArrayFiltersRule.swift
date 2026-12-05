@@ -177,8 +177,18 @@ private extension ComplementaryArrayFiltersRule {
             "s:Sl10AlgorithmsE11partitioned2bySay7ElementQzG13falseElements_AF04trueF0tSbAEKXE_tKF"
 
         private static let integerArrays = Dictionary(uniqueKeysWithValues: [
-            "Int", "UInt", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32",
-            "Int64", "UInt64", "Int128", "UInt128",
+            "Int",
+            "UInt",
+            "Int8",
+            "UInt8",
+            "Int16",
+            "UInt16",
+            "Int32",
+            "UInt32",
+            "Int64",
+            "UInt64",
+            "Int128",
+            "UInt128",
         ].map { ("Swift.Array<Swift." + $0 + ">", "Swift." + $0) })
     }
 }

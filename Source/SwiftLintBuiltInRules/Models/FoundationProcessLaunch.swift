@@ -71,7 +71,8 @@ struct FoundationProcessCalls {
               let target = symbol(label)?.components, target.count == 3, target[1] == "URL",
               ["Foundation", "FoundationEssentials"].contains(target[0]),
               [
-                  "init(fileURLWithPath:)", "init(fileURLWithPath:isDirectory:)",
+                  "init(fileURLWithPath:)",
+                  "init(fileURLWithPath:isDirectory:)",
                   "init(filePath:directoryHint:relativeTo:)",
               ].contains(target[2]), let text = string(first.expression), text.hasPrefix("/") else { return nil }
         return text
@@ -104,8 +105,14 @@ struct FoundationProcessCalls {
     ) -> FoundationProcessLaunch? {
         var settings = [String: ExprSyntax]()
         let properties: Set<String> = [
-            "arguments", "executableURL", "environment", "currentDirectoryURL", "standardInput", "standardOutput",
-            "standardError", "qualityOfService",
+            "arguments",
+            "executableURL",
+            "environment",
+            "currentDirectoryURL",
+            "standardInput",
+            "standardOutput",
+            "standardError",
+            "qualityOfService",
         ]
         for item in preceding {
             if let variable = item.item.as(VariableDeclSyntax.self),

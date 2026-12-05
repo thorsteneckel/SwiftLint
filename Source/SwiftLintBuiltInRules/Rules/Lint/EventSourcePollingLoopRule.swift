@@ -105,6 +105,7 @@ struct EventSourcePollingLoopRule: RestrictedSymbolRule {
         var loops = [WhileStmtSyntax]()
 
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
         override func visitPost(_ node: WhileStmtSyntax) { loops.append(node) }
     }
 }

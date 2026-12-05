@@ -29,7 +29,8 @@ struct LongEventWaitSleepRuleTests {
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
         let args = ["-module-name", "App", "-sdk", sdkPath(), path.filepath]
         let rule = try LongEventWaitSleepRule(configuration: [
-            "event_wait_functions": ["App.Listener.waitForChange()"], "minimum_seconds": 2,
+            "event_wait_functions": ["App.Listener.waitForChange()"],
+            "minimum_seconds": 2,
         ])
         #expect(rule.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [5, 7])
         #expect(LongEventWaitSleepRule().validate(file: file, compilerArguments: args).isEmpty)

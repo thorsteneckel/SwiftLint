@@ -69,7 +69,8 @@ struct TestOnlyPackageProductRuleTests {
         #expect(rule.validate(file: collision, compilerArguments: inputs).isEmpty)
 
         let dependency = try TestOnlyPackageProductRule(configuration: [
-            "test_only_products": ["test-tools:Support"], "root_package_paths": ["AnotherPackage"],
+            "test_only_products": ["test-tools:Support"],
+            "root_package_paths": ["AnotherPackage"],
         ])
         let (file, arguments) = try manifestDependencyFixture(source, name: "Package@swift-6.swift")
         #expect(dependency.validate(file: file, compilerArguments: arguments).isEmpty)

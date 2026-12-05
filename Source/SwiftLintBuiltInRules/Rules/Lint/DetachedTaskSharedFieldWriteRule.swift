@@ -229,7 +229,8 @@ private struct Write {
         guard let scalar = types[target], Self.scalars.contains(scalar), types[value] == scalar,
               task.isConcurrencySymbol(kind: "struct", named: ["Task"], path: path, arguments: arguments),
               detached.isConcurrencySymbol(kind: "function.method.static", named: [
-                  "detached(priority:operation:)", "detached(name:priority:operation:)",
+                  "detached(priority:operation:)",
+                  "detached(name:priority:operation:)",
               ], path: path, arguments: arguments),
               let container = owner.declaration(kinds: ["enum", "struct", "class"], path: path, arguments: arguments),
               let storage = property.declaration(kinds: ["var.static"], path: path, arguments: arguments)
@@ -246,9 +247,23 @@ private struct Write {
     }
 
     private static let scalars: Set<String> = [
-        "Swift.Bool", "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-        "Swift.UInt", "Swift.UInt8", "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.UInt128",
-        "Swift.Float16", "Swift.Float", "Swift.Double", "Swift.Float80",
+        "Swift.Bool",
+        "Swift.Int",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.Int128",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.UInt128",
+        "Swift.Float16",
+        "Swift.Float",
+        "Swift.Double",
+        "Swift.Float80",
     ]
 }
 

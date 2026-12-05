@@ -115,7 +115,8 @@ private final class ComponentVisitor: SyntaxVisitor {
               let path = last.base?.as(MemberAccessExprSyntax.self), path.declName.baseName.text == "pathComponents",
               let url = path.base else { return }
         let symbols: [FileURLStringExtraction.Symbol] = [
-            (token, ["Swift", "??(_:_:)"]), (last.declName.baseName, ["Swift", "Array", "last"]),
+            (token, ["Swift", "??(_:_:)"]),
+            (last.declName.baseName, ["Swift", "Array", "last"]),
         ]
         candidates.append(FileURLStringExtraction(expression: ExprSyntax(node), url: url,
                                                   property: path.declName.baseName, operation: .components,

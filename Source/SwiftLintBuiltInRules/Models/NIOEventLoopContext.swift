@@ -27,8 +27,10 @@ final class NIOEventLoopContext {
                 guard let body = function.body, body.position <= start else { return false }
                 if let result = handlers[function.id] { return result }
                 let result = matches(function.name, owner: [
-                    "s:7NIOCore14ChannelHandlerP", "s:7NIOCore22_ChannelInboundHandlerP",
-                    "s:7NIOCore23_ChannelOutboundHandlerP", "s:7NIOCore23RemovableChannelHandlerP",
+                    "s:7NIOCore14ChannelHandlerP",
+                    "s:7NIOCore22_ChannelInboundHandlerP",
+                    "s:7NIOCore23_ChannelOutboundHandlerP",
+                    "s:7NIOCore23RemovableChannelHandlerP",
                 ])
                 handlers[function.id] = result
                 return result
@@ -58,7 +60,10 @@ final class NIOEventLoopContext {
            let selected = ResolvedSymbolPath(at: name, in: path, compilerArguments: arguments),
            dedicatedExecutors.contains(selected.components.joined(separator: ".")) { return false }
         return matches(name, owner: ["s:7NIOCore9EventLoopP"], expectedNames: [
-            "execute(_:)", "submit(_:)", "scheduleTask(deadline:_:)", "scheduleTask(in:_:)",
+            "execute(_:)",
+            "submit(_:)",
+            "scheduleTask(deadline:_:)",
+            "scheduleTask(in:_:)",
         ])
     }
 

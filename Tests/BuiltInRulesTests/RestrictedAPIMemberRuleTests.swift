@@ -27,7 +27,10 @@ struct RestrictedAPIMemberRuleTests {
     @Test
     func requiresAModuleTypeMemberPathAndAnAlternative() {
         let entries = [
-            ["count": "size"], ["String.count": "size"], ["Swift..count": "size"], ["Swift.String.count": " "],
+            ["count": "size"],
+            ["String.count": "size"],
+            ["Swift..count": "size"],
+            ["Swift.String.count": " "],
         ]
         for entry in entries {
             #expect(throws: Issue.invalidConfiguration(ruleID: RestrictedAPIMemberRule.identifier)) {

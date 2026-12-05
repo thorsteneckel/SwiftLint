@@ -74,12 +74,30 @@ private extension DocCRedundantFunctionIntroductionRule {
         }
 
         private static let verbs: Set<Substring> = [
-            "calculates", "computes", "converts", "creates", "loads", "reads", "removes",
-            "returns", "saves", "sends", "stores", "updates", "writes",
+            "calculates",
+            "computes",
+            "converts",
+            "creates",
+            "loads",
+            "reads",
+            "removes",
+            "returns",
+            "saves",
+            "sends",
+            "stores",
+            "updates",
+            "writes",
         ]
 
         private static let comparisons: Set<String> = [
-            "unlike", "whereas", "while", "but", "instead", "other", "contrast", "compared",
+            "unlike",
+            "whereas",
+            "while",
+            "but",
+            "instead",
+            "other",
+            "contrast",
+            "compared",
         ]
 
         private func startsWithSimpleAction(_ text: Substring) -> Bool {

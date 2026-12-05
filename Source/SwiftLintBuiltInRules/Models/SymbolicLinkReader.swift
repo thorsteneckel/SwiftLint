@@ -72,7 +72,9 @@ struct SymbolicLinkReader {
         start = items[0].positionAfterSkippingLeadingTrivia.utf8Offset
         end = items[3].endPositionBeforeTrailingTrivia.utf8Offset
         swiftSymbols = [
-            (result, "String"), (name, name.text), (initLabel, "init(repeating:count:)"),
+            (result, "String"),
+            (name, name.text),
+            (initLabel, "init(repeating:count:)"),
             (capacity.declName.baseName, "count"),
         ] + checks
     }

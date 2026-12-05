@@ -59,13 +59,13 @@ private extension MixedCaseRegexRangeRule {
                   case let .regexLiteralPattern(pattern) = node.regex.tokenKind else { return }
 
             let bytes = Array(pattern.utf8)
-            var index = bytes.first == 94 ? 1 : 0 // ^
-            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count // $
+            var index = bytes.first == 94 ? 1 : 0  // ^
+            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count  // $
             guard index < end else { return }
 
             let mixedCaseClasses: [[UInt8]] = [
-                [91, 65, 45, 122, 93], // [A-z]
-                [91, 94, 65, 45, 122, 93], // [^A-z]
+                [91, 65, 45, 122, 93],  // [A-z]
+                [91, 94, 65, 45, 122, 93],  // [^A-z]
             ]
             var offsets: [Int] = []
             while index < end {

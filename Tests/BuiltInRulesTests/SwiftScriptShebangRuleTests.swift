@@ -7,7 +7,9 @@ import Testing
 @Suite(.rulesRegistered)
 struct SwiftScriptShebangRuleTests {
     @Test(.temporaryDirectory, arguments: [
-        "#!/usr/bin/env swift\nprint(1)", "#!/usr/bin/swift\r\nprint(1)", "#! /usr/bin/env swift\t",
+        "#!/usr/bin/env swift\nprint(1)",
+        "#!/usr/bin/swift\r\nprint(1)",
+        "#! /usr/bin/env swift\t",
     ])
     func acceptsApprovedLaunchers(_ source: String) throws {
         let file = try script(source, at: "Scripts/Sub/tool.swift")
@@ -16,8 +18,13 @@ struct SwiftScriptShebangRuleTests {
     }
 
     @Test(.temporaryDirectory, arguments: [
-        "#!/bin/sh", "#!/usr/bin/env swift-tool", "#!/usr/bin/env swift --unexpected",
-        "\n#!/usr/bin/env swift", "print(1)", "", "#!  ",
+        "#!/bin/sh",
+        "#!/usr/bin/env swift-tool",
+        "#!/usr/bin/env swift --unexpected",
+        "\n#!/usr/bin/env swift",
+        "print(1)",
+        "",
+        "#!  ",
     ])
     func reportsMissingOrDifferentLaunchers(_ source: String) throws {
         let file = try script(source, at: "Scripts/tool.swift")
@@ -32,7 +39,8 @@ struct SwiftScriptShebangRuleTests {
     func honorsCustomLaunchersAndDirectoryBoundaries() throws {
         let launcher = "/opt/tools/swift-runner --script"
         let rule = try SwiftScriptShebangRule(configuration: [
-            "script_directories": [URL.cwd.appending(path: "Scripts").path], "allowed_launchers": [launcher],
+            "script_directories": [URL.cwd.appending(path: "Scripts").path],
+            "allowed_launchers": [launcher],
         ])
         #expect(try rule.validate(file: script("#!" + launcher, at: "Scripts/tool.swift")).isEmpty)
         #expect(try rule.validate(file: script("print(1)", at: "ScriptsBackup/tool.swift")).isEmpty)

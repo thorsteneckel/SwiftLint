@@ -148,7 +148,15 @@ private extension SIMDClampRule {
         }
 
         private static let lowerBoundNames: Set<String> = [
-            "lo", "low", "lower", "lowerbound", "lowerlimit", "min", "minimum", "minvalue", "minimumvalue",
+            "lo",
+            "low",
+            "lower",
+            "lowerbound",
+            "lowerlimit",
+            "min",
+            "minimum",
+            "minvalue",
+            "minimumvalue",
         ]
 
         private static let overloadFamily: [String: String] = {

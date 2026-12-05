@@ -117,7 +117,8 @@ private struct WebKitEvaluationWrapper {
 
     func hasNativeOverload(in source: [UInt8], path: URL, arguments: [String]) -> Bool {
         let bridges: Set<String> = [
-            "withCheckedThrowingContinuation(function:_:)", "withCheckedThrowingContinuation(isolation:function:_:)",
+            "withCheckedThrowingContinuation(function:_:)",
+            "withCheckedThrowingContinuation(isolation:function:_:)",
         ]
         let resumes = [errorResume, resultResume]
         guard bridgeName.isEvaluationSymbol(named: bridges, path: path, arguments: arguments),

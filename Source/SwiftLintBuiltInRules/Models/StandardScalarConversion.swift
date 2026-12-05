@@ -34,8 +34,23 @@ enum StandardScalarConversion {
     }
 
     private static let supported = Set([
-        "String", "Character", "Bool", "Float", "Double", "Int", "UInt", "Int8", "UInt8", "Int16", "UInt16",
-        "Int32", "UInt32", "Int64", "UInt64", "Int128", "UInt128",
+        "String",
+        "Character",
+        "Bool",
+        "Float",
+        "Double",
+        "Int",
+        "UInt",
+        "Int8",
+        "UInt8",
+        "Int16",
+        "UInt16",
+        "Int32",
+        "UInt32",
+        "Int64",
+        "UInt64",
+        "Int128",
+        "UInt128",
     ].map { "Swift.\($0)" })
 
     private static func symbol(_ token: TokenSyntax, in path: URL, arguments: [String]) -> SourceKittenDictionary? {
@@ -56,8 +71,11 @@ enum StandardScalarConversion {
         let enclosing: [(call: FunctionCallExprSyntax, name: TokenSyntax)]
 
         private static let identities: Set<String> = [
-            "s:SZss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc", "s:SUss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc",
-            "s:SdyS2dcfc", "s:SfyS2fcfc", "s:SbyS2bcfc",
+            "s:SZss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc",
+            "s:SUss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc",
+            "s:SdyS2dcfc",
+            "s:SfyS2fcfc",
+            "s:SbyS2bcfc",
             "s:SSySSxcs25LosslessStringConvertibleRzSTRzSJ7ElementSTRtzlufc",
         ]
 
