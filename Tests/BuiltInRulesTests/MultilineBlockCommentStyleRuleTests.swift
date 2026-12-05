@@ -76,6 +76,7 @@ struct MultilineBlockCommentStyleRuleTests {
         let source = "let emoji = \"😀\"\r\n  /*\r\n Note.\r\n */\r\n"
         let result = MultilineBlockCommentStyleRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 3)
     }
 
