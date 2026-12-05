@@ -115,6 +115,16 @@ struct CatchOnlyTestAssertionRuleTests {
     }
 
     @Test
+    func reportsUTF16ColumnAfterEmojiOnCRLFLine() {
+        let source = "// header\r\nlet emoji = \"😀\"; @Test func check() { " +
+            "do { try work() } catch { #expect(error is Failure) } }\r\n"
+        let result = CatchOnlyTestAssertionRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 58)
+    }
+
+    @Test
     func severityCanBeConfigured() throws {
         let rule = try CatchOnlyTestAssertionRule(configuration: ["severity": "error"])
         let file = SwiftLintFile(contents: """
