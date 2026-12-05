@@ -18,6 +18,20 @@ struct EmptyMultilineStringRuleTests {
     }
 
     @Test
+    func nextDirectiveAndSuperfluousCheck() throws {
+        let directive = "// swiftlint:disable:next empty_multiline_string\n"
+        let suppressed = directive + "let text = \"\"\"\n\"\"\""
+        let superfluous = directive + "let text = \"value\""
+        let rule = EmptyMultilineStringRule()
+        #expect(rule.validate(file: SwiftLintFile(contents: suppressed)).count == 1)
+        #expect(rule.validate(file: SwiftLintFile(contents: superfluous)).isEmpty)
+        let config = try #require(makeConfig(nil, EmptyMultilineStringRule.identifier))
+        #expect(violations(Example(code: suppressed), config: config).isEmpty)
+        #expect(violations(Example(code: superfluous), config: config).map(\.ruleIdentifier) ==
+                ["superfluous_disable_command"])
+    }
+
+    @Test
     func severityCanBeConfigured() throws {
         let file = SwiftLintFile(contents: "let text = \"\"\"\n\"\"\"")
         let defaultRule = EmptyMultilineStringRule()
