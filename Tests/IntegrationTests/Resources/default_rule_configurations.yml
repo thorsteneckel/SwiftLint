@@ -441,6 +441,13 @@ force_unwrapping:
   meta:
     opt-in: true
     correctable: false
+forwarded_log_source_location:
+  severity: warning
+  forwarding_wrappers: []
+  logging_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 function_body_length:
   warning: 50
   error: 100
