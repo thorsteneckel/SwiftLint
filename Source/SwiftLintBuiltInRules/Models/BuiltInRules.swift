@@ -73,6 +73,7 @@ public let builtInRules: [any Rule.Type] = [
     FileNameNoSpaceRule.self,
     FileNameRule.self,
     FileTypesOrderRule.self,
+    FileURLParentDirectoryRule.self,
     FinalTestCaseRule.self,
     FirstWhereRule.self,
     FlatMapOverMapReduceRule.self,
