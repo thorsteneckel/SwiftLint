@@ -115,6 +115,7 @@ public let builtInRules: [any Rule.Type] = [
     LetVarWhitespaceRule.self,
     LineLengthRule.self,
     LiteralExpressionEndIndentationRule.self,
+    LiteralPairTupleAssignmentRule.self,
     LocalDocCommentRule.self,
     LowerACLThanParentRule.self,
     MarkRule.self,
