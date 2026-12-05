@@ -1135,6 +1135,12 @@ shorthand_optional_binding:
   meta:
     opt-in: true
     correctable: true
+simple_binary_continuation_indentation:
+  severity: warning
+  indentation_width: 4
+  meta:
+    opt-in: true
+    correctable: false
 single_test_class:
   severity: warning
   test_parent_classes: ["QuickSpec", "XCTestCase"]
