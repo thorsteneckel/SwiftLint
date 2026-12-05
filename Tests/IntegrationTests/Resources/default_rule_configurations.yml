@@ -301,6 +301,11 @@ empty_xctest_method:
   meta:
     opt-in: true
     correctable: false
+end_index_subscript:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 enum_case_associated_values_count:
   warning: 5
   error: 6

@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `end_index_subscript` analyzer rule for element access with a collection’s own end index.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
