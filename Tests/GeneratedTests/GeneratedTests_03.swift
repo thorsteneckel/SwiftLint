@@ -58,6 +58,14 @@ struct EnumCaseAssociatedValuesLengthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EventSourcePollingLoopRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EventSourcePollingLoopRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExpiringTodoRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }

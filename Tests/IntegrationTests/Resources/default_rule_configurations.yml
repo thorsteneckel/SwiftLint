@@ -307,6 +307,12 @@ enum_case_associated_values_count:
   meta:
     opt-in: true
     correctable: false
+event_source_polling_loop:
+  severity: warning
+  event_sources: {}
+  meta:
+    opt-in: true
+    correctable: false
 expiring_todo:
   approaching_expiry_severity: warning
   expired_severity: error
