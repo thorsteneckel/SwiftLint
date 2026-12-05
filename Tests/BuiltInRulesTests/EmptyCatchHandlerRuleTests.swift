@@ -6,6 +6,15 @@ import Testing
 
 @Suite(.rulesRegistered)
 struct EmptyCatchHandlerRuleTests {
+    @Test
+    func reportsPositionAfterUnicodeAndCRLF() {
+        let source = "// header\r\nlet emoji = \"😀\"; do { try work() } catch {}"
+        let result = EmptyCatchHandlerRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 37)
+    }
+
     @Test(arguments: [
         "do { try work() } catch {}",
         "do { try work() } catch SomeError.expected {}",
