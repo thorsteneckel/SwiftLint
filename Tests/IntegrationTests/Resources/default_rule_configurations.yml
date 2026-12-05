@@ -1210,6 +1210,11 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+syntax_node_range:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 test_case_accessibility:
   severity: warning
   allowed_prefixes: []
