@@ -12,7 +12,7 @@ struct InlineStatementCommentRuleTests {
         let file = SwiftLintFile(contents: source)
         let result = InlineStatementCommentRule().validate(file: file)
         #expect(result.count == 2)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.map(\.location.line) == [1, 3])
         }
     }
@@ -68,6 +68,7 @@ struct InlineStatementCommentRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; work()  // note\r\n"
         let result = InlineStatementCommentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 27)
     }
 
