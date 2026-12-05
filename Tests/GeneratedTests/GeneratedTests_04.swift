@@ -154,6 +154,14 @@ struct IndentationWidthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvalidStoredRegexBracketRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidStoredRegexBracketRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
