@@ -146,6 +146,7 @@ public let builtInRules: [any Rule.Type] = [
     NumberSeparatorRule.self,
     ObjectLiteralRule.self,
     OneDeclarationPerFileRule.self,
+    OneSidedRangeLineBreakRule.self,
     OpeningBraceRule.self,
     OperatorUsageWhitespaceRule.self,
     OptionalDataStringConversionRule.self,

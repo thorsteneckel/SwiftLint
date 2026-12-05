@@ -843,6 +843,11 @@ one_declaration_per_file:
   meta:
     opt-in: true
     correctable: false
+one_sided_range_line_break:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 opening_brace:
   severity: warning
   ignore_multiline_type_headers: false
