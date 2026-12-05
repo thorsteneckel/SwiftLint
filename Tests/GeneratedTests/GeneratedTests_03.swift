@@ -18,6 +18,14 @@ struct EmptyEnumArgumentsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct EmptyLineCommentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(EmptyLineCommentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EmptyParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
