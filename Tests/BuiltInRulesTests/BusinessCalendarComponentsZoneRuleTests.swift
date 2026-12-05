@@ -43,7 +43,7 @@ struct BusinessCalendarComponentsZoneRuleTests {
         let receiverDate = try #require(receiver.date(from: fields))
         let embeddedDate = try #require(fields.date)
         #expect(receiverDate.timeIntervalSince(embeddedDate) == 7200)
-        fields.timeZone = try #require(TimeZone(secondsFromGMT: -18_000))
+        fields.timeZone = TimeZone(secondsFromGMT: -18_000)
         #expect(receiver.date(from: fields) == fields.date)
         #expect(try #require(fields.date).timeIntervalSince(receiverDate) == 18_000)
     }
