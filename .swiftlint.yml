@@ -120,6 +120,8 @@ disabled_rules:
   - simple_binary_continuation_indentation
   # Broad catches intentionally report failures at project boundaries.
   - single_bare_catch
+  # Existing traversal code uses loops with early exits.
+  - single_iteration_loop
   - sorted_dictionary_literal_keys # Keep semantic grouping in lookup tables and their corresponding tests
   - sorted_enum_cases
   # Existing SwiftLint callable bodies can exceed this optional threshold.
