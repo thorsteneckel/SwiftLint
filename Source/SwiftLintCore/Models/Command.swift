@@ -51,7 +51,8 @@ public struct Command: Equatable {
     public let ruleIdentifiers: Set<RuleIdentifier>
     /// The line in the source file where this command is defined.
     public let line: Int
-    /// The range of the command in the line (0-based).
+    /// The range of the command in the line. Source commands use one-based UTF-16 columns with an exclusive
+    /// upper bound; synthetic commands may use sentinel ranges or no range.
     public let range: Range<Int>?
     /// This command's modifier, if any.
     public let modifier: Modifier?
@@ -63,7 +64,7 @@ public struct Command: Equatable {
     /// - parameter action:          This command's action.
     /// - parameter ruleIdentifiers: The identifiers for the rules associated with this command.
     /// - parameter line:            The line in the source file where this command is defined.
-    /// - parameter range:           The range of the command in the line (0-based).
+    /// - parameter range:           The command range; source columns use one-based UTF-16 offsets.
     /// - parameter modifier:        This command's modifier, if any.
     /// - parameter trailingComment: The comment following this command's `-` delimiter, if any.
     public init(action: Action,
@@ -84,7 +85,7 @@ public struct Command: Equatable {
     ///
     /// - parameter commandString: The whole command string as found in the code.
     /// - parameter line:          The line in the source file where this command is defined.
-    /// - parameter range:         The range of the command in the line (0-based).
+    /// - parameter range:         The command range; source columns use one-based UTF-16 offsets.
     public init(commandString: String, line: Int, range: Range<Int>) {
         let scanner = Scanner(string: commandString)
         _ = scanner.scanString("swiftlint:")
