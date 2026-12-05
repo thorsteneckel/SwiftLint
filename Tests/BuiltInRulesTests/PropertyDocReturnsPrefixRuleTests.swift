@@ -67,6 +67,7 @@ struct PropertyDocReturnsPrefixRuleTests {
         let source = "// 😀\r\nstruct Box {\r\n    /// Returns the value.\r\n    var value: Int { 1 }\r\n}"
         let result = PropertyDocReturnsPrefixRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
         #expect(result.first?.location.character == 5)
     }
 
