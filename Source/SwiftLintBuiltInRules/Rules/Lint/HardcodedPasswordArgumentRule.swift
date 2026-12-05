@@ -24,7 +24,7 @@ struct HardcodedPasswordArgumentRule: Rule {
             """,
         kind: .lint,
         nonTriggeringExamples: [
-            #"Foundation.URLCredential(user: user, password: password, persistence: .none)"#.asExample(),
+            "Foundation.URLCredential(user: user, password: password, persistence: .none)".asExample(),
             #"Foundation.URLCredential(user: user, password: "", persistence: .none)"#.asExample(),
             #"Service.login(password: "sample")"#.asExample(),
             #"Service.login(password: "<fixture>")"#.asExample(configuration: [
