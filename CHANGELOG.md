@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `conditional_assignment` rule to find branches that assign
+  values to the same local variable.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

@@ -18,6 +18,8 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  # Existing code uses branch statements for conditional assignments.
+  - conditional_assignment
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type
