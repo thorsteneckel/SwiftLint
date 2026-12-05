@@ -37,7 +37,8 @@ struct FileHandleCleanupPaths {
 
     private func step(_ item: CodeBlockItemSyntax) -> Flow {
         if let deferred = item.item.as(DeferStmtSyntax.self) {
-            return cleanup(deferred.body) ? .handled : facts(in: deferred.body).usesHandle ? .unknown : .open
+            if cleanup(deferred.body) { return .handled }
+            return facts(in: deferred.body).usesHandle ? .unknown : .open
         }
         if let block = item.item.as(DoStmtSyntax.self) {
             if cleanup(block.body) { return .handled }
