@@ -116,6 +116,7 @@ struct DecimalExponentCaseRuleTests {
         let source = "let first = 0\r\nlet n = 1E2"
         let violations = DecimalExponentCaseRule().validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
+        #expect(violations.first?.location.line == 2)
         #expect(violations.first?.location.character == 10)
     }
 
