@@ -225,6 +225,7 @@ public let builtInRules: [any Rule.Type] = [
     TypesafeArrayInitRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
+    UnderlyingErrorKeyLiteralRule.self,
     UnhandledThrowingTaskRule.self,
     UnneededBreakInSwitchRule.self,
     UnneededEscapingRule.self,
