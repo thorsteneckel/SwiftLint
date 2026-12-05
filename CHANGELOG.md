@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `unclosed_local_file_handle` analyzer rule to detect
+  locally owned Foundation file handles that can leave scope without close.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
