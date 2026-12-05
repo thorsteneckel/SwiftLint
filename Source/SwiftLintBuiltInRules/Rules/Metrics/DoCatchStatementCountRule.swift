@@ -53,10 +53,9 @@ private extension DoCatchStatementCountRule {
                             return 0
                         }.min() ?? 0
                     }
-                } else if item.item.is(VariableDeclSyntax.self) || !item.item.is(DeclSyntax.self) {
-                    if !configuration.onlyThrowing || ThrowingSyntax.containsOperation(in: item) {
-                        count += 1
-                    }
+                } else if (item.item.is(VariableDeclSyntax.self) || !item.item.is(DeclSyntax.self)) &&
+                    (!configuration.onlyThrowing || ThrowingSyntax.containsOperation(in: item)) {
+                    count += 1
                 }
             }
         }
