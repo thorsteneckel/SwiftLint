@@ -76,6 +76,7 @@ struct DocCUnmatchedParameterTests {
         let source = "// 😀\r\n/// - Parameter other: A number.\r\nfunc work(value: Int) {}"
         let result = DocCUnmatchedSingleParameterRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 1)
     }
 
