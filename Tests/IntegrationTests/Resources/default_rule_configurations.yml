@@ -667,6 +667,13 @@ local_doc_comment:
   meta:
     opt-in: true
     correctable: false
+long_event_wait_sleep:
+  severity: warning
+  event_wait_functions: []
+  minimum_seconds: 86400
+  meta:
+    opt-in: true
+    correctable: false
 lower_acl_than_parent:
   severity: warning
   meta:
