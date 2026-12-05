@@ -114,6 +114,14 @@ struct ClosingBraceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ClosingCallParenthesisIndentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ClosingCallParenthesisIndentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClosureBodyLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }

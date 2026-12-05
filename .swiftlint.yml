@@ -18,6 +18,8 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  # The reporter registration uses a different call-parenthesis indentation.
+  - closing_call_parenthesis_indentation
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type
