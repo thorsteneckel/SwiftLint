@@ -243,13 +243,13 @@ private func hasUnshadowedRoot(_ type: some SyntaxProtocol) -> Bool {
             return false
         }
         if case let .lookForMembers(scope) = result,
-           let group = scope.asProtocol(DeclGroupSyntax.self),
+           let group = scope.asProtocol((any DeclGroupSyntax).self),
            group.memberBlock.members.contains(where: { member in
-               member.decl.asProtocol(NamedDeclSyntax.self)?.name.text == rootName.text
+               member.decl.asProtocol((any NamedDeclSyntax).self)?.name.text == rootName.text
            }) {
             return false
         }
     }
     let topLevel = type.root.as(SourceFileSyntax.self)?.statements
-    return topLevel?.contains { $0.item.asProtocol(NamedDeclSyntax.self)?.name.text == rootName.text } != true
+    return topLevel?.contains { $0.item.asProtocol((any NamedDeclSyntax).self)?.name.text == rootName.text } != true
 }
