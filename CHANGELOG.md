@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the opt-in `member_access_dot_position` rule to keep the dot on the
+  same line as its following property or method name.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#132](https://github.com/thorsteneckel/SwiftLint/issues/132)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

@@ -677,6 +677,11 @@ mark:
   meta:
     opt-in: false
     correctable: true
+member_access_dot_position:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 missing_docs:
   warning: [open, public]
   excludes_extensions: true

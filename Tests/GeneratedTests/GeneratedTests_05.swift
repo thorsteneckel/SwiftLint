@@ -138,6 +138,14 @@ struct MarkRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct MemberAccessDotPositionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MemberAccessDotPositionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MissingDocsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
