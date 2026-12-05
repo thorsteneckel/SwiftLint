@@ -135,7 +135,7 @@ struct SilentCatchContinueRuleTests {
             .joined(separator: lineBreak)
         let result = SilentCatchContinueRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 2)
         }
     }
