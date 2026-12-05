@@ -271,7 +271,7 @@ private extension FunctionDeclSyntax {
         }
         var ancestor: Syntax? = Syntax(self)
         while let node = ancestor {
-            if node.asProtocol(WithAttributesSyntax.self)?.attributes.contains(where: {
+            if node.asProtocol((any WithAttributesSyntax).self)?.attributes.contains(where: {
                 $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription == "available"
             }) == true {
                 return true
