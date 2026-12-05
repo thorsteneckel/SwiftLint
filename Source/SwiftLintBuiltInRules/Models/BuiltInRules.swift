@@ -53,6 +53,7 @@ public let builtInRules: [any Rule.Type] = [
     EmptyCollectionLiteralRule.self,
     EmptyCountRule.self,
     EmptyEnumArgumentsRule.self,
+    EmptyInterpolatedStringRule.self,
     EmptyParametersRule.self,
     EmptyParenthesesWithTrailingClosureRule.self,
     EmptyStringRule.self,

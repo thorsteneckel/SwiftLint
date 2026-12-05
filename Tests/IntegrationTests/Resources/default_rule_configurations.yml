@@ -280,6 +280,11 @@ empty_enum_arguments:
   meta:
     opt-in: false
     correctable: true
+empty_interpolated_string:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_parameters:
   severity: warning
   meta:
