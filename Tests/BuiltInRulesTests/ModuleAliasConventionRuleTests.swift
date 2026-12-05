@@ -7,7 +7,10 @@ import Testing
 @Suite(.rulesRegistered, .temporaryDirectory, .sourceKitRequestsWithoutRule)
 struct ModuleAliasConventionRuleTests {
     private let policy: [String: Any] = [
-        "package": "vendor-sdk", "product": "SDK", "module": "Core", "allowed_names": ["SharedCore", "VendorCore"],
+        "package": "vendor-sdk",
+        "product": "SDK",
+        "module": "Core",
+        "allowed_names": ["SharedCore", "VendorCore"],
     ]
 
     @Test(.enabled(if: !Request.disableSourceKit))

@@ -28,7 +28,8 @@ struct RestrictedProcessLaunchRuleTests {
         let sdk = sdkPath()
         if !sdk.isEmpty { args += ["-sdk", sdk] }
         let policy = try RestrictedProcessLaunchRule(configuration: [
-            "consumer_modules": ["Application"], "allowed_executables": ["/approved/tool"],
+            "consumer_modules": ["Application"],
+            "allowed_executables": ["/approved/tool"],
         ])
         #expect(policy.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [7, 8])
         args[2] = "ProcessTools"

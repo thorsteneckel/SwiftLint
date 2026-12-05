@@ -36,9 +36,15 @@ struct DocumentedErrorExpectationRuleTests {
             .appendingPathComponent("Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing")
         let pluginArgs = FileManager.default.fileExists(atPath: toolchain.path) ? ["-plugin-path", toolchain.path] : []
         let args = pluginArgs + [
-            "-module-name", "API", "-sdk", sdk.filepath,
-            "-F", developer.appendingPathComponent("Library/Frameworks").filepath,
-            "-I", developer.appendingPathComponent("usr/lib").filepath, path.filepath,
+            "-module-name",
+            "API",
+            "-sdk",
+            sdk.filepath,
+            "-F",
+            developer.appendingPathComponent("Library/Frameworks").filepath,
+            "-I",
+            developer.appendingPathComponent("usr/lib").filepath,
+            path.filepath,
         ]
         let rule = try DocumentedErrorExpectationRule(configuration: [
             "documented_operations": ["API.parse()", "API.coded()"],

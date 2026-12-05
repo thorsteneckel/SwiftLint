@@ -55,10 +55,24 @@ struct UndocumentedStreamElementsRule: AnalyzerRule {
     }
 
     private static let genericDescriptions: Set<String> = [
-        "a stream", "an async stream", "an asynchronous stream", "an asyncthrowingstream", "an asyncstream",
-        "returns a stream", "returns an async stream", "returns an asynchronous stream", "returns a throwing stream",
-        "returns an asyncstream", "returns an asyncthrowingstream", "returns the stream", "the stream",
-        "ein stream", "ein asynchroner stream", "gibt einen stream zurück", "liefert einen stream",
-        "returns ein stream", "returns ein asynchroner stream",
+        "a stream",
+        "an async stream",
+        "an asynchronous stream",
+        "an asyncthrowingstream",
+        "an asyncstream",
+        "returns a stream",
+        "returns an async stream",
+        "returns an asynchronous stream",
+        "returns a throwing stream",
+        "returns an asyncstream",
+        "returns an asyncthrowingstream",
+        "returns the stream",
+        "the stream",
+        "ein stream",
+        "ein asynchroner stream",
+        "gibt einen stream zurück",
+        "liefert einen stream",
+        "returns ein stream",
+        "returns ein asynchroner stream",
     ]
 }

@@ -19,7 +19,13 @@ struct BlockingCallAlternatives {
         if let label = call.arguments.first?.label,
            ["contentsOf", "contentsOfFile"].contains(label.text) { return label }
         if names.contains(callee.text) || [
-            "sleep", "usleep", "waitUntilExit", "readToEnd", "read", "write", "readDataToEndOfFile",
+            "sleep",
+            "usleep",
+            "waitUntilExit",
+            "readToEnd",
+            "read",
+            "write",
+            "readDataToEndOfFile",
         ].contains(callee.text) { return callee }
         return nil
     }

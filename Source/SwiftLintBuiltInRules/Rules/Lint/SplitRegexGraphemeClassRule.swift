@@ -63,7 +63,10 @@ struct SplitRegexGraphemeClassRule: AnalyzerRule {
 
         func patternUse(_ call: FunctionCallExprSyntax) -> PatternUse? {
             let options: NSRegularExpression.Options = [
-                .caseInsensitive, .dotMatchesLineSeparators, .anchorsMatchLines, .useUnixLineSeparators,
+                .caseInsensitive,
+                .dotMatchesLineSeparators,
+                .anchorsMatchLines,
+                .useUnixLineSeparators,
             ]
             if let label = call.arguments.first?.label, label.text == "pattern",
                let pattern = StaticRegexPattern(call, allowedOptions: options), pattern.dialect == .icu,

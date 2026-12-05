@@ -37,7 +37,9 @@ struct DocCFieldCapitalizationRule: Rule {
 private extension DocCFieldCapitalizationRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: FunctionDeclSyntax) { check(node) }
+
         override func visitPost(_ node: InitializerDeclSyntax) { check(node) }
+
         override func visitPost(_ node: SubscriptDeclSyntax) { check(node) }
 
         private func check(_ declaration: some DeclSyntaxProtocol) {

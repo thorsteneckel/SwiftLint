@@ -109,8 +109,11 @@ final class XMLParserTraceVisitor: SyntaxVisitor {
     var parses = [FunctionCallExprSyntax]()
 
     override func visitPost(_ node: VariableDeclSyntax) { origins.constants.record(node) }
+
     override func visitPost(_ node: OptionalBindingConditionSyntax) { origins.constants.record(node) }
+
     override func visitPost(_ node: FunctionParameterSyntax) { origins.record(node) }
+
     override func visitPost(_ node: FunctionCallExprSyntax) {
         if node.arguments.isEmpty, node.trailingClosure == nil,
            node.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "parse" {

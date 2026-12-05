@@ -61,16 +61,16 @@ private extension SingleCharacterRegexClassRule {
                   case let .regexLiteralPattern(pattern) = node.regex.tokenKind else { return }
 
             let bytes = Array(pattern.utf8)
-            var index = bytes.first == 94 ? 1 : 0 // ^
-            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count // $
+            var index = bytes.first == 94 ? 1 : 0  // ^
+            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count  // $
             guard index < end else { return }
 
             var offsets: [Int] = []
             while index < end {
                 if isASCIIAlphanumeric(bytes[index]) {
                     index += 1
-                } else if bytes[index] == 91, index + 2 < end, // [
-                          isASCIIAlphanumeric(bytes[index + 1]), bytes[index + 2] == 93 { // ]
+                } else if bytes[index] == 91, index + 2 < end,  // [
+                          isASCIIAlphanumeric(bytes[index + 1]), bytes[index + 2] == 93 {  // ]
                     offsets.append(index)
                     index += 3
                 } else {

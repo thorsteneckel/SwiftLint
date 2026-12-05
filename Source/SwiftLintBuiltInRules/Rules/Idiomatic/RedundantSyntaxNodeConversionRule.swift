@@ -50,7 +50,12 @@ struct RedundantSyntaxNodeConversionRule: AnalyzerRule {
 
     private struct Conversion {
         private static let wrappers = [
-            "Syntax", "DeclSyntax", "ExprSyntax", "PatternSyntax", "StmtSyntax", "TypeSyntax",
+            "Syntax",
+            "DeclSyntax",
+            "ExprSyntax",
+            "PatternSyntax",
+            "StmtSyntax",
+            "TypeSyntax",
         ]
 
         let call: FunctionCallExprSyntax

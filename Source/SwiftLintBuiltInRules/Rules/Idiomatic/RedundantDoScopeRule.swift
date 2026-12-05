@@ -68,9 +68,21 @@ struct RedundantDoScopeRule: AnalyzerRule {
     }
 
     private static let scalarTypes: Set<String> = [
-        "Swift.Bool", "Swift.Character", "Swift.Double", "Swift.Float", "Swift.Int", "Swift.Int8",
-        "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.String", "Swift.UInt", "Swift.UInt8",
-        "Swift.UInt16", "Swift.UInt32", "Swift.UInt64",
+        "Swift.Bool",
+        "Swift.Character",
+        "Swift.Double",
+        "Swift.Float",
+        "Swift.Int",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.String",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
     ]
 
     private final class Visitor: SyntaxVisitor {

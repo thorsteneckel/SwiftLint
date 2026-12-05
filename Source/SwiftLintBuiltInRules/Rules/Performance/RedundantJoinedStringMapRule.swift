@@ -109,7 +109,9 @@ private extension RedundantJoinedStringMapRule {
         let conversion: Conversion
 
         private static let stringArrays = [
-            "Swift.Array<Swift.String>", "Swift.ArraySlice<Swift.String>", "Swift.ContiguousArray<Swift.String>",
+            "Swift.Array<Swift.String>",
+            "Swift.ArraySlice<Swift.String>",
+            "Swift.ContiguousArray<Swift.String>",
         ]
 
         func isRedundant(types: SourceKitExpressionTypes, bytes: [UInt8], path: URL, arguments: [String]) -> Bool {

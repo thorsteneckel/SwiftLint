@@ -115,7 +115,9 @@ private struct IdentityTable {
                                                     compilerArguments: arguments)
         else { return false }
         let original = [
-            (address.unmanaged, "Unmanaged"), (address.pass, "passUnretained(_:)"), (address.opaque, "toOpaque()"),
+            (address.unmanaged, "Unmanaged"),
+            (address.pass, "passUnretained(_:)"),
+            (address.opaque, "toOpaque()"),
         ]
         return standard(original, path: path, arguments: arguments) && operationsMatch(path: path, arguments: arguments)
     }

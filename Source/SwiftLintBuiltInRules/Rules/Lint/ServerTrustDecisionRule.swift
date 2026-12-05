@@ -86,7 +86,9 @@ struct ServerTrustDecisionRule: AnalyzerRule {
         var constants = FileLocalConstants()
 
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
         override func visitPost(_ node: OptionalBindingConditionSyntax) { constants.record(node) }
+
         override func visitPost(_ node: FunctionDeclSyntax) {
             if node.name.text == "urlSession", node.signature.parameterClause.parameters.contains(where: {
                 $0.firstName.text == "didReceive"

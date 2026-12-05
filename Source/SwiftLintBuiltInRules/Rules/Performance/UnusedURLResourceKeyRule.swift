@@ -106,8 +106,15 @@ private struct Site {
     let boundResult: (use: TokenSyntax, initializer: SyntaxIdentifier)?
 
     private static let properties: Set<String> = [
-        "attributeModificationDate", "contentModificationDate", "creationDate", "fileSize", "isDirectory", "isHidden",
-        "isRegularFile", "isSymbolicLink", "name",
+        "attributeModificationDate",
+        "contentModificationDate",
+        "creationDate",
+        "fileSize",
+        "isDirectory",
+        "isHidden",
+        "isRegularFile",
+        "isSymbolicLink",
+        "name",
     ]
 
     init?(_ node: MemberAccessExprSyntax) {

@@ -154,7 +154,8 @@ private struct Site {
               constructor.trailingClosure == nil, source.expression.localName == path else { return nil }
         position = member.declName.baseName.positionAfterSkippingLeadingTrivia
         references = resourceReferences + guardReferences + [
-            Reference(type, "Data"), Reference(label, "init(contentsOf:options:)"),
+            Reference(type, "Data"),
+            Reference(label, "init(contentsOf:options:)"),
             Reference(member.declName.baseName, "write(to:options:)"),
         ]
     }

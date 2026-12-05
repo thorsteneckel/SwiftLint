@@ -101,7 +101,8 @@ private extension PublicResultDocumentationRule {
             return nil
         }
         let demangle = Request.customRequest(request: [
-            "key.request": UID("source.request.demangle"), "key.names": [mangled],
+            "key.request": UID("source.request.demangle"),
+            "key.names": [mangled],
         ])
         guard let response = try? demangle.sendIfNotDisabled(),
               let results = response["key.results"] as? [[String: any SourceKitRepresentable]],

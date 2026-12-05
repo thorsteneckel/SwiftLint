@@ -74,9 +74,14 @@ private struct ArrayReversal {
         while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) { scope = node.parent }
         guard let scope else { return false }
         let storageAPIs: Set = [
-            "capacity", "reserveCapacity", "withUnsafeBufferPointer", "withUnsafeMutableBufferPointer",
-            "withContiguousStorageIfAvailable", "withContiguousMutableStorageIfAvailable",
-            "withUnsafeBytes", "withUnsafeMutableBytes",
+            "capacity",
+            "reserveCapacity",
+            "withUnsafeBufferPointer",
+            "withUnsafeMutableBufferPointer",
+            "withContiguousStorageIfAvailable",
+            "withContiguousMutableStorageIfAvailable",
+            "withUnsafeBytes",
+            "withUnsafeMutableBytes",
         ]
         return !scope.tokens(viewMode: .sourceAccurate).contains { storageAPIs.contains($0.text) }
     }

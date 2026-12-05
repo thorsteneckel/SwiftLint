@@ -45,9 +45,16 @@ struct SourceFileChildPath {
             return first.expression
         }
         let methods: Set<String> = [
-            "attributesOfItem(atPath:)", "contents(atPath:)", "contentsOfDirectory(atPath:)",
-            "createFile(atPath:contents:attributes:)", "fileExists(atPath:)", "fileExists(atPath:isDirectory:)",
-            "isExecutableFile(atPath:)", "isReadableFile(atPath:)", "isWritableFile(atPath:)", "removeItem(atPath:)",
+            "attributesOfItem(atPath:)",
+            "contents(atPath:)",
+            "contentsOfDirectory(atPath:)",
+            "createFile(atPath:contents:attributes:)",
+            "fileExists(atPath:)",
+            "fileExists(atPath:isDirectory:)",
+            "isExecutableFile(atPath:)",
+            "isReadableFile(atPath:)",
+            "isWritableFile(atPath:)",
+            "removeItem(atPath:)",
         ]
         guard first.label?.text == "atPath", let member = call.calledExpression.as(MemberAccessExprSyntax.self),
               symbols.isFoundation(member.declName.baseName, owner: .manager, matching: methods.contains)

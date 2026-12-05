@@ -66,6 +66,7 @@ struct ValueDataClassRule: AnalyzerRule {
         }
 
         override func visitPost(_: MacroExpansionExprSyntax) { hasMacros = true }
+
         override func visitPost(_: MacroExpansionDeclSyntax) { hasMacros = true }
     }
 }
@@ -228,8 +229,21 @@ private extension ValueDataClassRule {
 
         func isScalar(_ token: TokenSyntax) -> Bool {
             let names = [
-                "String", "Character", "Bool", "Int", "UInt", "Int8", "Int16", "Int32", "Int64",
-                "UInt8", "UInt16", "UInt32", "UInt64", "Float", "Double",
+                "String",
+                "Character",
+                "Bool",
+                "Int",
+                "UInt",
+                "Int8",
+                "Int16",
+                "Int32",
+                "Int64",
+                "UInt8",
+                "UInt16",
+                "UInt32",
+                "UInt64",
+                "Float",
+                "Double",
             ]
             guard let symbol = symbol(token), let name = symbol.name, names.contains(name) else { return false }
             return symbol.moduleName == "Swift" && symbol.value["key.is_system"]?.isEqualTo(true) == true

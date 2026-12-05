@@ -87,7 +87,9 @@ struct DynamicFactoryReturnTypeRule: AnalyzerRule {
         }
 
         override func visitPost(_: MacroExpansionExprSyntax) { hasGeneratedUses = true }
+
         override func visitPost(_: MacroExpansionDeclSyntax) { hasGeneratedUses = true }
+
         override func visitPost(_ node: AttributeSyntax) {
             if node.parent?.parent?.is(AttributedTypeSyntax.self) != true,
                node.parent?.parent?.is(ImportDeclSyntax.self) != true { hasGeneratedUses = true }

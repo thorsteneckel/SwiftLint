@@ -123,7 +123,8 @@ private final class RootVisitor: SyntaxVisitor {
                 guard isSlash(rhs) else { continue }
             }
             let symbols = source.symbols + [
-                (first.declName.baseName, source.owner + ["first"]), (token, ["Swift", "Equatable", "==(_:_:)"]),
+                (first.declName.baseName, source.owner + ["first"]),
+                (token, ["Swift", "Equatable", "==(_:_:)"]),
             ]
             candidates.append(RootTest(expression: ExprSyntax(node), path: source.path, symbols: symbols))
         }

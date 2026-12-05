@@ -80,9 +80,21 @@ struct PreferCompactMapForNilFilterRule: AnalyzerRule {
             guard usesDictionary else { return true }
             let key = type.dropFirst(containerPrefix.count).prefix { $0 != "," }
             return [
-                "Swift.String", "Swift.Character", "Swift.Bool", "Swift.Int", "Swift.UInt",
-                "Swift.Int8", "Swift.UInt8", "Swift.Int16", "Swift.UInt16", "Swift.Int32", "Swift.UInt32",
-                "Swift.Int64", "Swift.UInt64", "Swift.Int128", "Swift.UInt128",
+                "Swift.String",
+                "Swift.Character",
+                "Swift.Bool",
+                "Swift.Int",
+                "Swift.UInt",
+                "Swift.Int8",
+                "Swift.UInt8",
+                "Swift.Int16",
+                "Swift.UInt16",
+                "Swift.Int32",
+                "Swift.UInt32",
+                "Swift.Int64",
+                "Swift.UInt64",
+                "Swift.Int128",
+                "Swift.UInt128",
             ].contains(String(key))
         }
 

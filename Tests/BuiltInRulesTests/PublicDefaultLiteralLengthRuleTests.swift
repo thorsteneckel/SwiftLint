@@ -25,11 +25,13 @@ struct PublicDefaultLiteralLengthRuleTests {
         let file = try #require(SwiftLintFile(path: url, isTestFile: true))
         let args = ["-module-name", "Published", "-sdk", sdkPath(), url.filepath]
         let bytes = try PublicDefaultLiteralLengthRule(configuration: [
-            "library_modules": ["Published"], "maximum_source_bytes": 9,
+            "library_modules": ["Published"],
+            "maximum_source_bytes": 9,
         ])
         #expect(bytes.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [2, 3, 7])
         let characters = try PublicDefaultLiteralLengthRule(configuration: [
-            "library_modules": ["Published"], "maximum_source_characters": 9,
+            "library_modules": ["Published"],
+            "maximum_source_characters": 9,
         ])
         #expect(characters.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [2, 3])
     }

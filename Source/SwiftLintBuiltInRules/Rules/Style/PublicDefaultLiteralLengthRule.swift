@@ -138,10 +138,22 @@ private extension PublicDefaultLiteralLengthRule {
 
         private static let stringTypes: Set<String> = ["Swift.String", "Swift.StaticString", "Swift.Substring"]
         private static let numericTypes: Set<String> = [
-            "Swift.Int", "Swift.UInt",
-            "Swift.Int8", "Swift.UInt8", "Swift.Int16", "Swift.UInt16", "Swift.Int32", "Swift.UInt32",
-            "Swift.Int64", "Swift.UInt64", "Swift.Int128", "Swift.UInt128", "Swift.Float16", "Swift.Float",
-            "Swift.Double", "Swift.Float80",
+            "Swift.Int",
+            "Swift.UInt",
+            "Swift.Int8",
+            "Swift.UInt8",
+            "Swift.Int16",
+            "Swift.UInt16",
+            "Swift.Int32",
+            "Swift.UInt32",
+            "Swift.Int64",
+            "Swift.UInt64",
+            "Swift.Int128",
+            "Swift.UInt128",
+            "Swift.Float16",
+            "Swift.Float",
+            "Swift.Double",
+            "Swift.Float80",
         ]
     }
 }

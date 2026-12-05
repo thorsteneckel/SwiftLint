@@ -74,6 +74,7 @@ struct ExternalXMLDocumentEntitiesRule: AnalyzerRule {
         var calls = [FunctionCallExprSyntax]()
 
         override func visitPost(_ node: VariableDeclSyntax) { origins.constants.record(node) }
+
         override func visitPost(_ node: FunctionParameterSyntax) { origins.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {

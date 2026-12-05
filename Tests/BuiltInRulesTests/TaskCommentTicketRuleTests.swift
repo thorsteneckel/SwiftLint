@@ -22,10 +22,17 @@ struct TaskCommentTicketRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO:", "// FIXME: description", "// TODO: ABC-", "// TODO: ABC-123x",
-        "// TODO: ABC-123, description", "// TODO: XABC-123", "// TODO: ABC-١",
-        "// TODO: [ABC-123]", "// TODO: https://example.com/issues/123",
-        "// TODO: description ABC-123", "// TODO:\n// ABC-123 description",
+        "// TODO:",
+        "// FIXME: description",
+        "// TODO: ABC-",
+        "// TODO: ABC-123x",
+        "// TODO: ABC-123, description",
+        "// TODO: XABC-123",
+        "// TODO: ABC-١",
+        "// TODO: [ABC-123]",
+        "// TODO: https://example.com/issues/123",
+        "// TODO: description ABC-123",
+        "// TODO:\n// ABC-123 description",
     ])
     func reportsMissingOrUnsupportedTicketTokens(source: String) throws {
         let rule = try TaskCommentTicketRule(configuration: config)
@@ -33,9 +40,15 @@ struct TaskCommentTicketRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO", "// TODO(alex): missing", "// todo: missing", "// TODOS: missing",
-        "// note TODO: missing", "/// TODO: missing", "/* TODO: missing */",
-        "let text = \"// TODO: missing\"", "//\u{0301}TODO: missing",
+        "// TODO",
+        "// TODO(alex): missing",
+        "// todo: missing",
+        "// TODOS: missing",
+        "// note TODO: missing",
+        "/// TODO: missing",
+        "/* TODO: missing */",
+        "let text = \"// TODO: missing\"",
+        "//\u{0301}TODO: missing",
     ])
     func ignoresOtherForms(source: String) throws {
         let rule = try TaskCommentTicketRule(configuration: config)

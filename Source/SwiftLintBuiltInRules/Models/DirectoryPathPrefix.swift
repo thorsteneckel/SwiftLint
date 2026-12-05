@@ -63,7 +63,11 @@ struct DirectoryPathPrefix {
     }
 
     private static let predicates: Set<String> = [
-        "isContainedInDirectory", "isDescendant", "isDescendantOf", "isDescendantOrEqual", "isSubdirectory",
+        "isContainedInDirectory",
+        "isDescendant",
+        "isDescendantOf",
+        "isDescendantOrEqual",
+        "isSubdirectory",
     ]
 
     private static func value(_ item: CodeBlockItemSyntax) -> ExprSyntax? {

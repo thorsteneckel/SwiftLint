@@ -130,12 +130,20 @@ struct FinishedProcessOutcome {
         declaration: Int, runBase: DeclReferenceExprSyntax, path: URL, arguments: [String]
     ) -> Bool {
         let allowed = [
-            declaration, runBase.baseName.positionAfterSkippingLeadingTrivia.utf8Offset,
+            declaration,
+            runBase.baseName.positionAfterSkippingLeadingTrivia.utf8Offset,
             receiver.positionAfterSkippingLeadingTrivia.utf8Offset,
         ]
         let setup = [
-            "executableURL", "arguments", "environment", "currentDirectoryURL", "standardInput", "standardOutput",
-            "standardError", "qualityOfService", "launchPath",
+            "executableURL",
+            "arguments",
+            "environment",
+            "currentDirectoryURL",
+            "standardInput",
+            "standardOutput",
+            "standardError",
+            "qualityOfService",
+            "launchPath",
         ]
         return body.tokens(viewMode: .sourceAccurate).allSatisfy { token in
             guard token.tokenKind == receiver.tokenKind,

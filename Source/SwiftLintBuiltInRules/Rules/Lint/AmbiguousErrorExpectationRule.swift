@@ -224,7 +224,10 @@ private extension ExprSyntax {
         let tokens = Array(base.tokens(viewMode: .sourceAccurate))
         let spellings = tokens.map(\.text)
         let broadTypes = [
-            ["Error"], ["Swift", ".", "Error"], ["(", "any", "Error", ")"], ["(", "any", "Swift", ".", "Error", ")"],
+            ["Error"],
+            ["Swift", ".", "Error"],
+            ["(", "any", "Error", ")"],
+            ["(", "any", "Swift", ".", "Error", ")"],
         ]
         guard broadTypes.contains(spellings) else { return nil }
         return tokens.first { $0.text == "Error" }

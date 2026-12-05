@@ -16,8 +16,10 @@ struct TaskCommentAuthorRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO(alex): description", "// FIXME(@alice-2):",
-        "// TODO(A_1): description", "// TODO(@A): description",
+        "// TODO(alex): description",
+        "// FIXME(@alice-2):",
+        "// TODO(A_1): description",
+        "// TODO(@A): description",
     ])
     func acceptsSelectedHandles(source: String) throws {
         let rule = try TaskCommentAuthorRule(configuration: config)
@@ -25,9 +27,17 @@ struct TaskCommentAuthorRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO:", "//TODO:A", "// FIXME: missing", "// TODO(): missing", "// TODO(@): missing",
-        "// TODO(1alice): missing", "// TODO(alice smith): missing", "// TODO(é): missing",
-        "// TODO(a.b): missing", "// TODO(@@alice): missing", "// TODO(alex(bob): missing",
+        "// TODO:",
+        "//TODO:A",
+        "// FIXME: missing",
+        "// TODO(): missing",
+        "// TODO(@): missing",
+        "// TODO(1alice): missing",
+        "// TODO(alice smith): missing",
+        "// TODO(é): missing",
+        "// TODO(a.b): missing",
+        "// TODO(@@alice): missing",
+        "// TODO(alex(bob): missing",
     ])
     func reportsMissingOrInvalidHandles(source: String) throws {
         let rule = try TaskCommentAuthorRule(configuration: config)
@@ -35,9 +45,18 @@ struct TaskCommentAuthorRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO", "// TODO(alex)", "// TODO(alex) missing", "// TODO(alex): missing",
-        "// todo: missing", "// TODOS: missing", "// TODO (alex): missing", "// note TODO: missing",
-        "/// TODO: missing", "//// TODO: missing", "/* TODO: missing */", "let text = \"// TODO: missing\"",
+        "// TODO",
+        "// TODO(alex)",
+        "// TODO(alex) missing",
+        "// TODO(alex): missing",
+        "// todo: missing",
+        "// TODOS: missing",
+        "// TODO (alex): missing",
+        "// note TODO: missing",
+        "/// TODO: missing",
+        "//// TODO: missing",
+        "/* TODO: missing */",
+        "let text = \"// TODO: missing\"",
         "//\u{0301}TODO: missing",
     ])
     func ignoresUnselectedForms(source: String) throws {

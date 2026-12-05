@@ -38,16 +38,20 @@ struct ClosingBraceOnNewlineRule: Rule {
             "func work() { action() }".asExample(configuration: ["allow_single_line": true]),
             "func work() { /* empty */ }".asExample(configuration: ["allow_empty": true, "allow_single_line": false]),
             "func work() { /* empty */ }".asExample(configuration: [
-                "allow_empty": true, "allow_single_line": true,
+                "allow_empty": true,
+                "allow_single_line": true,
             ]),
             "func work() { /* empty */ }".asExample(configuration: [
-                "allow_empty": false, "allow_single_line": true,
+                "allow_empty": false,
+                "allow_single_line": true,
             ]),
             "func work() {\n    /* empty */ }".asExample(configuration: [
-                "allow_empty": true, "allow_single_line": true,
+                "allow_empty": true,
+                "allow_single_line": true,
             ]),
             "func work() {\n    /* empty */ }".asExample(configuration: [
-                "allow_empty": true, "allow_single_line": false,
+                "allow_empty": true,
+                "allow_single_line": false,
             ]),
             "struct S { subscript(i: Int) -> Int {\n    i\n} }",
             "struct S { subscript(i: Int) -> Int { get {\n    i\n} } }",
@@ -69,7 +73,8 @@ struct ClosingBraceOnNewlineRule: Rule {
             "let callback = { [weak owner]\n    (value: Int) in value ↓}",
             "let callback = { [weak owner]\n    () in ↓}".asExample(configuration: ["allow_empty": false]),
             "let callback = { () in ↓}".asExample(configuration: [
-                "allow_empty": false, "allow_single_line": false,
+                "allow_empty": false,
+                "allow_single_line": false,
             ]),
             "func work() {\n#if DEBUG\n    action()\n#endif\n    finish() ↓}",
             "func work() {\n#if DEBUG\n    action()\n#else\n    finish()\n#endif\n    cleanup() ↓}",
@@ -77,14 +82,17 @@ struct ClosingBraceOnNewlineRule: Rule {
             "func work() {\n    let text = \"\"\"\n    text\n    \"\"\" ↓}",
             "func work() { action() ↓}".asExample(configuration: ["allow_single_line": false]),
             "func work() { /* empty */ ↓}".asExample(configuration: [
-                "allow_empty": false, "allow_single_line": false,
+                "allow_empty": false,
+                "allow_single_line": false,
             ]),
             "func work() {\n    /* empty */ ↓}".asExample(configuration: ["allow_empty": false]),
             "func work() {\n    /* empty */ ↓}".asExample(configuration: [
-                "allow_empty": false, "allow_single_line": true,
+                "allow_empty": false,
+                "allow_single_line": true,
             ]),
             "func work() {\n    /* empty */ ↓}".asExample(configuration: [
-                "allow_empty": false, "allow_single_line": false,
+                "allow_empty": false,
+                "allow_single_line": false,
             ]),
             "struct S { subscript(i: Int) -> Int {\n    i ↓} }",
             "struct S { subscript(i: Int) -> Int { get {\n    i ↓} } }",

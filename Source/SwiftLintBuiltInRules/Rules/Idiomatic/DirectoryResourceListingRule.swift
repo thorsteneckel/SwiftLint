@@ -120,6 +120,7 @@ private final class ListingVisitor: SyntaxVisitor {
     var constants = FileLocalConstants()
 
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
     override func visitPost(_ node: FunctionCallExprSyntax) {
         if let candidate = DirectoryResourceList(node) { candidates.append(candidate) }
     }

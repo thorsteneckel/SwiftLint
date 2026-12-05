@@ -80,7 +80,7 @@ private extension TaskCommentMarkerRule {
 
         private func check(comment: String, offset: AbsolutePosition, block: Bool) {
             let bytes = Array(comment.utf8)
-            var lineStart = 2 // Skip the opening // or /*.
+            var lineStart = 2  // Skip the opening // or /*.
             while lineStart < bytes.count {
                 var lineEnd = lineStart
                 while lineEnd < bytes.count, bytes[lineEnd] != 10, bytes[lineEnd] != 13 {

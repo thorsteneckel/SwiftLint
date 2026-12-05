@@ -58,8 +58,23 @@ struct FilterOverIdentityCompactMapRule: AnalyzerRule {
     }
 
     private static let scalars = Set([
-        "Bool", "String", "Character", "Float", "Double", "Int", "UInt", "Int8", "Int16", "Int32", "Int64",
-        "Int128", "UInt8", "UInt16", "UInt32", "UInt64", "UInt128",
+        "Bool",
+        "String",
+        "Character",
+        "Float",
+        "Double",
+        "Int",
+        "UInt",
+        "Int8",
+        "Int16",
+        "Int32",
+        "Int64",
+        "Int128",
+        "UInt8",
+        "UInt16",
+        "UInt32",
+        "UInt64",
+        "UInt128",
     ].map { "Swift.\($0)" })
 }
 

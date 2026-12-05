@@ -134,8 +134,21 @@ private struct IndexUse {
         let element = type[type.index(after: split)..<type.index(before: type.endIndex)]
         // A user-defined element can run arbitrary code in deinit when the collection releases it.
         let scalars = [
-            "Bool", "Int", "Int8", "Int16", "Int32", "Int64", "UInt", "UInt8", "UInt16", "UInt32", "UInt64",
-            "Float", "Double", "Character", "String",
+            "Bool",
+            "Int",
+            "Int8",
+            "Int16",
+            "Int32",
+            "Int64",
+            "UInt",
+            "UInt8",
+            "UInt16",
+            "UInt32",
+            "UInt64",
+            "Float",
+            "Double",
+            "Character",
+            "String",
         ]
         return scalars.contains { element == "Swift." + $0 }
     }

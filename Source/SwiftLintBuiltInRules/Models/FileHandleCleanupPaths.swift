@@ -178,9 +178,18 @@ struct FileHandleCleanupPaths {
     }
 
     private static let localMethods: Set<String> = [
-        "read(upToCount:)", "readToEnd()", "readData(ofLength:)", "readDataToEndOfFile()",
-        "write(contentsOf:)", "write(_:)", "synchronize()", "synchronizeFile()", "offset()",
-        "seek(toOffset:)", "seekToEnd()", "truncate(atOffset:)",
+        "read(upToCount:)",
+        "readToEnd()",
+        "readData(ofLength:)",
+        "readDataToEndOfFile()",
+        "write(contentsOf:)",
+        "write(_:)",
+        "synchronize()",
+        "synchronizeFile()",
+        "offset()",
+        "seek(toOffset:)",
+        "seekToEnd()",
+        "truncate(atOffset:)",
     ]
 
     private struct Uses {
@@ -194,6 +203,7 @@ struct FileHandleCleanupPaths {
         var attempts = [TryExprSyntax]()
 
         override func visitPost(_ node: DeclReferenceExprSyntax) { names.append(node) }
+
         override func visitPost(_ node: TryExprSyntax) {
             if node.questionOrExclamationMark == nil { attempts.append(node) }
         }

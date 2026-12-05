@@ -102,6 +102,7 @@ private extension PublicFunctionDocumentation {
         }
 
         override func visit(_: CodeBlockSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
         override func visit(_: ClosureExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
     }
 

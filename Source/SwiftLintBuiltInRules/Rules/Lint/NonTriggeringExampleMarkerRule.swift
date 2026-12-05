@@ -73,12 +73,23 @@ private extension NonTriggeringExampleMarkerRule {
 }
 
 private let swiftLintModules: Set<String> = [
-    "SwiftLint", "SwiftLintCore", "SwiftLintFramework", "SwiftLintBuiltInRules",
+    "SwiftLint",
+    "SwiftLintCore",
+    "SwiftLintFramework",
+    "SwiftLintBuiltInRules",
 ]
 
 private let swiftLintRuleProtocols: Set<String> = [
-    "Rule", "OptInRule", "CorrectableRule", "SwiftSyntaxRule", "SwiftSyntaxCorrectableRule", "SourceKitFreeRule",
-    "SubstitutionCorrectableRule", "AnalyzerRule", "ASTRule", "CollectingRule",
+    "Rule",
+    "OptInRule",
+    "CorrectableRule",
+    "SwiftSyntaxRule",
+    "SwiftSyntaxCorrectableRule",
+    "SourceKitFreeRule",
+    "SubstitutionCorrectableRule",
+    "AnalyzerRule",
+    "ASTRule",
+    "CollectingRule",
 ]
 
 private func exampleArray(_ expression: ExprSyntax) -> ArrayExprSyntax? {
@@ -89,8 +100,12 @@ private func exampleArray(_ expression: ExprSyntax) -> ArrayExprSyntax? {
 }
 
 private let exampleModifiers: Set<String> = [
-    "asExample", "focused", "skipMultiByteOffsetTest", "skipDisableCommandTest",
-    "skipWrappingInStringTest", "skipWrappingInCommentTest",
+    "asExample",
+    "focused",
+    "skipMultiByteOffsetTest",
+    "skipDisableCommandTest",
+    "skipWrappingInStringTest",
+    "skipWrappingInCommentTest",
 ]
 
 private func exampleCode(_ expression: ExprSyntax) -> StringLiteralExprSyntax? {
@@ -112,6 +127,7 @@ private final class ExampleMarkerFinder: SyntaxVisitor {
     var foundMarker = false
 
     override func visit(_: StringLiteralExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
     override func visit(_: RegexLiteralExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
     override func visit(_: OperatorDeclSyntax) -> SyntaxVisitorContinueKind { .skipChildren }

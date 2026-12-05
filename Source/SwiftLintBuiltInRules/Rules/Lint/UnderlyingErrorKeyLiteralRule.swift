@@ -157,7 +157,9 @@ private extension DictionaryElementListSyntax {
         var others = [TokenSyntax]()
         let reserved = [NSUnderlyingErrorKey, "NSMultipleUnderlyingErrors", "NSMultipleUnderlyingErrorsKey"]
         let captions = [
-            "NSLocalizedDescriptionKey", "NSLocalizedFailureReasonErrorKey", "NSLocalizedRecoverySuggestionErrorKey",
+            "NSLocalizedDescriptionKey",
+            "NSLocalizedFailureReasonErrorKey",
+            "NSLocalizedRecoverySuggestionErrorKey",
         ]
         for element in self {
             if let string = element.key.as(StringLiteralExprSyntax.self)?.representedLiteralValue {

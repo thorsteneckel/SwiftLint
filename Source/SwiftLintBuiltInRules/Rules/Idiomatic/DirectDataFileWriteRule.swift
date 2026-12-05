@@ -66,6 +66,7 @@ private final class CompleteWriteVisitor: SyntaxVisitor {
     var constants = FileLocalConstants()
 
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
     override func visitPost(_ node: FunctionCallExprSyntax) {
         if let match = DirectDataWrite(node) { candidates.append(match) }
     }

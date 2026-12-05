@@ -21,7 +21,8 @@ struct FileURLStringExtraction {
               type.text == "NSString", let path = cast.expression.as(MemberAccessExprSyntax.self), let url = path.base
         else { return nil }
         let symbols: [Symbol] = [
-            (type, ["Foundation", "NSString"]), (node.declName.baseName, ["Foundation", "NSString", name]),
+            (type, ["Foundation", "NSString"]),
+            (node.declName.baseName, ["Foundation", "NSString", name]),
         ]
         return Self(expression: ExprSyntax(node), url: url, property: path.declName.baseName, operation: .cocoaProperty,
                     symbols: symbols)

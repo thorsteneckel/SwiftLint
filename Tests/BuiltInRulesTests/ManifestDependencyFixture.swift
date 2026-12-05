@@ -22,8 +22,13 @@ func manifestDependencyFixture(_ source: String, name: String = "Package.swift")
     let paths = try #require((info as? [String: Any])?["paths"] as? [String: Any])
     let resource = try #require(paths["runtimeResourcePath"] as? String)
     var arguments = [
-        path.filepath, "-module-name", "main", "-I", resource + "/pm/ManifestAPI",
-        "-package-description-version", "6.0.0",
+        path.filepath,
+        "-module-name",
+        "main",
+        "-I",
+        resource + "/pm/ManifestAPI",
+        "-package-description-version",
+        "6.0.0",
     ]
     let sdk = sdkPath()
     if !sdk.isEmpty { arguments.append(contentsOf: ["-sdk", sdk]) }

@@ -37,7 +37,8 @@ struct ShippingDebugTrapRuleTests {
         let clangDebug = args + ["-Osize", "-Xcc", "-DDEBUG"]
         #expect(rule.validate(file: file, compilerArguments: clangDebug).count == 2)
         let explicit = try ShippingDebugTrapRule(configuration: [
-            "shipping_modules": ["App"], "shipping_conditions": ["PRODUCTION"],
+            "shipping_modules": ["App"],
+            "shipping_conditions": ["PRODUCTION"],
         ])
         #expect(explicit.validate(file: file, compilerArguments: args + ["-D", "PRODUCTION"]).count == 2)
     }

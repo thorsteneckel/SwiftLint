@@ -100,7 +100,9 @@ private struct DecodingInvariant {
               rawCheck.bound.matches(decoded.bound) else { return nil }
         assertion = decoded.assertion
         symbols = [
-            (raw, raw.text), (decodable, decodable.text), (rawCheck.int, "Int"),
+            (raw, raw.text),
+            (decodable, decodable.text),
+            (rawCheck.int, "Int"),
             (rawCheck.bound.operation, rawCheck.bound.operatorName),
             (decoded.bound.operation, decoded.bound.operatorName),
         ] + decoded.symbols
@@ -180,8 +182,11 @@ private struct DecodedValueCheck {
         self.assertion = target
         self.bound = bound
         symbols = [
-            (decoder, "Decoder"), (int, "Int"), (single.declName.baseName, "singleValueContainer()"),
-            (method.declName.baseName, "decode(_:)"), (target, "assert(_:_:file:line:)"),
+            (decoder, "Decoder"),
+            (int, "Int"),
+            (single.declName.baseName, "singleValueContainer()"),
+            (method.declName.baseName, "decode(_:)"),
+            (target, "assert(_:_:file:line:)"),
         ]
     }
 }

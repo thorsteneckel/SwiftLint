@@ -11,7 +11,8 @@ struct NumberedIdentifierStyleRuleTests {
         let normal = NumberedIdentifierStyleRule()
         let snake = try NumberedIdentifierStyleRule(configuration: ["enforced_style": "snake_case"])
         let noDigits = try NumberedIdentifierStyleRule(configuration: [
-            "enforced_style": "non_integer", "allowed_identifiers": ["ipv6"],
+            "enforced_style": "non_integer",
+            "allowed_identifiers": ["ipv6"],
         ])
         #expect(normal.validate(file: file).count == 1)
         #expect(snake.validate(file: file).count == 2)

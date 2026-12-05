@@ -14,8 +14,18 @@ enum PackageManifestCompilerArguments {
         guard name == "Package.swift" || name.wholeMatch(of: #/Package@swift-[0-9]+(?:\.[0-9]+){0,2}\.swift/#) != nil
         else { return nil }
         let paired: Set<String> = [
-            "-D", "-F", "-I", "-Xcc", "-enable-experimental-feature", "-enable-upcoming-feature",
-            "-module-name", "-package-description-version", "-resource-dir", "-sdk", "-swift-version", "-target",
+            "-D",
+            "-F",
+            "-I",
+            "-Xcc",
+            "-enable-experimental-feature",
+            "-enable-upcoming-feature",
+            "-module-name",
+            "-package-description-version",
+            "-resource-dir",
+            "-sdk",
+            "-swift-version",
+            "-target",
         ]
         var result = [source]
         var iterator = arguments.makeIterator()

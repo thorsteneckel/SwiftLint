@@ -47,9 +47,20 @@ struct LocalKVCProperty {
     private static func competingSelectors(_ key: String) -> Set<String> {
         let title = key.prefix(1).uppercased() + key.dropFirst()
         return [
-            key, "get" + title, "is" + title, "_get" + title, "_" + key, "set" + title, "_set" + title,
-            "validate" + title, "value", "setValue", "validateValue", "accessInstanceVariablesDirectly",
-            "valueForUndefinedKey", "setNilValueForKey",
+            key,
+            "get" + title,
+            "is" + title,
+            "_get" + title,
+            "_" + key,
+            "set" + title,
+            "_set" + title,
+            "validate" + title,
+            "value",
+            "setValue",
+            "validateValue",
+            "accessInstanceVariablesDirectly",
+            "valueForUndefinedKey",
+            "setNilValueForKey",
         ]
     }
 

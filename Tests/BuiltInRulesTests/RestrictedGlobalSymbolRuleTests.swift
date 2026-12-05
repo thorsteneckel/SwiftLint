@@ -8,7 +8,8 @@ struct RestrictedGlobalSymbolRuleTests {
     @Test
     func usesTheConsumerModuleFromTheCompilerInvocation() throws {
         let rule = try RestrictedGlobalSymbolRule(configuration: [
-            "consumer_modules": ["Domain", "Services"], "symbols": ["Clock.now()": "injected time"],
+            "consumer_modules": ["Domain", "Services"],
+            "symbols": ["Clock.now()": "injected time"],
         ])
         #expect(rule.configuration.applies(to: ["-module-name", "Domain", "File.swift"]))
         #expect(rule.configuration.applies(to: ["File.swift", "-module-name", "Services"]))

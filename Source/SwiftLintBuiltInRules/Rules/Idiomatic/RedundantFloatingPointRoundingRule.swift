@@ -82,8 +82,12 @@ private extension RedundantFloatingPointRoundingRule {
     }
 
     private static let modes: [String: FloatingPointRoundingRule] = [
-        "up": .up, "down": .down, "towardZero": .towardZero, "awayFromZero": .awayFromZero,
-        "toNearestOrEven": .toNearestOrEven, "toNearestOrAwayFromZero": .toNearestOrAwayFromZero,
+        "up": .up,
+        "down": .down,
+        "towardZero": .towardZero,
+        "awayFromZero": .awayFromZero,
+        "toNearestOrEven": .toNearestOrEven,
+        "toNearestOrAwayFromZero": .toNearestOrAwayFromZero,
     ]
 
     static func unwrapped(_ expression: ExprSyntax) -> ExprSyntax {

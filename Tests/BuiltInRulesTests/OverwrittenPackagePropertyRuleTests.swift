@@ -40,8 +40,12 @@ struct OverwrittenPackagePropertyRuleTests {
     }
 
     @Test(.temporaryDirectory, arguments: [
-        "print(manifest.name)", "manifest.name += \"Extra\"", "manifest.name = computeName()",
-        #"manifest.name = "\(manifest.name)""#, "let alias = manifest", "manifest.pkgConfig = nil",
+        "print(manifest.name)",
+        "manifest.name += \"Extra\"",
+        "manifest.name = computeName()",
+        #"manifest.name = "\(manifest.name)""#,
+        "let alias = manifest",
+        "manifest.pkgConfig = nil",
     ])
     func skipsInterveningOperations(_ operation: String) throws {
         let source = [manifest, #"manifest.name = "First""#, operation, #"manifest.name = "Last""#]

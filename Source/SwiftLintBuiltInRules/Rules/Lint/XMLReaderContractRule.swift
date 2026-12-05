@@ -43,7 +43,8 @@ struct XMLReaderContractRule: AnalyzerRule {
             func xmlRead(_ text: String, flags: Int) {}
             func decode(_ source: String) { ↓xmlRead(source, flags: 0) }
             """.asExample(configuration: [
-                "reader_inputs": ["1|s:4main7xmlRead_5flagsySS_SitF"], "untrusted_inputs": ["main.decode(_:).source"],
+                "reader_inputs": ["1|s:4main7xmlRead_5flagsySS_SitF"],
+                "untrusted_inputs": ["main.decode(_:).source"],
             ]),
         ]),
         requiresFileOnDisk: true
@@ -109,7 +110,9 @@ struct XMLReaderContractRule: AnalyzerRule {
         var origins = XMLInputOrigins()
 
         override func visitPost(_ node: VariableDeclSyntax) { origins.constants.record(node) }
+
         override func visitPost(_ node: FunctionParameterSyntax) { origins.record(node) }
+
         override func visitPost(_ node: FunctionCallExprSyntax) {
             if !node.arguments.isEmpty { calls.append(node) }
         }

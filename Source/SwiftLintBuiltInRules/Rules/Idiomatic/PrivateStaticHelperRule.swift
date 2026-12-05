@@ -97,7 +97,9 @@ struct PrivateStaticHelperRule: AnalyzerRule {
 
         // Macro-generated references are unavailable for a source edit.
         override func visitPost(_: MacroExpansionExprSyntax) { hasMacro = true }
+
         override func visitPost(_: MacroExpansionDeclSyntax) { hasMacro = true }
+
         override func visitPost(_ node: AttributeSyntax) {
             if node.parent?.parent?.is(AttributedTypeSyntax.self) == true { return }
             if node.parent?.parent?.is(ImportDeclSyntax.self) == true { return }
@@ -197,8 +199,20 @@ private struct Helper {
 
 private struct ScalarOperation {
     static let types: Set<String> = [
-        "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.UInt", "Swift.UInt8",
-        "Swift.UInt16", "Swift.UInt32", "Swift.UInt64", "Swift.Double", "Swift.Float", "Swift.Bool", "Swift.String",
+        "Swift.Int",
+        "Swift.Int8",
+        "Swift.Int16",
+        "Swift.Int32",
+        "Swift.Int64",
+        "Swift.UInt",
+        "Swift.UInt8",
+        "Swift.UInt16",
+        "Swift.UInt32",
+        "Swift.UInt64",
+        "Swift.Double",
+        "Swift.Float",
+        "Swift.Bool",
+        "Swift.String",
     ]
 
     let operation: TokenSyntax

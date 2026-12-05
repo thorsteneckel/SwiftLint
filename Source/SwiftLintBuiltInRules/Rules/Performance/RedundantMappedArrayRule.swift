@@ -59,8 +59,13 @@ private struct MappedArray {
     let position: AbsolutePosition
 
     private static let collections = [
-        "Swift.Array<", "Swift.ArraySlice<", "Swift.ContiguousArray<", "Swift.Set<", "Swift.Dictionary<",
-        "Swift.Range<", "Swift.ClosedRange<",
+        "Swift.Array<",
+        "Swift.ArraySlice<",
+        "Swift.ContiguousArray<",
+        "Swift.Set<",
+        "Swift.Dictionary<",
+        "Swift.Range<",
+        "Swift.ClosedRange<",
     ]
 
     func preservesMap(types: SourceKitExpressionTypes, bytes: [UInt8], path: URL, args: [String]) -> Bool {

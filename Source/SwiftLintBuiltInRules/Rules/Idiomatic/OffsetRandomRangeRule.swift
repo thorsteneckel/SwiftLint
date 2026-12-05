@@ -113,7 +113,9 @@ private extension OffsetRandomRangeRule {
                       return types[prefix.expression] == nil
                   }) else { return false }
             let tokens = [
-                (typeName, "Int"), (random, "random(in:)"), (operation, operation.text + "(_:_:)"),
+                (typeName, "Int"),
+                (random, "random(in:)"),
+                (operation, operation.text + "(_:_:)"),
                 (rangeOperator, rangeOperator.text + "(_:_:)"),
             ]
             return tokens.allSatisfy { token, name in
@@ -135,7 +137,8 @@ private extension OffsetRandomRangeRule {
             let prefix = "Int.random(in: "
             let beforeOperator = prefix + String(lower) + " "
             let tokens = [
-                (token(after: ""), "Int"), (token(after: "Int."), "random(in:)"),
+                (token(after: ""), "Int"),
+                (token(after: "Int."), "random(in:)"),
                 (token(after: beforeOperator), rangeOperator.text + "(_:_:)"),
             ]
             let upperStart = beforeOperator + rangeOperator.text + " "

@@ -83,8 +83,11 @@ private extension SimpleFormatInterpolationRule {
 
         func accepts(type: String, arguments: [String]) -> Bool {
             let exact = [
-                "%@": "Swift.String", "%d": "Swift.Int32", "%u": "Swift.UInt32",
-                "%lld": "Swift.Int64", "%llu": "Swift.UInt64",
+                "%@": "Swift.String",
+                "%d": "Swift.Int32",
+                "%u": "Swift.UInt32",
+                "%lld": "Swift.Int64",
+                "%llu": "Swift.UInt64",
             ]
             if let expected = exact[specifier] { return type == expected }
             guard let index = arguments.lastIndex(of: "-target"),

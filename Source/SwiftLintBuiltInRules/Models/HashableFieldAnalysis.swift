@@ -65,9 +65,24 @@ enum HashableFieldAnalysis {
         }
 
         private static let scalarTypeUSRs: Set<String> = [
-            "$sSbD", "$sSiD", "$sSuD", "$sSSD", "$sSsD", "$sSJD", "$sSfD", "$sSdD",
-            "$ss4Int8VD", "$ss5UInt8VD", "$ss5Int16VD", "$ss6UInt16VD", "$ss5Int32VD", "$ss6UInt32VD",
-            "$ss5Int64VD", "$ss6UInt64VD", "$ss6Int128VD", "$ss7UInt128VD",
+            "$sSbD",
+            "$sSiD",
+            "$sSuD",
+            "$sSSD",
+            "$sSsD",
+            "$sSJD",
+            "$sSfD",
+            "$sSdD",
+            "$ss4Int8VD",
+            "$ss5UInt8VD",
+            "$ss5Int16VD",
+            "$ss6UInt16VD",
+            "$ss5Int32VD",
+            "$ss6UInt32VD",
+            "$ss5Int64VD",
+            "$ss6UInt64VD",
+            "$ss6Int128VD",
+            "$ss7UInt128VD",
         ]
 
         private static func storedFields(_ members: [DeclSyntax], _ context: Context) -> [String: TokenSyntax]? {

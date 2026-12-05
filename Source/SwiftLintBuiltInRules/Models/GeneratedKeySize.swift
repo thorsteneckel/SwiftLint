@@ -114,13 +114,19 @@ struct GeneratedKeySize {
     }
 
     private static let securityFamilies: [String: Family] = [
-        "c:@kSecAttrKeyTypeRSA": .rsa, "c:@kSecAttrKeyTypeEC": .ellipticCurve,
+        "c:@kSecAttrKeyTypeRSA": .rsa,
+        "c:@kSecAttrKeyTypeEC": .ellipticCurve,
         "c:@kSecAttrKeyTypeECSECPrimeRandom": .ellipticCurve,
     ]
 
     private static let metadataKeys: Set<String> = [
-        "c:@kSecAttrLabel", "c:@kSecAttrApplicationTag", "c:@kSecAttrIsPermanent", "c:@kSecAttrAccessControl",
-        "c:@kSecAttrAccessible", "c:@kSecAttrTokenID", "c:@kSecAttrSynchronizable",
+        "c:@kSecAttrLabel",
+        "c:@kSecAttrApplicationTag",
+        "c:@kSecAttrIsPermanent",
+        "c:@kSecAttrAccessControl",
+        "c:@kSecAttrAccessible",
+        "c:@kSecAttrTokenID",
+        "c:@kSecAttrSynchronizable",
     ]
 
     private static let integerTypes = Set(["Int", "UInt"].flatMap { prefix in

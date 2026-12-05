@@ -1,6 +1,6 @@
 import SwiftLintCore
 
-@AutoConfigParser // swiftlint:disable:next type_name
+@AutoConfigParser  // swiftlint:disable:next type_name
 struct RestrictedIdentifierComponentConfiguration: SeverityBasedRuleConfiguration {
     @ConfigurationElement(key: "severity")
     private(set) var severityConfiguration = SeverityConfiguration<Parent>(.warning)

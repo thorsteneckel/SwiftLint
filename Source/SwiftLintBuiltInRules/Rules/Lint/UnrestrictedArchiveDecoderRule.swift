@@ -78,7 +78,9 @@ struct UnrestrictedArchiveDecoderRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: VariableDeclSyntax) { sources.record(node) }
+
         override func visitPost(_ node: OptionalBindingConditionSyntax) { sources.record(node) }
+
         override func visitPost(_ node: FunctionParameterSyntax) { sources.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {

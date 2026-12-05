@@ -40,7 +40,10 @@ struct ModuleAliasConventionRule: AnalyzerRule {
             guard !rules.isEmpty,
                   let symbol = ResolvedSymbolPath(at: call.label, in: path, compilerArguments: compilerArguments),
                   symbol.components == [
-                    "PackageDescription", "Target", "Dependency", "product(name:package:moduleAliases:condition:)",
+                    "PackageDescription",
+                    "Target",
+                    "Dependency",
+                    "product(name:package:moduleAliases:condition:)",
                   ] else { return [] }
             return call.elements.compactMap { element -> StyleViolation? in
                 guard let module = element.key.as(StringLiteralExprSyntax.self)?.representedLiteralValue,

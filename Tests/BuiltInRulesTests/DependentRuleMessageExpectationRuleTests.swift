@@ -28,9 +28,15 @@ struct DependentRuleMessageExpectationRuleTests {
         let sdk = URL(fileURLWithPath: sdkPath())
         let developer = sdk.deletingLastPathComponent().deletingLastPathComponent()
         let arguments = [
-            "-module-name", "SwiftLintCore", "-sdk", sdk.filepath,
-            "-F", developer.appendingPathComponent("Library/Frameworks").filepath,
-            "-I", developer.appendingPathComponent("usr/lib").filepath, path.filepath,
+            "-module-name",
+            "SwiftLintCore",
+            "-sdk",
+            sdk.filepath,
+            "-F",
+            developer.appendingPathComponent("Library/Frameworks").filepath,
+            "-I",
+            developer.appendingPathComponent("usr/lib").filepath,
+            path.filepath,
         ]
         let rule = try DependentRuleMessageExpectationRule(configuration: [
             "fixed_message_sources": ["SwiftLintCore.Sample.message"],

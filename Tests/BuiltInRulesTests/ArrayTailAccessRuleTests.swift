@@ -45,7 +45,10 @@ struct ArrayTailAccessRuleTests {
         let results = violations(Example(code: source), config: config, requiresFileOnDisk: true)
         #expect(results.compactMap(\.location.line) == [2, 3, 4, 5])
         #expect(results.map(\.reason) == [
-            "Use xs.suffix(3)", "Use slice.suffix(0)", "Use xs.suffix(12)", "Use xs.suffix(Swift.max(0, n))",
+            "Use xs.suffix(3)",
+            "Use slice.suffix(0)",
+            "Use xs.suffix(12)",
+            "Use xs.suffix(Swift.max(0, n))",
         ])
     }
 

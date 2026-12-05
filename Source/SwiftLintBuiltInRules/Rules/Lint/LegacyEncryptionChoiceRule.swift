@@ -66,7 +66,10 @@ private extension LegacyEncryptionChoiceRule {
         var calls = [FunctionCallExprSyntax]()
         var constants = FileLocalConstants()
         private static let names: Set<String> = [
-            "CCCrypt", "CCCryptorCreate", "CCCryptorCreateFromData", "CCCryptorCreateWithMode",
+            "CCCrypt",
+            "CCCryptorCreate",
+            "CCCryptorCreateFromData",
+            "CCCryptorCreateWithMode",
             "SecKeyCreateEncryptedData",
         ]
 

@@ -189,7 +189,8 @@ private final class ComponentMapVisitor: SyntaxVisitor {
             return
         }
         var candidate = ComponentMap(expression: node, path: path, symbols: [
-            (spelling.declName.baseName, ["System", "FilePath", "string"]), (split.declName.baseName, field),
+            (spelling.declName.baseName, ["System", "FilePath", "string"]),
+            (split.declName.baseName, field),
             (map.declName.baseName, ["Swift", "Array", "compactMap(_:)"]),
         ])
         if candidate.converts(transform, stringField: stringField) { candidates.append(candidate) }

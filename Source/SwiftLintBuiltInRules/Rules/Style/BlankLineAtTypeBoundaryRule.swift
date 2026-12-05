@@ -39,6 +39,7 @@ struct BlankLineAtTypeBoundaryRule: Rule {
 private extension BlankLineAtTypeBoundaryRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visit(_: CodeBlockSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
+
         override func visit(_: ClosureExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
         override func visitPost(_ node: CodeBlockItemListSyntax) {

@@ -10,7 +10,8 @@ struct ExternalWebNavigationRuleTests {
     @Test
     func followsTheRegisteredNavigationRequestAndHandler() throws {
         let config = try #require(makeConfig([
-            "severity": "error", "restricted_decider_usrs": [selector],
+            "severity": "error",
+            "restricted_decider_usrs": [selector],
         ], "external_web_navigation"))
         let source = #"""
             import WebKit

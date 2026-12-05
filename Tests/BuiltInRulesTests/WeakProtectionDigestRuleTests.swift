@@ -47,7 +47,8 @@ struct WeakProtectionDigestRuleTests {
             let both = "s:4main4both9CryptoKit8InsecureO10SHA1DigestVyF"
             let writers = ["s:4main6writer9CryptoKit8InsecureO9MD5DigestVyF", "s:4main8bufferedyyF", both]
             let config = try #require(makeConfig([
-                "integrity_creation_usrs": writers, "compatibility_usrs": [both],
+                "integrity_creation_usrs": writers,
+                "compatibility_usrs": [both],
             ], "weak_protection_digest"))
             let source = #"""
                 import CommonCrypto

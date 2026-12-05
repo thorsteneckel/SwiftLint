@@ -24,7 +24,8 @@ struct PreferredStringMethodRuleTests {
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
         let args = ["-module-name", "App", "-sdk", sdkPath(), path.filepath]
         let pair = [
-            "receiver": "Swift.String", "original": "App.StringProtocol.hasStart(_:)",
+            "receiver": "Swift.String",
+            "original": "App.StringProtocol.hasStart(_:)",
             "preferred": "App.StringProtocol.starts(with:)",
         ]
         let rule = try PreferredStringMethodRule(configuration: ["method_pairs": [pair]])

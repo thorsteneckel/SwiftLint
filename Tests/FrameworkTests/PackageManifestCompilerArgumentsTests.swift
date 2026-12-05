@@ -13,8 +13,19 @@ struct PackageManifestCompilerArgumentsTests {
             """
         #expect(CompilerArgumentsExtractor.allCompilerInvocations(compilerLogs: log) == [
             [
-                "/my app/Package.swift", "-target", "arm64-apple-macosx14.0", "-I", "/swift tools/ManifestAPI",
-                "-D", "RELEASE", "-swift-version", "6", "-package-description-version", "6.0.0", "-module-name", "main",
+                "/my app/Package.swift",
+                "-target",
+                "arm64-apple-macosx14.0",
+                "-I",
+                "/swift tools/ManifestAPI",
+                "-D",
+                "RELEASE",
+                "-swift-version",
+                "6",
+                "-package-description-version",
+                "6.0.0",
+                "-module-name",
+                "main",
             ],
         ])
     }

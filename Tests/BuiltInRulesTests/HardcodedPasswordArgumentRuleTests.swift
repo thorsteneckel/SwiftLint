@@ -36,7 +36,8 @@ struct HardcodedPasswordArgumentRuleTests {
     ])
     func ignoresUnconfiguredAndDynamicInputs(source: String) throws {
         let rule = try HardcodedPasswordArgumentRule(configuration: [
-            "additional_calls": ["Service.login"], "allowed_placeholders": ["<placeholder>"],
+            "additional_calls": ["Service.login"],
+            "allowed_placeholders": ["<placeholder>"],
         ])
         #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
     }

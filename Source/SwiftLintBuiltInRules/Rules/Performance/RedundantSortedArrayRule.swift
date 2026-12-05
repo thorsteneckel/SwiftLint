@@ -143,8 +143,18 @@ private extension RedundantSortedArrayRule {
         }
 
         private static let integerArrays = Set([
-            "Int", "UInt", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32", "Int64", "UInt64",
-            "Int128", "UInt128",
+            "Int",
+            "UInt",
+            "Int8",
+            "UInt8",
+            "Int16",
+            "UInt16",
+            "Int32",
+            "UInt32",
+            "Int64",
+            "UInt64",
+            "Int128",
+            "UInt128",
         ].map { "Swift.Array<Swift.\($0)>" })
 
         private func proposedSource(_ bytes: [UInt8]) -> String? {
@@ -163,7 +173,7 @@ private extension RedundantSortedArrayRule {
                 guard innerEnd - suffixStart > prefix.count else { return nil }
                 preview.replaceSubrange(suffixStart..<innerEnd, with: repeatElement(32, count: innerEnd - suffixStart))
                 preview.replaceSubrange(suffixStart..<(suffixStart + prefix.count), with: prefix)
-                preview[innerEnd - 1] = 41 // ")"
+                preview[innerEnd - 1] = 41  // ")"
             }
             return String(bytes: preview, encoding: .utf8)
         }

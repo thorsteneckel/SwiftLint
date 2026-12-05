@@ -8,7 +8,10 @@ struct KeyGenerationProfileRuleTests {
         @Test
         func checksSeparateGenerationProfilesAndExactBoundaries() throws {
             let config = try #require(makeConfig([
-                "severity": "error", "minimum_rsa_bits": 3072, "minimum_ec_bits": 384, "minimum_symmetric_bits": 192,
+                "severity": "error",
+                "minimum_rsa_bits": 3072,
+                "minimum_ec_bits": 384,
+                "minimum_symmetric_bits": 192,
             ], "key_generation_profile"))
             let source = #"""
                 import Foundation

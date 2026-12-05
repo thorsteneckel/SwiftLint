@@ -121,8 +121,16 @@ private struct Site {
 
     func usesSignedArithmetic(types: SourceKitExpressionTypes, path: URL, arguments: [String]) -> Bool {
         let signed: Set<String> = [
-            "Swift.Int", "Swift.Int8", "Swift.Int16", "Swift.Int32", "Swift.Int64", "Swift.Int128",
-            "Swift.Float16", "Swift.Float", "Swift.Double", "Swift.Float80",
+            "Swift.Int",
+            "Swift.Int8",
+            "Swift.Int16",
+            "Swift.Int32",
+            "Swift.Int64",
+            "Swift.Int128",
+            "Swift.Float16",
+            "Swift.Float",
+            "Swift.Double",
+            "Swift.Float80",
         ]
         guard let type = types[step], signed.contains(type), types[negative] == type else { return false }
         // SourceKit resolves a signed literal directly to its numeric type, without applying a prefix operator.

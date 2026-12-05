@@ -9,7 +9,8 @@ struct XMLResolverResourcePolicyRuleTests {
         @Test
         func comparesExplicitResourceSelectionsWithTheDocumentedSet() throws {
             let config = try #require(makeConfig([
-                "severity": "error", "untrusted_inputs": ["main.read(_:).source"],
+                "severity": "error",
+                "untrusted_inputs": ["main.read(_:).source"],
                 "permitted_entity_urls": ["file:///Catalog/known.dtd", "file:///Catalog/directory/"],
             ], "xml_resolver_resource_policy"))
             let source = #"""

@@ -140,6 +140,7 @@ struct CooperativeDescriptorWaitRule: AnalyzerRule {
         var calls = [FunctionCallExprSyntax]()
 
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
         override func visitPost(_ node: FunctionCallExprSyntax) {
             if let name = node.calledExpression.lastToken(viewMode: .sourceAccurate),
                ["select", "poll"].contains(name.text) {

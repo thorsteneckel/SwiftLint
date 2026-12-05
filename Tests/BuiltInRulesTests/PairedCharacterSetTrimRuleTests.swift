@@ -39,7 +39,10 @@ struct PairedCharacterSetTrimRuleTests {
     func preservesScalarBytesAndNewlinePolicy() {
         let strings = ["", " ", "\r\n data\n", " \u{301}x", "é", "e\u{301}", "😀", "😀️", "👩‍🔬", "🇫🇷"]
         let sets: [CharacterSet] = [
-            .whitespaces, .whitespacesAndNewlines, .newlines, CharacterSet(charactersIn: " "),
+            .whitespaces,
+            .whitespacesAndNewlines,
+            .newlines,
+            CharacterSet(charactersIn: " "),
             CharacterSet(charactersIn: "😀"),
         ]
         for text in strings {

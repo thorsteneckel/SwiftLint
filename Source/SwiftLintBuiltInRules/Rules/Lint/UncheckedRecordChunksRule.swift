@@ -111,7 +111,8 @@ private struct RecordFunction {
             else { return nil }
             self.assertion = assertion
             checks = [
-                (assertion, "assert(_:_:file:line:)"), (multiple.declName.baseName, "isMultiple(of:)"),
+                (assertion, "assert(_:_:file:line:)"),
+                (multiple.declName.baseName, "isMultiple(of:)"),
                 (count.declName.baseName, "count"),
             ]
         }
@@ -127,7 +128,9 @@ private struct RecordFunction {
         let count = chunks.input.baseName.text + ".count"
         let width = chunks.width
         let contracts = [
-            "\(count).isMultiple(of: \(width))", "\(count).isMultiple(of:\(width))", "\(count) % \(width) == 0",
+            "\(count).isMultiple(of: \(width))",
+            "\(count).isMultiple(of:\(width))",
+            "\(count) % \(width) == 0",
         ]
         guard DocCommentPreconditions.paragraphs(in: xml).contains(where: contracts.contains),
               (checks + chunks.standardSymbols).allSatisfy({ token, symbol in
@@ -197,8 +200,11 @@ private struct RecordChunks {
         width = size
         method = name
         standardSymbols = [
-            (name, "stride(from:to:by:)"), (end.declName.baseName, "count"), (member.declName.baseName, "map(_:)"),
-            (slice.drop, "dropFirst(_:)"), (slice.prefix, "prefix(_:)"),
+            (name, "stride(from:to:by:)"),
+            (end.declName.baseName, "count"),
+            (member.declName.baseName, "map(_:)"),
+            (slice.drop, "dropFirst(_:)"),
+            (slice.prefix, "prefix(_:)"),
         ]
     }
 }

@@ -64,9 +64,23 @@ struct ConditionalSelfAssignmentBranchRule: AnalyzerRule {
     }
 
     private static let scalarTypes: Set<String> = [
-        "Swift.Bool", "Swift.Int", "Swift.UInt", "Swift.Int8", "Swift.UInt8", "Swift.Int16", "Swift.UInt16",
-        "Swift.Int32", "Swift.UInt32", "Swift.Int64", "Swift.UInt64", "Swift.Int128", "Swift.UInt128",
-        "Swift.Float16", "Swift.Float", "Swift.Double", "Swift.Float80",
+        "Swift.Bool",
+        "Swift.Int",
+        "Swift.UInt",
+        "Swift.Int8",
+        "Swift.UInt8",
+        "Swift.Int16",
+        "Swift.UInt16",
+        "Swift.Int32",
+        "Swift.UInt32",
+        "Swift.Int64",
+        "Swift.UInt64",
+        "Swift.Int128",
+        "Swift.UInt128",
+        "Swift.Float16",
+        "Swift.Float",
+        "Swift.Double",
+        "Swift.Float80",
     ]
 
     private struct LocalSymbol: Equatable {

@@ -120,6 +120,7 @@ private final class DirectoryCheckVisitor: SyntaxVisitor {
     var constants = FileLocalConstants()
 
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
     override func visitPost(_ node: ReturnStmtSyntax) {
         if let candidate = FileURLDirectoryPredicate(node) { candidates.append(candidate) }
     }

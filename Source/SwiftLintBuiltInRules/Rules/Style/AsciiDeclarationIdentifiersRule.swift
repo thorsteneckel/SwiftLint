@@ -51,18 +51,31 @@ struct AsciiDeclarationIdentifiersRule: Rule {
 private extension AsciiDeclarationIdentifiersRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: ActorDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: ClassDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: StructDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: EnumDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: ProtocolDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: TypeAliasDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: AssociatedTypeDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: GenericParameterSyntax) { check(node.name) }
+
         override func visitPost(_ node: MacroDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: PrecedenceGroupDeclSyntax) { check(node.name) }
+
         override func visitPost(_ node: EnumCaseElementSyntax) { check(node.name) }
+
         override func visitPost(_ node: IdentifierPatternSyntax) { check(node.identifier) }
+
         override func visitPost(_ node: ClosureShorthandParameterSyntax) { check(node.name) }
+
         override func visitPost(_ node: AccessorParametersSyntax) { check(node.name) }
 
         override func visitPost(_ node: FunctionDeclSyntax) { check(node.name) }

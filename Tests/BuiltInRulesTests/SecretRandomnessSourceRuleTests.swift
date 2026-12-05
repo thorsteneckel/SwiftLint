@@ -80,7 +80,8 @@ struct SecretRandomnessSourceRuleTests {
     func rejectsOverlappingGeneratorProfilesAndInvalidInputPositions() {
         #expect(makeConfig(["secret_inputs": ["0|s:sample"]], "secret_randomness_source") == nil)
         #expect(makeConfig([
-            "approved_generator_types": ["Game.Sample"], "deterministic_generator_types": ["Game.Sample"],
+            "approved_generator_types": ["Game.Sample"],
+            "deterministic_generator_types": ["Game.Sample"],
         ], "secret_randomness_source") == nil)
     }
 }

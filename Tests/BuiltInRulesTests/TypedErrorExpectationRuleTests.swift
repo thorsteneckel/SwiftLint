@@ -49,8 +49,13 @@ struct TypedErrorExpectationRuleTests {
         let sdk = URL(fileURLWithPath: sdkPath())
         let developer = sdk.deletingLastPathComponent().deletingLastPathComponent()
         let args = [
-            "-sdk", sdk.filepath, "-F", developer.appending(path: "Library/Frameworks").filepath,
-            "-I", developer.appending(path: "usr/lib").filepath, target.filepath,
+            "-sdk",
+            sdk.filepath,
+            "-F",
+            developer.appending(path: "Library/Frameworks").filepath,
+            "-I",
+            developer.appending(path: "usr/lib").filepath,
+            target.filepath,
         ]
         let findings = TypedErrorExpectationRule().validate(file: file, compilerArguments: args)
         #expect(findings.compactMap(\.location.line) == [6])

@@ -81,8 +81,15 @@ struct FTPTransportPolicyRule: AnalyzerRule {
     }
 
     static let options: Set<String> = [
-        "--ssl", "--ftp-ssl", "--ssl-reqd", "--ftp-ssl-reqd", "--ftp-ssl-control", "--ftp-ssl-ccc",
-        "--ftp-pasv", "--list-only", "-l",
+        "--ssl",
+        "--ftp-ssl",
+        "--ssl-reqd",
+        "--ftp-ssl-reqd",
+        "--ftp-ssl-control",
+        "--ftp-ssl-ccc",
+        "--ftp-pasv",
+        "--list-only",
+        "-l",
     ]
 
     static func reason(for transfer: CurlClientTransfer) -> String? {

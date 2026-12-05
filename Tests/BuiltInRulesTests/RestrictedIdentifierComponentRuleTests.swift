@@ -30,7 +30,8 @@ struct RestrictedIdentifierComponentRuleTests {
         let insensitive = try RestrictedIdentifierComponentRule(configuration: ["terms": ["legacy"]])
         #expect(insensitive.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [4, 6, 7])
         let sensitive = try RestrictedIdentifierComponentRule(configuration: [
-            "terms": ["legacy"], "case_sensitive": true,
+            "terms": ["legacy"],
+            "case_sensitive": true,
         ])
         #expect(sensitive.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [6])
     }

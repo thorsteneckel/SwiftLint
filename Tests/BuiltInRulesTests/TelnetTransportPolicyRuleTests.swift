@@ -10,10 +10,15 @@ struct TelnetTransportPolicyRuleTests {
     func requiresASingleDocumentedDirectEndpoint() {
         let remote = "telnet://example.invalid"
         for args in [
-            [remote], ["-q", remote], ["-q", "--proxy", "https://tunnel.invalid", remote],
-            ["-q", "--noproxy", "*", "--version", remote], ["-q", "--noproxy", "*", remote, remote],
-            ["-q", "--noproxy", "*", "telnet://127.0.0.1"], ["-q", "--noproxy", "*", "telnet://0x7f000001"],
-            ["-q", "--noproxy", "*", "telnet://[::1]"], ["-q", "--noproxy", "*", "telnet://test.localhost"],
+            [remote],
+            ["-q", remote],
+            ["-q", "--proxy", "https://tunnel.invalid", remote],
+            ["-q", "--noproxy", "*", "--version", remote],
+            ["-q", "--noproxy", "*", remote, remote],
+            ["-q", "--noproxy", "*", "telnet://127.0.0.1"],
+            ["-q", "--noproxy", "*", "telnet://0x7f000001"],
+            ["-q", "--noproxy", "*", "telnet://[::1]"],
+            ["-q", "--noproxy", "*", "telnet://test.localhost"],
         ] {
             #expect(CurlClientTransfer(arguments: args, emptyEnvironment: false, clientOptions: []) == nil)
         }
@@ -49,7 +54,8 @@ struct TelnetTransportPolicyRuleTests {
         let config = try #require(makeConfig([
             "severity": "error",
             "required_protection_hosts": ["REMOTE.invalid.", "tunnel.invalid", "lab.invalid"],
-            "external_tunnel_hosts": ["tunnel.invalid"], "test_hosts": ["lab.invalid"],
+            "external_tunnel_hosts": ["tunnel.invalid"],
+            "test_hosts": ["lab.invalid"],
         ], "telnet_transport_policy"))
         let source = #"""
             import Foundation

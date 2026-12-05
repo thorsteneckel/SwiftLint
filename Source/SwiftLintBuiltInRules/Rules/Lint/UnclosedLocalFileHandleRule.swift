@@ -69,8 +69,12 @@ struct UnclosedLocalFileHandleRule: AnalyzerRule {
         let items: [CodeBlockItemSyntax]
 
         private static let labels: Set<String> = [
-            "forReadingFrom", "forWritingTo", "forUpdating",
-            "forReadingAtPath", "forWritingAtPath", "forUpdatingAtPath",
+            "forReadingFrom",
+            "forWritingTo",
+            "forUpdating",
+            "forReadingAtPath",
+            "forWritingAtPath",
+            "forUpdatingAtPath",
         ]
 
         init?(name: TokenSyntax, value: ExprSyntax?, items: [CodeBlockItemSyntax]?) {

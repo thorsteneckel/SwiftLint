@@ -60,8 +60,8 @@ private extension SingleOccurrenceRegexQuantifierRule {
                   case let .regexLiteralPattern(pattern) = node.regex.tokenKind else { return }
 
             let bytes = Array(pattern.utf8)
-            var index = bytes.first == 94 ? 1 : 0 // ^
-            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count // $
+            var index = bytes.first == 94 ? 1 : 0  // ^
+            let end = bytes.last == 36 ? bytes.count - 1 : bytes.count  // $
             guard index < end else { return }
 
             var offsets: [Int] = []
@@ -69,16 +69,16 @@ private extension SingleOccurrenceRegexQuantifierRule {
                 if isASCIIAlphanumeric(bytes[index]) {
                     index += 1
                 } else {
-                    guard bytes[index] == 91 else { return } // [
+                    guard bytes[index] == 91 else { return }  // [
                     index += 1
-                    if index < end, bytes[index] == 94 { index += 1 } // ^
+                    if index < end, bytes[index] == 94 { index += 1 }  // ^
                     let classStart = index
                     while index < end, isASCIIAlphanumeric(bytes[index]) { index += 1 }
-                    guard index > classStart, index < end, bytes[index] == 93 else { return } // ]
+                    guard index > classStart, index < end, bytes[index] == 93 else { return }  // ]
                     index += 1
                 }
 
-                if index < end, bytes[index] == 123 { // {
+                if index < end, bytes[index] == 123 {  // {
                     guard end - index >= 3, bytes[index + 1] == 49, bytes[index + 2] == 125 else { return }
                     offsets.append(index)
                     index += 3

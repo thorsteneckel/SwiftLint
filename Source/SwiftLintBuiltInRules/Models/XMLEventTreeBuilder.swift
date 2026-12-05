@@ -75,7 +75,8 @@ struct XMLEventTreeBuilder {
     }
 
     private static let elementInitializers = [
-        "c:objc(cs)NSXMLElement(im)initWithName:", "c:objc(cs)NSXMLElement(im)initWithName:URI:",
+        "c:objc(cs)NSXMLElement(im)initWithName:",
+        "c:objc(cs)NSXMLElement(im)initWithName:URI:",
     ]
 
     private func parameter(_ expression: ExprSyntax, matches expected: String) -> Bool {

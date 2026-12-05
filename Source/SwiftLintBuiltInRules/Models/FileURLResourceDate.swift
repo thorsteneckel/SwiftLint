@@ -133,6 +133,7 @@ private final class DateQueryVisitor: SyntaxVisitor {
     var constants = FileLocalConstants()
 
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
+
     override func visitPost(_ node: ReturnStmtSyntax) {
         if let candidate = ResourceDateQuery(node) { candidates.append(candidate) }
     }

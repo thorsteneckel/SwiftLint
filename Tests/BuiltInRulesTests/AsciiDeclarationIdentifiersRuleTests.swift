@@ -25,7 +25,8 @@ struct AsciiDeclarationIdentifiersRuleTests {
     func importsAndExceptionsCanBeConfigured() throws {
         let source = "import 日本語\nlet größe = 1"
         let rule = try AsciiDeclarationIdentifiersRule(configuration: [
-            "check_imports": false, "allowed_identifiers": ["größe"],
+            "check_imports": false,
+            "allowed_identifiers": ["größe"],
         ])
         #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
     }

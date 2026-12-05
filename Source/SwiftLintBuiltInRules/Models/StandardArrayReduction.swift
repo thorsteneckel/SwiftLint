@@ -31,8 +31,23 @@ enum StandardArrayReduction {
     }
 
     private static let scalarTypes = Set([
-        "Bool", "String", "Character", "Int", "UInt", "Int8", "UInt8", "Int16", "UInt16", "Int32", "UInt32",
-        "Int64", "UInt64", "Int128", "UInt128", "Float", "Double",
+        "Bool",
+        "String",
+        "Character",
+        "Int",
+        "UInt",
+        "Int8",
+        "UInt8",
+        "Int16",
+        "UInt16",
+        "Int32",
+        "UInt32",
+        "Int64",
+        "UInt64",
+        "Int128",
+        "UInt128",
+        "Float",
+        "Double",
     ].map { "Swift.\($0)" })
 
     private static func isStandardValueType(_ type: String) -> Bool {

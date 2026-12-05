@@ -71,8 +71,20 @@ private extension DictionaryExprSyntax {
               let value = dictionary.value.as(IdentifierTypeSyntax.self), value.genericArgumentClause == nil
         else { return false }
         let scalarTypes = [
-            "String", "Bool", "Int", "Int8", "Int16", "Int32", "Int64", "UInt", "UInt8",
-            "UInt16", "UInt32", "UInt64", "Float", "Double",
+            "String",
+            "Bool",
+            "Int",
+            "Int8",
+            "Int16",
+            "Int32",
+            "Int64",
+            "UInt",
+            "UInt8",
+            "UInt16",
+            "UInt32",
+            "UInt64",
+            "Float",
+            "Double",
         ]
         guard scalarTypes.contains(value.name.text) else { return false }
         let names = ["String", value.name.text]

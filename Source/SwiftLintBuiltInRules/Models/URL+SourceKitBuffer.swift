@@ -13,13 +13,17 @@ extension URL {
         let path = virtual.filepath
         let inputs = compilerArguments.map { $0 == filepath ? path : $0 }
         let open = Request.customRequest(request: [
-            "key.request": UID("source.request.editor.open"), "key.name": path, "key.sourcefile": path,
-            "key.sourcetext": contents, "key.compilerargs": inputs,
+            "key.request": UID("source.request.editor.open"),
+            "key.name": path,
+            "key.sourcefile": path,
+            "key.sourcetext": contents,
+            "key.compilerargs": inputs,
         ])
         guard (try? open.sendIfNotDisabled()) != nil else { return false }
         defer {
             _ = try? Request.customRequest(request: [
-                "key.request": UID("source.request.editor.close"), "key.name": path,
+                "key.request": UID("source.request.editor.close"),
+                "key.name": path,
             ]).sendIfNotDisabled()
         }
         return virtual.passesSourceKitTypeChecking(compilerArguments: inputs) && check(virtual, inputs)
@@ -28,7 +32,9 @@ extension URL {
     /// Whether SourceKit returned diagnostics for this source without reporting a compiler error.
     func passesSourceKitTypeChecking(compilerArguments: [String]) -> Bool {
         let diagnostics = Request.customRequest(request: [
-            "key.request": UID("source.request.diagnostics"), "key.name": filepath, "key.sourcefile": filepath,
+            "key.request": UID("source.request.diagnostics"),
+            "key.name": filepath,
+            "key.sourcefile": filepath,
             "key.compilerargs": compilerArguments,
         ])
         guard let response = try? diagnostics.sendIfNotDisabled(),

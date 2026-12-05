@@ -65,7 +65,8 @@ struct ArgumentlessMacroParenthesesRule: AnalyzerRule {
     }
 
     private static let knownMacros: Set<String> = [
-        "s:7Testing4TestyyAA0B5Trait_pd_tcfm", "s:7Testing5SuiteyyAA0B5Trait_pd_tcfm",
+        "s:7Testing4TestyyAA0B5Trait_pd_tcfm",
+        "s:7Testing5SuiteyyAA0B5Trait_pd_tcfm",
         "s:11Observation10Observableyycfm",
     ]
 

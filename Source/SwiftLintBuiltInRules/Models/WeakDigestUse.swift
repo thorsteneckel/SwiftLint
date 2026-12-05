@@ -70,8 +70,13 @@ struct WeakDigestUse {
 
     private static let digests = ["MD5", "SHA1"]
     private static let sha1Signatures = Set([
-        "RSASignatureDigestPKCS1v15", "RSASignatureMessagePKCS1v15", "RSASignatureDigestPSS", "RSASignatureMessagePSS",
-        "ECDSASignatureDigestX962", "ECDSASignatureMessageX962", "ECDSASignatureDigestRFC4754",
+        "RSASignatureDigestPKCS1v15",
+        "RSASignatureMessagePKCS1v15",
+        "RSASignatureDigestPSS",
+        "RSASignatureMessagePSS",
+        "ECDSASignatureDigestX962",
+        "ECDSASignatureMessageX962",
+        "ECDSASignatureDigestRFC4754",
         "ECDSASignatureMessageRFC4754",
     ].map { "c:@kSecKeyAlgorithm" + $0 + "SHA1" })
 }
