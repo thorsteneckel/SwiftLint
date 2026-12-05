@@ -222,6 +222,7 @@ public let builtInRules: [any Rule.Type] = [
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,
+    TypedErrorExpectationRule.self,
     TypesafeArrayInitRule.self,
     UnavailableConditionRule.self,
     UnavailableFunctionRule.self,
