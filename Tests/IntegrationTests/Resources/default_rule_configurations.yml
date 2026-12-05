@@ -920,6 +920,11 @@ prefer_nimble:
   meta:
     opt-in: true
     correctable: false
+prefer_nonzero_bit_count:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_self_in_static_references:
   severity: warning
   meta:
