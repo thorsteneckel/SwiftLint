@@ -1466,6 +1466,15 @@ xctfail_message:
   meta:
     opt-in: false
     correctable: false
+xml_reader_contract:
+  severity: warning
+  untrusted_inputs: []
+  reader_inputs: []
+  restricted_reader_usrs: []
+  unrestricted_reader_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 yoda_condition:
   severity: warning
   meta:
