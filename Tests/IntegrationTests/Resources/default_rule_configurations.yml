@@ -838,6 +838,12 @@ object_literal:
   meta:
     opt-in: true
     correctable: false
+obsolete_tls_minimum:
+  severity: warning
+  require_tls_1_3: false
+  meta:
+    opt-in: true
+    correctable: false
 one_declaration_per_file:
   severity: warning
   meta:
