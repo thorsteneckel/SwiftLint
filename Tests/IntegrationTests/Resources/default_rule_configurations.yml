@@ -358,6 +358,13 @@ extension_access_modifier:
   meta:
     opt-in: true
     correctable: false
+external_process_argument:
+  severity: warning
+  external_parameters: []
+  allowed_arguments: []
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:
