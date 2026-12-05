@@ -34,6 +34,14 @@ struct PeriodSpacingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PredicateMethodNameRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PredicateMethodNameRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferAssetSymbolsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }
