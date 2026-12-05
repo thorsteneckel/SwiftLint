@@ -1096,6 +1096,14 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_package_source:
+  severity: warning
+  source_urls: []
+  registry_ids: []
+  local_paths: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
