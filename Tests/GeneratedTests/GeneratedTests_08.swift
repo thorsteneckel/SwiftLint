@@ -90,6 +90,14 @@ struct RedundantStringEnumValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantSyntaxNodeConversionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantSyntaxNodeConversionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantTypeAnnotationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
