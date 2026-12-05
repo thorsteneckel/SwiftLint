@@ -62,7 +62,8 @@ struct LocalKVCAccess {
     func matches(
         in source: LocalKVCSource, classes: [ClassDeclSyntax], extensions: [ExtensionDeclSyntax]
     ) -> Bool {
-        let path = source.path, arguments = source.arguments
+        let path = source.path
+        let arguments = source.arguments
         let api = method.text == "value" ? "value(forKey:)" : "setValue(_:forKey:)"
         guard let owner = owner(in: classes, path: path, arguments: arguments),
               let property = LocalKVCProperty(key, owner: owner, extensions: extensions),
@@ -102,7 +103,8 @@ struct LocalKVCAccess {
     private func verifies(
         _ property: LocalKVCProperty, canonical: String, source: LocalKVCSource
     ) -> Bool {
-        let path = source.path, arguments = source.arguments
+        let path = source.path
+        let arguments = source.arguments
         let expression: ExprSyntax
         let replacement: String
         switch operation {
