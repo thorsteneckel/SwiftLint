@@ -5,9 +5,9 @@ import SwiftLintCore
 import TestHelpers
 import Testing
 
-@Suite(.rulesRegistered, .temporaryDirectory, .sourceKitRequestsWithoutRule)
+@Suite(.rulesRegistered, .sourceKitRequestsWithoutRule)
 struct PackageResourceSourcePathRuleTests {
-    @Test(.enabled(if: !Request.disableSourceKit))
+    @Test(.enabled(if: !Request.disableSourceKit), .temporaryDirectory)
     func resolvesPackagedFilesFromTheCompiledSource() throws {
         let target = URL.cwd.appending(path: "Sources/Feature", directoryHint: .isDirectory)
         let resources = target.appending(path: "Resources", directoryHint: .isDirectory)
@@ -54,7 +54,7 @@ struct PackageResourceSourcePathRuleTests {
         #expect(rule.validate(file: file, compilerArguments: compiled).isEmpty)
     }
 
-    @Test
+    @Test(.temporaryDirectory)
     func includesExecutablesOnlyWhenConfigured() throws {
         let root = URL.cwd
         let folder = root.appending(path: "Tools", directoryHint: .isDirectory)
@@ -69,6 +69,7 @@ struct PackageResourceSourcePathRuleTests {
             """
         try manifest.write(to: root.appending(path: "Package.swift"), atomically: true, encoding: .utf8)
         let source = folder.appending(path: "main.swift")
+        try Data().write(to: source)
         #expect(PackageResourceManifest(source: source, module: "Tool", includeExecutables: false) == nil)
         let selected = try #require(PackageResourceManifest(source: source, module: "Tool", includeExecutables: true))
         #expect(selected.declares(resource))
