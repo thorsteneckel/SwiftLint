@@ -42,6 +42,8 @@ disabled_rules:
   - no_magic_numbers
   - one_declaration_per_file
   - prefer_nimble
+  # The rule examples intentionally exercise ordinary Swift string escaping.
+  - prefer_raw_string_for_quotes
   - prefixed_toplevel_constant
   - required_deinit
   - sorted_enum_cases
