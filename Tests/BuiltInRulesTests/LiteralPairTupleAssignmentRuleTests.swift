@@ -81,6 +81,7 @@ struct LiteralPairTupleAssignmentRuleTests {
         let source = "// header\r\nfunc f() { let emoji = \"😀\"; (left, right) = (1, 2) }\r\n"
         let result = LiteralPairTupleAssignmentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 30)
     }
 
