@@ -26,10 +26,8 @@ struct FirstConditionOnKeywordLineRuleTests {
         let source = "if" + newline + "    ready {}"
         let violations = FirstConditionOnKeywordLineRule().validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
-        if newline == "\n" {
-            #expect(violations.first?.location.line == 2)
-        }
         if newline != "\r" {
+            #expect(violations.first?.location.line == 2)
             #expect(violations.first?.location.character == 5)
         }
     }
