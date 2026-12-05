@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `directory_listing_order_assertion` analyzer rule to detect test expectations
+  that depend on the order of a Foundation directory listing.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

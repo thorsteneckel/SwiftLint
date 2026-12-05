@@ -195,6 +195,11 @@ direct_return:
   meta:
     opt-in: true
     correctable: true
+directory_listing_order_assertion:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 discarded_notification_center_observer:
   severity: warning
   meta:
