@@ -132,6 +132,7 @@ public let builtInRules: [any Rule.Type] = [
     NSLocalizedStringRequireBundleRule.self,
     NSNumberInitAsFunctionReferenceRule.self,
     NSObjectPreferIsEqualRule.self,
+    NamedSyntaxChildRule.self,
     NestingRule.self,
     NimbleOperatorRule.self,
     NoEmptyBlockRule.self,
