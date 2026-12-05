@@ -34,6 +34,14 @@ struct XCTSpecificMatcherRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct XMLResolverResourcePolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(XMLResolverResourcePolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct YodaConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
