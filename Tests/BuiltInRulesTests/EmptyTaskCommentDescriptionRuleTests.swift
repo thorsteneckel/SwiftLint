@@ -42,6 +42,15 @@ struct EmptyTaskCommentDescriptionRuleTests {
         }
     }
 
+    @Test
+    func reportsMarkerAfterEmojiOnCRLFLine() {
+        let source = "// header\r\nlet emoji = \"😀\"; // TODO:\r\n"
+        let result = EmptyTaskCommentDescriptionRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 22)
+    }
+
     @Test(arguments: ["// TODO(alex)", "// TODO(A_1-b):", "let value = 1 // TODO(user):  "])
     func reportsSimpleAuthorMarkersOnlyWhenEnabled(source: String) throws {
         let file = SwiftLintFile(contents: source)
