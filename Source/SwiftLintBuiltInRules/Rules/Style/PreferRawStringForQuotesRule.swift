@@ -21,8 +21,8 @@ struct PreferRawStringForQuotesRule: Rule {
             ##"let text = "a \"# marker and \" another quote""##,
         ]),
         triggeringExamples: #examples([
-            #"let text = ↓"say \"hello\"""#,
-            #"let json = ↓"{\"id\":\"a\"}""#,
+            #"let text = ↓"say \"hello\"""#.asExample(testWrappingInString: false),
+            #"let json = ↓"{\"id\":\"a\"}""#.asExample(testWrappingInString: false),
         ])
     )
 }
