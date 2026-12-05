@@ -36,9 +36,12 @@ public extension SwiftSyntaxCorrectableRule {
         }
 
         let locationConverter = file.locationConverter
-        let disabledRegions = file.regions()
+        let regions = file.regions()
             .filter { $0.areRulesDisabled(ruleIDs: Self.description.allIdentifiers) }
-            .compactMap { $0.toSourceRange(locationConverter: locationConverter) }
+        let sourceLines = regions.isEmpty ? [] : locationConverter.sourceLines
+        let disabledRegions = regions.compactMap {
+            $0.toSourceRange(locationConverter: locationConverter, sourceLines: sourceLines)
+        }
 
         let correctionRanges = violations
             .filter { !$0.position.isContainedIn(regions: disabledRegions, locationConverter: locationConverter) }
@@ -77,9 +80,12 @@ open class ViolationsSyntaxRewriter<Configuration: RuleConfiguration>: SyntaxRew
     public lazy var locationConverter = file.locationConverter
     /// The regions in the traversed file that are disabled by a command.
     public lazy var disabledRegions = {
-        file.regions()
+        let regions = file.regions()
             .filter { $0.areRulesDisabled(ruleIDs: Configuration.Parent.description.allIdentifiers) }
-            .compactMap { $0.toSourceRange(locationConverter: locationConverter) }
+        let sourceLines = regions.isEmpty ? [] : locationConverter.sourceLines
+        return regions.compactMap {
+            $0.toSourceRange(locationConverter: locationConverter, sourceLines: sourceLines)
+        }
     }()
 
     /// The number of corrections made by the rewriter.

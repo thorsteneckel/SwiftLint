@@ -82,15 +82,64 @@ public struct Region: Equatable, Sendable {
     /// - parameter locationConverter: The SwiftSyntax location converter to use.
     ///
     /// - returns: The `SourceRange` if one was produced.
-    func toSourceRange(locationConverter: SourceLocationConverter) -> SourceRange? {
+    func toSourceRange(locationConverter: SourceLocationConverter, sourceLines: [String]? = nil) -> SourceRange? {
         guard let startLine = start.line, let endLine = end.line else {
             return nil
         }
 
-        let startPosition = locationConverter.position(ofLine: startLine, column: min(1000, start.character ?? 1))
-        let endPosition = locationConverter.position(ofLine: endLine, column: min(1000, end.character ?? 1))
+        let sourceLines = sourceLines ?? locationConverter.sourceLines
+        guard let startPosition = sourcePosition(
+            line: startLine, character: start.character, isStart: true,
+            sourceLines: sourceLines, locationConverter: locationConverter
+        ), let endPosition = sourcePosition(
+            line: endLine, character: end.character, isStart: false,
+            sourceLines: sourceLines, locationConverter: locationConverter
+        ), startPosition <= endPosition else { return nil }
         let startLocation = locationConverter.location(for: startPosition)
         let endLocation = locationConverter.location(for: endPosition)
         return SourceRange(start: startLocation, end: endLocation)
+    }
+
+    private func sourcePosition(
+        line: Int,
+        character: Int?,
+        isStart: Bool,
+        sourceLines: [String],
+        locationConverter: SourceLocationConverter
+    ) -> AbsolutePosition? {
+        if line <= 0 {
+            return isStart ? locationConverter.position(ofLine: 1, column: 1) : nil
+        }
+        if line > sourceLines.count {
+            return isStart ? nil : locationConverter.position(ofLine: line, column: 1)
+        }
+        if !isStart, (character ?? 0) <= 0 {
+            let lineStart = locationConverter.position(ofLine: line, column: 1)
+            guard lineStart.utf8Offset > 0 else { return nil }
+            return AbsolutePosition(utf8Offset: lineStart.utf8Offset - 1)
+        }
+        let target = character.map { $0 > 1 ? $0 - 1 : 0 } ?? 0
+        var utf16Offset = 0
+        var utf8Offset = 0
+        for scalar in sourceLines[line - 1].unicodeScalars {
+            let value = scalar.value
+            let utf16Length = value > 0xFFFF ? 2 : 1
+            let utf8Length = scalar.utf8.count
+            if target < utf16Offset + utf16Length {
+                if isStart, target > utf16Offset {
+                    utf8Offset += utf8Length
+                }
+                return locationConverter.position(ofLine: line, column: utf8Offset + 1)
+            }
+            utf16Offset += utf16Length
+            utf8Offset += utf8Length
+        }
+        if isStart {
+            if line < sourceLines.count {
+                return locationConverter.position(ofLine: line + 1, column: 1)
+            }
+            guard target == utf16Offset else { return nil }
+        }
+        return locationConverter.position(ofLine: line, column: utf8Offset + 1)
     }
 }
