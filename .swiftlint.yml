@@ -23,6 +23,8 @@ disabled_rules:
   - convenience_type
   - discouraged_default_parameter
   - discouraged_optional_collection
+  # Existing DocC fields use lowercase spellings.
+  - docc_field_capitalization
   - explicit_acl
   - explicit_enum_raw_value
   - explicit_top_level_acl

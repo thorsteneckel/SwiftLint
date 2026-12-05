@@ -239,6 +239,11 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+docc_field_capitalization:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
