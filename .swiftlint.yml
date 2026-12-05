@@ -190,6 +190,9 @@ redundant_self:
   only_in_closures: false
 redundant_type_annotation:
   consider_default_literal_types_redundant: true
+# Labeled loops are used to exit nested scans.
+restricted_control_flow_labels:
+  allow_loop_labels: true
 single_test_class: *unit_test_configuration
 statement_after_opening_brace:
   # SwiftLint uses compact functions and accessors throughout the repository.
