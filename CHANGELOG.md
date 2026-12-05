@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `uninformative_rule_description` analyzer rule to detect
+  empty, placeholder or repeated-title SwiftLint rule summaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
