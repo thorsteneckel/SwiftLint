@@ -66,6 +66,7 @@ struct DocCReturnBeforeParameterRuleTests {
             "/// - Parameter x: A number.\r\nfunc f(_ x: Int) -> Int { x }"
         let result = DocCReturnBeforeParameterRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 4)
         #expect(result.first?.location.character == 1)
     }
 
