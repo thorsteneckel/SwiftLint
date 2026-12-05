@@ -59,6 +59,12 @@ capture_variable:
   meta:
     opt-in: true
     correctable: false
+catalog_format_arguments:
+  severity: warning
+  catalogs: []
+  meta:
+    opt-in: true
+    correctable: false
 class_delegate_protocol:
   severity: warning
   meta:
