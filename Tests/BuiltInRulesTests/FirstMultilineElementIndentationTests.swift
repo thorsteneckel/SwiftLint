@@ -46,6 +46,17 @@ struct FirstMultilineElementIndentationTests {
     }
 
     @Test
+    func reportsPositionAfterUnicodeWithCRLF() {
+        let source = "let emoji = \"😀\"\r\nfoo(\r\n  value\r\n)"
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = FirstMultilineElementIndentationRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
+        #expect(result.first?.location.character == 3)
+    }
+
+    @Test
     func configuresWidthAndScopes() throws {
         let parameter = SwiftLintFile(contents: "func f(\n  a: Int\n) {}")
         let argument = SwiftLintFile(contents: "foo(\n  value\n)")
