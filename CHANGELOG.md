@@ -19,6 +19,10 @@
 
 ### Bug Fixes
 
+* Correct enabled `redundant_void_return` declarations after disabled
+  file-leading code.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve unscoped rule state after overlapping line-scoped commands.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
