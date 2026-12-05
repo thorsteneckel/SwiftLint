@@ -239,6 +239,12 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+docc_summary_punctuation:
+  severity: warning
+  allowed_endings: ["."]
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
