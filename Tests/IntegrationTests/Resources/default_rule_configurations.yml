@@ -996,6 +996,14 @@ protocol_property_accessors_order:
   meta:
     opt-in: false
     correctable: true
+public_default_literal_length:
+  severity: warning
+  library_modules: []
+  maximum_source_bytes: 0
+  maximum_source_characters: 0
+  meta:
+    opt-in: true
+    correctable: false
 quick_discouraged_call:
   severity: warning
   meta:
