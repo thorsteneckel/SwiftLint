@@ -36,6 +36,7 @@ public let builtInRules: [any Rule.Type] = [
     ConvenienceTypeRule.self,
     CyclomaticComplexityRule.self,
     DeploymentTargetRule.self,
+    DictionaryPairConstructionRule.self,
     DirectReturnRule.self,
     DiscardedNotificationCenterObserverRule.self,
     DiscouragedAssertRule.self,

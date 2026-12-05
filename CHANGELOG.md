@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add a `dictionary_pair_construction` analyzer rule that preserves duplicate-key
+  behavior when replacing a simple reduction over key-value pairs or removing an
+  identity map before an existing dictionary initializer.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
