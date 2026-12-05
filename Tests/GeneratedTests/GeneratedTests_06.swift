@@ -146,6 +146,14 @@ struct NumberSeparatorRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct NumberedIdentifierStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NumberedIdentifierStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OrphanedDocCommentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OrphanedDocCommentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OverriddenSuperCallRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OverriddenSuperCallRule.description)
     }
 }

@@ -144,6 +144,7 @@ public let builtInRules: [any Rule.Type] = [
     NonOverridableClassDeclarationRule.self,
     NotificationCenterDetachmentRule.self,
     NumberSeparatorRule.self,
+    NumberedIdentifierStyleRule.self,
     ObjectLiteralRule.self,
     OneDeclarationPerFileRule.self,
     OpeningBraceRule.self,

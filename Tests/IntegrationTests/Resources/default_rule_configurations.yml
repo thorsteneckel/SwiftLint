@@ -831,6 +831,14 @@ number_separator:
   meta:
     opt-in: true
     correctable: true
+numbered_identifier_style:
+  severity: warning
+  enforced_style: normalcase
+  allowed_identifiers: []
+  check_methods: true
+  meta:
+    opt-in: true
+    correctable: false
 object_literal:
   severity: warning
   image_literal: true
