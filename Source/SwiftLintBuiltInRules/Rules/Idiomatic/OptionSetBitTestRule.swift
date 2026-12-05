@@ -70,7 +70,7 @@ private struct LocalOptions {
     let conformance: TokenSyntax
     let rawOffset: Int
     let fileScoped: Bool
-    let masks: [Int: ConstantMask]
+    let masks: [Int: OptionSetConstantMask]
 
     init?(_ node: StructDeclSyntax) {
         guard node.attributes.isEmpty, node.genericParameterClause == nil,
@@ -79,14 +79,14 @@ private struct LocalOptions {
               name.text == "OptionSet", node.parent?.parent?.parent?.is(SourceFileSyntax.self) == true
         else { return nil }
         var raw: TokenSyntax?
-        var masks = [Int: ConstantMask]()
+        var masks = [Int: OptionSetConstantMask]()
         for member in node.memberBlock.members {
             guard let variable = member.decl.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
                   variable.bindingSpecifier.tokenKind == .keyword(.let), let binding = variable.bindings.onlyElement,
                   binding.accessorBlock == nil else { return nil }
             if variable.modifiers.contains(keyword: .static) {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
-                   let constant = ConstantMask(binding.initializer?.value) {
+                   let constant = OptionSetConstantMask(binding.initializer?.value) {
                     masks[name.positionAfterSkippingLeadingTrivia.utf8Offset] = constant
                 }
                 continue
@@ -102,41 +102,6 @@ private struct LocalOptions {
         conformance = name
         rawOffset = raw.positionAfterSkippingLeadingTrivia.utf8Offset
         fileScoped = node.modifiers.contains(keyword: .private) || node.modifiers.contains(keyword: .fileprivate)
-    }
-}
-
-private enum MaskWidth { case single, multiple }
-
-private struct ConstantMask {
-    let literal: Int
-    let shift: TokenSyntax?
-
-    init?(_ value: ExprSyntax?) {
-        guard let call = value?.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
-              call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text == "Self",
-              let argument = call.arguments.onlyElement, argument.label?.text == "rawValue" else { return nil }
-        if let integer = argument.expression.as(IntegerLiteralExprSyntax.self)?.representedLiteralValue, integer > 0 {
-            literal = integer
-            shift = nil
-        } else if let expression = argument.expression.as(InfixOperatorExprSyntax.self),
-                  expression.leftOperand.as(IntegerLiteralExprSyntax.self)?.representedLiteralValue == 1,
-                  let token = expression.operator.as(BinaryOperatorExprSyntax.self)?.operator, token.text == "<<",
-                  let count = expression.rightOperand.as(IntegerLiteralExprSyntax.self)?.representedLiteralValue {
-            literal = count
-            shift = token
-        } else {
-            return nil
-        }
-    }
-
-    func bits(integer: String, path: URL, arguments: [String]) -> MaskWidth? {
-        guard let shift else { return literal.nonzeroBitCount == 1 ? .single : .multiple }
-        // The narrowest targets supported by Swift have 32-bit Int and UInt.
-        let width = Int(integer.filter(\.isNumber)) ?? 32
-        guard literal < width, shift.refersToStandardLibrarySymbol(
-            named: "<<(_:_:)", in: path, compilerArguments: arguments
-        ) else { return nil }
-        return .single
     }
 }
 
