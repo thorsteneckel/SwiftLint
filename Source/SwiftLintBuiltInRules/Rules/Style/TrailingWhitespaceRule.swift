@@ -114,6 +114,7 @@ private extension TrailingWhitespaceRule {
                     index += 1
                     continue
                 }
+                // swiftlint:disable:next optional_data_string_conversion - Bytes are a slice of a valid Swift String.
                 lines.append(PhysicalLine(content: String(decoding: bytes[start..<index], as: UTF8.self),
                                           start: AbsolutePosition(utf8Offset: start)))
                 if bytes[index] == 13, index + 1 < bytes.count, bytes[index + 1] == 10 {
@@ -122,6 +123,7 @@ private extension TrailingWhitespaceRule {
                 index += 1
                 start = index
             }
+            // swiftlint:disable:next optional_data_string_conversion - Bytes are a slice of a valid Swift String.
             lines.append(PhysicalLine(content: String(decoding: bytes[start..<bytes.count], as: UTF8.self),
                                       start: AbsolutePosition(utf8Offset: start)))
             return lines
