@@ -101,7 +101,7 @@ struct ExplicitPublicAnySignatureRuleTests {
         let source = "let emoji = \"😀\"; public func f(_ x: Any) {}\r\npublic func g() -> Any { 0 }"
         let result = ExplicitPublicAnySignatureRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 2)
-        #expect(result.first?.location.line == 1)
+        #expect(result.map(\.location.line) == [1, 2])
         #expect(result.map(\.location.character) == [38, 20])
     }
 
