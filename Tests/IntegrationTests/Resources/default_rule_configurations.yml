@@ -1455,6 +1455,12 @@ weak_delegate:
   meta:
     opt-in: true
     correctable: false
+wildcard_listener_address:
+  severity: warning
+  public_listener_factories: []
+  meta:
+    opt-in: true
+    correctable: false
 xct_specific_matcher:
   severity: warning
   matchers: [one-argument-asserts, two-argument-asserts]

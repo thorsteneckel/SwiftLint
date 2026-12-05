@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `wildcard_listener_address` analyzer rule to detect
+  listeners created with unrestricted parameters or an explicit wildcard host.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

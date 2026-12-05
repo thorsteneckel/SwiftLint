@@ -18,6 +18,14 @@ struct WeakDelegateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WildcardListenerAddressRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WildcardListenerAddressRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
