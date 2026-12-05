@@ -42,6 +42,14 @@ struct RedundantFinalRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantFloatingPointRoundingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantFloatingPointRoundingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantNilCoalescingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
