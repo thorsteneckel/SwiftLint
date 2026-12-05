@@ -86,6 +86,8 @@ struct NestedCallClosureDepthRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; outer { inner { work() } }\r\n"
         let violations = rule.validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
+        #expect(violations.first?.location.line == 2)
+        #expect(violations.first?.location.character == 33)
     }
 
     @Test
