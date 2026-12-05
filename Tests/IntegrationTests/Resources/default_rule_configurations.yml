@@ -18,6 +18,11 @@ array_init:
   meta:
     opt-in: true
     correctable: false
+array_interpolation_in_regex:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 async_without_await:
   severity: warning
   meta:
