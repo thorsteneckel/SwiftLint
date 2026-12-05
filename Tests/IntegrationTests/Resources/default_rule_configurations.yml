@@ -566,6 +566,11 @@ is_disjoint:
   meta:
     opt-in: false
     correctable: false
+isolated_minor_version_availability:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 joined_default_parameter:
   severity: warning
   meta:

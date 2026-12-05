@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `isolated_minor_version_availability` analyzer rule to detect Apple API availability
+  checks that compare only the current operating system’s minor version.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
