@@ -6,6 +6,14 @@ import Testing
 
 @Suite(.rulesRegistered)
 struct PreferRawStringForQuotesRuleTests {
+    @Test
+    func ignoresExampleInsideValidRawString() {
+        let source = ##"let example = #"let text = "say \"hello\"""#"##
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        #expect(PreferRawStringForQuotesRule().validate(file: file).isEmpty)
+    }
+
     @Test(arguments: [
         (#"let s = "\"hello\"""#, true),
         (##"let s = "\"#\"""##, false),
