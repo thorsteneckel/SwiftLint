@@ -55,6 +55,7 @@ struct NegatedIdentifierIfElseRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; if !ready {} else {}\r\n"
         let result = NegatedIdentifierIfElseRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 22)
     }
 
