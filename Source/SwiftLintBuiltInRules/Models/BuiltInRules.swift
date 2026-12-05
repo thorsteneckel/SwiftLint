@@ -72,6 +72,7 @@ public let builtInRules: [any Rule.Type] = [
     FileLengthRule.self,
     FileNameNoSpaceRule.self,
     FileNameRule.self,
+    FileResourceIDComparisonRule.self,
     FileTypesOrderRule.self,
     FinalTestCaseRule.self,
     FirstWhereRule.self,
