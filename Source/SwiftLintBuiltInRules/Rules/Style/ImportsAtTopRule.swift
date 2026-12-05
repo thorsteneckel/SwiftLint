@@ -89,10 +89,10 @@ private extension ImportsAtTopRule {
     struct Version: Comparable {
         let components: [UInt64]
 
-        static func < (left: Self, right: Self) -> Bool {
-            for index in 0..<max(left.components.count, right.components.count) {
-                let leftPart = index < left.components.count ? left.components[index] : 0
-                let rightPart = index < right.components.count ? right.components[index] : 0
+        static func < (lhs: Self, rhs: Self) -> Bool {
+            for index in 0..<max(lhs.components.count, rhs.components.count) {
+                let leftPart = index < lhs.components.count ? lhs.components[index] : 0
+                let rightPart = index < rhs.components.count ? rhs.components[index] : 0
                 if leftPart != rightPart {
                     return leftPart < rightPart
                 }
