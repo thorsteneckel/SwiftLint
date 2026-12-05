@@ -166,6 +166,7 @@ struct LocalTypedClosureBindingRuleTests {
             "let transform = { (x: Int) -> Int in x } }\r\n"
         let result = LocalTypedClosureBindingRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 34)
     }
 
