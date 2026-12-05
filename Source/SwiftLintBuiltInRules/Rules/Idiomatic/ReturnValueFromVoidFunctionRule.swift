@@ -66,7 +66,7 @@ private extension ReturnValueFromVoidFunctionRule {
             }
         }()
 
-        override func visitAny(_ node: Syntax) -> Syntax? {
+        override func visitAny(_: Syntax) -> Syntax? {
             // Enabled returns may occur inside a node that starts in a disabled region.
             // Each return is checked against its original position before rewriting.
             nil
