@@ -710,6 +710,12 @@ multiline_call_arguments:
   meta:
     opt-in: true
     correctable: true
+multiline_comma_placement:
+  severity: warning
+  position: trailing
+  meta:
+    opt-in: true
+    correctable: false
 multiline_function_chains:
   severity: warning
   meta:

@@ -90,8 +90,7 @@ struct UnusedEnumeratedRule: Rule {
                 }
                 return $0
             }
-            """.asExample(excludeFromDocumentation: true)
-            ,
+            """.asExample(excludeFromDocumentation: true),
             """
             list.↓enumerated().map {
                 $1.forEach { print($0) }
