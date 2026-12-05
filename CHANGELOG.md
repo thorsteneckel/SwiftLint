@@ -22,6 +22,10 @@
 
 ### Bug Fixes
 
+* Fix `swiftlint:disable` command ranges around Unicode text by using UTF-16
+  columns consistently.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)
