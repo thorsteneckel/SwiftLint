@@ -59,6 +59,17 @@ struct DeprecatedInlineRuleAliasRuleTests {
         #expect(violations.first?.location.character == 21)
     }
 
+    @Test
+    func linterSuppressesAliasAdvisoryWhenTheSameCommandDisablesAll() throws {
+        let source = "// swiftlint:disable:this if_let_shadowing all"
+        let direct = DeprecatedInlineRuleAliasRule().validate(file: SwiftLintFile(contents: source))
+        #expect(direct.count == 1)
+
+        let config = try #require(makeConfig(nil, DeprecatedInlineRuleAliasRule.identifier,
+                                             skipDisableCommandTests: true))
+        #expect(TestHelpers.violations(Example(code: source), config: config).isEmpty)
+    }
+
     @Test(arguments: ["deprecated_inline_rule_alias", "all"])
     func linterRespectsDisableAndReenable(disabledIdentifier: String) throws {
         let source = """
