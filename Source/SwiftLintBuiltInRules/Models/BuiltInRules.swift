@@ -170,6 +170,7 @@ public let builtInRules: [any Rule.Type] = [
     PrivateSubjectRule.self,
     PrivateSwiftUIStatePropertyRule.self,
     PrivateUnitTestRule.self,
+    PrivilegedExecutableLookupRule.self,
     ProhibitedInterfaceBuilderRule.self,
     ProhibitedSuperRule.self,
     ProtocolPropertyAccessorsOrderRule.self,
