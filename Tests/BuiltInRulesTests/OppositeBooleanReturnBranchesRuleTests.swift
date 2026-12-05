@@ -68,6 +68,7 @@ struct OppositeBooleanReturnBranchesRuleTests {
         #expect(!file.syntaxTree.hasError)
         let result = OppositeBooleanReturnBranchesRule().validate(file: file)
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 38)
     }
 
