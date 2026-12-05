@@ -441,6 +441,11 @@ force_unwrapping:
   meta:
     opt-in: true
     correctable: false
+fresh_lock_for_shared_state:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 function_body_length:
   warning: 50
   error: 100

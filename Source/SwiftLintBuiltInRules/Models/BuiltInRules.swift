@@ -80,6 +80,7 @@ public let builtInRules: [any Rule.Type] = [
     ForceCastRule.self,
     ForceTryRule.self,
     ForceUnwrappingRule.self,
+    FreshLockForSharedStateRule.self,
     FunctionBodyLengthRule.self,
     FunctionDefaultParameterAtEndRule.self,
     FunctionNameWhitespaceRule.self,
