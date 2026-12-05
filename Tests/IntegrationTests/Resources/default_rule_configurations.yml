@@ -1401,6 +1401,11 @@ valid_ibinspectable:
   meta:
     opt-in: false
     correctable: false
+value_data_class:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 variable_shadowing:
   severity: warning
   ignore_parameters: true
