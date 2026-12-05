@@ -18,6 +18,8 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  # Existing adjacent type declarations do not always have blank lines.
+  - blank_line_at_type_boundary
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type
