@@ -70,6 +70,7 @@ public let builtInRules: [any Rule.Type] = [
     FatalErrorMessageRule.self,
     FileHeaderRule.self,
     FileLengthRule.self,
+    FileManagerCreateDirectoryURLRule.self,
     FileNameNoSpaceRule.self,
     FileNameRule.self,
     FileTypesOrderRule.self,
