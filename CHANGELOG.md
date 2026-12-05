@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `inconsistent_hashable_fields` analyzer rule to detect hashing of an independent
+  field or raw spelling that a custom equality operator ignores.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

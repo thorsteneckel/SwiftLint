@@ -94,6 +94,7 @@ public let builtInRules: [any Rule.Type] = [
     ImplicitlyUnwrappedOptionalRule.self,
     InclusiveLanguageRule.self,
     IncompatibleConcurrencyAnnotationRule.self,
+    InconsistentHashableFieldsRule.self,
     IndentationWidthRule.self,
     InvalidSwiftLintCommandRule.self,
     InvisibleCharacterRule.self,

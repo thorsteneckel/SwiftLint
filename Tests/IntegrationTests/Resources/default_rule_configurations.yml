@@ -540,6 +540,11 @@ incompatible_concurrency_annotation:
   meta:
     opt-in: true
     correctable: true
+inconsistent_hashable_fields:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 indentation_width:
   severity: warning
   indentation_width: 4
