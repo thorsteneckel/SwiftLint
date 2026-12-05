@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `docc_throws_contract` rule to check whether a documented API
+  can throw and flag contradictory local concrete error types.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
