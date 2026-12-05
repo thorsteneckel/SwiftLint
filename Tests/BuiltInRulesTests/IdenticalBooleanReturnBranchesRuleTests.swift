@@ -54,7 +54,7 @@ struct IdenticalBooleanReturnBranchesRuleTests {
             .joined(separator: lineBreak)
         let result = IdenticalBooleanReturnBranchesRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 2)
         }
     }
@@ -67,6 +67,7 @@ struct IdenticalBooleanReturnBranchesRuleTests {
         #expect(!file.syntaxTree.hasError)
         let result = IdenticalBooleanReturnBranchesRule().validate(file: file)
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 38)
     }
 
