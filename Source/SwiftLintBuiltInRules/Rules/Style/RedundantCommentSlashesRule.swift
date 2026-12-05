@@ -21,7 +21,7 @@ struct RedundantCommentSlashesRule: Rule {
             "func f() {\n    // Explain the next step.\n    work()\n}",
             "func f() {\n    /// A declaration.\n    let x = 1\n}",
             "//// File heading\nprint(0)",
-            "#!/usr/bin/env swift\n//// Script header\nprint(0)",
+            "#!/usr/bin/env swift\n//// Script header\nprint(0)".asExample(testMultiByteOffsets: false),
             "//// Declaration documentation\npublic enum Kind {}",
             "func f() {\n    //// MARK: - Helpers\n    work()\n}",
             "func f() {\n    ////////\n    //// Helpers\n    ////////\n    work()\n}",
@@ -32,6 +32,8 @@ struct RedundantCommentSlashesRule: Rule {
             "func f() {\n    //↓// Explain the next step.\n    work()\n}",
             "func f() { first() //↓/// Explain the first call.\n    second() }",
             "func f() {\n    //↓// Explanation at the end.\n}",
+            "#!/usr/bin/env swift\nfunc f() {\n    //↓// Explain work\n    print(0)\n}"
+                .asExample(testMultiByteOffsets: false, testDisableCommand: false),
         ])
     )
 }
