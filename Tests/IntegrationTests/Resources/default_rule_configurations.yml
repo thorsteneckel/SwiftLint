@@ -991,6 +991,11 @@ prohibited_super_call:
   meta:
     opt-in: true
     correctable: false
+property_getter_method_name:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 protocol_property_accessors_order:
   severity: warning
   meta:
