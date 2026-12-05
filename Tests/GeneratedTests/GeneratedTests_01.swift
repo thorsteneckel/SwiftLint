@@ -98,6 +98,14 @@ struct CaptureVariableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CatchOnlyTestAssertionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CatchOnlyTestAssertionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ClassDelegateProtocolRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }

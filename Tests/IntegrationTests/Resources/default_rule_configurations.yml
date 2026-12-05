@@ -1217,6 +1217,11 @@ test_case_accessibility:
   meta:
     opt-in: true
     correctable: true
+test_catch_assertion_without_expected_error:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 todo:
   severity: warning
   only: [TODO, FIXME]

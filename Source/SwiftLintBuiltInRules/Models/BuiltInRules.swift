@@ -13,6 +13,7 @@ public let builtInRules: [any Rule.Type] = [
     BlanketDisableCommandRule.self,
     BlockBasedKVORule.self,
     CaptureVariableRule.self,
+    CatchOnlyTestAssertionRule.self,
     ClassDelegateProtocolRule.self,
     ClosingBraceRule.self,
     ClosureBodyLengthRule.self,
