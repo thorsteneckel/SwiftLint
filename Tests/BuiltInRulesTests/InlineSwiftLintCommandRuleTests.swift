@@ -84,6 +84,7 @@ struct InlineSwiftLintCommandRuleTests {
         let violations = InlineSwiftLintCommandRule().validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
         #expect(violations.first?.location.line == 1)
+        #expect(violations.first?.location.character == 21)
     }
 
     @Test
