@@ -46,6 +46,8 @@ disabled_rules:
   - discouraged_optional_collection
   # Existing DocC fields use lowercase spellings.
   - docc_field_capitalization
+  # Existing API documentation does not consistently include Throws fields.
+  - docc_throws_contract
   - empty_catch_handler
   # Keep the optional documentation policy disabled until self-lint is verified.
   - empty_doc_line_comment
