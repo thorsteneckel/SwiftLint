@@ -22,7 +22,7 @@ struct WeakDigestUse {
         }
         guard purpose == .creation else { return nil }
         if isDirectlyReturned, usr.hasPrefix("s:9CryptoKit12HashFunctionPAAE4hash") ||
-            usr.hasPrefix("s:9CryptoKit8InsecureO") && usr.contains("8finalize"),
+            (usr.hasPrefix("s:9CryptoKit8InsecureO") && usr.contains("8finalize")),
             let digest = Self.digests.first(where: { type == "CryptoKit.Insecure." + $0 + "Digest" }) {
             return Self.integrityReason(digest)
         }
