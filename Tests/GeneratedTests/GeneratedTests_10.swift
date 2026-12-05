@@ -58,6 +58,14 @@ struct UnownedVariableCaptureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnrestrictedArchiveDecoderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnrestrictedArchiveDecoderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidFunctionInTernaryConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
     }
 }
