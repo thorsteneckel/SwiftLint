@@ -115,13 +115,13 @@ private extension TaskCommentMarkerRule {
                 let word = String(text.prefix { $0.isLetter || $0.isNumber || $0 == "_" }).uppercased()
                 check(word: word, offset: offset.advanced(by: index))
 
-                guard let next = (index..<end).first(where: {
-                    guard bytes[$0] == 47, $0 + 1 < end else { return false }
-                    if block, bytes[$0 + 1] == 42 {
+                guard let next = (index..<end).first(where: { position in
+                    guard bytes[position] == 47, position + 1 < end else { return false }
+                    if block, bytes[position + 1] == 42 {
                         return true
                     }
-                    return bytes[$0 + 1] == 47 && $0 > start &&
-                        (bytes[$0 - 1] == 32 || bytes[$0 - 1] == 9)
+                    return bytes[position + 1] == 47 && position > start &&
+                        (bytes[position - 1] == 32 || bytes[position - 1] == 9)
                 }) else { return }
                 sectionStart = next + 2
             }
