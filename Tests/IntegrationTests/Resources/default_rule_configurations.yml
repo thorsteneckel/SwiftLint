@@ -1117,6 +1117,11 @@ self_in_property_initialization:
   meta:
     opt-in: false
     correctable: false
+short_literal_range_loop:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 shorthand_argument:
   severity: warning
   allow_until_line_after_opening_brace: 4
