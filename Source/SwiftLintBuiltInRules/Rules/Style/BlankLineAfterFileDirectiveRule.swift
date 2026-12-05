@@ -18,7 +18,8 @@ struct BlankLineAfterFileDirectiveRule: OptInRule, SourceKitFreeRule {
         kind: .style,
         nonTriggeringExamples: #examples([
             "#!/usr/bin/env swift\n\nprint(1)",
-            "#if canImport(Foundation)\nimport Foundation\n#endif\nstruct Service {}",
+            "#if canImport(Foundation)\nimport Foundation\n#endif\nstruct Service {}"
+                .asExample(testMultiByteOffsets: false),
         ]),
         triggeringExamples: #examples([
             "#!/usr/bin/env swift\n↓print(1)".asExample(testMultiByteOffsets: false, testDisableCommand: false),
