@@ -44,6 +44,8 @@ disabled_rules:
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
+  # The package uses Swift 5 mode without bare slash regex literals.
+  - simple_extended_regex_delimiter
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
