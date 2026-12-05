@@ -99,6 +99,7 @@ public let builtInRules: [any Rule.Type] = [
     InvisibleCharacterRule.self,
     IsDisjointRule.self,
     JoinedDefaultParameterRule.self,
+    KeyGenerationProfileRule.self,
     LargeTupleRule.self,
     LastWhereRule.self,
     LeadingWhitespaceRule.self,
