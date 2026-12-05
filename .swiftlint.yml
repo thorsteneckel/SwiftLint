@@ -44,6 +44,8 @@ disabled_rules:
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit
+  # This optional policy applies to compact semicolon-separated items.
+  - semicolon_spacing
   - sorted_enum_cases
   - strict_fileprivate
   - switch_case_on_newline
