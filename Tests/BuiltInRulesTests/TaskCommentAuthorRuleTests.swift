@@ -58,6 +58,7 @@ struct TaskCommentAuthorRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; // TODO: missing\r\n"
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 22)
     }
 
