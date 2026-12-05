@@ -186,6 +186,14 @@ struct JoinedDefaultParameterRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LabelVariableCollisionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LabelVariableCollisionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LargeTupleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }

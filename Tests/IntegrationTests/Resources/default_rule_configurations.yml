@@ -571,6 +571,11 @@ joined_default_parameter:
   meta:
     opt-in: true
     correctable: true
+label_variable_collision:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 large_tuple:
   warning: 2
   error: 3
