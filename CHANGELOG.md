@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_xml_document_entities` analyzer rule to detect
+  unconditional external entity loading on external XML documents.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
