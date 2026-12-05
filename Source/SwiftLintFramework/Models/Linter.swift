@@ -20,6 +20,8 @@ private struct LintResult {
 
 private extension Rule {
     func superfluousDisableCommandViolations(regions: [Region],
+                                             effectiveRegions: [Region],
+                                             file: SwiftLintFile,
                                              superfluousDisableCommandRule: SuperfluousDisableCommandRule?,
                                              allViolations: [StyleViolation]) -> [StyleViolation] {
         guard regions.isNotEmpty, let superfluousDisableCommandRule else {
@@ -28,7 +30,7 @@ private extension Rule {
 
         let regions = regions.perIdentifierRegions
 
-        let regionsDisablingSuperfluousDisableRule = regions.filter { region in
+        let regionsDisablingSuperfluousDisableRule = effectiveRegions.perIdentifierRegions.filter { region in
             region.isRuleDisabled(superfluousDisableCommandRule)
         }
 
@@ -40,12 +42,22 @@ private extension Rule {
             guard let disabledRuleIdentifier = region.disabledRuleIdentifiers.first else {
                 continue
             }
+            if previousDisableIsSuppressed(
+                for: disabledRuleIdentifier, at: region.start, in: file,
+                suppressingRegions: regionsDisablingSuperfluousDisableRule
+            ) {
+                continue
+            }
             guard !isEnabled(in: region, for: disabledRuleIdentifier.stringRepresentation) else {
                 continue
             }
             var disableCommandValid = false
             for violation in allViolations where region.contains(violation.location) {
-                if canBeDisabled(violation: violation, by: disabledRuleIdentifier) {
+                let effectiveRegion = effectiveRegions.first { $0.contains(violation.location) }
+                if let effectiveRegion,
+                   effectiveRegion.disabledRuleIdentifiers.contains(disabledRuleIdentifier),
+                   !isEnabled(in: effectiveRegion, for: disabledRuleIdentifier.stringRepresentation),
+                   canBeDisabled(violation: violation, by: disabledRuleIdentifier) {
                     disableCommandValid = true
                     break
                 }
@@ -65,6 +77,27 @@ private extension Rule {
             }
         }
         return superfluousDisableCommandViolations
+    }
+
+    private func previousDisableIsSuppressed(
+        for identifier: RuleIdentifier, at target: Location, in file: SwiftLintFile, suppressingRegions: [Region]
+    ) -> Bool {
+        guard let command = file.commands.first(where: { command in
+            guard command.action == .disable, command.ruleIdentifiers.contains(identifier) else { return false }
+            let start: Location
+            switch command.modifier {
+            case .previous: start = Location(file: file.path, line: command.line - 1)
+            case .this: start = Location(file: file.path, line: command.line)
+            case .next: start = Location(file: file.path, line: command.line + 1)
+            case nil: start = Location(file: file.path, line: command.line, character: command.range?.upperBound)
+            case .invalid: return false
+            }
+            return start == target
+        }), command.modifier == .previous else {
+            return false
+        }
+        let source = Location(file: file.path, line: command.line, character: command.range?.upperBound)
+        return suppressingRegions.contains { $0.contains(source) }
     }
 
     func shouldRun(onFile file: SwiftLintFile) -> Bool {
@@ -166,8 +199,13 @@ private extension Rule {
             [RuleIdentifier.all.stringRepresentation]
         let ruleIdentifiers = Set(ruleIDs.map { RuleIdentifier($0) })
 
+        let accountingRegions = superfluousDisableCommandRule == nil || regions.isEmpty ? [] : file.regions(
+            restrictingRuleIdentifiers: ruleIdentifiers, includingMaskedDisables: true
+        )
         let superfluousDisableCommandViolations = superfluousDisableCommandViolations(
-            regions: regions.count > 1 ? file.regions(restrictingRuleIdentifiers: ruleIdentifiers) : regions,
+            regions: accountingRegions,
+            effectiveRegions: regions,
+            file: file,
             superfluousDisableCommandRule: superfluousDisableCommandRule,
             allViolations: violations
         )
@@ -357,7 +395,7 @@ public struct CollectedLinter {
                     compilerArguments: compilerArguments)
         }
         let undefinedSuperfluousCommandViolations = undefinedSuperfluousCommandViolations(
-            regions: regions, configuration: configuration,
+            file: file, regions: regions, configuration: configuration,
             superfluousDisableCommandRule: superfluousDisableCommandRule)
 
         let violations = validationResults.flatMap(\.violations) + undefinedSuperfluousCommandViolations
@@ -458,7 +496,8 @@ public struct CollectedLinter {
         }
     }
 
-    private func undefinedSuperfluousCommandViolations(regions: [Region],
+    private func undefinedSuperfluousCommandViolations(file: SwiftLintFile,
+                                                       regions: [Region],
                                                        configuration: Configuration,
                                                        superfluousDisableCommandRule: SuperfluousDisableCommandRule?
         ) -> [StyleViolation] {
@@ -473,20 +512,61 @@ public struct CollectedLinter {
         let allValidIdentifiers = Set(allCustomIdentifiers + allRuleIdentifiers + [.all])
         let superfluousRuleIdentifier = RuleIdentifier(SuperfluousDisableCommandRule.identifier)
 
-        return regions.flatMap { region in
-            region.disabledRuleIdentifiers.filter({
-                !allValidIdentifiers.contains($0) &&
-                !region.disabledRuleIdentifiers.contains(.all) &&
-                !region.disabledRuleIdentifiers.contains(superfluousRuleIdentifier)
-            }).map { id in
-                StyleViolation(
+        // A written command can span several regions; diagnose its unknown identifiers only once.
+        let commands = file.commands
+        return commands.enumerated().flatMap { index, command -> [StyleViolation] in
+            guard command.action == .disable else { return [] }
+            let line: Int
+            switch command.modifier {
+            case .previous: line = command.line - 1
+            case .next: line = command.line + 1
+            case nil, .this: line = command.line
+            case .invalid: return []
+            }
+            let start = Location(
+                file: file.path, line: line, character: command.modifier == nil ? command.range?.upperBound : nil
+            )
+            return command.ruleIdentifiers.sorted().compactMap { id in
+                guard !allValidIdentifiers.contains(id) else { return nil }
+                let end = unknownDisableEnd(command, id: id, line: line, following: commands.dropFirst(index + 1))
+                guard let region = regions.first(where: {
+                    $0.start <= end && $0.end >= start && $0.disabledRuleIdentifiers.contains(id) &&
+                        !$0.disabledRuleIdentifiers.contains(.all) &&
+                        !$0.disabledRuleIdentifiers.contains(superfluousRuleIdentifier)
+                }) else { return nil }
+                let location = max(start, region.start)
+                let diagnosticLocation: Location
+                if location.character == .max, let line = location.line, line < .max {
+                    // The synthetic end-of-line event represents the beginning of the next line.
+                    diagnosticLocation = Location(file: file.path, line: line + 1)
+                } else {
+                    diagnosticLocation = location
+                }
+                return StyleViolation(
                     ruleDescription: type(of: superfluousDisableCommandRule).description,
                     severity: superfluousDisableCommandRule.configuration.severity,
-                    location: region.start,
+                    location: diagnosticLocation,
                     reason: superfluousDisableCommandRule.reason(forNonExistentRule: id.stringRepresentation)
                 )
             }
         }
+    }
+
+    private func unknownDisableEnd(
+        _ command: Command, id: RuleIdentifier, line: Int, following: ArraySlice<Command>
+    ) -> Location {
+        if command.modifier != nil {
+            return Location(file: file.path, line: line, character: .max)
+        }
+        guard let enable = following.first(where: {
+            $0.modifier == nil && $0.action == .enable && $0.ruleIdentifiers.contains(id)
+        }) else {
+            return Location(file: file.path, line: .max, character: .max)
+        }
+        guard let upperBound = enable.range?.upperBound, upperBound > 0 else {
+            return Location(file: file.path, line: max(enable.line - 1, 0), character: .max)
+        }
+        return Location(file: file.path, line: enable.line, character: upperBound - 1)
     }
 }
 

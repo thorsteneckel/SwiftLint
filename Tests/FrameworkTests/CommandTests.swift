@@ -379,7 +379,10 @@ struct CommandTests { // swiftlint:disable:this type_body_length
             ).isEmpty
         )
         let example = Example(code: "// swiftlint:disable all\n// swiftlint:disable:previous nesting\nprint(123)\n")
-        #expect(violations(example).isEmpty)
+        let result = violations(example)
+        #expect(result.map(\.ruleIdentifier) == ["blanket_disable_command"])
+        #expect(result.first?.location.line == 1)
+        #expect(result.first?.location.character == 22)
     }
 
     @Test
@@ -437,7 +440,7 @@ struct CommandTests { // swiftlint:disable:this type_body_length
         let example = Example(code:
             "// swiftlint:disable nesting this is a comment\n// swiftlint:enable nesting\n")
         let multipleViolations = violations(example)
-        #expect(multipleViolations.filter({ $0.ruleIdentifier == "superfluous_disable_command" }).count == 9)
+        #expect(multipleViolations.filter({ $0.ruleIdentifier == "superfluous_disable_command" }).count == 5)
         #expect(multipleViolations.filter({ $0.ruleIdentifier == "blanket_disable_command" }).count == 4)
 
         let onlyNonExistentRulesViolations = violations(
