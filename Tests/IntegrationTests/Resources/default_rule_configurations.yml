@@ -888,6 +888,11 @@ override_in_extension:
   meta:
     opt-in: true
     correctable: false
+paired_character_set_trim:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 pattern_matching_keywords:
   severity: warning
   meta:
