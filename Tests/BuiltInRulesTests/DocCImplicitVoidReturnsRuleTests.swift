@@ -93,6 +93,7 @@ struct DocCImplicitVoidReturnsRuleTests {
         let source = "// 😀\r\n/// Summary.\r\n/// - Returns: Nothing.\r\npublic func f() {}"
         let result = DocCImplicitVoidReturnsRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
         #expect(result.first?.location.character == 1)
     }
 
