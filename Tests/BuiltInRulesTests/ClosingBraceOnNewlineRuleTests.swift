@@ -75,6 +75,7 @@ struct ClosingBraceOnNewlineRuleTests {
         let source = "func work() {\r\n    action() }"
         let violations = rule.validate(file: SwiftLintFile(contents: source))
         #expect(violations.count == 1)
+        #expect(violations.first?.location.line == 2)
         #expect(violations.first?.location.character == 14)
     }
 
