@@ -485,6 +485,11 @@ ibinspectable_in_extension:
   meta:
     opt-in: true
     correctable: false
+identical_conditional_body:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 identical_operands:
   severity: warning
   meta:
