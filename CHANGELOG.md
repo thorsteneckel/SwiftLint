@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add a `source_file_child_path` analyzer rule for child paths derived from a source file.  
+  [Thorsten Eckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
