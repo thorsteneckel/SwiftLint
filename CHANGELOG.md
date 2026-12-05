@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `blank_line_at_type_boundary` rule to detect
+  missing blank lines between type declarations and neighboring functions.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
