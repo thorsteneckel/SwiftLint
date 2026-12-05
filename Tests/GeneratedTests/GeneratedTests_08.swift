@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ReadUnusedPrefixedVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ReadUnusedPrefixedVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ReduceBooleanRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }

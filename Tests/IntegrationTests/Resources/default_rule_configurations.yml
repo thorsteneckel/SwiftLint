@@ -1016,6 +1016,12 @@ raw_value_for_camel_cased_codable_enum:
   meta:
     opt-in: true
     correctable: false
+read_unused_prefixed_variable:
+  severity: warning
+  unused_prefixes: ["_"]
+  meta:
+    opt-in: true
+    correctable: false
 reduce_boolean:
   severity: warning
   meta:
