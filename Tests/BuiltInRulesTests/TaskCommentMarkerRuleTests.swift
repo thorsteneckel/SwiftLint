@@ -1,5 +1,6 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+import SwiftSyntax
 import TestHelpers
 import Testing
 
@@ -111,5 +112,34 @@ struct TaskCommentMarkerRuleTests {
         """
         let violations = TaskCommentMarkerRule().validate(file: SwiftLintFile(contents: source))
         #expect(violations.map(\.location.line) == [2, 4])
+    }
+
+    @Test(arguments: ["\n", "\r\n"])
+    func reportsUnicodePositionAndRespectsNextDirective(newline: String) throws {
+        let prefix = "let emoji = \"😀\"; // "
+        let source = [
+            "// header",
+            prefix + "FIXME: first",
+            "// swiftlint:disable:next task_comment_marker",
+            "// XXX: skip",
+            "// FIXME: active",
+            "// swiftlint:disable:next task_comment_marker",
+            "// TODO: allowed",
+        ].joined(separator: newline)
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let raw = TaskCommentMarkerRule().validate(file: file)
+        #expect(raw.count == 3)
+        #expect(raw.compactMap(\.location.line).sorted() == [2, 4, 5])
+        #expect(raw.first(where: { $0.location.line == 2 })?.location.character == prefix.utf16.count + 1)
+
+        let config = try #require(makeConfig(nil, TaskCommentMarkerRule.identifier))
+        let result = TestHelpers.violations(Example(code: source), config: config)
+        let markers = result.filter { $0.ruleIdentifier == TaskCommentMarkerRule.identifier }
+        let superfluous = result.filter { $0.ruleIdentifier == "superfluous_disable_command" }
+        #expect(result.count == 3)
+        #expect(markers.compactMap(\.location.line).sorted() == [2, 5])
+        #expect(superfluous.count == 1)
+        #expect(superfluous.first?.location.line == 7)
     }
 }
