@@ -41,6 +41,8 @@ disabled_rules:
   - no_grouping_extension
   - no_magic_numbers
   - one_declaration_per_file
+  # Rule examples intentionally contain interpolation-like text in raw strings.
+  - possible_raw_string_interpolation
   - prefer_nimble
   - prefixed_toplevel_constant
   - required_deinit

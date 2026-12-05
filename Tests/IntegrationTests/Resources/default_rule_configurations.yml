@@ -898,6 +898,11 @@ period_spacing:
   meta:
     opt-in: true
     correctable: true
+possible_raw_string_interpolation:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_asset_symbols:
   severity: warning
   meta:
