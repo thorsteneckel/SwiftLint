@@ -30,6 +30,8 @@ disabled_rules:
   - file_types_order
   - force_unwrapping
   - function_default_parameter_at_end
+  # The project uses immediately invoked closures for scoped initialization.
+  - immediately_invoked_closure
   - indentation_width
   - missing_docs
   - multiline_arguments
