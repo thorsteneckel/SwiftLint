@@ -191,6 +191,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantVoidReturnRule.self,
     RequiredDeinitRule.self,
     RequiredEnumCaseRule.self,
+    RequiredEnvironmentValueRule.self,
     ReturnArrowWhitespaceRule.self,
     ReturnValueFromVoidFunctionRule.self,
     SelfBindingRule.self,
