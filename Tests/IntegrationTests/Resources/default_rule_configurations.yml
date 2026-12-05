@@ -1157,6 +1157,11 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+statement_count:
+  warning: 20
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default

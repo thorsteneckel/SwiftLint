@@ -45,6 +45,8 @@ disabled_rules:
   - prefixed_toplevel_constant
   - required_deinit
   - sorted_enum_cases
+  # Existing SwiftLint callable bodies can exceed this optional threshold.
+  - statement_count
   - strict_fileprivate
   - switch_case_on_newline
   - todo
