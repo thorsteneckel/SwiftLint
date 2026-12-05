@@ -81,7 +81,7 @@ struct EmptyDocLineCommentRuleTests {
         let source = ["/** Description. */", "", "///", "func work() {}"].joined(separator: newline)
         let result = EmptyDocLineCommentRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
-        if newline == "\n" {
+        if newline != "\r" {
             #expect(result.first?.location.line == 3)
         }
     }
