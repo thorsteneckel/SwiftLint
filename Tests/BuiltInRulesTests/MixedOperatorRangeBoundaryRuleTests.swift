@@ -47,10 +47,15 @@ struct MixedOperatorRangeBoundaryRuleTests {
 
     @Test(arguments: ["\n", "\r\n", "\r"])
     func handlesPhysicalLineEndings(lineBreak: String) {
-        let source = ["let café = 0..<n - 1", "let other = 1"].joined(separator: lineBreak)
+        let source = ["let initial = 1", "let emoji = \"😀\"; let café = 0..<n - 1"].joined(separator: lineBreak)
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        #expect(MixedOperatorRangeBoundaryRule().validate(file: file).count == 1)
+        let result = MixedOperatorRangeBoundaryRule().validate(file: file)
+        #expect(result.count == 1)
+        if lineBreak != "\r" {
+            #expect(result.first?.location.line == 2)
+            #expect(result.first?.location.character == 31)
+        }
     }
 
     @Test
