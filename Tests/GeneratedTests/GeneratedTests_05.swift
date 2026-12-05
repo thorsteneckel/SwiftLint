@@ -98,6 +98,14 @@ struct LetVarWhitespaceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LexicographicVersionComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LexicographicVersionComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LineLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
