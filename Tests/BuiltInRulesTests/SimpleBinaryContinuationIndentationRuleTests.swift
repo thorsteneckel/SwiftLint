@@ -51,7 +51,12 @@ struct SimpleBinaryContinuationIndentationRuleTests {
         let source = ["let x = a +", "  b"].joined(separator: lineBreak)
         let file = SwiftLintFile(contents: source)
         #expect(!file.syntaxTree.hasError)
-        #expect(SimpleBinaryContinuationIndentationRule().validate(file: file).count == 1)
+        let result = SimpleBinaryContinuationIndentationRule().validate(file: file)
+        #expect(result.count == 1)
+        if lineBreak != "\r" {
+            #expect(result.first?.location.line == 2)
+            #expect(result.first?.location.character == 3)
+        }
     }
 
     @Test
