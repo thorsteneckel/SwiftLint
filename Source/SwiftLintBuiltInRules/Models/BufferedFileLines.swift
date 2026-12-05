@@ -109,7 +109,8 @@ struct BufferedFileLines {
                   $0 == "lines"
               }), symbols.isLocalURL(url, constants: constants) || isGuarded(url, symbols: symbols)
         else { return false }
-        let path = symbols.path, args = symbols.arguments
+        let path = symbols.path
+        let args = symbols.arguments
         guard append.declName.baseName.refersToStandardLibrarySymbol(
             named: "append(_:)", in: path, compilerArguments: args
         ), result.declName.baseName.refersToStandardLibrarySymbol(
