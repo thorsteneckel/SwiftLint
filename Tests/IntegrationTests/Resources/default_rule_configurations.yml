@@ -1117,6 +1117,11 @@ self_in_property_initialization:
   meta:
     opt-in: false
     correctable: false
+self_retaining_method_cache:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 shorthand_argument:
   severity: warning
   allow_until_line_after_opening_brace: 4
