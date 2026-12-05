@@ -24,6 +24,8 @@ disabled_rules:
   - blank_line_after_guard
   # Conflicts with vertical_whitespace_opening_braces in this project.
   - blank_line_after_multiline_condition
+  # Existing adjacent type declarations do not always have blank lines.
+  - blank_line_at_type_boundary
   # The project keeps some explanatory comments adjacent to statements.
   - blank_line_before_comment_group
   # The project commonly keeps return statements adjacent to preceding code.
