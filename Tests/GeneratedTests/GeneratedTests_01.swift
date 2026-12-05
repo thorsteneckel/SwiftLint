@@ -202,9 +202,9 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
+struct ConditionalLiteralReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
+        verifyRule(ConditionalLiteralReturnRule.description)
     }
 }
