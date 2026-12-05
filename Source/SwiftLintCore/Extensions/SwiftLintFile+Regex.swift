@@ -13,48 +13,91 @@ public func regex(_ pattern: String,
 
 extension SwiftLintFile {
     public func regions(restrictingRuleIdentifiers: Set<RuleIdentifier>? = nil) -> [Region] {
+        regions(restrictingRuleIdentifiers: restrictingRuleIdentifiers, includingMaskedDisables: false)
+    }
+
+    // Accounting must retain a written disable across temporary enables, but actual
+    // suppression still uses the ordinary effective regions.
+    package func regions(
+        restrictingRuleIdentifiers: Set<RuleIdentifier>? = nil,
+        includingMaskedDisables: Bool
+    ) -> [Region] {
+        let events = regionCommandEvents(restrictingRuleIdentifiers: restrictingRuleIdentifiers)
+
+        var baseDisabled = Set<RuleIdentifier>()
+        var scoped = [RuleIdentifier: [Int: Command.Action]]()
         var regions = [Region]()
-        var disabledRules = Set<RuleIdentifier>()
-        let commands: [Command]
-        if let restrictingRuleIdentifiers {
-            commands = self.commands().filter { command in
-                command.ruleIdentifiers.contains(where: restrictingRuleIdentifiers.contains)
-            }
-        } else {
-            commands = self.commands()
-        }
-        let commandPairs = zip(commands, Array(commands.dropFirst().map(Optional.init)) + [nil])
-        for (command, nextCommand) in commandPairs {
-            switch command.action {
-            case .disable:
-                disabledRules.formUnion(command.ruleIdentifiers)
-
-            case .enable:
-                disabledRules.subtract(command.ruleIdentifiers)
-
-            case .invalid:
-                break
-            }
-
-            let start = Location(file: path, line: command.line, character: command.range?.upperBound)
-            let end = endOf(next: nextCommand)
-            guard start < end else { continue }
-            var didSetRegion = false
-            for (index, region) in zip(regions.indices, regions) where region.start == start && region.end == end {
-                regions[index] = Region(
-                    start: start,
-                    end: end,
-                    disabledRuleIdentifiers: disabledRules.union(region.disabledRuleIdentifiers)
+        var index = 0
+        while index < events.count {
+            let start = events[index].location
+            repeat {
+                let event = events[index]
+                event.apply(
+                    baseDisabled: &baseDisabled, scoped: &scoped, includingMaskedDisables: includingMaskedDisables
                 )
-                didSetRegion = true
+                index += 1
+            } while index < events.count && events[index].location == start
+
+            var disabled = baseDisabled
+            for (identifier, actions) in scoped {
+                // Written order resolves opposing commands targeting the same line and identifier.
+                guard let action = actions.max(by: { $0.key < $1.key })?.value else { continue }
+                switch action {
+                case .disable: disabled.insert(identifier)
+                case .enable: disabled.remove(identifier)
+                case .invalid: break
+                }
             }
-            if !didSetRegion {
-                regions.append(
-                    Region(start: start, end: end, disabledRuleIdentifiers: disabledRules)
-                )
+            let end = endOf(before: index < events.count ? events[index].location : nil)
+            if start <= end {
+                regions.append(Region(start: start, end: end, disabledRuleIdentifiers: disabled))
             }
         }
         return regions
+    }
+
+    private func regionCommandEvents(
+        restrictingRuleIdentifiers: Set<RuleIdentifier>?
+    ) -> [RegionCommandEvent] {
+        var events = [RegionCommandEvent]()
+        for (order, command) in commands.enumerated() {
+            if let restrictingRuleIdentifiers,
+               !command.ruleIdentifiers.contains(where: restrictingRuleIdentifiers.contains) {
+                continue
+            }
+            let identifiers = command.ruleIdentifiers
+            let event: RegionCommandEvent.Kind = .base(command.action)
+            switch command.modifier {
+            case nil:
+                events.append(RegionCommandEvent(
+                    location: Location(file: path, line: command.line, character: command.range?.upperBound),
+                    identifiers: identifiers, kind: event, order: order
+                ))
+            case .previous, .this, .next:
+                let offset: Int
+                switch command.modifier {
+                case .previous: offset = -1
+                case .next: offset = 1
+                default: offset = 0
+                }
+                let line = command.line + offset
+                events.append(RegionCommandEvent(
+                    location: Location(file: path, line: line), identifiers: identifiers,
+                    kind: .begin(command.action), order: order
+                ))
+                events.append(RegionCommandEvent(
+                    location: Location(file: path, line: line, character: .max), identifiers: identifiers,
+                    kind: .end, order: order
+                ))
+            case .invalid:
+                continue
+            }
+        }
+        events.sort {
+            $0.location == $1.location ? $0.order < $1.order : $0.location < $1.location
+        }
+
+        return events
     }
 
     public func commands(in range: NSRange? = nil) -> [Command] {
@@ -73,21 +116,21 @@ extension SwiftLintFile {
             .flatMap { $0.expand() }
     }
 
-    private func endOf(next command: Command?) -> Location {
-        guard let nextCommand = command else {
+    private func endOf(before location: Location?) -> Location {
+        guard let location, let line = location.line else {
             return Location(file: path, line: .max, character: .max)
         }
         let nextLine: Int
         let nextCharacter: Int?
-        if let nextCommandCharacter = nextCommand.range?.upperBound {
-            nextLine = nextCommand.line
+        if let nextCommandCharacter = location.character {
+            nextLine = line
             if nextCommandCharacter > 0 {
                 nextCharacter = nextCommandCharacter - 1
             } else {
                 nextCharacter = nil
             }
         } else {
-            nextLine = max(nextCommand.line - 1, 0)
+            nextLine = max(line - 1, 0)
             nextCharacter = .max
         }
         return Location(file: path, line: nextLine, character: nextCharacter)
@@ -191,5 +234,46 @@ extension SwiftLintFile {
 
     public func contents(for token: SwiftLintSyntaxToken) -> String? {
         stringView.substringWithByteRange(token.range)
+    }
+}
+
+private struct RegionCommandEvent {
+    enum Kind {
+        case base(Command.Action)
+        case begin(Command.Action)
+        case end
+    }
+
+    let location: Location
+    let identifiers: Set<RuleIdentifier>
+    let kind: Kind
+    let order: Int
+
+    func apply(
+        baseDisabled: inout Set<RuleIdentifier>,
+        scoped: inout [RuleIdentifier: [Int: Command.Action]],
+        includingMaskedDisables: Bool
+    ) {
+        switch kind {
+        case .base(let action):
+            switch action {
+            case .disable: baseDisabled.formUnion(identifiers)
+            case .enable: baseDisabled.subtract(identifiers)
+            case .invalid: break
+            }
+        case .begin(let action):
+            if !includingMaskedDisables || action != .enable {
+                for identifier in identifiers {
+                    scoped[identifier, default: [:]][order] = action
+                }
+            }
+        case .end:
+            for identifier in identifiers {
+                scoped[identifier]?[order] = nil
+                if scoped[identifier]?.isEmpty == true {
+                    scoped[identifier] = nil
+                }
+            }
+        }
     }
 }

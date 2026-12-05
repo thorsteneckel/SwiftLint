@@ -1898,6 +1898,16 @@
 
 ### Bug Fixes
 
+* Preserve unscoped rule state after overlapping line-scoped commands.<br>
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Keep blanket-disable warnings at their written position when a later
+  `:previous` command targets the same line.<br>
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Report unknown rule identifiers once per written disable command.<br>
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Fix `swiftlint:disable` command ranges around Unicode text by using UTF-16
   columns consistently.  
   [thorsteneckel](https://github.com/thorsteneckel)
