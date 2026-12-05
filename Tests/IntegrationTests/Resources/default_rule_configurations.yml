@@ -1065,6 +1065,11 @@ redundant_set_access_control:
   meta:
     opt-in: false
     correctable: false
+redundant_sorted_array:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_string_enum_value:
   severity: warning
   meta:
