@@ -17,6 +17,7 @@ public let builtInRules: [any Rule.Type] = [
     ClosingBraceRule.self,
     ClosureBodyLengthRule.self,
     ClosureEndIndentationRule.self,
+    ClosureParameterInSpacingRule.self,
     ClosureParameterPositionRule.self,
     ClosureSpacingRule.self,
     CollectionAlignmentRule.self,

@@ -80,6 +80,11 @@ closure_end_indentation:
   meta:
     opt-in: true
     correctable: true
+closure_parameter_in_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 closure_parameter_position:
   severity: warning
   meta:
