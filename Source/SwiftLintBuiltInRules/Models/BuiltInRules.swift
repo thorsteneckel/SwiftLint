@@ -122,6 +122,7 @@ public let builtInRules: [any Rule.Type] = [
     ModifierOrderRule.self,
     MultilineArgumentsBracketsRule.self,
     MultilineArgumentsRule.self,
+    MultilineBlockCommentStyleRule.self,
     MultilineCallArgumentsRule.self,
     MultilineFunctionChainsRule.self,
     MultilineLiteralBracketsRule.self,
