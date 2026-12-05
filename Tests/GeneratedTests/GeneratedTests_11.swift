@@ -18,6 +18,14 @@ struct WeakDelegateRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct WeakProtectionDigestRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(WeakProtectionDigestRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
