@@ -74,6 +74,14 @@ struct GenericTypeNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct HardcodedPasswordArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(HardcodedPasswordArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IBInspectableInExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
