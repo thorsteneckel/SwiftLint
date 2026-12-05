@@ -1,0 +1,27 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 6.0
+// swift-module-flags: -module-name Algorithms
+// Type-checking fixture for the call signatures in apple/swift-algorithms 1.2.1.
+// Runtime comparisons use the upstream implementations. This interface contains no executable implementations.
+import Swift
+
+public struct AdjacentPairsCollection<Base>: Swift.Collection where Base: Swift.Collection {
+  public struct Index: Swift.Comparable {
+    public static func < (lhs: Self, rhs: Self) -> Swift.Bool
+    public static func == (lhs: Self, rhs: Self) -> Swift.Bool
+  }
+  public typealias Element = (Base.Element, Base.Element)
+  public var startIndex: Algorithms.AdjacentPairsCollection<Base>.Index { get }
+  public var endIndex: Algorithms.AdjacentPairsCollection<Base>.Index { get }
+  public subscript(position: Algorithms.AdjacentPairsCollection<Base>.Index) -> (Base.Element, Base.Element) { get }
+  public func index(after position: Algorithms.AdjacentPairsCollection<Base>.Index) -> Algorithms.AdjacentPairsCollection<Base>.Index
+}
+
+extension Swift.Collection {
+  public func adjacentPairs() -> Algorithms.AdjacentPairsCollection<Self>
+  public func partitioned(by predicate: (Self.Element) throws -> Swift.Bool) rethrows -> (falseElements: [Self.Element], trueElements: [Self.Element])
+}
+
+extension Swift.Sequence where Self.Element: Swift.Comparable {
+  public func minAndMax() -> (min: Self.Element, max: Self.Element)?
+}

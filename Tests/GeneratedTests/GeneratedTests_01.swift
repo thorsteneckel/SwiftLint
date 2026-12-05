@@ -194,17 +194,17 @@ struct CompilerProtocolInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ComputedAccessorsOrderRuleGeneratedTests {
+struct ComplementaryArrayFiltersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ComputedAccessorsOrderRule.description)
+        verifyRule(ComplementaryArrayFiltersRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
+struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
+        verifyRule(ComputedAccessorsOrderRule.description)
     }
 }
