@@ -2,6 +2,8 @@ import SwiftSyntax
 
 /// A visitor that collects style violations for all available code blocks.
 open class CodeBlockVisitor<Configuration: RuleConfiguration>: ViolationsSyntaxVisitor<Configuration> {
+    // swiftlint:disable:previous public_method_count - SwiftSyntax dispatches a separate overload for each node type.
+
     @inlinable
     override public init(configuration: Configuration, file: SwiftLintFile) {
         super.init(configuration: configuration, file: file)
