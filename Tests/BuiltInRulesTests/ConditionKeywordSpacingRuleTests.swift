@@ -68,6 +68,7 @@ struct ConditionKeywordSpacingRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; if  ready {}\r\n"
         let result = ConditionKeywordSpacingRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 23)
     }
 
