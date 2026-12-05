@@ -915,6 +915,12 @@ prefer_key_path:
   meta:
     opt-in: true
     correctable: true
+prefer_module_import:
+  severity: warning
+  modules: []
+  meta:
+    opt-in: true
+    correctable: false
 prefer_nimble:
   severity: warning
   meta:
