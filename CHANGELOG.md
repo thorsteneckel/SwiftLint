@@ -12,12 +12,19 @@
 
 ### Enhancements
 
+* Add the opt-in `deprecated_inline_rule_alias` rule to review deprecated aliases in source commands.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
   [GandaLF2006](https://github.com/GandaLF2006)
 
 ### Bug Fixes
+
+* Fix `swiftlint:disable` command ranges around Unicode text by using UTF-16
+  columns consistently.  
+  [thorsteneckel](https://github.com/thorsteneckel)
 
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
