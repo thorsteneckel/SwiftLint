@@ -293,6 +293,25 @@ struct ScopedCommandRegionTests {
         #expect(file.contents == expected)
     }
 
+    @Test(arguments: ["\n", "\r\n"])
+    func redundantVoidReturnCorrectsOutsideFileScopedDirectives(newline: String) throws {
+        let directive = "redundant_void_return"
+        let cases = [
+            (["// swiftlint:disable:previous \(directive)", "func active() -> Void {}"],
+             ["// swiftlint:disable:previous \(directive)", "func active() {}"]),
+            (["func active() -> Void {}", "// swiftlint:disable:next \(directive)"],
+             ["func active() {}", "// swiftlint:disable:next \(directive)"]),
+        ]
+        let config = try #require(makeConfig(nil, directive, skipDisableCommandTests: true))
+        for (source, expected) in cases {
+            let file = SwiftLintFile(contents: source.joined(separator: newline))
+            let storage = RuleStorage()
+            let linter = Linter(file: file, configuration: config).collect(into: storage)
+            #expect(linter.correct(using: storage)[directive] == 1)
+            #expect(file.contents == expected.joined(separator: newline))
+        }
+    }
+
     @Test
     func restrictedRegionsKeepOtherIdentifiersInMatchingCommands() throws {
         let file = SwiftLintFile(contents: """

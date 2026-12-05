@@ -86,9 +86,9 @@ private extension RedundantVoidReturnRule {
     }
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
-        private lazy var hasUnmappedDisabledRegions = file.regions().filter {
+        private lazy var originalDisabledRegions = file.regions().filter {
             $0.areRulesDisabled(ruleIDs: RedundantVoidReturnRule.description.allIdentifiers)
-        }.count != disabledRegions.count
+        }
 
         override func visitAny(_ node: Syntax) -> Syntax? {
             if node.is(SourceFileSyntax.self) ||
@@ -99,28 +99,24 @@ private extension RedundantVoidReturnRule {
         }
 
         private func canRemove(_ output: ReturnClauseSyntax) -> Bool {
-            guard !hasUnmappedDisabledRegions,
-                  let previous = output.previousToken(viewMode: .sourceAccurate),
+            guard let previous = output.previousToken(viewMode: .sourceAccurate),
                   !previous.trailingTrivia.containsComments,
                   !output.tokens(viewMode: .sourceAccurate).contains(where: {
                       $0.leadingTrivia.containsComments || $0.trailingTrivia.containsComments
                   }) else {
                 return false
             }
-            let start = previous.endPositionBeforeTrailingTrivia
-            let end = output.endPosition
-            return !disabledRegions.contains { region in
-                let regionStart = locationConverter.position(ofLine: region.start.line, column: region.start.column)
-                let regionEnd = locationConverter.position(ofLine: region.end.line, column: region.end.column)
-                return regionStart < end && regionEnd >= start
-            }
+            let start = Location(file: file, position: previous.endPositionBeforeTrailingTrivia)
+            let end = Location(file: file, position: output.endPosition)
+            guard start.line != nil, start.character != nil, end.line != nil, end.character != nil else { return false }
+            return !originalDisabledRegions.contains { $0.start < end && $0.end >= start }
         }
 
         override func visit(_ node: ClosureSignatureSyntax) -> ClosureSignatureSyntax {
             guard configuration.includeClosures,
                   let output = node.returnClause,
-                  canRemove(output),
-                  output.containsRedundantVoidViolation
+                  output.containsRedundantVoidViolation,
+                  canRemove(output)
             else {
                 return super.visit(node)
             }
@@ -130,8 +126,8 @@ private extension RedundantVoidReturnRule {
 
         override func visit(_ node: FunctionSignatureSyntax) -> FunctionSignatureSyntax {
             guard let output = node.returnClause,
-                  canRemove(output),
-                  output.containsRedundantVoidViolation
+                  output.containsRedundantVoidViolation,
+                  canRemove(output)
             else {
                 return super.visit(node)
             }
