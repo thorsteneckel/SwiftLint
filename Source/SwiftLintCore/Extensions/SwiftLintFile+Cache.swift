@@ -32,6 +32,19 @@ private enum CacheLookup<T> {
     case compute(DispatchGroup)
 }
 
+/// Keeps the immutable SourceKitten snapshot alive while its line map is cached.
+private final class PhysicalLineMapCacheEntry: @unchecked Sendable {
+    // Keep the original NSString object alive because its identity keys the snapshot cache.
+    // swiftlint:disable:next legacy_objc_type
+    let source: NSString
+    let map: PhysicalLineMap
+
+    init(view: StringView) {
+        source = view.nsString
+        map = PhysicalLineMap(view.string)
+    }
+}
+
 /// Per-file cache storing all derived artifacts. One instance lives on each `SwiftLintFile`.
 ///
 /// **Locking strategy**: a concurrent `DispatchQueue` guards all slots.
@@ -44,6 +57,8 @@ final class FileCache: @unchecked Sendable {
 
     fileprivate var syntaxTree = Cached<SourceFileSyntax>.notComputed
     fileprivate var locationConverter = Cached<SourceLocationConverter>.notComputed
+    fileprivate var physicalLineMap: PhysicalLineMapCacheEntry?
+    fileprivate var physicalLineMapGeneration: UInt64 = 0
     fileprivate var commands = Cached<[Command]>.notComputed
     fileprivate var syntaxClassifications = Cached<SyntaxClassifications>.notComputed
     fileprivate var linesWithTokens = Cached<Set<Int>>.notComputed
@@ -125,6 +140,8 @@ final class FileCache: @unchecked Sendable {
         queue.sync(flags: .barrier) {
             syntaxTree = .notComputed
             locationConverter = .notComputed
+            physicalLineMap = nil
+            physicalLineMapGeneration &+= 1
             commands = .notComputed
             syntaxClassifications = .notComputed
             linesWithTokens = .notComputed
@@ -238,6 +255,28 @@ extension SwiftLintFile {
             { SourceLocationConverter(fileName: path?.filepath ?? "<nopath>", tree: syntaxTree) }
             get: { fileCache.locationConverter }
             set: { fileCache.locationConverter = $0 }
+    }
+
+    func physicalLineMap(for view: StringView) -> PhysicalLineMap {
+        let sourceID = ObjectIdentifier(view.nsString)
+        let (previous, generation) = fileCache.queue.sync {
+            (fileCache.physicalLineMap, fileCache.physicalLineMapGeneration)
+        }
+        if let previous, ObjectIdentifier(previous.source) == sourceID {
+            return previous.map
+        }
+
+        // Build from exactly the view used for the offset conversion, outside the cache lock.
+        let entry = PhysicalLineMapCacheEntry(view: view)
+        return fileCache.queue.sync(flags: .barrier) {
+            if let current = fileCache.physicalLineMap, ObjectIdentifier(current.source) == sourceID {
+                return current.map
+            }
+            if fileCache.physicalLineMapGeneration == generation, fileCache.physicalLineMap === previous {
+                fileCache.physicalLineMap = entry
+            }
+            return entry.map
+        }
     }
 
     public var commands: [Command] { cachedCommands.filter(\.isValid) }
