@@ -65,6 +65,7 @@ struct CompoundExpectConjunctionRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; #expect(a && b)\r\n"
         let result = CompoundExpectConjunctionRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 19)
     }
 
