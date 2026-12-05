@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `business_timestamp_day_calendar` analyzer rule to detect
+  implicit user time zones when assigning a Unix timestamp to a business day.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
