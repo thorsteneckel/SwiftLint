@@ -122,6 +122,14 @@ struct ExtensionAccessModifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalShellCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalShellCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FallthroughRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
