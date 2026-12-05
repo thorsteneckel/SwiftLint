@@ -24,6 +24,11 @@ struct ManualStringRawRepresentableRuleTests {
             """
         let changes = [
             (source, [1]),
+            ("/* 👨‍👩‍👧‍👦 */\n" + source, [2]),
+            ("/// A documented state.\n" + source, [2]),
+            ("// swiftlint:disable:next manual_string_raw_representable\n" + source, []),
+            (source + " // Outside the enum", [1]),
+            (source.replacingOccurrences(of: "case ready, waiting", with: "case ready, /* kept */ waiting"), []),
             (source.replacingOccurrences(of: "default: return nil", with: "default: self = .waiting"), []),
             (source.replacingOccurrences(of: "case \"READY\":", with: "case \"ready\":"), []),
             (source.replacingOccurrences(of: "case \"wait\": self", with: "case \"wait\", \"WAIT\": self"), []),

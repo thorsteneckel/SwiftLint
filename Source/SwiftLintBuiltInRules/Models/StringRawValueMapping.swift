@@ -22,9 +22,7 @@ struct StringRawValueMapping {
               declaration.parent?.parent?.parent?.is(SourceFileSyntax.self) == true,
               let inherited = declaration.inheritanceClause?.inheritedTypes.onlyElement?.type,
               ["Swift.RawRepresentable", "RawRepresentable"].contains(inherited.trimmedDescription),
-              !declaration.tokens(viewMode: .sourceAccurate).contains(where: {
-                  $0.leadingTrivia.containsComments || $0.trailingTrivia.containsComments
-              }) else { return nil }
+              !declaration.hasInteriorComments else { return nil }
 
         let members = declaration.memberBlock.members
         let cases = members.compactMap { $0.decl.as(EnumCaseDeclSyntax.self) }
@@ -105,6 +103,14 @@ struct StringRawValueMapping {
                   values.updateValue(literal, forKey: Array(name.text.utf8)) == nil else { return nil }
         }
         return (subject, values)
+    }
+}
+
+private extension EnumDeclSyntax {
+    var hasInteriorComments: Bool {
+        let tokens = Array(tokens(viewMode: .sourceAccurate))
+        return tokens.dropFirst().contains(where: \.leadingTrivia.containsComments) ||
+            tokens.dropLast().contains(where: \.trailingTrivia.containsComments)
     }
 }
 
