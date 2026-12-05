@@ -53,6 +53,7 @@ struct MultilineTernaryExpressionRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; let value = ready ?\r\n    left : right"
         let result = MultilineTernaryExpressionRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 37)
     }
 
