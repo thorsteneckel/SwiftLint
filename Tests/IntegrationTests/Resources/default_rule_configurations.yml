@@ -1011,6 +1011,11 @@ quick_discouraged_pending_test:
   meta:
     opt-in: true
     correctable: false
+range_pattern_contains:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 raw_value_for_camel_cased_codable_enum:
   severity: warning
   meta:
