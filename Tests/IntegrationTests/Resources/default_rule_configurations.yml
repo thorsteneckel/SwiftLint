@@ -996,6 +996,13 @@ protocol_property_accessors_order:
   meta:
     opt-in: false
     correctable: true
+public_result_documentation:
+  severity: warning
+  external_symbol_pages: []
+  shared_overload_families: []
+  meta:
+    opt-in: true
+    correctable: false
 quick_discouraged_call:
   severity: warning
   meta:
