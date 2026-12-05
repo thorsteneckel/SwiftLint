@@ -248,6 +248,17 @@ public extension SubstitutionCorrectableRule {
 /// A rule that does not need SourceKit to operate and can still operate even after SourceKit has crashed.
 public protocol SourceKitFreeRule: Rule {}
 
+/// A rule which needs to distinguish an actual UTF-8 signature from an unsigned file.
+package protocol ByteOrderMarkRule: SourceKitFreeRule {
+    func validate(utf8Snapshot: SwiftLintFile) -> [StyleViolation]
+}
+
+package extension ByteOrderMarkRule {
+    func validate(file: SwiftLintFile) -> [StyleViolation] {
+        file.utf8Snapshot().map(validate(utf8Snapshot:)) ?? []
+    }
+}
+
 /// A rule that may or may not require SourceKit depending on its configuration.
 public protocol ConditionallySourceKitFree: Rule {
     /// Whether this rule is currently configured in a way that doesn't require SourceKit.

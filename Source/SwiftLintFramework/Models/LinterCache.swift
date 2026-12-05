@@ -8,6 +8,7 @@ private struct FileCacheEntry: Codable {
     let violations: [StyleViolation]
     let lastModification: Date
     let swiftVersion: SwiftVersion
+    let byteOrderMark: LinterCache.ByteOrderMark?
 }
 
 private struct FileCache: Codable {
@@ -18,6 +19,10 @@ private struct FileCache: Codable {
 
 /// A persisted cache for storing and retrieving linter results.
 public final class LinterCache {
+    enum ByteOrderMark: String, Codable {
+        case utf8
+    }
+
     private typealias Encoder = PropertyListEncoder
     private typealias Decoder = PropertyListDecoder
     private typealias Cache = [String: FileCache]
@@ -57,7 +62,10 @@ public final class LinterCache {
         self.swiftVersion = swiftVersion
     }
 
-    internal func cache(violations: [StyleViolation], forFile file: URL, configuration: Configuration) {
+    internal func cache(violations: [StyleViolation],
+                        forFile file: URL,
+                        configuration: Configuration,
+                        byteOrderMark: ByteOrderMark? = nil) {
         guard let lastModification = fileManager.modificationDate(forFileAtPath: file) else {
             return
         }
@@ -69,17 +77,21 @@ public final class LinterCache {
         filesCache.entries[file.filepath] = FileCacheEntry(
             violations: violations,
             lastModification: lastModification,
-            swiftVersion: swiftVersion
+            swiftVersion: swiftVersion,
+            byteOrderMark: byteOrderMark
         )
         writeCache[configurationDescription] = filesCache
         writeCacheLock.unlock()
     }
 
-    internal func violations(forFile file: URL, configuration: Configuration) -> [StyleViolation]? {
+    internal func violations(forFile file: URL,
+                             configuration: Configuration,
+                             byteOrderMark: ByteOrderMark? = nil) -> [StyleViolation]? {
         guard let lastModification = fileManager.modificationDate(forFileAtPath: file),
               let entry = fileCache(cacheDescription: configuration.cacheDescription).entries[file.filepath],
               entry.lastModification == lastModification,
-              entry.swiftVersion == swiftVersion
+              entry.swiftVersion == swiftVersion,
+              entry.byteOrderMark == byteOrderMark
         else {
             return nil
         }

@@ -583,6 +583,11 @@ last_where:
   meta:
     opt-in: true
     correctable: false
+leading_byte_order_mark:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 leading_whitespace:
   severity: warning
   meta:

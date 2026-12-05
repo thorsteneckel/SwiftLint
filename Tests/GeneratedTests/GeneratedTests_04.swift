@@ -202,9 +202,9 @@ struct LastWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
+struct LeadingByteOrderMarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
+        verifyRule(LeadingByteOrderMarkRule.description)
     }
 }
