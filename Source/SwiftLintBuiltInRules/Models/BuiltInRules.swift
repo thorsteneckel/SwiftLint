@@ -150,6 +150,7 @@ public let builtInRules: [any Rule.Type] = [
     OperatorUsageWhitespaceRule.self,
     OptionalDataStringConversionRule.self,
     OptionalEnumCaseMatchingRule.self,
+    OptionalTryForIgnoredErrorRule.self,
     OrphanedDocCommentRule.self,
     OverriddenSuperCallRule.self,
     OverrideInExtensionRule.self,
