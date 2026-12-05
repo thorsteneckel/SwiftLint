@@ -22,7 +22,7 @@ struct LazyRangeMapToSetRule: AnalyzerRule {
             "let values = Set((0..<8192).lazy.map { $0 &* 2 })",
         ]),
         triggeringExamples: #examples([
-            "let values = Set((0..<8192).↓map { $0 &* 2 })",
+            "let values: Set<Int> = Set((0..<8192).↓map { $0 &* 2 })",
             "let values = Set((-4096...0).↓map { $0 })",
         ]),
         requiresFileOnDisk: true
