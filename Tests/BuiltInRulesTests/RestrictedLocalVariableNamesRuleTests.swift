@@ -78,6 +78,7 @@ struct RestrictedLocalVariableNamesRuleTests {
         let source = "// header\r\nfunc f() { let emoji = \"😀\"; let foo = 1 }"
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 34)
     }
 
