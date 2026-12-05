@@ -275,6 +275,11 @@ empty_count:
   meta:
     opt-in: true
     correctable: true
+empty_doc_line_comment:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 empty_enum_arguments:
   severity: warning
   meta:
