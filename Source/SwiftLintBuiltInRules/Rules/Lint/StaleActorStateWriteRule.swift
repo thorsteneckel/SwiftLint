@@ -131,8 +131,8 @@ struct StaleActorStateWriteRule: AnalyzerRule {
             else { return false }
             let left = calculation.leftOperand
             let right = calculation.rightOperand
-            return isSnapshot(left, offset: snapshot) && isIndependentOperand(right) ||
-                isSnapshot(right, offset: snapshot) && isIndependentOperand(left)
+            return (isSnapshot(left, offset: snapshot) && isIndependentOperand(right)) ||
+                (isSnapshot(right, offset: snapshot) && isIndependentOperand(left))
         }
 
         private static let scalarTypes: Set<String> = [
