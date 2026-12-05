@@ -89,6 +89,7 @@ struct SingleBareCatchRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; do { try work() } catch { log(error) }\r\n"
         let result = SingleBareCatchRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 37)
     }
 
