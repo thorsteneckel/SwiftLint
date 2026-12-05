@@ -83,7 +83,7 @@ private struct CaughtErrorLog {
     init?(_ clause: CatchClauseSyntax) {
         let items = clause.body.statements
         let hasFallback = items.last?.item.as(ReturnStmtSyntax.self)?.isLogFallback == true
-        guard items.count == 2 || items.count == 3 && hasFallback,
+        guard items.count == 2 || (items.count == 3 && hasFallback),
               let variable = items.first?.item.as(VariableDeclSyntax.self), variable.bindingSpecifier.text == "let",
               let binding = variable.bindings.onlyElement, let name = binding.pattern.as(IdentifierPatternSyntax.self),
               let access = binding.initializer?.value.as(MemberAccessExprSyntax.self),
