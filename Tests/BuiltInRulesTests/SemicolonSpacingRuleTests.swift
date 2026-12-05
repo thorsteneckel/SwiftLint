@@ -92,6 +92,7 @@ struct SemicolonSpacingRuleTests {
         let source = "// header\r\nlet emoji = \"😀\";next()\r\n"
         let result = SemicolonSpacingRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 17)
     }
 
