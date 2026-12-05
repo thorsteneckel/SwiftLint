@@ -1084,6 +1084,12 @@ redundant_void_return:
   meta:
     opt-in: false
     correctable: true
+repeated_regex_spaces:
+  severity: warning
+  minimum_spaces: 2
+  meta:
+    opt-in: true
+    correctable: false
 required_deinit:
   severity: warning
   meta:

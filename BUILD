@@ -117,6 +117,7 @@ swift_library(
     deps = [
         ":SwiftLintCore",
         "@SwiftSyntax//:SwiftLexicalLookup_opt",
+        "@SwiftSyntax//:SwiftParser_opt",
     ],
 )
 

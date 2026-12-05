@@ -123,6 +123,7 @@ let package = Package(
             name: "SwiftLintBuiltInRules",
             dependencies: [
                 .product(name: "SwiftLexicalLookup", package: "swift-syntax"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
                 "SwiftLintCore",
             ],
             swiftSettings: swiftFeatures + strictConcurrency
