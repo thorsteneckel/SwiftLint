@@ -1011,6 +1011,13 @@ quick_discouraged_pending_test:
   meta:
     opt-in: true
     correctable: false
+raw_query_fragment:
+  severity: warning
+  fragment_parameters: []
+  allowed_fragments: []
+  meta:
+    opt-in: true
+    correctable: false
 raw_value_for_camel_cased_codable_enum:
   severity: warning
   meta:
