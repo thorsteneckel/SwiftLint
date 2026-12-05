@@ -129,7 +129,12 @@ private extension ExcessiveFilePermissionsRule {
                 expression.as(MemberAccessExprSyntax.self)?.declName.baseName
             if let reference {
                 let name = reference.text
-                let bit = flags ? (["O_CREAT", "O_TMPFILE"].contains(name) ? 1 : nil) : Self.masks[name]
+                let bit: Int?
+                if flags {
+                    bit = ["O_CREAT", "O_TMPFILE"].contains(name) ? 1 : nil
+                } else {
+                    bit = Self.masks[name]
+                }
                 if let bit, let symbol = resolved(reference), symbol.count == 2, symbol[1] == name,
                    ["Darwin", "Glibc", "SwiftGlibc", "Musl", "Android"].contains(symbol[0]) ||
                     symbol[0].hasPrefix("Darwin.") || symbol[0].hasPrefix("_DarwinFoundation") {
