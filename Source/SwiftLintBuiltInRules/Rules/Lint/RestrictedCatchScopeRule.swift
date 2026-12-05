@@ -7,7 +7,10 @@ struct RestrictedCatchScopeRule: AnalyzerRule {
     var configuration = RestrictedCatchScopeConfiguration()
 
     private static var readerPolicy: [String: any Sendable] {
-        ["handlers": [["function": "main.work()", "error_types": ["main.ReadError"]]]]
+        let handlers: [[String: any Sendable]] = [
+            ["function": "main.work()", "error_types": ["main.ReadError"]],
+        ]
+        return ["handlers": handlers]
     }
 
     static let description = RuleDescription(
