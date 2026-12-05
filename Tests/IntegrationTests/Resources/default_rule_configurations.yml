@@ -54,6 +54,12 @@ block_based_kvo:
   meta:
     opt-in: false
     correctable: false
+business_bitwise_operation:
+  severity: warning
+  business_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 capture_variable:
   severity: warning
   meta:
