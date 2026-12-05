@@ -20,6 +20,8 @@ disabled_rules:
   # The project intentionally splits some adjacent string literals.
   - adjacent_string_literal_plus
   - anonymous_argument_in_multiline_closure
+  # Package.swift places its first import directly after the tools-version header.
+  - blank_line_after_file_directive
   # This project commonly keeps guard clauses adjacent to their next item.
   - blank_line_after_guard
   # Conflicts with vertical_whitespace_opening_braces in this project.
