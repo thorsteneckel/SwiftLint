@@ -1096,6 +1096,13 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_control_flow_labels:
+  severity: warning
+  allow_loop_labels: false
+  allow_switch_labels: false
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
