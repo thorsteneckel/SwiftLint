@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `public_docc_summary` analyzer rule to detect
+  public API documentation that renders fields or discussion without a summary paragraph.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
