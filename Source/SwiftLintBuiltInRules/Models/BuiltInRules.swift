@@ -183,6 +183,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantFinalRule.self,
     RedundantNilCoalescingRule.self,
     RedundantObjcAttributeRule.self,
+    RedundantScalarLiteralInitializerRule.self,
     RedundantSelfRule.self,
     RedundantSendableRule.self,
     RedundantSetAccessControlRule.self,
