@@ -126,7 +126,7 @@ private extension HardcodedPasswordArgumentRule {
                 if result.names.isNotEmpty {
                     return false
                 }
-                if case let .lookForMembers(scope) = result, let group = scope.asProtocol(DeclGroupSyntax.self),
+                if case let .lookForMembers(scope) = result, let group = scope.asProtocol((any DeclGroupSyntax).self),
                    group.memberBlock.members.contains(where: { $0.decl.credentialNames.contains(root.text) }) {
                     return false
                 }
@@ -150,7 +150,7 @@ private extension ExprSyntax {
 
 private extension DeclSyntax {
     var credentialNames: [String] {
-        if let named = asProtocol(NamedDeclSyntax.self) {
+        if let named = asProtocol((any NamedDeclSyntax).self) {
             return [named.name.text]
         }
         if let conditional = `as`(IfConfigDeclSyntax.self) {
@@ -182,7 +182,8 @@ private extension FunctionDeclSyntax {
             }
             if let type = scope.as(ExtensionDeclSyntax.self) {
                 names.append(type.extendedType.trimmedDescription)
-            } else if scope.isProtocol(DeclGroupSyntax.self), let named = scope.asProtocol(NamedDeclSyntax.self) {
+            } else if scope.isProtocol((any DeclGroupSyntax).self),
+                      let named = scope.asProtocol((any NamedDeclSyntax).self) {
                 names.append(named.name.text)
             }
             ancestor = scope.parent
