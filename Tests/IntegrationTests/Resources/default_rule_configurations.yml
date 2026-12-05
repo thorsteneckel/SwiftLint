@@ -1106,6 +1106,11 @@ return_value_from_void_function:
   meta:
     opt-in: true
     correctable: true
+reused_any_iterator:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 self_binding:
   severity: warning
   bind_identifier: "self"
