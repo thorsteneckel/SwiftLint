@@ -74,6 +74,14 @@ struct ExplicitACLRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitEmptyClosureParametersRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitEmptyClosureParametersRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitEnumRawValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FlatMapOverMapReduceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
     }
 }
