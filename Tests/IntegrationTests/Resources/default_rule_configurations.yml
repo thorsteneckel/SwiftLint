@@ -239,6 +239,11 @@ discouraged_optional_collection:
   meta:
     opt-in: true
     correctable: false
+docc_return_before_parameter:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 duplicate_conditions:
   severity: error
   meta:
