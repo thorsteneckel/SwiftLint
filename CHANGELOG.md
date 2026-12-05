@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `transport_date_formatter_time_zone` analyzer rule to detect
+  missing time zones on formatters for configured wire formats.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

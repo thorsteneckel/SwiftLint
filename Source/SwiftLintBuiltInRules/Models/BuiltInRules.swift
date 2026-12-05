@@ -219,6 +219,7 @@ public let builtInRules: [any Rule.Type] = [
     TrailingNewlineRule.self,
     TrailingSemicolonRule.self,
     TrailingWhitespaceRule.self,
+    TransportDateFormatterTimeZoneRule.self,
     TypeBodyLengthRule.self,
     TypeContentsOrderRule.self,
     TypeNameRule.self,
