@@ -34,6 +34,14 @@ struct StaticOverFinalClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct StaticRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StaticRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }
