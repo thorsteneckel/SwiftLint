@@ -37,6 +37,8 @@ disabled_rules:
   - compound_expect_conjunction
   # Existing code uses extra horizontal spacing after control-flow keywords.
   - condition_keyword_spacing
+  # Existing code uses branch statements for conditional assignments.
+  - conditional_assignment
   - conditional_returns_on_newline
   - contrasted_opening_brace
   # Proposed control-flow depth thresholds are not calibrated for this project.
