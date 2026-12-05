@@ -466,6 +466,12 @@ function_parameter_count:
   meta:
     opt-in: false
     correctable: false
+functor_call_style:
+  severity: warning
+  prefer_explicit: false
+  meta:
+    opt-in: true
+    correctable: false
 generic_type_name:
   min_length:
     warning: 1
