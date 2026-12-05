@@ -409,6 +409,14 @@ final_test_case:
   meta:
     opt-in: true
     correctable: true
+first_multiline_element_indentation:
+  severity: warning
+  indentation_width: 4
+  check_parameters: true
+  check_arguments: true
+  meta:
+    opt-in: true
+    correctable: false
 first_where:
   severity: warning
   meta:
