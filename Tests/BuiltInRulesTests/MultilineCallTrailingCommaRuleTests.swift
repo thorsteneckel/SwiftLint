@@ -10,9 +10,7 @@ struct MultilineCallTrailingCommaRuleTests {
         let source = ["call(", "  value: 1", ")"].joined(separator: newline)
         let result = MultilineCallTrailingCommaRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
-        if newline == "\n" {
-            #expect(result.first?.location.line == 2)
-        }
+        #expect(result.first?.location.line == 2)
     }
 
     @Test
