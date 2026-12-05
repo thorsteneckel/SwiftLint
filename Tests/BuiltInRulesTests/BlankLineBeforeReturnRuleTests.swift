@@ -12,9 +12,7 @@ struct BlankLineBeforeReturnRuleTests {
         let rule = BlankLineBeforeReturnRule()
         let result = rule.validate(file: SwiftLintFile(contents: tight))
         #expect(result.count == 1)
-        if newline != "\r\n" {
-            #expect(result.first?.location.line == 3)
-        }
+        #expect(result.first?.location.line == 3)
         #expect(rule.validate(file: SwiftLintFile(contents: separated)).isEmpty)
     }
 
