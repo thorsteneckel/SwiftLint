@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `unchanged_inout_reduction` analyzer rule for reductions that leave their inout seed unchanged.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
