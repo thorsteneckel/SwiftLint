@@ -1455,6 +1455,11 @@ weak_delegate:
   meta:
     opt-in: true
     correctable: false
+web_view_script_url:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 xct_specific_matcher:
   severity: warning
   matchers: [one-argument-asserts, two-argument-asserts]
