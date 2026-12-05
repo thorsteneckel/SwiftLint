@@ -888,6 +888,12 @@ override_in_extension:
   meta:
     opt-in: true
     correctable: false
+package_release_requirement:
+  severity: warning
+  allow_pinned_revisions: false
+  meta:
+    opt-in: true
+    correctable: false
 pattern_matching_keywords:
   severity: warning
   meta:
