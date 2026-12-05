@@ -118,6 +118,11 @@ comment_spacing:
   meta:
     opt-in: false
     correctable: true
+commutative_integer_literal_order:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 compiler_protocol_init:
   severity: warning
   meta:

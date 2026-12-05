@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `commutative_integer_literal_order` analyzer rule to prefer a literal on the
+  right of a verified commutative integer operation.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
