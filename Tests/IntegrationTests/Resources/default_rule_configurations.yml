@@ -1210,6 +1210,15 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+telnet_transport_policy:
+  severity: warning
+  required_protection_hosts: []
+  external_tunnel_hosts: []
+  test_hosts: []
+  plaintext_client_inputs: []
+  meta:
+    opt-in: true
+    correctable: false
 test_case_accessibility:
   severity: warning
   allowed_prefixes: []
