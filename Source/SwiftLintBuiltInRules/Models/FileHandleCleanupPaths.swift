@@ -42,17 +42,8 @@ struct FileHandleCleanupPaths {
     }
 
     private func step(_ item: CodeBlockItemSyntax) -> Flow {
-        if let deferred = item.item.as(DeferStmtSyntax.self) {
-            if cleanup(deferred.body) {
-                return .handled
-            }
-            return facts(in: deferred.body).usesHandle ? .unknown : .open
-        }
-        if let block = item.item.as(DoStmtSyntax.self) {
-            if cleanup(block.body) {
-                return .handled
-            }
-            return block.catchClauses.isEmpty ? scan(block.body.statements) : .unknown
+        if let flow = scopedBlock(item) {
+            return flow
         }
         let expression = item.item.as(ExprSyntax.self) ?? item.item.as(ExpressionStmtSyntax.self)?.expression
         if let branch = expression?.as(IfExprSyntax.self) {
@@ -81,6 +72,22 @@ struct FileHandleCleanupPaths {
             return .missed
         }
         return .open
+    }
+
+    private func scopedBlock(_ item: CodeBlockItemSyntax) -> Flow? {
+        if let deferred = item.item.as(DeferStmtSyntax.self) {
+            if cleanup(deferred.body) {
+                return .handled
+            }
+            return facts(in: deferred.body).usesHandle ? .unknown : .open
+        }
+        if let block = item.item.as(DoStmtSyntax.self) {
+            if cleanup(block.body) {
+                return .handled
+            }
+            return block.catchClauses.isEmpty ? scan(block.body.statements) : .unknown
+        }
+        return nil
     }
 
     private func guarded(_ branch: GuardStmtSyntax) -> Flow {
