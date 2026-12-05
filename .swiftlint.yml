@@ -43,6 +43,8 @@ disabled_rules:
   - one_declaration_per_file
   - prefer_nimble
   - prefixed_toplevel_constant
+  # Property documentation in this project may begin with Returns.
+  - property_doc_returns_prefix
   - required_deinit
   - sorted_enum_cases
   - strict_fileprivate
