@@ -22,8 +22,8 @@ struct RedundantModuleQualifierRule: AnalyzerRule {
             "let count: Swift.Int = 1 // Keep the module visible in this example.",
         ]),
         triggeringExamples: #examples([
-            "let count: ↓Swift.Int = 1",
-            "func maxValue(_ a: Int, _ b: Int) -> Int { ↓Swift.max(a, b) }",
+            "\nlet count: ↓Swift.Int = 1",
+            "\nfunc maxValue(_ a: Int, _ b: Int) -> Int { ↓Swift.max(a, b) }",
         ]),
         requiresFileOnDisk: true
     )

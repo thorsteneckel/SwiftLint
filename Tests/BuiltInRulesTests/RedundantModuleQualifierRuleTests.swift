@@ -25,6 +25,17 @@ struct RedundantModuleQualifierRuleTests {
     }
 
     @Test
+    func preservesAdjacentCommentsButChecksSeparatedUnicodeTrivia() throws {
+        let config = try #require(makeConfig(nil, RedundantModuleQualifierRule.identifier))
+        let comment = "/* 👨‍👩‍👧‍👦 */"
+        let source = "let count: Swift.Int = 1"
+        let adjacent = Example(code: comment + "\n" + source)
+        #expect(violations(adjacent, config: config, requiresFileOnDisk: true).isEmpty)
+        let separated = Example(code: comment + "\n\n" + source)
+        #expect(violations(separated, config: config, requiresFileOnDisk: true).compactMap(\.location.line) == [3])
+    }
+
+    @Test
     func respectsExplicitOriginsAndProjectModules() throws {
         let config = try #require(makeConfig(
             ["modules": ["Foundation", "Swift"], "excluded_symbols": ["Swift.Int"]],
