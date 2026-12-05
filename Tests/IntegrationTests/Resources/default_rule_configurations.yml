@@ -908,6 +908,11 @@ prefer_condition_list:
   meta:
     opt-in: true
     correctable: true
+prefer_date_now:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_key_path:
   severity: warning
   restrict_to_standard_functions: true
