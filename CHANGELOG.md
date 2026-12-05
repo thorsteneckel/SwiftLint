@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `single_distinct_collection_value` analyzer rule to detect arrays converted
+  to sets only to test whether they contain exactly one distinct element.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
