@@ -20,8 +20,7 @@ struct InlineSwiftLintCommandRule: OptInRule, SourceKitFreeRule {
             Commands in all syntactically present conditional-compilation branches are considered. SwiftLint's
             normal disable mechanism can also suppress this rule, so it is not a tamper-proof policy enforcement
             mechanism. File exclusions and configuration remain available for intentional exceptions; no command
-            is automatically removed. When non-ASCII text precedes a command on the same line, the command parser
-            on this branch may report an incorrect column; the shared UTF-16 location fix addresses this separately.
+            is automatically removed.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
