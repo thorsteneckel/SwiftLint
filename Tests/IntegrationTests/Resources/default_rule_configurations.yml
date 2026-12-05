@@ -177,6 +177,12 @@ cyclomatic_complexity:
   meta:
     opt-in: false
     correctable: false
+decimal_exponent_case:
+  severity: warning
+  exponent_case: lowercase
+  meta:
+    opt-in: true
+    correctable: false
 deployment_target:
   severity: warning
   iOSApplicationExtension_deployment_target: 7.0
