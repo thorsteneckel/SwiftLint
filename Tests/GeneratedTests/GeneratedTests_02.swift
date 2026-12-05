@@ -98,6 +98,14 @@ struct DiscardedNotificationCenterObserverRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DiscardedTuplePatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DiscardedTuplePatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DiscouragedAssertRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyCollectionLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
     }
 }
