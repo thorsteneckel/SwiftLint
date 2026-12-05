@@ -56,7 +56,7 @@ private extension SuppressedNumberSourceErrorRule {
             guard let question = attempt.questionOrExclamationMark, question.tokenKind == .postfixQuestionMark,
                   let call = attempt.expression.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
                   let first = call.arguments.first, first.label == nil,
-                  call.arguments.count == 1 || call.arguments.count == 2 && call.arguments.last?.label?.text == "radix"
+                  call.arguments.count == 1 || (call.arguments.count == 2 && call.arguments.last?.label?.text == "radix")
             else { return nil }
             let loading = first.expression.as(TryExprSyntax.self)
             guard loading?.questionOrExclamationMark == nil,
