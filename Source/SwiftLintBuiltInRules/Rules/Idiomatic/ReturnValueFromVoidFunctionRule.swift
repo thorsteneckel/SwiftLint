@@ -28,6 +28,12 @@ private extension ReturnValueFromVoidFunctionRule {
     }
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
+        override func visitAny(_ node: Syntax) -> Syntax? {
+            // Enabled returns may occur inside a node that starts in a disabled region.
+            // Each return is checked against its original position before rewriting.
+            nil
+        }
+
         override func visit(_ statements: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
             let originalReturn = statements.last?.item.as(ReturnStmtSyntax.self)
             let isEnabled = originalReturn.map { !isDisabled(atStartPositionOf: $0) } ?? false
