@@ -18,6 +18,8 @@ opt_in_rules:
   - all
 disabled_rules:
   - anonymous_argument_in_multiline_closure
+  # Package.swift places its first import directly after the tools-version header.
+  - blank_line_after_file_directive
   - conditional_returns_on_newline
   - contrasted_opening_brace
   - convenience_type

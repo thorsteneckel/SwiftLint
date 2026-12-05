@@ -60,6 +60,10 @@ private extension SwiftLintFile {
         return SwiftLintFile(contents: contents, isTestFile: true)
     }
 
+    func removeTestFile() {
+        if let path { try? FileManager.default.removeItem(at: path) }
+    }
+
     func makeCompilerArguments() -> [String] {
         let sdk = sdkPath()
         let frameworks = sdk.url(directoryHint: .isDirectory)
@@ -120,8 +124,10 @@ public func violations(_ example: Example,
     }
 
     let file = SwiftLintFile.testFile(withContents: stringStrippingMarkers.code, persistToDisk: true)
+    defer { file.removeTestFile() }
     let storage = RuleStorage()
-    let collector = Linter(file: file, configuration: config, compilerArguments: file.makeCompilerArguments())
+    let arguments = config.rules.contains(where: { $0 is any AnalyzerRule }) ? file.makeCompilerArguments() : []
+    let collector = Linter(file: file, configuration: config, compilerArguments: arguments)
     let linter = collector.collect(into: storage)
     return linter.styleViolations(using: storage).withoutFiles()
 }
@@ -129,13 +135,15 @@ public func violations(_ example: Example,
 public extension Collection where Element == String {
     func violations(config: Configuration = Configuration.default, requiresFileOnDisk: Bool = false)
         -> [StyleViolation] {
-            map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
-                .violations(config: config, requiresFileOnDisk: requiresFileOnDisk)
+            let files = map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
+            defer { if requiresFileOnDisk { files.forEach { $0.removeTestFile() } } }
+            return files.violations(config: config, requiresFileOnDisk: requiresFileOnDisk)
     }
 
     func corrections(config: Configuration = Configuration.default, requiresFileOnDisk: Bool = false) -> [String: Int] {
-        map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
-            .corrections(config: config, requiresFileOnDisk: requiresFileOnDisk)
+        let files = map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
+        defer { if requiresFileOnDisk { files.forEach { $0.removeTestFile() } } }
+        return files.corrections(config: config, requiresFileOnDisk: requiresFileOnDisk)
     }
 }
 
@@ -145,7 +153,8 @@ public extension Collection where Element: SwiftLintFile {
             let storage = RuleStorage()
             let violations = map({ file in
                 Linter(file: file, configuration: config,
-                       compilerArguments: requiresFileOnDisk ? file.makeCompilerArguments() : [])
+                       compilerArguments: requiresFileOnDisk && config.rules.contains(where: { $0 is any AnalyzerRule })
+                           ? file.makeCompilerArguments() : [])
             }).map({ linter in
                 linter.collect(into: storage)
             }).flatMap({ linter in
@@ -161,7 +170,8 @@ public extension Collection where Element: SwiftLintFile {
             let linter = Linter(
                 file: file,
                 configuration: config,
-                compilerArguments: requiresFileOnDisk ? file.makeCompilerArguments() : []
+                compilerArguments: requiresFileOnDisk && config.rules.contains(where: { $0 is any AnalyzerRule })
+                           ? file.makeCompilerArguments() : []
             )
             let collectedLinter = linter.collect(into: storage)
             for (ruleName, numberOfCorrections) in collectedLinter.correct(using: storage) {
@@ -253,6 +263,7 @@ private extension Configuration {
     func assertCorrection(_ before: Example, expected: Example) {
         let (cleanedBefore, _) = cleanedContentsAndMarkerOffsets(from: before.code)
         let file = SwiftLintFile.testFile(withContents: cleanedBefore, persistToDisk: true)
+        defer { file.removeTestFile() }
         // expectedLocations are needed to create before call `correct()`
         let includeCompilerArguments = rules.contains(where: { $0 is any AnalyzerRule })
         let compilerArguments = includeCompilerArguments ? file.makeCompilerArguments() : []
