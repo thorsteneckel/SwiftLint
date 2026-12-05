@@ -14,7 +14,7 @@ struct ConditionalImportSpacingRuleTests {
         #expect(!file.syntaxTree.hasError)
         let result = BlankLineAfterConditionalImportsRule().validate(file: file)
         #expect(result.count == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 6)
         }
     }
@@ -100,6 +100,7 @@ struct ConditionalImportSpacingRuleTests {
         let source = "// 😀 header\r\n#if FIRST\r\nimport First\r\n#endif\r\nstruct S {}\r\n"
         let result = BlankLineAfterConditionalImportsRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 5)
         #expect(result.first?.location.character == 1)
     }
 
