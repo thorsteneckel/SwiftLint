@@ -125,6 +125,16 @@ struct CommentedOutCodeRuleTests {
         #expect(result.compactMap(\.location.character) == [4, 4])
     }
 
+    @Test(arguments: ["\n", "\r\n"])
+    func reportsPositionAfterUnicodeWithPhysicalLineEndings(lineBreak: String) {
+        let source = ["let café = \"😀\"", "// let first = 1", "// let second = 2"]
+            .joined(separator: lineBreak)
+        let result = CommentedOutCodeRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 4)
+    }
+
     @Test(arguments: ["\n", "\r\n", "\r"])
     func handlesPhysicalLineEndings(lineBreak: String) {
         let source = ["// let first = 1", "// let second = 2"].joined(separator: lineBreak)
