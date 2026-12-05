@@ -172,8 +172,8 @@ struct ScopedCommandRegionTests {
         #expect(file.contents == expected)
     }
 
-    @Test
-    func syntaxRewriterRespectsScopedEnableAndPersistentDisableAtEOF() throws {
+    @Test(arguments: ["\n", "\r\n"])
+    func syntaxRewriterRespectsScopedEnableAndPersistentDisableAtEOF(newline: String) throws {
         let code = """
             // swiftlint:disable redundant_void_return
             func before() -> Void {}
@@ -193,14 +193,18 @@ struct ScopedCommandRegionTests {
             func last() {}
             """
         let config = try #require(makeConfig(nil, "redundant_void_return", skipDisableCommandTests: true))
-        let file = SwiftLintFile(contents: code)
+        let file = SwiftLintFile(contents: code.split(separator: "\n", omittingEmptySubsequences: false)
+            .joined(separator: newline))
         let storage = RuleStorage()
         let linter = Linter(file: file, configuration: config).collect(into: storage)
         let corrections = linter.correct(using: storage)
-        withKnownIssue("A disabled first syntax node can prevent rewriting enabled nodes later in the file") {
-            #expect(corrections["redundant_void_return"] == 2)
-            #expect(file.contents == expected)
-        }
+        let expectedOutput = expected.split(separator: "\n", omittingEmptySubsequences: false).joined(separator: newline)
+        #expect(corrections["redundant_void_return"] == 2)
+        #expect(file.contents == expectedOutput)
+        let secondStorage = RuleStorage()
+        let secondLinter = Linter(file: file, configuration: config).collect(into: secondStorage)
+        #expect(secondLinter.correct(using: secondStorage)["redundant_void_return"] == nil)
+        #expect(file.contents == expectedOutput)
     }
 
     @Test
@@ -231,6 +235,81 @@ struct ScopedCommandRegionTests {
         let linter = Linter(file: file, configuration: config).collect(into: storage)
         #expect(linter.correct(using: storage)["redundant_void_return"] == 3)
         #expect(file.contents == expected)
+    }
+
+    @Test(arguments: ["\n", "\r\n"])
+    func redundantVoidReturnPreservesDisabledClauseAndComments(newline: String) throws {
+        let source = [
+            "@available(*, deprecated)",
+            "func protected()",
+            "    // swiftlint:disable:next redundant_void_return",
+            "    -> Void {}",
+            "func commented() -> /* keep */ Void {}",
+            "func active() -> Void {}",
+        ].joined(separator: newline)
+        let expected = [
+            "@available(*, deprecated)",
+            "func protected()",
+            "    // swiftlint:disable:next redundant_void_return",
+            "    -> Void {}",
+            "func commented() -> /* keep */ Void {}",
+            "func active() {}",
+        ].joined(separator: newline)
+        let config = try #require(makeConfig(nil, "redundant_void_return", skipDisableCommandTests: true))
+        let file = SwiftLintFile(contents: source)
+        let storage = RuleStorage()
+        let linter = Linter(file: file, configuration: config).collect(into: storage)
+        #expect(linter.correct(using: storage)["redundant_void_return"] == 1)
+        #expect(file.contents == expected)
+        let secondStorage = RuleStorage()
+        let secondLinter = Linter(file: file, configuration: config).collect(into: secondStorage)
+        #expect(secondLinter.correct(using: secondStorage)["redundant_void_return"] == nil)
+        #expect(file.contents == expected)
+    }
+
+    @Test
+    func redundantVoidReturnLeavesDisabledNestedFunctionsAndCorrectsLaterSibling() throws {
+        let source = """
+            // swiftlint:disable redundant_void_return
+            func outer() -> Void {
+                func nested() -> Void {}
+            }
+            // swiftlint:enable redundant_void_return
+            func active() -> Void {}
+            """
+        let expected = """
+            // swiftlint:disable redundant_void_return
+            func outer() -> Void {
+                func nested() -> Void {}
+            }
+            // swiftlint:enable redundant_void_return
+            func active() {}
+            """
+        let config = try #require(makeConfig(nil, "redundant_void_return", skipDisableCommandTests: true))
+        let file = SwiftLintFile(contents: source)
+        let storage = RuleStorage()
+        let linter = Linter(file: file, configuration: config).collect(into: storage)
+        #expect(linter.correct(using: storage)["redundant_void_return"] == 1)
+        #expect(file.contents == expected)
+    }
+
+    @Test(arguments: ["\n", "\r\n"])
+    func redundantVoidReturnCorrectsOutsideFileScopedDirectives(newline: String) throws {
+        let directive = "redundant_void_return"
+        let cases = [
+            (["// swiftlint:disable:previous \(directive)", "func active() -> Void {}"],
+             ["// swiftlint:disable:previous \(directive)", "func active() {}"]),
+            (["func active() -> Void {}", "// swiftlint:disable:next \(directive)"],
+             ["func active() {}", "// swiftlint:disable:next \(directive)"]),
+        ]
+        let config = try #require(makeConfig(nil, directive, skipDisableCommandTests: true))
+        for (source, expected) in cases {
+            let file = SwiftLintFile(contents: source.joined(separator: newline))
+            let storage = RuleStorage()
+            let linter = Linter(file: file, configuration: config).collect(into: storage)
+            #expect(linter.correct(using: storage)[directive] == 1)
+            #expect(file.contents == expected.joined(separator: newline))
+        }
     }
 
     @Test
