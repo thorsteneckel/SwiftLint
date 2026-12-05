@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `ascii_scalar_character_group` analyzer rule to detect
+  literal character groups with an identical ASCII scalar predicate.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
