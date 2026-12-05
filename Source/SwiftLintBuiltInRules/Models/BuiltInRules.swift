@@ -96,6 +96,7 @@ public let builtInRules: [any Rule.Type] = [
     IncompatibleConcurrencyAnnotationRule.self,
     IndentationWidthRule.self,
     InvalidSwiftLintCommandRule.self,
+    InvalidatedArrayLoopIndexRule.self,
     InvisibleCharacterRule.self,
     IsDisjointRule.self,
     JoinedDefaultParameterRule.self,

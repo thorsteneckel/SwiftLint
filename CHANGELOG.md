@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `invalidated_array_loop_index` analyzer rule to detect subscripts that
+  use an index invalidated by the preceding array removal.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

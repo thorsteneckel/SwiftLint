@@ -555,6 +555,11 @@ invalid_swiftlint_command:
   meta:
     opt-in: false
     correctable: false
+invalidated_array_loop_index:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 invisible_character:
   severity: error
   additional_code_points: []

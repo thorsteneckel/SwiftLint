@@ -162,6 +162,14 @@ struct InvalidSwiftLintCommandRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InvalidatedArrayLoopIndexRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidatedArrayLoopIndexRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvisibleCharacterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
