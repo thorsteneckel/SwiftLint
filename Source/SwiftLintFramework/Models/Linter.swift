@@ -18,10 +18,45 @@ private struct LintResult {
     let deprecatedToValidIDPairs: [(String, String)]
 }
 
+private struct DisableOriginKey: Hashable, Sendable {
+    let identifier: RuleIdentifier
+    let line: Int
+    let character: Int?
+}
+
+private struct DisableOrigin: Sendable {
+    let line: Int
+    let character: Int?
+    let isPrevious: Bool
+}
+
+private func disableOrigins(in file: SwiftLintFile) -> [DisableOriginKey: DisableOrigin] {
+    var origins: [DisableOriginKey: DisableOrigin] = [:]
+    for command in file.commands where command.action == .disable {
+        let line: Int
+        switch command.modifier {
+        case .previous: line = command.line - 1
+        case .next: line = command.line + 1
+        case nil, .this: line = command.line
+        case .invalid: continue
+        }
+        let character = command.modifier == nil ? command.range?.upperBound : nil
+        for identifier in command.ruleIdentifiers {
+            let key = DisableOriginKey(identifier: identifier, line: line, character: character)
+            if origins[key] == nil {
+                origins[key] = DisableOrigin(line: command.line, character: command.range?.upperBound,
+                                             isPrevious: command.modifier == .previous)
+            }
+        }
+    }
+    return origins
+}
+
 private extension Rule {
     func superfluousDisableCommandViolations(regions: [Region],
                                              effectiveRegions: [Region],
                                              file: SwiftLintFile,
+                                             origins: [DisableOriginKey: DisableOrigin],
                                              superfluousDisableCommandRule: SuperfluousDisableCommandRule?,
                                              allViolations: [StyleViolation]) -> [StyleViolation] {
         guard regions.isNotEmpty, let superfluousDisableCommandRule else {
@@ -44,7 +79,7 @@ private extension Rule {
             }
             if previousDisableIsSuppressed(
                 for: disabledRuleIdentifier, at: region.start, in: file,
-                suppressingRegions: regionsDisablingSuperfluousDisableRule
+                suppressingRegions: regionsDisablingSuperfluousDisableRule, origins: origins
             ) {
                 continue
             }
@@ -80,23 +115,15 @@ private extension Rule {
     }
 
     private func previousDisableIsSuppressed(
-        for identifier: RuleIdentifier, at target: Location, in file: SwiftLintFile, suppressingRegions: [Region]
+        for identifier: RuleIdentifier, at target: Location, in file: SwiftLintFile,
+        suppressingRegions: [Region], origins: [DisableOriginKey: DisableOrigin]
     ) -> Bool {
-        guard let command = file.commands.first(where: { command in
-            guard command.action == .disable, command.ruleIdentifiers.contains(identifier) else { return false }
-            let start: Location
-            switch command.modifier {
-            case .previous: start = Location(file: file.path, line: command.line - 1)
-            case .this: start = Location(file: file.path, line: command.line)
-            case .next: start = Location(file: file.path, line: command.line + 1)
-            case nil: start = Location(file: file.path, line: command.line, character: command.range?.upperBound)
-            case .invalid: return false
-            }
-            return start == target
-        }), command.modifier == .previous else {
+        guard !suppressingRegions.isEmpty, let line = target.line,
+              let origin = origins[DisableOriginKey(identifier: identifier, line: line, character: target.character)],
+              origin.isPrevious else {
             return false
         }
-        let source = Location(file: file.path, line: command.line, character: command.range?.upperBound)
+        let source = Location(file: file.path, line: origin.line, character: origin.character)
         return suppressingRegions.contains { $0.contains(source) }
     }
 
@@ -132,6 +159,7 @@ private extension Rule {
     // swiftlint:disable:next function_parameter_count
     func lint(file: SwiftLintFile,
               regions: [Region],
+              origins: [DisableOriginKey: DisableOrigin],
               benchmark: Bool,
               storage: RuleStorage,
               superfluousDisableCommandRule: SuperfluousDisableCommandRule?,
@@ -150,6 +178,7 @@ private extension Rule {
                     file: file,
                     ruleID: ruleID,
                     regions: regions,
+                    origins: origins,
                     benchmark: benchmark,
                     storage: storage,
                     superfluousDisableCommandRule: superfluousDisableCommandRule,
@@ -163,6 +192,7 @@ private extension Rule {
     private func performLint(file: SwiftLintFile,
                              ruleID: String,
                              regions: [Region],
+                             origins: [DisableOriginKey: DisableOrigin],
                              benchmark: Bool,
                              storage: RuleStorage,
                              superfluousDisableCommandRule: SuperfluousDisableCommandRule?,
@@ -206,6 +236,7 @@ private extension Rule {
             regions: accountingRegions,
             effectiveRegions: regions,
             file: file,
+            origins: origins,
             superfluousDisableCommandRule: superfluousDisableCommandRule,
             allViolations: violations
         )
@@ -387,8 +418,15 @@ public struct CollectedLinter {
         let superfluousDisableCommandRule = rules.first(where: {
             $0 is SuperfluousDisableCommandRule
         }) as? SuperfluousDisableCommandRule
+        let origins: [DisableOriginKey: DisableOrigin]
+        if let superfluousDisableCommandRule,
+           regions.contains(where: { $0.isRuleDisabled(superfluousDisableCommandRule) }) {
+            origins = disableOrigins(in: file)
+        } else {
+            origins = [:]
+        }
         let validationResults: [LintResult] = rules.parallelMap {
-            $0.lint(file: file, regions: regions, benchmark: benchmark,
+            $0.lint(file: file, regions: regions, origins: origins, benchmark: benchmark,
                     storage: storage,
                     superfluousDisableCommandRule: superfluousDisableCommandRule,
                     globalConfiguration: configuration.globalConfiguration,
@@ -516,6 +554,15 @@ public struct CollectedLinter {
         let commands = file.commands
         return commands.enumerated().flatMap { index, command -> [StyleViolation] in
             guard command.action == .disable else { return [] }
+            if command.modifier == .previous {
+                let source = Location(file: file.path, line: command.line, character: command.range?.upperBound)
+                if regions.contains(where: {
+                    $0.contains(source) && ($0.disabledRuleIdentifiers.contains(.all) ||
+                        $0.disabledRuleIdentifiers.contains(superfluousRuleIdentifier))
+                }) {
+                    return []
+                }
+            }
             let line: Int
             switch command.modifier {
             case .previous: line = command.line - 1
@@ -556,7 +603,7 @@ public struct CollectedLinter {
         _ command: Command, id: RuleIdentifier, line: Int, following: ArraySlice<Command>
     ) -> Location {
         if command.modifier != nil {
-            return Location(file: file.path, line: line, character: .max)
+            return Location(file: file.path, line: line, character: .max - 1)
         }
         guard let enable = following.first(where: {
             $0.modifier == nil && $0.action == .enable && $0.ruleIdentifiers.contains(id)

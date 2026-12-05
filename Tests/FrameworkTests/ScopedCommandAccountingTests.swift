@@ -122,6 +122,39 @@ struct ScopedCommandAccountingTests {
         #expect(try lint(code, superfluous: true).map(\.ruleIdentifier) == ["superfluous_disable_command"])
     }
 
+    @Test(arguments: ["all", "superfluous_disable_command"])
+    func maskedScopedUnknownDoesNotLeakIntoFollowingLine(mask: String) throws {
+        let code = """
+            // swiftlint:disable typo
+            // swiftlint:disable:next \(mask) typo
+            let x = 0
+            """
+        let unknown = try lint(code, superfluous: true).filter { $0.reason.contains("typo") }
+        #expect(unknown.compactMap(\.location.line) == [1])
+    }
+
+    @Test(arguments: [("previous", 1), ("next", 3)])
+    func unmaskedScopedUnknownIsReportedOnTargetLine(modifier: String, line: Int) throws {
+        let code = """
+            let first = 0
+            // swiftlint:disable:\(modifier) typo
+            let last = 0
+            """
+        let unknown = try lint(code, superfluous: true).filter { $0.reason.contains("typo") }
+        #expect(unknown.compactMap(\.location.line) == [line])
+    }
+
+    @Test(arguments: ["all", "superfluous_disable_command"])
+    func unknownPreviousCommandRespectsSuppressionAtItsWrittenPosition(mask: String) throws {
+        let code = """
+            // swiftlint:disable \(mask)
+            // swiftlint:disable:previous typo
+            // swiftlint:enable \(mask)
+            """
+        let unknown = try lint(code, superfluous: true).filter { $0.reason.contains("typo") }
+        #expect(unknown.isEmpty)
+    }
+
     @Test
     func unknownRuleIsReportedOnceWhenAnotherRuleHasScopedDisable() throws {
         let code = """
