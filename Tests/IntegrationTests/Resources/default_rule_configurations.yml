@@ -177,6 +177,12 @@ cyclomatic_complexity:
   meta:
     opt-in: false
     correctable: false
+dependent_rule_message_expectation:
+  severity: warning
+  fixed_message_sources: []
+  meta:
+    opt-in: true
+    correctable: false
 deployment_target:
   severity: warning
   iOSApplicationExtension_deployment_target: 7.0
