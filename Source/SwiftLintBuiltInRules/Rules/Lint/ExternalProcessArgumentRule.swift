@@ -6,10 +6,9 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
     var configuration = ExternalProcessArgumentConfiguration()
 
     private static var exampleSettings: [String: any Sendable] {
-        [
-            "external_parameters": [["function": "main.forward(_:)", "parameter": "value"]],
-            "allowed_arguments": [["executable": "/usr/bin/printf", "index": 1]],
-        ]
+        let externalParameters: [[String: String]] = [["function": "main.forward(_:)", "parameter": "value"]]
+        let allowedArguments: [[String: any Sendable]] = [["executable": "/usr/bin/printf", "index": 1]]
+        return ["external_parameters": externalParameters, "allowed_arguments": allowedArguments]
     }
 
     static let description = RuleDescription(
