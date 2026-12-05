@@ -154,6 +154,14 @@ struct IndentationWidthRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct InsecurePackageDependencyTransportRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InsecurePackageDependencyTransportRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
