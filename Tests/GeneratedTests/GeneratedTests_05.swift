@@ -74,6 +74,14 @@ struct LegacyRandomRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LegacySNMPVersionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacySNMPVersionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersBracketsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersBracketsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineParametersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineParametersRule.description)
     }
 }
