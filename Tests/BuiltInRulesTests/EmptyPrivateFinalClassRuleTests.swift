@@ -61,6 +61,7 @@ struct EmptyPrivateFinalClassRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; private final class Marker {}\r\n"
         let result = EmptyPrivateFinalClassRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 33)
     }
 
