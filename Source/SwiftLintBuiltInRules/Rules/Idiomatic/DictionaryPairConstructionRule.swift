@@ -141,15 +141,15 @@ private struct PairReduction {
     }
 
     func reason(types: SourceKitExpressionTypes, bytes: [UInt8], path: URL, arguments: [String]) -> String? {
-        guard let keyType = types[key], PairTypes.integers.contains(keyType),
-              let valueType = types[value], PairTypes.scalars.contains(valueType),
+        guard let keyType = types[key], DictionaryPairEvidence.integers.contains(keyType),
+              let valueType = types[value], DictionaryPairEvidence.scalars.contains(valueType),
               types[source] == "Swift.Array<(\(keyType), \(valueType))>",
               let result = types[call], result == "Swift.Dictionary<\(keyType), \(valueType)>",
               reduce.refersToStandardLibrarySymbol(named: "reduce(into:_:)", in: path, compilerArguments: arguments),
               [write, lookup].allSatisfy({ $0.isStandardLookup(path: path, arguments: arguments) })
         else { return nil }
         let unique: Bool
-        if let literal = source.as(ArrayExprSyntax.self), let keys = literal.integerPairKeys {
+        if let literal = source.as(ArrayExprSyntax.self), let keys = DictionaryPairEvidence.integerKeys(literal) {
             unique = keys.count == Set(keys).count
         } else if let input = source.as(DeclReferenceExprSyntax.self),
                   input.baseName.symbol(path: path, arguments: arguments)?.kind == "source.lang.swift.ref.var.local" {
@@ -185,13 +185,6 @@ private struct PairReduction {
     }
 }
 
-private enum PairTypes {
-    static let integers = Set(["Int", "UInt"].flatMap { prefix in
-        ["", "8", "16", "32", "64", "128"].map { "Swift.\(prefix)\($0)" }
-    })
-    static let scalars = integers.union(["Swift.Bool", "Swift.Float", "Swift.Double"])
-}
-
 private struct IdentityPairMap {
     let outer: FunctionCallExprSyntax
     let constructor: TokenSyntax
@@ -212,7 +205,8 @@ private struct IdentityPairMap {
               }), let constructor = outer.dictionaryConstructor, let lookup = outer.onlyLookup
         else { return nil }
         if argument.label?.text == "uniqueKeysWithValues", outer.arguments.count == 1, outer.trailingClosure == nil,
-           let keys = source.as(ArrayExprSyntax.self)?.integerPairKeys, Set(keys).count == keys.count {
+           let keys = source.as(ArrayExprSyntax.self).flatMap(DictionaryPairEvidence.integerKeys),
+           Set(keys).count == keys.count {
             initializer = "init(uniqueKeysWithValues:)"
         } else if argument.label == nil,
                   (outer.arguments.count == 2 && outer.arguments.last?.label?.text == "uniquingKeysWith") ||
@@ -238,7 +232,8 @@ private struct IdentityPairMap {
               method.refersToStandardLibrarySymbol(named: "map(_:)", in: path, compilerArguments: arguments)
         else { return false }
         let pair = array.dropFirst("Swift.Array<(".count).dropLast(2).components(separatedBy: ", ")
-        guard pair.count == 2, PairTypes.integers.contains(pair[0]), PairTypes.scalars.contains(pair[1]),
+        guard pair.count == 2, DictionaryPairEvidence.integers.contains(pair[0]),
+              DictionaryPairEvidence.scalars.contains(pair[1]),
               result == "Swift.Dictionary<\(pair[0]), \(pair[1])>" else { return false }
 
         let cut = source.endPositionBeforeTrailingTrivia.utf8Offset..<mapped.endPositionBeforeTrailingTrivia.utf8Offset
@@ -343,20 +338,6 @@ private extension FunctionCallExprSyntax {
               lookup.arguments.onlyElement?.expression.is(DeclReferenceExprSyntax.self) == true
         else { return nil }
         return lookup
-    }
-}
-
-private extension ArrayExprSyntax {
-    var integerPairKeys: [UInt64]? {
-        var keys = [UInt64]()
-        for element in elements {
-            guard let pair = element.expression.as(TupleExprSyntax.self), pair.elements.count == 2,
-                  let first = pair.elements.first?.expression.as(IntegerLiteralExprSyntax.self),
-                  pair.elements.last?.expression.is(IntegerLiteralExprSyntax.self) == true,
-                  let key = UInt64(first.literal.text) else { return nil }
-            keys.append(key)
-        }
-        return keys
     }
 }
 
