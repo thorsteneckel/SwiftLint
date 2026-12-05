@@ -58,6 +58,14 @@ struct SuperfluousElseRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SuspiciousCharacterSetTrimRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SuspiciousCharacterSetTrimRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwitchCaseAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnhandledThrowingTaskRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
     }
 }

@@ -1193,6 +1193,12 @@ superfluous_else:
   meta:
     opt-in: true
     correctable: true
+suspicious_character_set_trim:
+  severity: warning
+  allowed_character_sets: []
+  meta:
+    opt-in: true
+    correctable: false
 switch_case_alignment:
   severity: warning
   indented_cases: false
