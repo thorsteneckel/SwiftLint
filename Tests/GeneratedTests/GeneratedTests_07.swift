@@ -82,6 +82,14 @@ struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct QuickDiscouragedPendingTestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(QuickDiscouragedPendingTestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RawValueForCamelCasedCodableEnumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RawValueForCamelCasedCodableEnumRule.description)
     }
 }

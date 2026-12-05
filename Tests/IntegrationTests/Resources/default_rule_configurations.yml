@@ -930,6 +930,11 @@ prefer_self_type_over_type_of_self:
   meta:
     opt-in: true
     correctable: true
+prefer_switch_for_literal_comparisons:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_type_checking:
   severity: warning
   meta:
