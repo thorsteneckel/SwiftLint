@@ -7,6 +7,15 @@ import Testing
 @Suite(.rulesRegistered)
 struct CompactShortFunctionSignatureRuleTests {
     @Test
+    func reportsPositionAfterUnicodeAndCRLF() {
+        let source = "// 😀\r\nfunc f(\r\n    a: Int\r\n) {}"
+        let result = CompactShortFunctionSignatureRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 6)
+    }
+
+    @Test
     func checksProjectedWidthInclusively() throws {
         let source = "func f(\n    a: Int\n) {}"
         let file = SwiftLintFile(contents: source)
