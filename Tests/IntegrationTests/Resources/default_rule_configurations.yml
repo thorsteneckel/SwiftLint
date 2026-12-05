@@ -113,6 +113,13 @@ comma_inheritance:
   meta:
     opt-in: true
     correctable: true
+comment_sentence_capitalization:
+  severity: warning
+  language: en
+  allowed_starts: []
+  meta:
+    opt-in: true
+    correctable: false
 comment_spacing:
   severity: warning
   meta:
