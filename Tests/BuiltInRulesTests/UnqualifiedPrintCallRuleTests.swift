@@ -72,6 +72,7 @@ struct UnqualifiedPrintCallRuleTests {
         let source = "// header\r\nfunc f() { let emoji = \"😀\"; print(\"hello\") }\r\n"
         let result = UnqualifiedPrintCallRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 30)
     }
 
