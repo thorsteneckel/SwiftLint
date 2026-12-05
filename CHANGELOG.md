@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `confusable_doc_comment_scalar` rule to detect
+  Unicode scalars resembling ASCII in Swift documentation comments.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
