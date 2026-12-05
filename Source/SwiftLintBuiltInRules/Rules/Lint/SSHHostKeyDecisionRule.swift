@@ -59,7 +59,9 @@ struct SSHHostKeyDecisionRule: AnalyzerRule {
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if node.name.text == "validateHostKey" { methods.append(node) }
+            if node.name.text == "validateHostKey" {
+                methods.append(node)
+            }
         }
     }
 }

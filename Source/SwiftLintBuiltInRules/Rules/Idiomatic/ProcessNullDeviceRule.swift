@@ -88,11 +88,15 @@ private func isProcess(_ expression: ExprSyntax) -> Bool {
 private func hasProcessBinding(_ name: String, before use: CodeBlockItemSyntax, in siblings: CodeBlockItemListSyntax)
     -> Bool {
     for prior in siblings.prefix(while: { $0.id != use.id }).reversed() {
-        if prior.item.is(IfConfigDeclSyntax.self) { return false }
+        if prior.item.is(IfConfigDeclSyntax.self) {
+            return false
+        }
         if let statement = prior.item.as(GuardStmtSyntax.self),
            statement.conditions.contains(where: {
                $0.condition.as(OptionalBindingConditionSyntax.self)?.pattern.trimmedDescription == name
-           }) { return false }
+           }) {
+            return false
+        }
         if let decl = prior.item.as(VariableDeclSyntax.self),
            let binding = decl.bindings.first(where: { binding in
                binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name

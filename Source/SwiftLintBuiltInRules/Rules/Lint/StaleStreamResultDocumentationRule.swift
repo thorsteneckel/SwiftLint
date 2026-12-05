@@ -107,7 +107,9 @@ private final class StreamResultProse: NSObject, XMLParserDelegate {
     }
 
     func parser(_: XMLParser, foundCharacters characters: String) {
-        if simpleParagraph { text += characters }
+        if simpleParagraph {
+            text += characters
+        }
     }
 
     func parser(_: XMLParser, didEndElement name: String, namespaceURI _: String?, qualifiedName _: String?) {

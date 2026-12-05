@@ -24,7 +24,9 @@ struct CompiledDocComment {
                 case .spaces, .tabs: break
                 case let .newlines(count), let .carriageReturns(count), let .carriageReturnLineFeeds(count):
                     newlines += count
-                    if newlines > 1 { break scan }
+                    if newlines > 1 {
+                        break scan
+                    }
                 case let .docLineComment(text) where !text.hasPrefix("////"),
                      let .docBlockComment(text) where !text.hasPrefix("/***"):
                     comments.append(Piece(text: text, start: offset))

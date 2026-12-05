@@ -153,7 +153,9 @@ struct PreferCompactMapForNilFilterRule: AnalyzerRule {
 private extension FunctionCallExprSyntax {
     var soleClosure: ClosureExprSyntax? {
         guard additionalTrailingClosures.isEmpty else { return nil }
-        if let trailingClosure { return arguments.isEmpty ? trailingClosure : nil }
+        if let trailingClosure {
+            return arguments.isEmpty ? trailingClosure : nil
+        }
         guard let argument = arguments.onlyElement, argument.label == nil else { return nil }
         return argument.expression.as(ClosureExprSyntax.self)
     }
@@ -161,8 +163,12 @@ private extension FunctionCallExprSyntax {
 
 private extension InfixOperatorExprSyntax {
     var comparedWithNil: ExprSyntax? {
-        if rightOperand.is(NilLiteralExprSyntax.self) { return leftOperand }
-        if leftOperand.is(NilLiteralExprSyntax.self) { return rightOperand }
+        if rightOperand.is(NilLiteralExprSyntax.self) {
+            return leftOperand
+        }
+        if leftOperand.is(NilLiteralExprSyntax.self) {
+            return rightOperand
+        }
         return nil
     }
 }
@@ -189,11 +195,17 @@ private extension ClosureExprSyntax {
     }
 
     func checksElement(_ value: ExprSyntax, dictionary: Bool) -> Bool {
-        if !dictionary { return namesParameter(value) }
+        if !dictionary {
+            return namesParameter(value)
+        }
         if let element = value.as(MemberAccessExprSyntax.self), let base = element.base,
-           ["value", "1"].contains(element.declName.baseName.text) { return namesParameter(base) }
+           ["value", "1"].contains(element.declName.baseName.text) {
+            return namesParameter(base)
+        }
         guard let name = value.as(DeclReferenceExprSyntax.self)?.baseName.text else { return false }
-        if signature == nil { return name == "$1" }
+        if signature == nil {
+            return name == "$1"
+        }
         guard let names = parameterNames, names.count == 2 else { return false }
         return names.last == name
     }

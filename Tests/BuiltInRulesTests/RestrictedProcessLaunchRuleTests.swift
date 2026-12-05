@@ -26,7 +26,9 @@ struct RestrictedProcessLaunchRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Application"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let policy = try RestrictedProcessLaunchRule(configuration: [
             "consumer_modules": ["Application"],
             "allowed_executables": ["/approved/tool"],

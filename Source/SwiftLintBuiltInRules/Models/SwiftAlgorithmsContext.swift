@@ -46,7 +46,9 @@ struct SwiftAlgorithmsContext {
         var hasAlgorithms = false
 
         override func visitPost(_ node: ImportDeclSyntax) {
-            if node.path.first?.name.text == "Algorithms" { hasAlgorithms = true }
+            if node.path.first?.name.text == "Algorithms" {
+                hasAlgorithms = true
+            }
         }
     }
 

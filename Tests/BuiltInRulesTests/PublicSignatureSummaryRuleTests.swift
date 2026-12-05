@@ -28,7 +28,9 @@ struct PublicSignatureSummaryRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let violations = PublicSignatureSummaryRule().validate(file: file, compilerArguments: args)
         #expect(violations.compactMap(\.location.line) == [3, 9])
     }

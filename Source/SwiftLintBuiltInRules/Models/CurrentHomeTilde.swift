@@ -27,7 +27,9 @@ struct CurrentHomeTilde {
         guard var value = constants.value(of: base, in: path, arguments: arguments, visited: &visited)
         else { return false }
         if let group = value.as(TupleExprSyntax.self), let only = group.elements.onlyElement,
-           only.label == nil, only.trailingComma == nil { value = only.expression }
+           only.label == nil, only.trailingComma == nil {
+            value = only.expression
+        }
         if let cast = value.as(AsExprSyntax.self), cast.questionOrExclamationMark == nil,
            let name = cast.type.lastToken(viewMode: .sourceAccurate),
            foundationString(name, named: "NSString", path: path, arguments: arguments) {

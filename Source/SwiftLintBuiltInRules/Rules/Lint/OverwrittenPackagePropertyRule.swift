@@ -33,7 +33,9 @@ private extension OverwrittenPackagePropertyRule {
             var packages = Set<String>()
             var previous: MemberAccessExprSyntax?
             for item in node.statements {
-                if let name = packageBinding(in: item, allowUnqualified: allowUnqualified) { packages.insert(name) }
+                if let name = packageBinding(in: item, allowUnqualified: allowUnqualified) {
+                    packages.insert(name)
+                }
                 let current = propertyAssignment(in: item, packages: packages)
                 if let previous, let current,
                    previous.base?.trimmedDescription == current.base?.trimmedDescription,
@@ -73,7 +75,9 @@ private extension OverwrittenPackagePropertyRule {
             case "name", "pkgConfig":
                 if let literal = value.as(StringLiteralExprSyntax.self), literal.segments.allSatisfy({
                     $0.is(StringSegmentSyntax.self)
-                }) { return member }
+                }) {
+                    return member
+                }
                 let clearsSetting = member.declName.baseName.text == "pkgConfig" && value.is(NilLiteralExprSyntax.self)
                 return clearsSetting ? member : nil
             case "dependencies", "products", "targets", "platforms", "providers":

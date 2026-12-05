@@ -175,7 +175,9 @@ private extension SIMDClampRule {
         var candidates = [Candidate]()
 
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
             return .visitChildren
         }
     }

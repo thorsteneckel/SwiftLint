@@ -71,9 +71,13 @@ private extension SingleOccurrenceRegexQuantifierRule {
                 } else {
                     guard bytes[index] == 91 else { return }  // [
                     index += 1
-                    if index < end, bytes[index] == 94 { index += 1 }  // ^
+                    if index < end, bytes[index] == 94 {
+                        index += 1
+                    }  // ^
                     let classStart = index
-                    while index < end, isASCIIAlphanumeric(bytes[index]) { index += 1 }
+                    while index < end, isASCIIAlphanumeric(bytes[index]) {
+                        index += 1
+                    }
                     guard index > classStart, index < end, bytes[index] == 93 else { return }  // ]
                     index += 1
                 }

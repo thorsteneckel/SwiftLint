@@ -65,7 +65,9 @@ struct ErrorAssertionSite {
         }
         return call.arguments.allSatisfy {
             let value = $0.expression
-            if let ref = value.as(DeclReferenceExprSyntax.self) { return immutable(ref.baseName) }
+            if let ref = value.as(DeclReferenceExprSyntax.self) {
+                return immutable(ref.baseName)
+            }
             return value.is(IntegerLiteralExprSyntax.self) || value.is(BooleanLiteralExprSyntax.self) ||
                 value.is(FloatLiteralExprSyntax.self) || value.is(NilLiteralExprSyntax.self) ||
                 value.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil
@@ -104,7 +106,9 @@ struct ErrorAssertionSite {
     ) -> Bool {
         for token in file.syntaxTree.tokens(viewMode: .sourceAccurate) where Identifier(token)?.name == name {
             if let owner = ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments),
-               owner.preciseIdentifier == usr { return owner.isPublicAPI }
+               owner.preciseIdentifier == usr {
+                return owner.isPublicAPI
+            }
         }
         guard let nominal = path.thrownSymbol(usr, arguments: arguments),
               let declaration = nominal.value["key.fully_annotated_decl"] as? String,
@@ -145,7 +149,9 @@ extension MacroExpansionExprSyntax {
         }
         guard let item = current?.as(CodeBlockItemSyntax.self), let list = item.parent?.as(CodeBlockItemListSyntax.self)
         else { return false }
-        if list.last?.id != item.id { return true }
+        if list.last?.id != item.id {
+            return true
+        }
         guard let function = list.parent?.as(CodeBlockSyntax.self)?.parent?.as(FunctionDeclSyntax.self)
         else { return false }
         return function.signature.returnClause == nil

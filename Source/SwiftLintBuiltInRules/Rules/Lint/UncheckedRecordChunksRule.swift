@@ -73,7 +73,9 @@ struct UncheckedRecordChunksRule: AnalyzerRule {
         var functions = [RecordFunction]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let function = RecordFunction(node) { functions.append(function) }
+            if let function = RecordFunction(node) {
+                functions.append(function)
+            }
         }
     }
 }

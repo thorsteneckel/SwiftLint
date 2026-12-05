@@ -71,7 +71,9 @@ struct RestrictedCatchScopeRule: AnalyzerRule {
         var clauses = [CatchClauseSyntax]()
 
         override func visitPost(_ node: CatchClauseSyntax) {
-            if !node.hasError { clauses.append(node) }
+            if !node.hasError {
+                clauses.append(node)
+            }
         }
     }
 }
@@ -97,7 +99,9 @@ private struct CatchDomainContext {
             if let function = node.as(FunctionDeclSyntax.self) {
                 return symbol(function.name)?.components.joined(separator: ".")
             }
-            if node.is(ClosureExprSyntax.self) || node.is(AccessorDeclSyntax.self) { return nil }
+            if node.is(ClosureExprSyntax.self) || node.is(AccessorDeclSyntax.self) {
+                return nil
+            }
             ancestor = node.parent
         }
         return nil
@@ -111,12 +115,16 @@ private struct CatchDomainContext {
         guard let item = clause.catchItems.onlyElement, item.whereClause == nil, let pattern = item.pattern
         else { return nil }
         let tokens = Array(pattern.tokens(viewMode: .sourceAccurate))
-        if tokens.map(\.text) == ["_"] { return Binding(name: "__swiftlintCaught", offset: nil, mutable: false) }
+        if tokens.map(\.text) == ["_"] {
+            return Binding(name: "__swiftlintCaught", offset: nil, mutable: false)
+        }
         var preservesIdentity = true
         if let cast = tokens.firstIndex(where: { ["as", "is"].contains($0.text) }) {
             guard let identity = identityAfterCast(tokens[(cast + 1)...]) else { return nil }
             preservesIdentity = identity == .swiftError
-            if cast == 0 { return Binding(name: "__swiftlintCaught", offset: nil, mutable: false) }
+            if cast == 0 {
+                return Binding(name: "__swiftlintCaught", offset: nil, mutable: false)
+            }
         }
         guard let first = tokens.first, ["let", "var"].contains(first.text),
               let identifier = tokens.dropFirst().first, identifier.parent?.is(IdentifierPatternSyntax.self) == true
@@ -184,7 +192,9 @@ private struct CatchDomainContext {
             } else if let test = condition.condition.as(ExprSyntax.self)?.as(IsExprSyntax.self) {
                 source = test.expression
                 type = test.type
-            } else { return false }
+            } else {
+                return false
+            }
             guard original(source, binding: binding), let token = type.lastToken(viewMode: .sourceAccurate),
                   let name = symbol(token)?.components.joined(separator: ".") else { return false }
             return accepted.contains(name)

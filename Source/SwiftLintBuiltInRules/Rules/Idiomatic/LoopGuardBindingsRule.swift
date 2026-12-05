@@ -69,11 +69,15 @@ struct LoopGuardBindingsRule: AnalyzerRule {
         var hasColumnLiteral = false
 
         override func visitPost(_ node: ForStmtSyntax) {
-            if let loop = GuardedIteration(node) { loops.append(loop) }
+            if let loop = GuardedIteration(node) {
+                loops.append(loop)
+            }
         }
 
         override func visitPost(_ node: MacroExpansionExprSyntax) {
-            if node.macroName.text == "column" { hasColumnLiteral = true }
+            if node.macroName.text == "column" {
+                hasColumnLiteral = true
+            }
         }
     }
 }
@@ -158,7 +162,9 @@ private struct GuardedIteration {
             selections.allSatisfy { offset, before in
                 guard let after = GuardSymbol(offset: moved(offset), path: virtual, arguments: inputs)
                 else { return false }
-                if let definition = before.localOffset { return after.localOffset == moved(definition) }
+                if let definition = before.localOffset {
+                    return after.localOffset == moved(definition)
+                }
                 return after.usr == before.usr
             }
         }
@@ -171,7 +177,9 @@ private final class GuardReferences: SyntaxVisitor {
     var hasNestedScope = false
 
     override func visitPost(_ node: DeclReferenceExprSyntax) {
-        if case .identifier = node.baseName.tokenKind { names.append(node) }
+        if case .identifier = node.baseName.tokenKind {
+            names.append(node)
+        }
     }
 
     override func visitPost(_ node: BinaryOperatorExprSyntax) { operators.append(node.operator) }

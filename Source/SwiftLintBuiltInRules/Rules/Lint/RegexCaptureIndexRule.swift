@@ -73,14 +73,22 @@ private func integerValue(_ expression: ExprSyntax) -> Int? {
 
 private func originatingCall(_ base: ExprSyntax) -> FunctionCallExprSyntax? {
     var current = base
-    while let next = underlyingExpression(current) { current = next }
+    while let next = underlyingExpression(current) {
+        current = next
+    }
     return current.as(FunctionCallExprSyntax.self)
 }
 
 private func underlyingExpression(_ expression: ExprSyntax) -> ExprSyntax? {
-    if let optional = expression.as(OptionalChainingExprSyntax.self) { return optional.expression }
-    if let forced = expression.as(ForceUnwrapExprSyntax.self) { return forced.expression }
-    if let attempt = expression.as(TryExprSyntax.self) { return attempt.expression }
+    if let optional = expression.as(OptionalChainingExprSyntax.self) {
+        return optional.expression
+    }
+    if let forced = expression.as(ForceUnwrapExprSyntax.self) {
+        return forced.expression
+    }
+    if let attempt = expression.as(TryExprSyntax.self) {
+        return attempt.expression
+    }
     if let tuple = expression.as(TupleExprSyntax.self), tuple.elements.count == 1 {
         return tuple.elements.first?.expression
     }
@@ -99,7 +107,9 @@ private func previousInitializer(of name: String,
                                  before use: CodeBlockItemSyntax,
                                  in siblings: CodeBlockItemListSyntax) -> ExprSyntax? {
     for previous in siblings.prefix(while: { $0.id != use.id }).reversed() {
-        if previous.item.is(IfConfigDeclSyntax.self) { return nil }
+        if previous.item.is(IfConfigDeclSyntax.self) {
+            return nil
+        }
         if let declaration = previous.item.as(VariableDeclSyntax.self),
            let binding = declaration.bindings.first(where: {
                $0.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name

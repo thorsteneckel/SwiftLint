@@ -24,7 +24,8 @@ struct UncheckedSendableStorage {
         for member in node.memberBlock.members {
             guard let variable = member.decl.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
                   variable.modifiers.allSatisfy({ ["private", "fileprivate", "internal", "package", "public"]
-                          .contains($0.name.text) }) else { return nil }
+                          .contains($0.name.text)
+                  }) else { return nil }
             for binding in variable.bindings {
                 guard binding.accessorBlock == nil, let initial = binding.initializer?.value,
                       let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier else { return nil }
@@ -96,7 +97,9 @@ struct UncheckedSendableStorage {
             "Swift.Double",
             "Swift.String",
         ]
-        if scalars.contains(type) { return true }
+        if scalars.contains(type) {
+            return true
+        }
         guard type.hasSuffix(">") else { return false }
         for outer in ["Swift.Array<", "Swift.Set<", "Swift.Dictionary<"] where type.hasPrefix(outer) {
             let arguments = type.dropFirst(outer.count).dropLast().split(separator: ",")

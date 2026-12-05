@@ -141,7 +141,9 @@ struct RedundantSyntaxNodeConversionRule: AnalyzerRule {
         var conversions = [Conversion]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let conversion = Conversion(node) { conversions.append(conversion) }
+            if let conversion = Conversion(node) {
+                conversions.append(conversion)
+            }
         }
     }
 }

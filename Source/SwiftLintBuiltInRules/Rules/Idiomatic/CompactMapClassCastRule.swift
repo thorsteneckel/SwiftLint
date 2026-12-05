@@ -81,11 +81,15 @@ struct CompactMapClassCastRule: AnalyzerRule {
         var classes = [Int: NativeClass]()
 
         override func visitPost(_ node: ClassDeclSyntax) {
-            if let type = NativeClass(node) { classes[node.name.positionAfterSkippingLeadingTrivia.utf8Offset] = type }
+            if let type = NativeClass(node) {
+                classes[node.name.positionAfterSkippingLeadingTrivia.utf8Offset] = type
+            }
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -112,7 +116,9 @@ private struct NativeClass {
         while let parent = current.parent {
             guard let reference = parent.classReference(in: path, arguments: arguments),
                   visited.insert(reference.offset).inserted, let next = classes[reference.offset] else { return false }
-            if reference.qualified == element { found = true }
+            if reference.qualified == element {
+                found = true
+            }
             current = next
         }
         return found

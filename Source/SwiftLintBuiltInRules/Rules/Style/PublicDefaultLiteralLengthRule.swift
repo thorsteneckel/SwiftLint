@@ -43,7 +43,9 @@ struct PublicDefaultLiteralLengthRule: AnalyzerRule {
         var symbols = [AbsolutePosition: ResolvedSymbolPath]()
         func resolve(_ token: TokenSyntax) -> ResolvedSymbolPath? {
             let position = token.positionAfterSkippingLeadingTrivia
-            if let cached = symbols[position] { return cached }
+            if let cached = symbols[position] {
+                return cached
+            }
             let symbol = ResolvedSymbolPath(at: token, in: path, compilerArguments: compilerArguments)
             symbols[position] = symbol
             return symbol

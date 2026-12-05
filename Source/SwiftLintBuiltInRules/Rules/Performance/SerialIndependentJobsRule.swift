@@ -100,7 +100,9 @@ struct SerialIndependentJobsRule: AnalyzerRule {
         }
 
         private static func callee(_ call: FunctionCallExprSyntax) -> TokenSyntax? {
-            if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self) { return reference.baseName }
+            if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self) {
+                return reference.baseName
+            }
             guard let member = call.calledExpression.as(MemberAccessExprSyntax.self),
                   member.base?.as(DeclReferenceExprSyntax.self)?.baseName.tokenKind == .keyword(.self)
             else { return nil }
@@ -112,7 +114,9 @@ struct SerialIndependentJobsRule: AnalyzerRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: ForStmtSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

@@ -78,7 +78,9 @@ struct WildcardListenerAddressRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let label = node.arguments.first?.label, ["using", "host"].contains(label.text) { calls.append(node) }
+            if let label = node.arguments.first?.label, ["using", "host"].contains(label.text) {
+                calls.append(node)
+            }
         }
     }
 
@@ -124,7 +126,9 @@ struct WildcardListenerAddressRule: AnalyzerRule {
             else { return false }
             var preceding = list[..<index].reversed().makeIterator()
             guard let previous = preceding.next() else { return false }
-            if declares(previous, at: binding.offset) { return true }
+            if declares(previous, at: binding.offset) {
+                return true
+            }
             guard let assignment = previous.item.as(InfixOperatorExprSyntax.self),
                   assignment.operator.is(AssignmentExprSyntax.self),
                   let member = assignment.leftOperand.as(MemberAccessExprSyntax.self),
@@ -146,7 +150,9 @@ struct WildcardListenerAddressRule: AnalyzerRule {
 
         private func standaloneItem(_ call: FunctionCallExprSyntax) -> CodeBlockItemSyntax? {
             var ancestor = Syntax(call).parent
-            while let node = ancestor, !node.is(CodeBlockItemSyntax.self) { ancestor = node.parent }
+            while let node = ancestor, !node.is(CodeBlockItemSyntax.self) {
+                ancestor = node.parent
+            }
             guard let item = ancestor?.as(CodeBlockItemSyntax.self) else { return nil }
             let value: ExprSyntax?
             if let assignment = item.item.as(InfixOperatorExprSyntax.self),

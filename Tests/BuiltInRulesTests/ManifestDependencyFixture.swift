@@ -31,7 +31,9 @@ func manifestDependencyFixture(_ source: String, name: String = "Package.swift")
         "6.0.0",
     ]
     let sdk = sdkPath()
-    if !sdk.isEmpty { arguments.append(contentsOf: ["-sdk", sdk]) }
+    if !sdk.isEmpty {
+        arguments.append(contentsOf: ["-sdk", sdk])
+    }
     return (file, arguments)
 }
 #endif

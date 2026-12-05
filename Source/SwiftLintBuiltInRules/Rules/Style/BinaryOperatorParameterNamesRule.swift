@@ -53,12 +53,16 @@ private extension BinaryOperatorParameterNamesRule {
                 guard name.presence == .present, case .identifier = name.tokenKind else { continue }
                 let raw = name.text
                 let spelling = raw.hasPrefix("`") && raw.hasSuffix("`") ? String(raw.dropFirst().dropLast()) : raw
-                if spelling != expected { violations.append(name.positionAfterSkippingLeadingTrivia) }
+                if spelling != expected {
+                    violations.append(name.positionAfterSkippingLeadingTrivia)
+                }
             }
         }
 
         private func hasExcludedContext(_ node: FunctionDeclSyntax) -> Bool {
-            if !node.attributes.isEmpty { return true }
+            if !node.attributes.isEmpty {
+                return true
+            }
             var ancestor = node.parent
             while let current = ancestor {
                 if current.is(ProtocolDeclSyntax.self) || current.is(MacroExpansionExprSyntax.self) ||

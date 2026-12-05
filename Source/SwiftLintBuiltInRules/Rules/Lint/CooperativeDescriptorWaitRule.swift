@@ -63,7 +63,9 @@ struct CooperativeDescriptorWaitRule: AnalyzerRule {
                 return value != 0
             }
             guard call.arguments.count == 5 else { return false }
-            if timeout.is(NilLiteralExprSyntax.self) { return true }
+            if timeout.is(NilLiteralExprSyntax.self) {
+                return true
+            }
             guard let pointer = timeout.as(InOutExprSyntax.self)?.expression.as(DeclReferenceExprSyntax.self)?.baseName,
                   let value = freshTimeval(pointer, call: call),
                   let seconds = value.arguments.first, seconds.label?.text == "tv_sec",
@@ -75,7 +77,9 @@ struct CooperativeDescriptorWaitRule: AnalyzerRule {
 
         private func freshTimeval(_ pointer: TokenSyntax, call: FunctionCallExprSyntax) -> FunctionCallExprSyntax? {
             var node = call.parent
-            while let current = node, !current.is(CodeBlockItemSyntax.self) { node = current.parent }
+            while let current = node, !current.is(CodeBlockItemSyntax.self) {
+                node = current.parent
+            }
             guard let item = node?.as(CodeBlockItemSyntax.self),
                   let list = item.parent?.as(CodeBlockItemListSyntax.self),
                   let index = list.index(of: item), index != list.startIndex,
@@ -118,7 +122,9 @@ struct CooperativeDescriptorWaitRule: AnalyzerRule {
         }
 
         private func isStandardSign(_ prefix: PrefixOperatorExprSyntax) -> Bool {
-            if resolved(prefix.operator)?.components.first == "Swift" { return true }
+            if resolved(prefix.operator)?.components.first == "Swift" {
+                return true
+            }
             guard prefix.operator.text == "-", prefix.expression.is(IntegerLiteralExprSyntax.self) else { return false }
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(prefix.operator.positionAfterSkippingLeadingTrivia),

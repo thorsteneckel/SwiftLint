@@ -81,7 +81,9 @@ struct PreferredStringMethodRule: AnalyzerRule {
             while let node = ancestor {
                 if let function = node.as(FunctionDeclSyntax.self), function.name.text == preferred.name {
                     let owner = ResolvedSymbolPath(at: function.name, in: path, compilerArguments: arguments)
-                    if owner == nil || owner?.components.joined(separator: ".") == preferred.path { return true }
+                    if owner == nil || owner?.components.joined(separator: ".") == preferred.path {
+                        return true
+                    }
                 }
                 ancestor = node.parent
             }
@@ -127,9 +129,13 @@ struct PreferredStringMethodRule: AnalyzerRule {
             for (index, argument) in call.arguments.enumerated().reversed() {
                 let label = pair.preferred.labels[index]
                 guard (argument.label?.text ?? "_") == pair.original.labels[index] else { return nil }
-                if label == pair.original.labels[index] { continue }
+                if label == pair.original.labels[index] {
+                    continue
+                }
                 if let old = argument.label, let colon = argument.colon {
-                    if label == "_" { replace(colon, with: "") }
+                    if label == "_" {
+                        replace(colon, with: "")
+                    }
                     replace(old, with: label == "_" ? "" : label)
                 } else {
                     let start = argument.expression.positionAfterSkippingLeadingTrivia.utf8Offset

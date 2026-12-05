@@ -47,7 +47,9 @@ struct NamedRegexMatchCapturesRule: AnalyzerRule {
         let context = Context(path: path, arguments: compilerArguments, constants: visitor.constants)
         var groups = [Origin: Set<Int>]()
         for access in visitor.accesses {
-            if let origin = context.origin(of: access) { groups[origin, default: []].insert(access.index) }
+            if let origin = context.origin(of: access) {
+                groups[origin, default: []].insert(access.index)
+            }
         }
         let positions = Set(groups.compactMap { origin, indices in indices.count > 1 ? origin.pattern : nil })
         return positions.sorted().map {

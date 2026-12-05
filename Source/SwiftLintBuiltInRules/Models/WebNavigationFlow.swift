@@ -10,14 +10,18 @@ struct WebNavigationFlow {
     private enum Truth { case matches, differs, unknown }
 
     func allowed(in body: CodeBlockItemListSyntax) -> TokenSyntax? {
-        if case let .allowed(token) = scan(body) { return token }
+        if case let .allowed(token) = scan(body) {
+            return token
+        }
         return nil
     }
 
     private func scan(_ body: CodeBlockItemListSyntax) -> Result {
         for item in body {
             let result = statement(item)
-            if case .proceed = result { continue }
+            if case .proceed = result {
+                continue
+            }
             return result
         }
         return .proceed
@@ -38,11 +42,15 @@ struct WebNavigationFlow {
             guard let expr = exit.expression else { return .stop }
             return submission(expr)
         }
-        if let expression = item.item.as(ExprSyntax.self) { return submission(expression) }
+        if let expression = item.item.as(ExprSyntax.self) {
+            return submission(expression)
+        }
         if let variable = item.item.as(VariableDeclSyntax.self), variable.bindingSpecifier.tokenKind == .keyword(.let),
            let value = variable.bindings.onlyElement?.initializer?.value,
            symbols.projection(value, action: decision.action) != nil || symbols.literal(value) != nil ||
-            strings(value) != nil { return .proceed }
+            strings(value) != nil {
+            return .proceed
+        }
         return .stop
     }
 
@@ -51,8 +59,12 @@ struct WebNavigationFlow {
         case .matches:
             return scan(branch.body.statements)
         case .differs:
-            if let other = branch.elseBody?.as(CodeBlockSyntax.self) { return scan(other.statements) }
-            if let next = branch.elseBody?.as(IfExprSyntax.self) { return branchResult(next) }
+            if let other = branch.elseBody?.as(CodeBlockSyntax.self) {
+                return scan(other.statements)
+            }
+            if let next = branch.elseBody?.as(IfExprSyntax.self) {
+                return branchResult(next)
+            }
             return .proceed
         case .unknown:
             return .stop

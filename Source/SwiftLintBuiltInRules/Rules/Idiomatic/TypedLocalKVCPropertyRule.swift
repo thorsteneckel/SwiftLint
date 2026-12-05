@@ -71,6 +71,8 @@ private final class LocalKVCVisitor: SyntaxVisitor {
     override func visitPost(_ node: ExtensionDeclSyntax) { extensions.append(node) }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
-        if let match = LocalKVCAccess(node) { candidates.append(match) }
+        if let match = LocalKVCAccess(node) {
+            candidates.append(match)
+        }
     }
 }

@@ -49,9 +49,13 @@ struct UnchangedInoutReductionRule: AnalyzerRule {
         guard closure.tokens(viewMode: .sourceAccurate).allSatisfy({
             !$0.leadingTrivia.containsComments && !$0.trailingTrivia.containsComments
         }) else { return false }
-        if closure.statements.isEmpty { return true }
+        if closure.statements.isEmpty {
+            return true
+        }
         guard let item = closure.statements.onlyElement?.item else { return false }
-        if let statement = item.as(ReturnStmtSyntax.self) { return statement.expression == nil }
+        if let statement = item.as(ReturnStmtSyntax.self) {
+            return statement.expression == nil
+        }
         guard let sequence = item.as(SequenceExprSyntax.self) else { return false }
         var elements = Array(sequence.elements)[...]
         if elements.first?.is(DiscardAssignmentExprSyntax.self) == true,

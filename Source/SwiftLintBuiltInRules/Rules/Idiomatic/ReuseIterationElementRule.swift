@@ -155,7 +155,9 @@ private extension ReuseIterationElementRule {
             guard binding.utf8Offset < start, end <= bytes.count else { return nil }
             var preview = bytes
             preview.replaceSubrange(start..<end, with: name.utf8)
-            if wildcard { preview.replaceSubrange(binding.utf8Offset...binding.utf8Offset, with: name.utf8) }
+            if wildcard {
+                preview.replaceSubrange(binding.utf8Offset...binding.utf8Offset, with: name.utf8)
+            }
             let offset = start + (wildcard ? name.utf8.count - 1 : 0)
             guard let source = String(bytes: preview, encoding: .utf8) else { return nil }
             let token = TokenSyntax.identifier(name, leadingTrivia: .spaces(offset))
@@ -174,11 +176,15 @@ private extension ReuseIterationElementRule {
             guard let loop = Loop(node) else { return }
             for statement in node.body.statements {
                 if let result = statement.item.as(ReturnStmtSyntax.self)?.expression,
-                   let read = Read(result, loop: loop) { candidates.append(read) }
+                   let read = Read(result, loop: loop) {
+                    candidates.append(read)
+                }
                 if let variable = statement.item.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
                    variable.modifiers.isEmpty, let binding = variable.bindings.onlyElement,
                    binding.accessorBlock == nil, let value = binding.initializer?.value,
-                   let read = Read(value, loop: loop) { candidates.append(read) }
+                   let read = Read(value, loop: loop) {
+                    candidates.append(read)
+                }
             }
         }
     }

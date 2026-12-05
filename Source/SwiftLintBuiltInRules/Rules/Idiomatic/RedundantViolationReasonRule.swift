@@ -60,7 +60,9 @@ struct RedundantViolationReasonRule: AnalyzerRule {
         guard let file = info["key.filepath"] as? String, let offset = info["key.offset"] as? Int64,
               file.hasSuffix(".swift"), offset >= 0 else { return false }
         let key = file + "#" + String(offset)
-        if let result = cache[key] { return result }
+        if let result = cache[key] {
+            return result
+        }
         let source = try? String(contentsOf: URL(fileURLWithPath: file), encoding: .utf8)
         let token = source.flatMap { Parser.parse(source: $0).token(at: AbsolutePosition(utf8Offset: Int(offset))) }
         let body = token?.parent?.as(InitializerDeclSyntax.self)?.body
@@ -123,7 +125,9 @@ struct RedundantViolationReasonRule: AnalyzerRule {
                base.trimmedDescription == description.trimmedDescription,
                let field = ResolvedSymbolPath(at: member.declName.baseName, in: path, compilerArguments: arguments),
                field.components == ["SwiftLintCore", "RuleDescription", "description"],
-               Self.isStable(description, path: path, arguments: arguments) { return true }
+               Self.isStable(description, path: path, arguments: arguments) {
+                return true
+            }
             var seen = Set<Int>()
             guard let literal = constants.value(of: value, in: path, arguments: arguments, visited: &seen)?
                 .as(StringLiteralExprSyntax.self)?.representedLiteralValue else { return false }
@@ -146,7 +150,8 @@ struct RedundantViolationReasonRule: AnalyzerRule {
                   info["key.usr"] as? String == "s:13SwiftLintCore15RuleDescriptionV",
                   let secondary = info["key.secondary_symbols"] as? [Info],
                   let initializer = secondary.filter({ $0["key.kind"] as? String ==
-                      "source.lang.swift.ref.function.constructor" }).onlyElement else { return false }
+                      "source.lang.swift.ref.function.constructor"
+                  }).onlyElement else { return false }
             let prefix = "init(identifier:name:description:rationale:kind:"
             return initializer["key.modulename"] as? String == "SwiftLintCore" &&
                 (initializer["key.name"] as? String)?.hasPrefix(prefix) == true
@@ -156,7 +161,9 @@ struct RedundantViolationReasonRule: AnalyzerRule {
             let token: TokenSyntax
             if let reference = expression.as(DeclReferenceExprSyntax.self) {
                 token = reference.baseName
-                if ["Self", "self"].contains(token.text) { return true }
+                if ["Self", "self"].contains(token.text) {
+                    return true
+                }
             } else if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base,
                       isStable(base, path: path, arguments: arguments) {
                 token = member.declName.baseName
@@ -168,7 +175,9 @@ struct RedundantViolationReasonRule: AnalyzerRule {
             )
             guard let info = try? request.sendIfNotDisabled(), let kind = info["key.kind"] as? String
             else { return false }
-            if ["struct", "class", "enum"].contains(where: { kind == "source.lang.swift.ref." + $0 }) { return true }
+            if ["struct", "class", "enum"].contains(where: { kind == "source.lang.swift.ref." + $0 }) {
+                return true
+            }
             let declaration = info["key.annotated_decl"] as? String ?? ""
             return declaration.hasPrefix("<Declaration>let ") || declaration.hasPrefix("<Declaration>static let ")
         }
@@ -194,7 +203,9 @@ struct RedundantViolationReasonRule: AnalyzerRule {
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let call = Call(node) { calls.append(call) }
+            if let call = Call(node) {
+                calls.append(call)
+            }
         }
     }
 }

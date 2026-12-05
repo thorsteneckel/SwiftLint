@@ -118,12 +118,16 @@ struct BufferedFileLines {
         ) else { return false }
         if let reduction, !reduction.refersToSystemSymbol(
             named: "reduce(into:_:)", inModules: ["Swift", "_Concurrency"], in: path, compilerArguments: args
-        ) { return false }
+        ) {
+            return false
+        }
         return verifies(symbols: symbols, bytes: bytes)
     }
 
     private static func emptyInitializer(_ expression: ExprSyntax) -> Bool {
-        if let literal = expression.as(ArrayExprSyntax.self) { return literal.elements.isEmpty }
+        if let literal = expression.as(ArrayExprSyntax.self) {
+            return literal.elements.isEmpty
+        }
         guard let call = expression.as(FunctionCallExprSyntax.self), call.arguments.isEmpty,
               call.trailingClosure == nil,
               let type = call.calledExpression.as(ArrayExprSyntax.self), type.elements.count == 1 else { return false }

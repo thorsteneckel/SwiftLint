@@ -68,12 +68,18 @@ struct EnumKeyedOptionsRule: AnalyzerRule {
         var hasGeneratedUses = false
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let function = OptionsFunction(node) { functions.append(function) }
-            if node.name.text == "==" { hasGeneratedUses = true }
+            if let function = OptionsFunction(node) {
+                functions.append(function)
+            }
+            if node.name.text == "==" {
+                hasGeneratedUses = true
+            }
         }
 
         override func visitPost(_ node: EnumDeclSyntax) {
-            if let schema = OptionSchema(node) { schemas.append(schema) }
+            if let schema = OptionSchema(node) {
+                schemas.append(schema)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
@@ -91,7 +97,9 @@ struct EnumKeyedOptionsRule: AnalyzerRule {
         override func visitPost(_: MacroExpansionDeclSyntax) { hasGeneratedUses = true }
 
         override func visitPost(_ node: AttributeSyntax) {
-            if node.parent?.parent?.is(ImportDeclSyntax.self) != true { hasGeneratedUses = true }
+            if node.parent?.parent?.is(ImportDeclSyntax.self) != true {
+                hasGeneratedUses = true
+            }
         }
     }
 }
@@ -126,7 +134,9 @@ private struct OptionSchema {
                 cases[value.name.text] = value.name
             }
         }
-        if cases.count < 2 { return nil }
+        if cases.count < 2 {
+            return nil
+        }
     }
 }
 

@@ -79,7 +79,9 @@ struct PreferShortCircuitOrRule: AnalyzerRule {
 private extension ExprSyntax {
     var immutableBinding: Syntax? {
         if let element = `as`(TupleExprSyntax.self)?.elements.onlyElement, element.label == nil,
-           element.trailingComma == nil { return element.expression.immutableBinding }
+           element.trailingComma == nil {
+            return element.expression.immutableBinding
+        }
         guard let name = `as`(DeclReferenceExprSyntax.self)?.baseName, let identifier = Identifier(name)
         else { return nil }
         for result in lookup(identifier) {

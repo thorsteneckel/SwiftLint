@@ -78,7 +78,9 @@ private extension PublicAPIEdgeUnderscoreRule {
     static func isAtFileScope(_ declaration: DeclSyntax) -> Bool {
         var current = declaration.parent
         while let node = current {
-            if node.is(SourceFileSyntax.self) { return true }
+            if node.is(SourceFileSyntax.self) {
+                return true
+            }
             guard node.is(CodeBlockItemSyntax.self) || node.is(CodeBlockItemListSyntax.self) ||
                 node.is(IfConfigClauseSyntax.self) || node.is(IfConfigClauseListSyntax.self) ||
                 node.is(IfConfigDeclSyntax.self) else { return false }

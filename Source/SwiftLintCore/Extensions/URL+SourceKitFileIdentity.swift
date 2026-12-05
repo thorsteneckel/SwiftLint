@@ -6,7 +6,9 @@ public extension URL {
     func matchesSourceKitFilePath(_ sourceKitPath: String?) -> Bool {
         guard let sourceKitPath else { return false }
         let requestedPath = filepath
-        if sourceKitPath == requestedPath { return true }
+        if sourceKitPath == requestedPath {
+            return true
+        }
         guard FileManager.default.fileExists(atPath: requestedPath),
               FileManager.default.fileExists(atPath: sourceKitPath) else { return false }
         // NSString also normalizes the macOS /var and /private/var aliases.

@@ -99,7 +99,9 @@ struct InvariantDictionaryLoopKeyRule: AnalyzerRule {
         var assignments = [Assignment]()
 
         override func visitPost(_ loop: ForStmtSyntax) {
-            if let assignment = Assignment(loop) { assignments.append(assignment) }
+            if let assignment = Assignment(loop) {
+                assignments.append(assignment)
+            }
         }
     }
 }
@@ -149,7 +151,9 @@ private struct Multiplicity {
         sequence = loop.sequence
         let definition = sequence.constantBinding?.initializer?.value ?? sequence
         if let literal = definition.as(ArrayExprSyntax.self), literal.elements.count >= 2,
-           literal.elements.allSatisfy(\.expression.isSimpleLiteral) { return }
+           literal.elements.allSatisfy(\.expression.isSimpleLiteral) {
+            return
+        }
         if let comparison = definition.as(InfixOperatorExprSyntax.self),
            let token = comparison.operator.as(BinaryOperatorExprSyntax.self)?.operator,
            let lower = comparison.leftOperand.as(IntegerLiteralExprSyntax.self)?.representedLiteralValue,
@@ -215,7 +219,9 @@ private extension ExprSyntax {
     }
 
     func isStableKey(before loop: ForStmtSyntax) -> Bool {
-        if isSimpleLiteral || isPlainParameter { return true }
+        if isSimpleLiteral || isPlainParameter {
+            return true
+        }
         guard let constantBinding else { return false }
         return constantBinding.positionAfterSkippingLeadingTrivia < loop.positionAfterSkippingLeadingTrivia
     }

@@ -68,7 +68,9 @@ struct GuardedStringAffixRemovalRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: IfExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -139,7 +141,9 @@ private extension GuardedStringAffixRemovalRule {
         private static func returnedSlice(_ node: IfExprSyntax) -> SubscriptCallExprSyntax? {
             guard let statement = node.body.statements.onlyElement?.item.as(ReturnStmtSyntax.self),
                   let value = statement.expression else { return nil }
-            if let slice = value.as(SubscriptCallExprSyntax.self) { return slice }
+            if let slice = value.as(SubscriptCallExprSyntax.self) {
+                return slice
+            }
             guard let call = value.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
                   let argument = call.arguments.onlyElement, argument.label == nil else { return nil }
             return argument.expression.as(SubscriptCallExprSyntax.self)
@@ -183,7 +187,9 @@ private extension GuardedStringAffixRemovalRule {
         case binding(TokenSyntax)
 
         var variable: TokenSyntax? {
-            if case let .binding(token) = self { return token }
+            if case let .binding(token) = self {
+                return token
+            }
             return nil
         }
 

@@ -44,7 +44,9 @@ struct FilePathIsAbsoluteRule: AnalyzerRule {
         let bytes = Array(file.contents.utf8)
         return finder.candidates.compactMap { candidate in
             // SourceKit can elide the constructor range of a FilePath initialized from a literal.
-            if let receiver = types[candidate.path], receiver != "System.FilePath" { return nil }
+            if let receiver = types[candidate.path], receiver != "System.FilePath" {
+                return nil
+            }
             guard types[candidate.expression] == "Swift.Bool",
                   candidate.symbols.allSatisfy({ token, names in
                       ResolvedSymbolPath(at: token, in: path, compilerArguments: compilerArguments,

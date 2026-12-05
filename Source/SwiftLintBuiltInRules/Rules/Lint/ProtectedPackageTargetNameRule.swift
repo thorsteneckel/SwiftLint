@@ -68,7 +68,9 @@ struct ProtectedPackageTargetNameRule: AnalyzerRule {
                 guard declaration.bindingSpecifier.tokenKind == .keyword(.let), declaration.attributes.isEmpty,
                       declaration.bindings.allSatisfy({ $0.accessorBlock == nil }) else { return false }
                 for binding in declaration.bindings {
-                    if let expression = binding.initializer?.value { visitor.walk(expression) }
+                    if let expression = binding.initializer?.value {
+                        visitor.walk(expression)
+                    }
                 }
             }
             return !visitor.hasDynamicCode && visitor.references.allSatisfy {

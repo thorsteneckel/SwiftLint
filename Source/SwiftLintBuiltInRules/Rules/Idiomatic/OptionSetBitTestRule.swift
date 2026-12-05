@@ -55,11 +55,15 @@ struct OptionSetBitTestRule: AnalyzerRule {
         var hasExtensions = false
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
 
         override func visitPost(_ node: StructDeclSyntax) {
-            if let options = LocalOptions(node) { fields[options.rawOffset] = options }
+            if let options = LocalOptions(node) {
+                fields[options.rawOffset] = options
+            }
         }
 
         override func visitPost(_: ExtensionDeclSyntax) { hasExtensions = true }
@@ -94,7 +98,8 @@ private struct LocalOptions {
             guard raw == nil, let identifier = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
                   identifier.text == "rawValue", binding.initializer == nil,
                   variable.modifiers.allSatisfy({ ["private", "fileprivate", "internal", "package", "public"]
-                          .contains($0.name.text) }) else { return nil }
+                          .contains($0.name.text)
+                  }) else { return nil }
             raw = identifier
         }
         guard let raw else { return nil }

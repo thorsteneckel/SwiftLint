@@ -179,7 +179,9 @@ private extension OrderIndependentSetIterationRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: ForStmtSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

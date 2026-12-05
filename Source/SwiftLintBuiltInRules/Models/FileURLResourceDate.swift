@@ -90,7 +90,9 @@ private struct ResourceDateQuery {
     }
 
     private static func operation(_ item: CodeBlockItemSyntax) -> TryExprSyntax? {
-        if let direct = item.item.as(TryExprSyntax.self) { return direct }
+        if let direct = item.item.as(TryExprSyntax.self) {
+            return direct
+        }
         guard let assignment = item.item.as(InfixOperatorExprSyntax.self),
               assignment.operator.is(AssignmentExprSyntax.self),
               assignment.leftOperand.is(DiscardAssignmentExprSyntax.self) else { return nil }
@@ -135,6 +137,8 @@ private final class DateQueryVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: ReturnStmtSyntax) {
-        if let candidate = ResourceDateQuery(node) { candidates.append(candidate) }
+        if let candidate = ResourceDateQuery(node) {
+            candidates.append(candidate)
+        }
     }
 }

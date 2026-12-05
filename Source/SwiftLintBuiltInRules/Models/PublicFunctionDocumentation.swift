@@ -32,7 +32,9 @@ struct PublicFunctionDocumentation {
             for decl in ancestors {
                 let attributes = decl.asProtocol((any WithAttributesSyntax).self)?.attributes
                 let names = attributes?.compactMap { $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription }
-                if names?.contains("_spi") == true { return nil }
+                if names?.contains("_spi") == true {
+                    return nil
+                }
                 if let ext = decl.as(ExtensionDeclSyntax.self) {
                     guard let owner = ext.extendedType.as(IdentifierTypeSyntax.self)?.name,
                           let graph = lookup(owner, at: path, arguments: arguments),
@@ -90,7 +92,9 @@ private extension PublicFunctionDocumentation {
             let type = node.signature.returnClause?.type
             let name = type?.as(IdentifierTypeSyntax.self)?.name ?? type?.as(MemberTypeSyntax.self)?.name
             let isVoid = type == nil || type?.as(TupleTypeSyntax.self)?.elements.isEmpty == true
-            if returnNames.contains(name?.text ?? (isVoid ? "Void" : "")) { functions.append(node) }
+            if returnNames.contains(name?.text ?? (isVoid ? "Void" : "")) {
+                functions.append(node)
+            }
             return .skipChildren
         }
 

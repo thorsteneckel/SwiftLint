@@ -78,7 +78,9 @@ struct PrivateStaticHelperRule: AnalyzerRule {
         var hasMacro = false
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let helper = Helper(node) { helpers.append(helper) }
+            if let helper = Helper(node) {
+                helpers.append(helper)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
@@ -101,8 +103,12 @@ struct PrivateStaticHelperRule: AnalyzerRule {
         override func visitPost(_: MacroExpansionDeclSyntax) { hasMacro = true }
 
         override func visitPost(_ node: AttributeSyntax) {
-            if node.parent?.parent?.is(AttributedTypeSyntax.self) == true { return }
-            if node.parent?.parent?.is(ImportDeclSyntax.self) == true { return }
+            if node.parent?.parent?.is(AttributedTypeSyntax.self) == true {
+                return
+            }
+            if node.parent?.parent?.is(ImportDeclSyntax.self) == true {
+                return
+            }
             hasMacro = true
         }
     }
@@ -127,7 +133,9 @@ private struct Helper {
                   type.inheritanceClause == nil, type.genericParameterClause == nil,
                   type.modifiers.contains(keyword: .final) {
             owner = type.name.text
-        } else { return nil }
+        } else {
+            return nil
+        }
         var names = [String: Int]()
         for param in function.signature.parameterClause.parameters {
             guard param.attributes.isEmpty, param.modifiers.isEmpty, param.defaultValue == nil, param.ellipsis == nil,
@@ -230,7 +238,9 @@ private struct ScalarOperation {
                   let arg = call.arguments.onlyElement, arg.label == nil {
             operation = member.declName.baseName
             operands = [base, arg.expression]
-        } else { return nil }
+        } else {
+            return nil
+        }
         var locals = [TokenSyntax]()
         for operand in operands {
             if let ref = operand.as(DeclReferenceExprSyntax.self)?.baseName, parameters[ref.text] != nil {
@@ -269,7 +279,9 @@ private extension DeclReferenceExprSyntax {
               call.parent?.is(CodeBlockItemSyntax.self) == true || call.parent?.is(ReturnStmtSyntax.self) == true
         else { return nil }
         for ancestor in sequence(first: Syntax(call), next: \.parent) {
-            if ancestor.is(ClosureExprSyntax.self) || ancestor.is(DeferStmtSyntax.self) { return nil }
+            if ancestor.is(ClosureExprSyntax.self) || ancestor.is(DeferStmtSyntax.self) {
+                return nil
+            }
             if let function = ancestor.as(FunctionDeclSyntax.self) {
                 guard function.parent?.is(MemberBlockItemSyntax.self) == true else { return nil }
                 return edit

@@ -82,7 +82,9 @@ struct FreshLockForSharedStateRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = ParallelMutation(node) { candidates.append(candidate) }
+            if let candidate = ParallelMutation(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

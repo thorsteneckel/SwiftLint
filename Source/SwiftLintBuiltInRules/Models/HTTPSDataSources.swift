@@ -51,7 +51,9 @@ struct HTTPSDataSources {
     }
 
     func isExternalData(_ bytes: ExprSyntax, configured: Set<String>) -> Bool {
-        if isNetworkData(bytes) { return true }
+        if isNetworkData(bytes) {
+            return true
+        }
         guard !configured.isEmpty else { return false }
         var current = bytes
         var visited = Set<Int>()
@@ -147,8 +149,12 @@ struct HTTPSDataSources {
 
 private extension ExprSyntax {
     var downloadCall: FunctionCallExprSyntax? {
-        if let attempt = `as`(TryExprSyntax.self) { return attempt.expression.downloadCall }
-        if let awaited = `as`(AwaitExprSyntax.self) { return awaited.expression.downloadCall }
+        if let attempt = `as`(TryExprSyntax.self) {
+            return attempt.expression.downloadCall
+        }
+        if let awaited = `as`(AwaitExprSyntax.self) {
+            return awaited.expression.downloadCall
+        }
         return `as`(FunctionCallExprSyntax.self)
     }
 }

@@ -185,7 +185,9 @@ private extension ForwardedFreeFunction {
         private static func ordinaryScope(_ closure: ClosureExprSyntax) -> Bool {
             var ancestor = closure.parent
             while let node = ancestor {
-                if node.is(ClosureExprSyntax.self) || node.isProtocol((any DeclGroupSyntax).self) { return false }
+                if node.is(ClosureExprSyntax.self) || node.isProtocol((any DeclGroupSyntax).self) {
+                    return false
+                }
                 if let decl = node.asProtocol((any WithAttributesSyntax).self), decl.attributes.isNotEmpty {
                     return false
                 }
@@ -215,13 +217,17 @@ private extension ForwardedFreeFunction {
         }
 
         private static func isPlainInput(_ type: TypeSyntax) -> Bool {
-            if type.is(IdentifierTypeSyntax.self) { return true }
+            if type.is(IdentifierTypeSyntax.self) {
+                return true
+            }
             guard let tuple = type.as(TupleTypeSyntax.self), tuple.elements.count > 1 else { return false }
             return tuple.elements.allSatisfy { $0.ellipsis == nil && $0.type.is(IdentifierTypeSyntax.self) }
         }
 
         override func visitPost(_ node: ClosureExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

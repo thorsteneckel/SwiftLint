@@ -108,7 +108,9 @@ struct DetachedTaskSharedFieldWriteRule: AnalyzerRule {
             var previous: Write?
             for item in node {
                 let current = Write(item)
-                if let previous, let current { pairs.append((previous, current)) }
+                if let previous, let current {
+                    pairs.append((previous, current))
+                }
                 previous = current
             }
         }
@@ -237,7 +239,9 @@ private struct Write {
         else { return nil }
         if let operation,
            !operation.refersToStandardLibrarySymbol(named: operation.text + "(_:_:)", in: path,
-                                                    compilerArguments: arguments) { return nil }
+                                                    compilerArguments: arguments) {
+            return nil
+        }
         if let field {
             guard let member = field.declaration(kinds: ["var.instance"], path: path, arguments: arguments)
             else { return nil }
@@ -269,7 +273,9 @@ private struct Write {
 
 private extension CodeBlockItemSyntax {
     var taskLaunch: FunctionCallExprSyntax? {
-        if let call = item.as(FunctionCallExprSyntax.self) { return call }
+        if let call = item.as(FunctionCallExprSyntax.self) {
+            return call
+        }
         if let variable = item.as(VariableDeclSyntax.self), variable.attributes.isEmpty, variable.modifiers.isEmpty,
            let binding = variable.bindings.onlyElement, binding.accessorBlock == nil {
             return binding.initializer?.value.as(FunctionCallExprSyntax.self)

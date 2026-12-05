@@ -70,7 +70,9 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
         var functions = [PairingFunction]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let candidate = PairingFunction(node) { functions.append(candidate) }
+            if let candidate = PairingFunction(node) {
+                functions.append(candidate)
+            }
         }
     }
 }

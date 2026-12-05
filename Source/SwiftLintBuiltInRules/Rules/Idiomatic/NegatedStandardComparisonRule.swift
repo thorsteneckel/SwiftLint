@@ -63,7 +63,9 @@ private extension NegatedStandardComparisonRule {
             guard node.operator.text == "!", !node.hasError else { return }
             var expression = node.expression
             while let element = expression.as(TupleExprSyntax.self)?.elements.onlyElement,
-                  element.label == nil, element.trailingComma == nil { expression = element.expression }
+                  element.label == nil, element.trailingComma == nil {
+                expression = element.expression
+            }
             guard let infix = expression.as(InfixOperatorExprSyntax.self),
                   let token = infix.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                   let inverse = Candidate.inverses[token.text] else { return }

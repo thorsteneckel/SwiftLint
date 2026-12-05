@@ -88,7 +88,9 @@ private extension StaticPackageMetadataRule {
             if let array = expression.as(ArrayExprSyntax.self) {
                 return array.elements.allSatisfy { isStatic($0.expression) }
             }
-            if let string = expression.as(StringLiteralExprSyntax.self) { return string.representedLiteralValue != nil }
+            if let string = expression.as(StringLiteralExprSyntax.self) {
+                return string.representedLiteralValue != nil
+            }
             if expression.is(BooleanLiteralExprSyntax.self) || expression.is(IntegerLiteralExprSyntax.self) {
                 return true
             }

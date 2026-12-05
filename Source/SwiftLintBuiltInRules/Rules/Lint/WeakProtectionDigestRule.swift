@@ -97,7 +97,9 @@ private extension WeakProtectionDigestRule {
 
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
             if let name = node.calledExpression.lastToken(viewMode: .sourceAccurate)?.text,
-               Self.candidateNames.contains(name) { calls.append(node) }
+               Self.candidateNames.contains(name) {
+                calls.append(node)
+            }
             return .visitChildren
         }
     }

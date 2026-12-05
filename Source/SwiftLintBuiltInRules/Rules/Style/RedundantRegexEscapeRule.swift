@@ -89,11 +89,15 @@ private extension RedundantRegexEscapeRule {
                 }
                 index += 1
             }
-            if insideClass { return nil }
+            if insideClass {
+                return nil
+            }
         }
 
         private static func isPlainPunctuation(_ byte: UInt8, insideClass: Bool) -> Bool {
-            if #"!%,:;@_='<>""#.utf8.contains(byte) { return true }
+            if #"!%,:;@_='<>""#.utf8.contains(byte) {
+                return true
+            }
             return insideClass ? ".$|?*+(){}".utf8.contains(byte) : byte == UInt8(ascii: "-")
         }
     }

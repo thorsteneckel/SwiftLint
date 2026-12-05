@@ -20,7 +20,9 @@ struct StaticRegexPattern {
               case let .regexLiteralPattern(pattern) = literal.regex.tokenKind else { return nil }
         // Multiline Swift literals have their own lexical mode, including end-of-line comments.
         guard !pattern.contains(where: \.isNewline) else { return nil }
-        if let pounds = literal.openingPounds?.text, pattern.contains("\\" + pounds + "(") { return nil }
+        if let pounds = literal.openingPounds?.text, pattern.contains("\\" + pounds + "(") {
+            return nil
+        }
         text = pattern
         dialect = .swift
         icuOptions = []
@@ -62,7 +64,9 @@ struct StaticRegexPattern {
     static let allICUOptions = NSRegularExpression.Options(optionNames.values)
 
     private static func icuOptions(for arguments: LabeledExprListSyntax) -> NSRegularExpression.Options? {
-        if arguments.count == 1 { return [] }
+        if arguments.count == 1 {
+            return []
+        }
         guard arguments.count == 2, let options = arguments.last, options.label?.text == "options" else { return nil }
         let elements = options.expression.as(ArrayExprSyntax.self)?.elements
         let expressions = elements?.map(\.expression) ?? [options.expression]

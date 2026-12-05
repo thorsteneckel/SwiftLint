@@ -212,7 +212,9 @@ private struct FoundationArrayLoop {
               removal.matchesArraySelector("NSMutableArray", removalSelector, path: path, arguments: arguments)
         else { return false }
         if let method = enumeration.method,
-           !method.matchesArraySelector("NSArray", method.text, path: path, arguments: arguments) { return false }
+           !method.matchesArraySelector("NSArray", method.text, path: path, arguments: arguments) {
+            return false
+        }
         if let nextObject,
            !nextObject.matchesArraySelector("NSEnumerator", "nextObject", path: path, arguments: arguments) {
             return false
@@ -228,7 +230,9 @@ private struct FoundationArrayLoop {
 private extension CodeBlockSyntax {
     var arrayRemoval: FunctionCallExprSyntax? {
         guard let item = statements.onlyElement?.item else { return nil }
-        if let call = item.as(FunctionCallExprSyntax.self) { return call }
+        if let call = item.as(FunctionCallExprSyntax.self) {
+            return call
+        }
         guard let branch = item.as(ExpressionStmtSyntax.self)?.expression.as(IfExprSyntax.self), branch.elseBody == nil
         else { return nil }
         return branch.body.statements.onlyElement?.item.as(FunctionCallExprSyntax.self)

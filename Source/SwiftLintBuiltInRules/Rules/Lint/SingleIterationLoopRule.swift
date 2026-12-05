@@ -59,7 +59,9 @@ private extension SingleIterationLoopRule {
                 return true
             }
             let expression = last.as(ExpressionStmtSyntax.self)?.expression ?? last.as(ExprSyntax.self)
-            if let conditional = expression?.as(IfExprSyntax.self) { return allBranchesExit(conditional) }
+            if let conditional = expression?.as(IfExprSyntax.self) {
+                return allBranchesExit(conditional)
+            }
             guard let selection = expression?.as(SwitchExprSyntax.self) else { return false }
             let cases = selection.cases.compactMap { $0.as(SwitchCaseSyntax.self) }
             guard cases.count == selection.cases.count,

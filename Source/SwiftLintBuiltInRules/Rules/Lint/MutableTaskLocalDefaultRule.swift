@@ -78,7 +78,9 @@ struct MutableTaskLocalDefaultRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: VariableDeclSyntax) {
-            if let site = Default(node) { defaults.append(site) }
+            if let site = Default(node) {
+                defaults.append(site)
+            }
         }
     }
 }

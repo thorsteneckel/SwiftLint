@@ -66,7 +66,9 @@ struct DocumentedErrorExpectationRule: AnalyzerRule {
             // A second unlabeled value may be an assertion message. A named handler passed as a function is opaque.
             if handler == nil, tail.contains(where: {
                 $0.label == nil && !$0.expression.is(StringLiteralExprSyntax.self)
-            }) { return }
+            }) {
+                return
+            }
             candidates.append(Candidate(site: site, handler: handler, coveredWhenTyped: tail.isEmpty && handler == nil))
         }
     }
@@ -80,7 +82,9 @@ struct DocumentedErrorExpectationRule: AnalyzerRule {
             guard let handler else {
                 return !coveredWhenTyped || site.concreteError(file: file, path: path, arguments: arguments) == nil
             }
-            if handler.statements.isEmpty { return true }
+            if handler.statements.isEmpty {
+                return true
+            }
             guard let name = parameter(of: handler), let item = handler.statements.onlyElement,
                   let expression = item.item.as(ExprSyntax.self) else { return false }
             if let assignment = expression.as(SequenceExprSyntax.self), assignment.elements.count == 3 {

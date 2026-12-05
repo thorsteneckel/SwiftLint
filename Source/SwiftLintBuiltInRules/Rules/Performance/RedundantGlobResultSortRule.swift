@@ -102,7 +102,9 @@ struct RedundantGlobResultSortRule: AnalyzerRule {
         var sorts = [Sort]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let sort = Sort(node) { sorts.append(sort) }
+            if let sort = Sort(node) {
+                sorts.append(sort)
+            }
         }
 
         override func visitPost(_ node: FunctionDeclSyntax) {

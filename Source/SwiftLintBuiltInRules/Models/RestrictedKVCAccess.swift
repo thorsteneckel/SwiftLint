@@ -40,7 +40,9 @@ struct RestrictedKVCAccess {
                                           inModules: ["Foundation.NSKeyValueCoding"],
                                           in: source.path, compilerArguments: source.arguments),
               isExternal(to: type, in: source) else { return nil }
-        if configured { return pair }
+        if configured {
+            return pair
+        }
         guard let owner = source.classes.first(where: { source.type(of: $0.name) == type }),
               let property = LocalKVCProperty(key, owner: owner, extensions: source.extensions),
               property.superclass.refersToSystemSymbol(named: "NSObject", inModules: ["ObjectiveC.NSObject"],

@@ -91,7 +91,9 @@ struct RepeatedStringAffixChecksRule: AnalyzerRule {
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
             guard node.orToken != nil, node.parent?.as(InfixOperatorExprSyntax.self)?.orToken == nil else { return }
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }

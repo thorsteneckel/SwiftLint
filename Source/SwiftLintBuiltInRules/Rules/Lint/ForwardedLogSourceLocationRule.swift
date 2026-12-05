@@ -106,7 +106,9 @@ struct ForwardedLogSourceLocationRule: AnalyzerRule {
                 node.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName else { return }
             var ancestor = node.parent
             while let next = ancestor {
-                if next.is(ClosureExprSyntax.self) { return }
+                if next.is(ClosureExprSyntax.self) {
+                    return
+                }
                 if let function = next.as(FunctionDeclSyntax.self) {
                     if let body = function.body, node.position >= body.position, node.endPosition <= body.endPosition {
                         calls.append((node, token, function))

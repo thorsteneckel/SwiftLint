@@ -76,7 +76,9 @@ private struct DictionaryRead {
         let existing = condition.as(OptionalBindingConditionSyntax.self)?.pattern.as(IdentifierPatternSyntax.self)?
             .identifier.text
         // A named index may be used later, and is a different value from the element.
-        if existing != nil, !lookup.readsValue { return nil }
+        if existing != nil, !lookup.readsValue {
+            return nil
+        }
         let value = existing ?? freshName()
         let replacement = expression.is(ForceUnwrapExprSyntax.self) ? value : "Swift.Optional.some(\(value))"
         let binding = existing == nil ? "let \(value) = \(read.trimmedDescription)" : nil
@@ -85,14 +87,18 @@ private struct DictionaryRead {
         let plan = BindingPreview(condition: binding, declaration: position, replacement: replacement,
                                   expected: expected, optional: optional)
         guard verifies(plan, bytes: bytes, path: path, arguments: arguments) else { return nil }
-        if let binding { return "Use `\(keyword.text) \(binding)` and read `\(replacement)` in its success branch" }
+        if let binding {
+            return "Use `\(keyword.text) \(binding)` and read `\(replacement)` in its success branch"
+        }
         return "Reuse `\(replacement)` from the existing optional binding"
     }
 
     private func freshName() -> String {
         let backticks = CharacterSet(charactersIn: "`")
         let identifiers = Set(scope.tokens(viewMode: .sourceAccurate).map { $0.text.trimmingCharacters(in: backticks) })
-        if !identifiers.contains("value") { return "value" }
+        if !identifiers.contains("value") {
+            return "value"
+        }
         var name = "storedValue"
         var suffix = 2
         while identifiers.contains(name) {
@@ -105,7 +111,9 @@ private struct DictionaryRead {
     private func isImmediateCall(_ token: TokenSyntax, file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
         if token.refersToStandardLibrarySymbol(
             named: "print(_:separator:terminator:)", in: path, compilerArguments: arguments
-        ) { return true }
+        ) {
+            return true
+        }
         let request = Request.cursorInfoWithoutSymbolGraph(
             file: path.filepath, offset: ByteCount(token.positionAfterSkippingLeadingTrivia), arguments: arguments
         )
@@ -208,14 +216,20 @@ private final class DictionaryReadVisitor: SyntaxVisitor {
     }
 
     private func firstRead(_ item: CodeBlockItemSyntax) -> (ExprSyntax, TokenSyntax?)? {
-        if let value = item.item.as(ReturnStmtSyntax.self)?.expression { return (value, nil) }
+        if let value = item.item.as(ReturnStmtSyntax.self)?.expression {
+            return (value, nil)
+        }
         if let decl = item.item.as(VariableDeclSyntax.self), decl.attributes.isEmpty, decl.modifiers.isEmpty,
            let binding = decl.bindings.onlyElement, binding.accessorBlock == nil,
-           let value = binding.initializer?.value { return (value, nil) }
+           let value = binding.initializer?.value {
+            return (value, nil)
+        }
         guard let expression = item.item.as(ExprSyntax.self) else { return nil }
         if let call = expression.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
            let function = call.calledExpression.as(DeclReferenceExprSyntax.self),
-           let arg = call.arguments.onlyElement { return (arg.expression, function.baseName) }
+           let arg = call.arguments.onlyElement {
+            return (arg.expression, function.baseName)
+        }
         return (expression, nil)
     }
 }

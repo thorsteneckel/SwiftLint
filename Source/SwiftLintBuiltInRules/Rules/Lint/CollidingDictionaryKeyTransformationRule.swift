@@ -61,7 +61,9 @@ private extension CollidingDictionaryKeyTransformationRule {
 private extension FunctionCallExprSyntax {
     var mappingClosure: ClosureExprSyntax? {
         guard additionalTrailingClosures.isEmpty else { return nil }
-        if arguments.isEmpty { return trailingClosure }
+        if arguments.isEmpty {
+            return trailingClosure
+        }
         guard trailingClosure == nil, let argument = arguments.onlyElement, argument.label == nil else { return nil }
         return argument.expression.as(ClosureExprSyntax.self)
     }
@@ -80,7 +82,9 @@ private extension FunctionCallExprSyntax {
         return !root.tokens(viewMode: .sourceAccurate).contains { token in
             guard shadowable.contains(String(token.text.filter { $0 != "`" })),
                   let parent = token.parent else { return false }
-            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token { return true }
+            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token {
+                return true
+            }
             switch parent.as(SyntaxEnum.self) {
             case .identifierPattern, .genericParameter, .closureShorthandParameter: return true
             case let .functionParameter(parameter): return (parameter.secondName ?? parameter.firstName) == token
@@ -115,11 +119,17 @@ private extension ClosureExprSyntax {
 private extension ExprSyntax {
     var dictionaryConstructorName: String? {
         if let member = `as`(MemberAccessExprSyntax.self) {
-            if member.declName.baseName.text == "init" { return member.base?.dictionaryConstructorName }
+            if member.declName.baseName.text == "init" {
+                return member.base?.dictionaryConstructorName
+            }
             if member.declName.baseName.text == "Dictionary",
-               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" { return "Swift" }
+               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" {
+                return "Swift"
+            }
         }
-        if `as`(DeclReferenceExprSyntax.self)?.baseName.text == "Dictionary" { return "Dictionary" }
+        if `as`(DeclReferenceExprSyntax.self)?.baseName.text == "Dictionary" {
+            return "Dictionary"
+        }
         if let specialization = `as`(GenericSpecializationExprSyntax.self),
            specialization.genericArgumentClause.arguments.count == 2,
            specialization.genericArgumentClause.arguments.first?.argument.as(IdentifierTypeSyntax.self)?.name.text
@@ -127,7 +137,9 @@ private extension ExprSyntax {
             return specialization.expression.dictionaryConstructorName
         }
         if let dictionary = `as`(DictionaryExprSyntax.self), case let .elements(pairs) = dictionary.content,
-           pairs.onlyElement?.key.as(DeclReferenceExprSyntax.self)?.baseName.text == "String" { return "String" }
+           pairs.onlyElement?.key.as(DeclReferenceExprSyntax.self)?.baseName.text == "String" {
+            return "String"
+        }
         return nil
     }
 

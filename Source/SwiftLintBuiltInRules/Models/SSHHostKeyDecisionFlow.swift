@@ -53,7 +53,9 @@ struct SSHHostKeyDecisionFlow {
 
     private func hasSimpleConditions(_ conditions: ConditionElementListSyntax) -> Bool {
         guard let expression = conditions.onlyElement?.condition.as(ExprSyntax.self) else { return false }
-        if expression.is(DeclReferenceExprSyntax.self) || expression.is(BooleanLiteralExprSyntax.self) { return true }
+        if expression.is(DeclReferenceExprSyntax.self) || expression.is(BooleanLiteralExprSyntax.self) {
+            return true
+        }
         let left: ExprSyntax
         let right: ExprSyntax
         let operation: ExprSyntax

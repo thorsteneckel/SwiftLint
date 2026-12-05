@@ -79,7 +79,9 @@ struct SmallFileBounds {
         guard let infix = value.as(InfixOperatorExprSyntax.self),
               let operation = infix.operator.as(BinaryOperatorExprSyntax.self)?.operator else { return false }
         checks.append((operation, "\(operation.text)(_:_:)", ["Swift"]))
-        if operation.text == "&&" { return condition(infix.leftOperand) && condition(infix.rightOperand) }
+        if operation.text == "&&" {
+            return condition(infix.leftOperand) && condition(infix.rightOperand)
+        }
         if operation.text == "==", let field = property(infix.leftOperand, of: metadata, named: "isRegularFile"),
            infix.rightOperand.as(BooleanLiteralExprSyntax.self)?.literal.text == "true" {
             regular = true
@@ -99,7 +101,9 @@ struct SmallFileBounds {
             guard let text = expression.as(IntegerLiteralExprSyntax.self)?.literal.text else { return nil }
             return Int(text.filter { $0 != "_" })
         }
-        if let number = literal(value) { return number }
+        if let number = literal(value) {
+            return number
+        }
         guard let product = value.as(InfixOperatorExprSyntax.self),
               let operation = product.operator.as(BinaryOperatorExprSyntax.self)?.operator, operation.text == "*",
               let lhs = literal(product.leftOperand), let rhs = literal(product.rightOperand) else { return nil }

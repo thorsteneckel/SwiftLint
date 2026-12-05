@@ -46,7 +46,9 @@ struct DigitsWithoutBasePrefixRule: AnalyzerRule {
         guard !candidates.isEmpty else { return [] }
         let types = SourceKitExpressionTypes(file: path, compilerArguments: compilerArguments)
         let constants = Constants(viewMode: .sourceAccurate)
-        if candidates.contains(where: \.alternate) { constants.walk(file.syntaxTree) }
+        if candidates.contains(where: \.alternate) {
+            constants.walk(file.syntaxTree)
+        }
         return candidates.compactMap { candidate in
             guard candidate.matches(types, constants: constants.values, file: file, path: path,
                                     arguments: compilerArguments) else { return nil }

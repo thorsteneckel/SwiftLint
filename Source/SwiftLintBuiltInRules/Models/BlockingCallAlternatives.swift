@@ -17,7 +17,9 @@ struct BlockingCallAlternatives {
     func target(of call: FunctionCallExprSyntax) -> TokenSyntax? {
         guard let callee = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return nil }
         if let label = call.arguments.first?.label,
-           ["contentsOf", "contentsOfFile"].contains(label.text) { return label }
+           ["contentsOf", "contentsOfFile"].contains(label.text) {
+            return label
+        }
         if names.contains(callee.text) || [
             "sleep",
             "usleep",
@@ -26,7 +28,9 @@ struct BlockingCallAlternatives {
             "read",
             "write",
             "readDataToEndOfFile",
-        ].contains(callee.text) { return callee }
+        ].contains(callee.text) {
+            return callee
+        }
         return nil
     }
 

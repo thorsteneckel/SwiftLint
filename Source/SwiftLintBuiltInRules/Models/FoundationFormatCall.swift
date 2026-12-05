@@ -16,7 +16,9 @@ struct FoundationFormatCall {
         self.initializer = initializer
         self.format = format
         var arguments = initializer.arguments
-        if arguments.first?.label?.text == "locale" { arguments = arguments.dropFirst() }
+        if arguments.first?.label?.text == "locale" {
+            arguments = arguments.dropFirst()
+        }
         if let only = arguments.onlyElement, only.label?.text == "arguments",
            let array = only.expression.as(ArrayExprSyntax.self) {
             values = array.elements.map(\.expression)

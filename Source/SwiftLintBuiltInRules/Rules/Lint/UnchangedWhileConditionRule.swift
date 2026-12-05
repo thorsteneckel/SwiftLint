@@ -46,7 +46,9 @@ struct UnchangedWhileConditionRule: AnalyzerRule {
                 of: ExprSyntax(candidate.flag), in: path, arguments: compilerArguments, visited: &visited
             )
             if let known = initializer?.as(BooleanLiteralExprSyntax.self),
-               (known.literal.tokenKind == .keyword(.true)) == (candidate.negation != nil) { return nil }
+               (known.literal.tokenKind == .keyword(.true)) == (candidate.negation != nil) {
+                return nil
+            }
             let location = Location(file: file, position: candidate.condition.positionAfterSkippingLeadingTrivia)
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: location)
@@ -74,7 +76,9 @@ private extension UnchangedWhileConditionRule {
             }
             var prints = [FunctionCallExprSyntax]()
             for item in node.body.statements {
-                if let jump = item.item.as(ContinueStmtSyntax.self), jump.label == nil { continue }
+                if let jump = item.item.as(ContinueStmtSyntax.self), jump.label == nil {
+                    continue
+                }
                 guard let call = item.item.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
                       let name = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "print",
                       call.arguments.allSatisfy({ $0.label == nil && Self.isLiteral($0.expression) })
@@ -88,7 +92,9 @@ private extension UnchangedWhileConditionRule {
         func resolvesOperations(_ types: SourceKitExpressionTypes, path: URL, arguments: [String]) -> Bool {
             if let negation, !negation.refersToStandardLibrarySymbol(
                 named: "!(_:)", in: path, compilerArguments: arguments
-            ) { return false }
+            ) {
+                return false
+            }
             return prints.allSatisfy { call in
                 guard let name = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName,
                       name.refersToStandardLibrarySymbol(
@@ -117,7 +123,9 @@ private extension UnchangedWhileConditionRule {
         }
 
         override func visitPost(_ node: WhileStmtSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

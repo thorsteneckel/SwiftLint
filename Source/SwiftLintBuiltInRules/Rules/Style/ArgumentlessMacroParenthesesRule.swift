@@ -74,7 +74,9 @@ struct ArgumentlessMacroParenthesesRule: AnalyzerRule {
         var candidates = [Site]()
 
         override func visitPost(_ node: AttributeSyntax) {
-            if let site = Site(node) { candidates.append(site) }
+            if let site = Site(node) {
+                candidates.append(site)
+            }
         }
     }
 }

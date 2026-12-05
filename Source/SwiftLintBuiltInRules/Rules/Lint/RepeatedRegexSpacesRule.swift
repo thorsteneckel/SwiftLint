@@ -71,7 +71,9 @@ private struct RegexSpaceScanner {
         while let char = input.popFirst() {
             if char == "\\" {
                 guard let escaped = input.popFirst(), escaped != "Q" else { return 0 }
-                if input.first == "{", !consume(through: "}") { return 0 }
+                if input.first == "{", !consume(through: "}") {
+                    return 0
+                }
                 continue
             }
             switch scope.classify(char, consuming: &input) {
@@ -79,7 +81,9 @@ private struct RegexSpaceScanner {
             case .syntax: continue
             case .content:
                 guard !scope.isInClass else { continue }
-                if char == "{", !consume(through: "}") { return 0 }
+                if char == "{", !consume(through: "}") {
+                    return 0
+                }
                 if char == " ", !scope.ignoresWhitespace {
                     let rest = input.prefix(while: { $0 == " " })
                     longest = max(longest, 1 + rest.count)

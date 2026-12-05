@@ -35,7 +35,9 @@ final class LocalDateFormatterSettings: SyntaxVisitor {
         }
         guard let symbol = resolved(parse.method), Array(symbol.dropFirst()) == [owner, "date(from:)"],
               let module = symbol.first, ["Foundation", "FoundationEssentials"].contains(module) else { return nil }
-        if constructsFormatter(parse.base) { return [:] }
+        if constructsFormatter(parse.base) {
+            return [:]
+        }
         guard let receiver = parse.base.as(DeclReferenceExprSyntax.self)?.baseName,
               let binding = constants.initializer(for: receiver, in: path, arguments: arguments),
               constructsFormatter(binding.expression), let first = statement(containing: binding.expression),
@@ -50,7 +52,9 @@ final class LocalDateFormatterSettings: SyntaxVisitor {
             if parsers.contains(where: { earlier in
                 earlier.base.as(DeclReferenceExprSyntax.self)?.baseName.text == receiver.text &&
                     statement(containing: earlier.base)?.id == item.id && resolved(earlier.method) == symbol
-            }) { continue }
+            }) {
+                continue
+            }
             guard let binary = item.item.as(InfixOperatorExprSyntax.self),
                   binary.operator.is(AssignmentExprSyntax.self),
                   let member = binary.leftOperand.as(MemberAccessExprSyntax.self),
@@ -67,7 +71,9 @@ final class LocalDateFormatterSettings: SyntaxVisitor {
     private func statement(containing expression: ExprSyntax) -> CodeBlockItemSyntax? {
         var node = expression.parent
         while let current = node {
-            if let statement = current.as(CodeBlockItemSyntax.self) { return statement }
+            if let statement = current.as(CodeBlockItemSyntax.self) {
+                return statement
+            }
             node = current.parent
         }
         return nil

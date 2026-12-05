@@ -78,13 +78,17 @@ struct RelativeFileURLBase {
             let not = expr.as(PrefixOperatorExprSyntax.self)
             if let not, not.operator.text != "!" || !not.operator.refersToStandardLibrarySymbol(
                 named: "!(_:)", in: symbols.path, compilerArguments: symbols.arguments
-            ) { return false }
+            ) {
+                return false
+            }
             guard let field = (not?.expression ?? expr).as(MemberAccessExprSyntax.self), let owner = field.base,
                   let ref = owner.as(DeclReferenceExprSyntax.self)?.baseName else { return false }
             let name = field.declName.baseName
             if ref.text == baseName.text, not == nil, types[owner] == "Foundation.URL",
                symbols.isFoundation(name, owner: .url, matching: { ["isFileURL", "hasDirectoryPath"].contains($0) }) {
-                if name.text == "isFileURL" { fileBase = true }
+                if name.text == "isFileURL" {
+                    fileBase = true
+                }
                 return true
             }
             guard parameters.contains(ref.text), types[owner] == "System.FilePath",

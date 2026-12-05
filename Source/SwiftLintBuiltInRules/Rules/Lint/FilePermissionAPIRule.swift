@@ -115,8 +115,12 @@ private struct PermissionAccessBits {
             }.joined()
             return prefix + suffix
         }
-        if let name = names.onlyElement { return "System.FilePermissions.\(name).rawValue" }
-        if names.isEmpty { return "System.FilePermissions().rawValue" }
+        if let name = names.onlyElement {
+            return "System.FilePermissions.\(name).rawValue"
+        }
+        if names.isEmpty {
+            return "System.FilePermissions().rawValue"
+        }
         let options = names.map { ".\($0)" }.joined(separator: ", ")
         return "([\(options)] as System.FilePermissions).rawValue"
     }

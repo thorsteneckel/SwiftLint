@@ -51,7 +51,9 @@ struct RedundantSplitDefaultsRule: AnalyzerRule {
         var splits = [SplitDefaults]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let split = SplitDefaults(node) { splits.append(split) }
+            if let split = SplitDefaults(node) {
+                splits.append(split)
+            }
         }
     }
 }
@@ -116,7 +118,9 @@ private struct SplitDefaults {
 
 private extension ExprSyntax {
     var splitIntName: TokenSyntax? {
-        if let name = `as`(DeclReferenceExprSyntax.self)?.baseName, name.text == "Int" { return name }
+        if let name = `as`(DeclReferenceExprSyntax.self)?.baseName, name.text == "Int" {
+            return name
+        }
         guard let member = `as`(MemberAccessExprSyntax.self), member.declName.baseName.text == "Int",
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
         return member.declName.baseName

@@ -74,11 +74,15 @@ struct PairedCharacterSetTrimRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let helper = Helper(node) { helpers.append(helper) }
+            if let helper = Helper(node) {
+                helpers.append(helper)
+            }
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -231,7 +235,9 @@ private extension SourceKittenDictionary {
                 "UnicodeScalarView": "s:SS17UnicodeScalarViewV",
                 "unicodeScalars": "s:SS14unicodeScalarsSS17UnicodeScalarViewVvp",
             ]
-            if let expected = identifiers[spelling] { return symbolIdentifier == expected }
+            if let expected = identifiers[spelling] {
+                return symbolIdentifier == expected
+            }
             return ["drop": "drop(while:)", "reversed": "reversed()"][spelling] == name && name != nil
         }
         guard ["Foundation", "FoundationEssentials"].contains(moduleName ?? "") else { return false }

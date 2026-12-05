@@ -35,7 +35,9 @@ struct EmptyPublicDocBlockRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let rule = try EmptyPublicDocBlockRule(configuration: ["external_symbol_pages": [page.filepath]])
         #expect(rule.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [12])
         #expect(EmptyPublicDocBlockRule().validate(file: file, compilerArguments: args)

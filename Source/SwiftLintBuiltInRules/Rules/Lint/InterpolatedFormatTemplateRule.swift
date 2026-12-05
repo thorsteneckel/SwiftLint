@@ -114,7 +114,9 @@ private extension InterpolatedFormatTemplateRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let use = Use(node) { uses.append(use) }
+            if let use = Use(node) {
+                uses.append(use)
+            }
         }
 
         func readsStringParameter(_ expr: ExprSyntax, file: SwiftLintFile, path: URL, args: [String]) -> Bool {

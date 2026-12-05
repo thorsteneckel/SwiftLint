@@ -104,7 +104,9 @@ private struct TailCandidate {
     }
 
     mutating func lastIndex(_ expression: ExprSyntax) -> Bool {
-        if let offset = subtractFromEnd(expression) { return offset == "1" }
+        if let offset = subtractFromEnd(expression) {
+            return offset == "1"
+        }
         guard let call = expression.as(FunctionCallExprSyntax.self), let argument = call.arguments.onlyElement,
               argument.label?.text == "before", let member = call.calledExpression.as(MemberAccessExprSyntax.self),
               member.declName.baseName.text == "index", sameBase(member.base),
@@ -134,7 +136,9 @@ private struct TailCandidate {
     }
 
     private func maxFunction(_ expression: ExprSyntax) -> TokenSyntax? {
-        if let name = expression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "max" { return name }
+        if let name = expression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "max" {
+            return name
+        }
         guard let member = expression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "max",
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
         return member.declName.baseName
@@ -145,14 +149,18 @@ private struct TailCandidate {
               let token = subtraction.operator.as(BinaryOperatorExprSyntax.self)?.operator, token.text == "-",
               let count = nonnegativeCount(subtraction.rightOperand),
               let bound = property(subtraction.leftOperand, named: "endIndex", "count") else { return nil }
-        if bound == "count" { needsZeroStart = true }
+        if bound == "count" {
+            needsZeroStart = true
+        }
         required.append((token, "-(_:_:)"))
         return count
     }
 
     private mutating func nonnegativeCount(_ expression: ExprSyntax) -> String? {
         if let number = expression.as(IntegerLiteralExprSyntax.self)?.literal.text,
-           Int(number.replacingOccurrences(of: "_", with: "")) != nil { return number }
+           Int(number.replacingOccurrences(of: "_", with: "")) != nil {
+            return number
+        }
         guard let call = expression.as(FunctionCallExprSyntax.self), let token = maxFunction(call.calledExpression),
               call.arguments.count == 2, call.arguments.allSatisfy({ $0.label == nil }),
               let first = call.arguments.first?.expression, let last = call.arguments.last?.expression,

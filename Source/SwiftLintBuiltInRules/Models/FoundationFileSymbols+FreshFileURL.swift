@@ -15,7 +15,9 @@ extension FoundationFileSymbols {
         }
         guard let call = expression.as(FunctionCallExprSyntax.self), let first = call.arguments.first,
               isLocalURL(expression, constants: constants) else { return false }
-        if let label = first.label?.text, ["fileURLWithPath", "filePath"].contains(label) { return true }
+        if let label = first.label?.text, ["fileURLWithPath", "filePath"].contains(label) {
+            return true
+        }
         // An empty appended path may reuse the base URL and its existing cached metadata.
         var visited = Set<Int>()
         guard let value = constants.value(of: first.expression, in: path, arguments: arguments, visited: &visited),

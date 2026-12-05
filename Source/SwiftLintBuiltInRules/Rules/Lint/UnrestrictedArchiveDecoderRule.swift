@@ -51,7 +51,9 @@ struct UnrestrictedArchiveDecoderRule: AnalyzerRule {
             if !configuration.localMigrationUSRs.isEmpty, !visitor.sources.isNetworkData(match.bytes),
                let method = enclosingMethod(match.token),
                let symbol = ResolvedSymbolPath(at: method.name, in: path, compilerArguments: compilerArguments),
-               configuration.localMigrationUSRs.contains(symbol.preciseIdentifier) { return nil }
+               configuration.localMigrationUSRs.contains(symbol.preciseIdentifier) {
+                return nil
+            }
             let location = Location(file: file, position: match.token.positionAfterSkippingLeadingTrivia)
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: location, reason: match.reason)
@@ -61,8 +63,12 @@ struct UnrestrictedArchiveDecoderRule: AnalyzerRule {
     private func enclosingMethod(_ token: TokenSyntax) -> FunctionDeclSyntax? {
         var node = token.parent
         while let scope = node {
-            if let function = scope.as(FunctionDeclSyntax.self) { return function }
-            if scope.is(InitializerDeclSyntax.self) || scope.is(AccessorDeclSyntax.self) { return nil }
+            if let function = scope.as(FunctionDeclSyntax.self) {
+                return function
+            }
+            if scope.is(InitializerDeclSyntax.self) || scope.is(AccessorDeclSyntax.self) {
+                return nil
+            }
             node = scope.parent
         }
         return nil

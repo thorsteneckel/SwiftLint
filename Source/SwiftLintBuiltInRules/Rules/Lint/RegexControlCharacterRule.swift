@@ -47,7 +47,9 @@ private extension RegexControlCharacterRule {
         private func check(_ pattern: StaticRegexPattern?) {
             guard let pattern else { return }
             var scanner = ControlCharacterScanner(pattern: pattern)
-            if scanner.containsControl(), pattern.isValid { violations.append(pattern.position) }
+            if scanner.containsControl(), pattern.isValid {
+                violations.append(pattern.position)
+            }
         }
     }
 }
@@ -68,7 +70,9 @@ private struct ControlCharacterScanner {
             if char == "\\" {
                 guard let escape = input.popFirst() else { return false }
                 let found = escape == "Q" ? quotedRunContainsControl() : numericEscapeIsControl(escape)
-                if found { return true }
+                if found {
+                    return true
+                }
             } else {
                 switch scope.classify(char, consuming: &input) {
                 case .unsupported: return false
@@ -137,7 +141,9 @@ private struct ControlCharacterScanner {
 
     private mutating func quotedRunContainsControl() -> Bool {
         while let char = input.popFirst() {
-            if char.value < 32 { return true }
+            if char.value < 32 {
+                return true
+            }
             if char == "\\", input.first == "E" {
                 input.removeFirst()
                 break

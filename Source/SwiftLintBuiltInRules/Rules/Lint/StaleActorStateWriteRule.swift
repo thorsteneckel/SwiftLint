@@ -88,7 +88,9 @@ struct StaleActorStateWriteRule: AnalyzerRule {
         }
 
         private static func field(_ expression: ExprSyntax) -> TokenSyntax? {
-            if let name = expression.as(DeclReferenceExprSyntax.self) { return name.baseName }
+            if let name = expression.as(DeclReferenceExprSyntax.self) {
+                return name.baseName
+            }
             guard let member = expression.as(MemberAccessExprSyntax.self),
                   member.base?.as(DeclReferenceExprSyntax.self)?.baseName.tokenKind == .keyword(.self)
             else { return nil }
@@ -123,7 +125,9 @@ struct StaleActorStateWriteRule: AnalyzerRule {
                   declaration(candidate.written) == read, let type = types[candidate.source],
                   Self.scalarTypes.contains(type), isAsync(candidate.suspension) else { return false }
             let snapshot = candidate.captured.positionAfterSkippingLeadingTrivia.utf8Offset
-            if isSnapshot(candidate.result, offset: snapshot) { return true }
+            if isSnapshot(candidate.result, offset: snapshot) {
+                return true
+            }
             guard let calculation = candidate.result.as(InfixOperatorExprSyntax.self),
                   let token = calculation.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                   ["+", "-", "*", "&+", "&-", "&*"].contains(token.text),
@@ -172,7 +176,9 @@ struct StaleActorStateWriteRule: AnalyzerRule {
             if expression.is(IntegerLiteralExprSyntax.self) || expression.is(FloatLiteralExprSyntax.self) {
                 return true
             }
-            if expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil { return true }
+            if expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil {
+                return true
+            }
             guard let token = expression.as(DeclReferenceExprSyntax.self)?.baseName, let offset = declaration(token)
             else { return false }
             return parameters.contains(offset)

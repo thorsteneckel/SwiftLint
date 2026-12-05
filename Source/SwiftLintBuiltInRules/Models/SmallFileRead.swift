@@ -106,7 +106,9 @@ struct SmallFileRead {
                   named: "readToEnd()", inModules: ["Foundation"], in: path, compilerArguments: args
               ),
               bounds.matches(symbols: symbols) else { return nil }
-        if let close, !symbols.isFoundation(close, owner: .handle, matching: { $0 == "close()" }) { return nil }
+        if let close, !symbols.isFoundation(close, owner: .handle, matching: { $0 == "close()" }) {
+            return nil
+        }
         if let fallback {
             guard let empty = fallback.calledExpression.lastToken(viewMode: .sourceAccurate),
                   let infix = returned.as(InfixOperatorExprSyntax.self),
@@ -159,7 +161,9 @@ struct SmallFileRead {
                     named: symbol, in: path, compilerArguments: args
                 ) == true
             }
-            if fallback == nil { return standard("flatMap", "flatMap(_:)") && standard("isEmpty", "isEmpty") }
+            if fallback == nil {
+                return standard("flatMap", "flatMap(_:)") && standard("isEmpty", "isEmpty")
+            }
             guard standard("??", "??(_:_:)"), let empty = tokens.last(where: { $0.text == "Data" })
             else { return false }
             return Self.isEmptyData(empty, path: path, args: args)

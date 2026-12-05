@@ -53,11 +53,17 @@ enum PackageManifestCompilerArguments {
             } else if char == "\\", quote != "'" {
                 escaped = true
             } else if let delimiter = quote {
-                if char == delimiter { quote = nil } else { word.append(char) }
+                if char == delimiter {
+                    quote = nil
+                } else {
+                    word.append(char)
+                }
             } else if char == "'" || char == "\"" {
                 quote = char
             } else if char.isWhitespace {
-                if started { words.append(word) }
+                if started {
+                    words.append(word)
+                }
                 word = ""
                 started = false
                 continue
@@ -67,7 +73,9 @@ enum PackageManifestCompilerArguments {
             started = true
         }
         guard !escaped, quote == nil else { return nil }
-        if started { words.append(word) }
+        if started {
+            words.append(word)
+        }
         return words
     }
 }

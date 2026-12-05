@@ -88,9 +88,13 @@ private extension RangePatternContainsRule {
         }
 
         private static func isRangeOperand(_ expression: ExprSyntax) -> Bool {
-            if expression.is(DeclReferenceExprSyntax.self) { return true }
+            if expression.is(DeclReferenceExprSyntax.self) {
+                return true
+            }
             if let tuple = expression.as(TupleExprSyntax.self), let item = tuple.elements.onlyElement,
-               item.label == nil { return isRangeOperand(item.expression) }
+               item.label == nil {
+                return isRangeOperand(item.expression)
+            }
             if let operation = expression.as(InfixOperatorExprSyntax.self),
                let token = operation.operator.as(BinaryOperatorExprSyntax.self)?.operator {
                 return ["...", "..<"].contains(token.text) && isValueOperand(operation.leftOperand) &&
@@ -151,7 +155,9 @@ private extension RangePatternContainsRule {
         override func visit(_: ExpressionPatternSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

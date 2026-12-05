@@ -42,7 +42,9 @@ struct DocCOrderedField {
         var highest = -1
         for field in fields {
             guard let index = order.firstIndex(of: field.field) else { return nil }
-            if index < highest { return field }
+            if index < highest {
+                return field
+            }
             highest = index
         }
         return nil

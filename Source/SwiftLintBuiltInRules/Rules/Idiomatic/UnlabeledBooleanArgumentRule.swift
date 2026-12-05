@@ -49,7 +49,9 @@ struct UnlabeledBooleanArgumentRule: AnalyzerRule {
                     inputs.contains(where: { URL(fileURLWithPath: $0).matchesSourceKitFilePath(source) })
             else { return [] }
             let url = URL(fileURLWithPath: source)
-            if files[source] == nil { files[source] = SwiftLintFile(path: url) }
+            if files[source] == nil {
+                files[source] = SwiftLintFile(path: url)
+            }
             guard let name = files[source]?.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset))),
                   let function = name.parent?.as(FunctionDeclSyntax.self), function.name.id == name.id,
                   Self.canChange(function), Self.hasMatchingArguments(call, function: function)
@@ -87,8 +89,12 @@ struct UnlabeledBooleanArgumentRule: AnalyzerRule {
         else { return false }
         var ancestor = function.parent
         while let node = ancestor {
-            if node.is(ProtocolDeclSyntax.self) || node.is(ExtensionDeclSyntax.self) { return false }
-            if let group = node.asProtocol((any DeclGroupSyntax).self), !group.attributes.isEmpty { return false }
+            if node.is(ProtocolDeclSyntax.self) || node.is(ExtensionDeclSyntax.self) {
+                return false
+            }
+            if let group = node.asProtocol((any DeclGroupSyntax).self), !group.attributes.isEmpty {
+                return false
+            }
             if let type = node.as(ClassDeclSyntax.self),
                !type.modifiers.contains(where: { $0.name.text == "final" }),
                !function.modifiers.contains(where: { ["private", "final", "static"].contains($0.name.text) }) {
@@ -110,7 +116,9 @@ struct UnlabeledBooleanArgumentRule: AnalyzerRule {
 
     private static func isClearlyNamed(_ name: String, parameter: FunctionParameterSyntax, arity: Int) -> Bool {
         let function = name.trimmingCharacters(in: CharacterSet(charactersIn: "`"))
-        if arity == 1, function.hasPrefix("set"), function.dropFirst(3).first?.isUppercase == true { return true }
+        if arity == 1, function.hasPrefix("set"), function.dropFirst(3).first?.isUppercase == true {
+            return true
+        }
         guard let flag = parameter.secondName?.text.trimmingCharacters(in: CharacterSet(charactersIn: "`")),
               let first = flag.first else { return false }
         return function == flag || function.hasSuffix(first.uppercased() + flag.dropFirst())

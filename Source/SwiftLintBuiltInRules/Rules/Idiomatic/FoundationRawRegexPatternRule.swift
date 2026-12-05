@@ -111,7 +111,9 @@ struct FoundationRawRegexPatternRule: AnalyzerRule {
         var patterns = [Candidate]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { patterns.append(candidate) }
+            if let candidate = Candidate(node) {
+                patterns.append(candidate)
+            }
         }
     }
 }

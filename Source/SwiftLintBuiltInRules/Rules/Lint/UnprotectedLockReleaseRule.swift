@@ -140,7 +140,9 @@ private extension LabeledExprSyntax {
            let parameter = reference.localDeclaration?.as(FunctionParameterSyntax.self) {
             return parameter.attributes.isEmpty && parameter.type.standardValueName == scalar
         }
-        if scalar == "Bool" { return expression.is(BooleanLiteralExprSyntax.self) }
+        if scalar == "Bool" {
+            return expression.is(BooleanLiteralExprSyntax.self)
+        }
         if scalar == "String" {
             guard let literal = expression.as(StringLiteralExprSyntax.self) else { return false }
             return literal.segments.allSatisfy { $0.is(StringSegmentSyntax.self) }
@@ -237,7 +239,9 @@ private func hasUnshadowedRoot(_ type: some SyntaxProtocol) -> Bool {
         return false
     }
     for result in type.lookup(identifier) {
-        if !result.names.isEmpty { return false }
+        if !result.names.isEmpty {
+            return false
+        }
         if case let .lookForMembers(scope) = result,
            let group = scope.asProtocol(DeclGroupSyntax.self),
            group.memberBlock.members.contains(where: { member in

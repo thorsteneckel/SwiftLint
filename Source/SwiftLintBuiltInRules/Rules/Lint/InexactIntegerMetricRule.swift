@@ -73,7 +73,9 @@ struct InexactIntegerMetricRule: AnalyzerRule {
         override func visitPost(_ node: FunctionCallExprSyntax) {
             if node.arguments.contains(where: {
                 $0.expression.is(FunctionCallExprSyntax.self) || $0.expression.is(DeclReferenceExprSyntax.self)
-            }) { calls.append(node) }
+            }) {
+                calls.append(node)
+            }
         }
     }
 }

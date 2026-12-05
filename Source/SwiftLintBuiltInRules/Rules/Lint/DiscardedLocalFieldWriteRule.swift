@@ -104,7 +104,8 @@ struct DiscardedLocalFieldWriteRule: AnalyzerRule {
             for member in node.memberBlock.members {
                 guard let variable = member.decl.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
                       variable.modifiers.allSatisfy({ ["private", "fileprivate", "internal", "package", "public"]
-                              .contains($0.name.text) }) else { continue }
+                              .contains($0.name.text)
+                      }) else { continue }
                 for binding in variable.bindings where binding.accessorBlock == nil {
                     if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier {
                         fields.insert(name.positionAfterSkippingLeadingTrivia.utf8Offset)
@@ -114,7 +115,9 @@ struct DiscardedLocalFieldWriteRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -130,7 +133,9 @@ private struct Site {
                   [.atSign, .pound, .poundIf].contains($0.tokenKind)
               }) else { return nil }
         var items = body.statements[...]
-        if let end = items.last?.item.as(ReturnStmtSyntax.self), end.expression == nil { items = items.dropLast() }
+        if let end = items.last?.item.as(ReturnStmtSyntax.self), end.expression == nil {
+            items = items.dropLast()
+        }
         guard let final = items.last?.item.as(InfixOperatorExprSyntax.self),
               final.operator.is(AssignmentExprSyntax.self),
               let field = final.leftOperand.as(MemberAccessExprSyntax.self), let base = field.base,
@@ -178,7 +183,9 @@ private struct Site {
         if let signed = value.as(PrefixOperatorExprSyntax.self),
            !signed.operator.refersToStandardLibrarySymbol(
                named: String(scalar.dropFirst("Swift.".count)), in: path, compilerArguments: arguments
-           ) { return false }
+           ) {
+            return false
+        }
         return reads.allSatisfy { read in
             guard let type = types[read.field], scalars.contains(type),
                   read.field.isStored(in: fields, path: path, arguments: arguments)
@@ -218,7 +225,9 @@ private extension CodeBlockItemSyntax {
         let quotes = CharacterSet(charactersIn: "`")
         let unquoted = name.text.trimmingCharacters(in: quotes)
         return tokens(viewMode: .sourceAccurate).contains {
-            if case .identifier = $0.tokenKind { return $0.text.trimmingCharacters(in: quotes) == unquoted }
+            if case .identifier = $0.tokenKind {
+                return $0.text.trimmingCharacters(in: quotes) == unquoted
+            }
             return false
         }
     }

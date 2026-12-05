@@ -58,7 +58,9 @@ struct RestrictedProcessLaunchRule: AnalyzerRule {
             }
             if !configuration.allowedCallers.isEmpty, let caller = Self.caller(of: call),
                let owner = ResolvedSymbolPath(at: caller, in: path, compilerArguments: compilerArguments),
-               configuration.allowedCallers.contains(owner.preciseIdentifier) { return nil }
+               configuration.allowedCallers.contains(owner.preciseIdentifier) {
+                return nil
+            }
             let reason = "Review the call to `" + symbol.components.joined(separator: ".") + "` in this target"
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: name.positionAfterSkippingLeadingTrivia),
@@ -98,9 +100,15 @@ private extension RestrictedProcessLaunchRule {
 
     static func caller(of call: FunctionCallExprSyntax) -> TokenSyntax? {
         for node in sequence(first: Syntax(call), next: \.parent) {
-            if let function = node.as(FunctionDeclSyntax.self) { return function.name }
-            if let initializer = node.as(InitializerDeclSyntax.self) { return initializer.initKeyword }
-            if node.is(AccessorDeclSyntax.self) || node.is(ClosureExprSyntax.self) { return nil }
+            if let function = node.as(FunctionDeclSyntax.self) {
+                return function.name
+            }
+            if let initializer = node.as(InitializerDeclSyntax.self) {
+                return initializer.initKeyword
+            }
+            if node.is(AccessorDeclSyntax.self) || node.is(ClosureExprSyntax.self) {
+                return nil
+            }
         }
         return nil
     }

@@ -58,7 +58,9 @@ struct WebNavigationSymbols {
         if let optional = origin.as(OptionalChainingExprSyntax.self) {
             return projection(optional.expression, action: action, visited: next)
         }
-        if let name = origin.as(DeclReferenceExprSyntax.self)?.baseName, refers(name, to: action) { return .action }
+        if let name = origin.as(DeclReferenceExprSyntax.self)?.baseName, refers(name, to: action) {
+            return .action
+        }
         if let call = origin.as(FunctionCallExprSyntax.self), call.arguments.isEmpty,
            let member = call.calledExpression.as(MemberAccessExprSyntax.self), let base = member.base,
            system(member.declName.baseName) == "s:SS10lowercasedSSyF",

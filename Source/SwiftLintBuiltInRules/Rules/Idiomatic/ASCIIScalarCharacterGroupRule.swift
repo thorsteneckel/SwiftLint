@@ -83,7 +83,9 @@ enum ASCIIMembership: CaseIterable {
     static let groups: [Set<Unicode.Scalar>: Self] = {
         let ascii = (UInt8(0)...127).map(Unicode.Scalar.init)
         var groups = [Set<Unicode.Scalar>: Self]()
-        for group in allCases { groups[Set(ascii.filter(group.contains))] = group }
+        for group in allCases {
+            groups[Set(ascii.filter(group.contains))] = group
+        }
         return groups
     }()
 

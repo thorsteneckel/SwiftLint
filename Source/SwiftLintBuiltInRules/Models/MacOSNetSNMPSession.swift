@@ -40,7 +40,9 @@ struct MacOSNetSNMPSession {
             guard node.parent?.is(CodeBlockSyntax.self) == true || node.parent?.is(ClosureExprSyntax.self) == true
             else { return }
             let operations = node.map(NetSNMPSessionOperation.init)
-            if operations.contains(where: \.opensSession) { blocks.append(operations) }
+            if operations.contains(where: \.opensSession) {
+                blocks.append(operations)
+            }
         }
     }
 

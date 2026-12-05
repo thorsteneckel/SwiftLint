@@ -88,11 +88,15 @@ enum HashableFieldAnalysis {
         private static func storedFields(_ members: [DeclSyntax], _ context: Context) -> [String: TokenSyntax]? {
             var fields = [String: TokenSyntax]()
             for property in members.compactMap({ $0.as(VariableDeclSyntax.self) }) {
-                if property.modifiers.contains(where: { $0.name.text == "static" }) { continue }
+                if property.modifiers.contains(where: { $0.name.text == "static" }) {
+                    continue
+                }
                 guard property.attributes.isEmpty, !property.modifiers.contains(where: { $0.name.text == "lazy" })
                 else { return nil }
                 for binding in property.bindings {
-                    if binding.accessorBlock != nil { continue }
+                    if binding.accessorBlock != nil {
+                        continue
+                    }
                     guard binding.initializer == nil,
                           let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
                           let info = context.symbol(name), let usr = info.symbolIdentifier,

@@ -69,7 +69,9 @@ struct ContainsOverEqualityMapRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let search = EqualitySearch(node) { searches.append(search) }
+            if let search = EqualitySearch(node) {
+                searches.append(search)
+            }
         }
     }
 }
@@ -120,7 +122,9 @@ private struct EqualitySearch {
         } else if compare.rightOperand.as(DeclReferenceExprSyntax.self)?.baseName.text == parameter {
             element = compare.rightOperand
             target = compare.leftOperand
-        } else { return nil }
+        } else {
+            return nil
+        }
         if let reference = target.as(DeclReferenceExprSyntax.self) {
             guard reference.baseName.text != parameter else { return nil }
         } else if !target.is(IntegerLiteralExprSyntax.self), !target.is(BooleanLiteralExprSyntax.self) {
@@ -157,7 +161,9 @@ private struct EqualitySearch {
                   let offset = info["key.offset"] as? Int64,
                   locals.contains(Int(offset)), let usr = info["key.usr"] as? String else { return false }
             original = usr
-        } else { original = nil }
+        } else {
+            original = nil
+        }
         let start = call.positionAfterSkippingLeadingTrivia.utf8Offset
         let end = call.endPositionBeforeTrailingTrivia.utf8Offset
         let receiver = source.trimmedDescription + "."
@@ -178,7 +184,9 @@ private struct EqualitySearch {
 
 private extension FunctionCallExprSyntax {
     var equalityClosure: ClosureExprSyntax? {
-        if arguments.isEmpty { return trailingClosure }
+        if arguments.isEmpty {
+            return trailingClosure
+        }
         guard trailingClosure == nil, let arg = arguments.onlyElement, arg.label == nil else { return nil }
         return arg.expression.as(ClosureExprSyntax.self)
     }

@@ -140,7 +140,9 @@ private extension SyntaxProtocol {
     var enclosingCallable: SyntaxIdentifier? {
         var ancestor = parent
         while let node = ancestor {
-            if node.isCallable { return node.id }
+            if node.isCallable {
+                return node.id
+            }
             ancestor = node.parent
         }
         return nil
@@ -182,7 +184,9 @@ private extension ClosureExprSyntax {
     var usesOnlyItsOwnValues: Bool {
         let local = positionAfterSkippingLeadingTrivia..<endPositionBeforeTrailingTrivia
         return !statements.tokens(viewMode: .sourceAccurate).contains { token in
-            if token.parent?.is(SuperExprSyntax.self) == true { return true }
+            if token.parent?.is(SuperExprSyntax.self) == true {
+                return true
+            }
             if let binding = token.parent?.as(OptionalBindingConditionSyntax.self), binding.initializer == nil {
                 return true
             }

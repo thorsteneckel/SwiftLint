@@ -99,14 +99,20 @@ struct FTPTransportPolicyRule: AnalyzerRule {
         }
         let mandatory = !transfer.options.isDisjoint(with: ["--ssl-reqd", "--ftp-ssl-reqd"])
         let optional = !transfer.options.isDisjoint(with: ["--ssl", "--ftp-ssl"])
-        if mandatory { return nil }
+        if mandatory {
+            return nil
+        }
         if transfer.options.contains("--ftp-ssl-control") {
             // Different curl versions prioritize simultaneous optional and control-only settings differently.
             guard !optional else { return nil }
             return "The FTP client protects login but permits a clear data channel"
         }
-        if transfer.scheme == "ftps" { return nil }
-        if optional { return "The FTP client allows a fallback when TLS is unavailable" }
+        if transfer.scheme == "ftps" {
+            return nil
+        }
+        if optional {
+            return "The FTP client allows a fallback when TLS is unavailable"
+        }
         return "Require TLS for both FTP control and data channels on this host"
     }
 }

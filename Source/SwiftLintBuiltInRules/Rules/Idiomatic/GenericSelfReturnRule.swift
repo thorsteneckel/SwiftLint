@@ -66,11 +66,15 @@ struct GenericSelfReturnRule: AnalyzerRule {
         var conditional = Set<String>()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
-            if let name = Identifier(node.baseName)?.name { uses[name, default: []].append(node) }
+            if let name = Identifier(node.baseName)?.name {
+                uses[name, default: []].append(node)
+            }
         }
 
         override func visitPost(_ node: IfConfigDeclSyntax) {
@@ -194,7 +198,9 @@ private extension GenericSelfReturnRule {
             let ctor = constructor.flatMap(context.usr)
             guard constructor == nil || ctor != nil else { return false }
             var bytes = Array(context.file.contents.utf8)
-            for edit in edits.reversed() { bytes.replaceSubrange(edit.range, with: edit.text.utf8) }
+            for edit in edits.reversed() {
+                bytes.replaceSubrange(edit.range, with: edit.text.utf8)
+            }
             guard let revised = String(bytes: bytes, encoding: .utf8) else { return false }
             let args = context.arguments
             return context.path.withTypeCheckedBuffer(contents: revised, compilerArguments: args) { path, inputs in
@@ -228,7 +234,9 @@ private extension GenericSelfReturnRule {
             }
             guard let call = callee.parent?.as(FunctionCallExprSyntax.self), call.calledExpression.id == callee.id,
                   call.trailingClosure == nil, call.additionalTrailingClosures.isEmpty else { return nil }
-            if metatype == nil { return call.arguments.isEmpty ? call : nil }
+            if metatype == nil {
+                return call.arguments.isEmpty ? call : nil
+            }
             guard let argument = call.arguments.onlyElement?.expression.as(MemberAccessExprSyntax.self),
                   argument.declName.baseName.text == "self",
                   let name = argument.base?.as(DeclReferenceExprSyntax.self)?.baseName,

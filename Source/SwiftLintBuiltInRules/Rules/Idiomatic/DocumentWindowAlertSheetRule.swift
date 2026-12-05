@@ -71,7 +71,9 @@ struct DocumentWindowAlertSheetRule: AnalyzerRule {
         var actions = [DocumentAlertAction]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let action = DocumentAlertAction(node) { actions.append(action) }
+            if let action = DocumentAlertAction(node) {
+                actions.append(action)
+            }
         }
     }
 }

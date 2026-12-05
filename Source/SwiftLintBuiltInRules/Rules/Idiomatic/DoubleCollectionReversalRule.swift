@@ -92,7 +92,9 @@ private extension DoubleCollectionReversalRule {
             } else {
                 reference = base
             }
-            if let name = reference.as(DeclReferenceExprSyntax.self) { return [name.baseName] }
+            if let name = reference.as(DeclReferenceExprSyntax.self) {
+                return [name.baseName]
+            }
             guard let member = reference.as(MemberAccessExprSyntax.self),
                   let owner = member.base?.as(DeclReferenceExprSyntax.self) else { return nil }
             return [owner.baseName, member.declName.baseName]
@@ -133,7 +135,9 @@ private extension DoubleCollectionReversalRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

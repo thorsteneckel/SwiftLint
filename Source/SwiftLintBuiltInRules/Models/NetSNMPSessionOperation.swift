@@ -54,7 +54,9 @@ enum NetSNMPSessionOperation {
     }
 
     static func reference(_ expression: ExprSyntax) -> TokenSyntax? {
-        if let simple = expression.as(DeclReferenceExprSyntax.self) { return simple.baseName }
+        if let simple = expression.as(DeclReferenceExprSyntax.self) {
+            return simple.baseName
+        }
         guard let member = expression.as(MemberAccessExprSyntax.self),
               member.base?.is(DeclReferenceExprSyntax.self) == true else { return nil }
         return member.declName.baseName

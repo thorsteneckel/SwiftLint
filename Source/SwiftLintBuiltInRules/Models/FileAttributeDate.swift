@@ -50,7 +50,9 @@ private struct AttributeDateRead {
               let key = argument.expression.as(MemberAccessExprSyntax.self), key.base == nil else { return nil }
         var base = subscriptCall.calledExpression.withoutParens
         let chain = base.as(OptionalChainingExprSyntax.self)
-        if let chain { base = chain.expression.withoutParens }
+        if let chain {
+            base = chain.expression.withoutParens
+        }
         if let name = base.as(DeclReferenceExprSyntax.self)?.baseName {
             guard item.item.as(ReturnStmtSyntax.self)?.expression?.id == expression.id,
                   let binding = item.precedingUnsharedConstant(named: name) else { return nil }
@@ -104,7 +106,9 @@ private extension ExprSyntax {
     var withoutParens: ExprSyntax {
         var value = self
         while let tuple = value.as(TupleExprSyntax.self), let element = tuple.elements.onlyElement,
-              element.label == nil, element.trailingComma == nil { value = element.expression }
+              element.label == nil, element.trailingComma == nil {
+            value = element.expression
+        }
         return value
     }
 
@@ -133,7 +137,9 @@ private final class DateVisitor: SyntaxVisitor {
         var ancestor = expression.parent
         while let node = ancestor {
             if let item = node.as(CodeBlockItemSyntax.self) {
-                if let candidate = AttributeDateRead(expression, item: item) { candidates.append(candidate) }
+                if let candidate = AttributeDateRead(expression, item: item) {
+                    candidates.append(candidate)
+                }
                 return
             }
             ancestor = node.parent

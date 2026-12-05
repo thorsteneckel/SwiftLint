@@ -65,9 +65,13 @@ private extension RedundantJoinedStringMapRule {
 
         private func conversion(in map: FunctionCallExprSyntax) -> Conversion? {
             guard map.additionalTrailingClosures.isEmpty else { return nil }
-            if map.arguments.isEmpty, let closure = map.trailingClosure { return conversion(in: closure) }
+            if map.arguments.isEmpty, let closure = map.trailingClosure {
+                return conversion(in: closure)
+            }
             guard map.trailingClosure == nil, let argument = map.arguments.onlyElement?.expression else { return nil }
-            if let closure = argument.as(ClosureExprSyntax.self) { return conversion(in: closure) }
+            if let closure = argument.as(ClosureExprSyntax.self) {
+                return conversion(in: closure)
+            }
             if let keyPath = argument.as(KeyPathExprSyntax.self),
                let property = keyPath.components.onlyElement?.component.as(KeyPathPropertyComponentSyntax.self),
                property.declName.baseName.text == "description" {
@@ -115,7 +119,9 @@ private extension RedundantJoinedStringMapRule {
         ]
 
         func isRedundant(types: SourceKitExpressionTypes, bytes: [UInt8], path: URL, arguments: [String]) -> Bool {
-            if let input = conversion.input, types[input] != "Swift.String" { return false }
+            if let input = conversion.input, types[input] != "Swift.String" {
+                return false
+            }
             guard let receiver = types[base], Self.stringArrays.contains(receiver),
                   types[map] == "Swift.Array<Swift.String>", types[join] == "Swift.String",
                   mapMember.refersToStandardLibrarySymbol(named: "map(_:)", in: path, compilerArguments: arguments),
@@ -182,7 +188,9 @@ private extension RedundantJoinedStringMapRule {
             return ([response] + others).contains { symbol in
                 guard symbol["key.is_system"]?.isEqualTo(true) == true, symbol["key.modulename"] as? String == "Swift",
                       let usr = symbol["key.usr"] as? String else { return false }
-                if usr == "s:SS11descriptionSSvp" { return true }
+                if usr == "s:SS11descriptionSSvp" {
+                    return true
+                }
                 guard usr.hasPrefix("s:SS"), let name = symbol["key.name"] as? String else { return false }
                 return ["init(_:)", "init(describing:)"].contains(name)
             }

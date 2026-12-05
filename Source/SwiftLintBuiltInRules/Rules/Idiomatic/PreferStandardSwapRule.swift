@@ -102,7 +102,9 @@ struct PreferStandardSwapRule: AnalyzerRule {
         override func visitPost(_ node: CodeBlockItemListSyntax) {
             guard node.count >= 3 else { return }
             for start in node.indices.dropLast(2) {
-                if let swap = Swap(items: node, start: start) { swaps.append(swap) }
+                if let swap = Swap(items: node, start: start) {
+                    swaps.append(swap)
+                }
             }
         }
     }
@@ -275,7 +277,9 @@ private extension ExprSyntax {
             case let .fromScope(_, names):
                 guard let found = names.first?.syntax else { return nil }
                 if let parameter = found.as(FunctionParameterSyntax.self), parameter.attributes.isEmpty,
-                   !parameter.type.is(AttributedTypeSyntax.self) { return Syntax(parameter) }
+                   !parameter.type.is(AttributedTypeSyntax.self) {
+                    return Syntax(parameter)
+                }
                 guard let binding = found.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                       binding.accessorBlock == nil, let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),
                       variable.attributes.isEmpty, variable.modifiers.isEmpty,

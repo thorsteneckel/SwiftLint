@@ -93,7 +93,9 @@ struct NamedSyntaxChildRule: AnalyzerRule {
 
         private static func closure(in call: FunctionCallExprSyntax) -> ClosureExprSyntax? {
             guard call.additionalTrailingClosures.isEmpty else { return nil }
-            if call.arguments.isEmpty { return call.trailingClosure }
+            if call.arguments.isEmpty {
+                return call.trailingClosure
+            }
             guard call.trailingClosure == nil, let argument = call.arguments.onlyElement,
                   argument.label?.text == "where"
             else { return nil }
@@ -133,7 +135,9 @@ struct NamedSyntaxChildRule: AnalyzerRule {
         var searches = [Search]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let search = Search(node) { searches.append(search) }
+            if let search = Search(node) {
+                searches.append(search)
+            }
         }
     }
 }

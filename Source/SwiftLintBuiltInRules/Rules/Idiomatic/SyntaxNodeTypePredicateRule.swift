@@ -136,7 +136,9 @@ struct SyntaxNodeTypePredicateRule: AnalyzerRule {
         var comparisons = [Comparison]()
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let comparison = Comparison(node) { comparisons.append(comparison) }
+            if let comparison = Comparison(node) {
+                comparisons.append(comparison)
+            }
         }
     }
 }

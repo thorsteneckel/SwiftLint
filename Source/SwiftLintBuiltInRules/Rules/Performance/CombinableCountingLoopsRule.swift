@@ -91,7 +91,9 @@ struct CombinableCountingLoopsRule: AnalyzerRule {
                       }), param.attributes.isEmpty, param.modifiers.isEmpty, !param.type.is(AttributedTypeSyntax.self),
                       param.ellipsis == nil else { continue }
                 var counters = items[index - 1].zeroCounters
-                if counters.count == 1, index >= 2 { counters += items[index - 2].zeroCounters }
+                if counters.count == 1, index >= 2 {
+                    counters += items[index - 2].zeroCounters
+                }
                 if let pair = Pair(first, second, array: param.secondName ?? param.firstName, counters: counters) {
                     pairs.append(pair)
                 }

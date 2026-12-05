@@ -63,7 +63,9 @@ struct DirectDataWrite {
             itemBinding = binding.item
         }
         if let group = value.as(TupleExprSyntax.self), let only = group.elements.onlyElement,
-           only.label == nil, only.trailingComma == nil { value = only.expression }
+           only.label == nil, only.trailingComma == nil {
+            value = only.expression
+        }
         let data: ExprSyntax
         if let cast = value.as(AsExprSyntax.self), cast.questionOrExclamationMark == nil,
            let name = cast.type.lastToken(viewMode: .sourceAccurate), nsSymbol(name, "NSData", symbols) {
@@ -89,7 +91,9 @@ struct DirectDataWrite {
     private func localURL(
         _ symbols: FoundationFileSymbols, constants: FileLocalConstants, skipBinding: CodeBlockItemSyntax?
     ) -> Bool {
-        if symbols.isLocalURL(url, constants: constants) { return true }
+        if symbols.isLocalURL(url, constants: constants) {
+            return true
+        }
         guard let ref = url.as(DeclReferenceExprSyntax.self), let list = item.parent?.as(CodeBlockItemListSyntax.self),
               let function = list.parent?.parent?.as(FunctionDeclSyntax.self),
               function.signature.parameterClause.parameters.contains(where: {
@@ -112,7 +116,9 @@ struct DirectDataWrite {
         }
         let flag: ExprSyntax
         if let array = value.as(ArrayExprSyntax.self) {
-            if array.elements.isEmpty { return "[]" }
+            if array.elements.isEmpty {
+                return "[]"
+            }
             guard let item = array.elements.onlyElement else { return nil }
             flag = item.expression
         } else {

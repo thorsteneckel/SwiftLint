@@ -62,9 +62,13 @@ struct LongEventWaitSleepRule: AnalyzerRule {
     private func enclosingFunction(_ call: FunctionCallExprSyntax) -> FunctionDeclSyntax? {
         var ancestor = call.parent
         while let node = ancestor {
-            if let function = node.as(FunctionDeclSyntax.self) { return function }
+            if let function = node.as(FunctionDeclSyntax.self) {
+                return function
+            }
             if node.is(ClosureExprSyntax.self) || node.is(AccessorDeclSyntax.self) ||
-                node.is(InitializerDeclSyntax.self) || node.is(DeinitializerDeclSyntax.self) { return nil }
+                node.is(InitializerDeclSyntax.self) || node.is(DeinitializerDeclSyntax.self) {
+                return nil
+            }
             ancestor = node.parent
         }
         return nil
@@ -77,7 +81,9 @@ struct LongEventWaitSleepRule: AnalyzerRule {
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if node.calledExpression.lastToken(viewMode: .sourceAccurate)?.text == "sleep" { calls.append(node) }
+            if node.calledExpression.lastToken(viewMode: .sourceAccurate)?.text == "sleep" {
+                calls.append(node)
+            }
         }
     }
 }

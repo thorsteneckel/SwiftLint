@@ -117,7 +117,9 @@ enum StandardScalarConversion {
             let originalResults = enclosing.compactMap { types[$0.call] }
             let variable = value.as(DeclReferenceExprSyntax.self)?.baseName
             let variableID = variable.flatMap { identity($0, path: path, arguments: arguments) }
-            if variable != nil, variableID == nil { return false }
+            if variable != nil, variableID == nil {
+                return false
+            }
             guard originalSymbols.count == enclosing.count, originalResults.count == enclosing.count
             else { return false }
             let start = call.positionAfterSkippingLeadingTrivia.utf8Offset
@@ -136,7 +138,9 @@ enum StandardScalarConversion {
                 let proposed = SourceKitExpressionTypes(file: file, compilerArguments: args)
                 guard proposed[value] == type,
                       operand?.matches(types: proposed, path: file, arguments: args) != false else { return false }
-                if let variable, identity(variable, path: file, arguments: args) != variableID { return false }
+                if let variable, identity(variable, path: file, arguments: args) != variableID {
+                    return false
+                }
                 return enclosing.enumerated().allSatisfy { index, context in
                     proposed[context.call] == originalResults[index] &&
                         identity(context.name, path: file, arguments: args) == originalSymbols[index]

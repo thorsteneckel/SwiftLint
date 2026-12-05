@@ -136,8 +136,12 @@ private struct JoinConsumer {
             else { return false }
             let text = (root == "/" ? root : root + "/") + child
             let raw = join.sourcePath(root, child: child)
-            if raw.utf8.elementsEqual(text.utf8) { return true }
-            if case .filePath = output, root == "/" { return raw.utf8.elementsEqual(("/" + text).utf8) }
+            if raw.utf8.elementsEqual(text.utf8) {
+                return true
+            }
+            if case .filePath = output, root == "/" {
+                return raw.utf8.elementsEqual(("/" + text).utf8)
+            }
             return false
         }
         guard let roots = file.absoluteFileURLs(for: join.base, constants: constants) else { return false }

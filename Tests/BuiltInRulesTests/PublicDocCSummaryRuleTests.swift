@@ -32,7 +32,9 @@ struct PublicDocCSummaryRuleTests {
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
         var arguments = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { arguments += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            arguments += ["-sdk", sdk]
+        }
         let violations = PublicDocCSummaryRule().validate(file: file, compilerArguments: arguments)
         #expect(violations.compactMap(\.location.line) == [2, 15])
     }

@@ -71,7 +71,9 @@ private struct ArrayReversal {
         else { return false }
         // Replacing a copy with mutation can preserve spare capacity or the address of a unique buffer.
         var scope = declaration.parent
-        while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) { scope = node.parent }
+        while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) {
+            scope = node.parent
+        }
         guard let scope else { return false }
         let storageAPIs: Set = [
             "capacity",

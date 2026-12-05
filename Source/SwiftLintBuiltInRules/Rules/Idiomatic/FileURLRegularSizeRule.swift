@@ -67,6 +67,8 @@ private final class RegularSizeVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: ReturnStmtSyntax) {
-        if let candidate = RegularFileAttributeSize(node) { candidates.append(candidate) }
+        if let candidate = RegularFileAttributeSize(node) {
+            candidates.append(candidate)
+        }
     }
 }

@@ -167,7 +167,9 @@ private extension StaticRegexPattern {
         for content in classes {
             let characterClass = "[" + content + "]"
             for character in content where character.unicodeScalars.count > 1 {
-                if matchesScalars(of: character, in: characterClass, modes: modes) { return character }
+                if matchesScalars(of: character, in: characterClass, modes: modes) {
+                    return character
+                }
             }
         }
         return nil

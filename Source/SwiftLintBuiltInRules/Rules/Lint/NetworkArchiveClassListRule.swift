@@ -79,7 +79,9 @@ struct NetworkArchiveClassListRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let decoder = ArchiveDecoder(node) { decoders.append(decoder) }
+            if let decoder = ArchiveDecoder(node) {
+                decoders.append(decoder)
+            }
         }
     }
 }

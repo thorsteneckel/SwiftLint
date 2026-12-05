@@ -145,7 +145,9 @@ private extension ArrayInterpolationInRegexRule {
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let use = Use(node) { uses.append(use) }
+            if let use = Use(node) {
+                uses.append(use)
+            }
         }
     }
 }

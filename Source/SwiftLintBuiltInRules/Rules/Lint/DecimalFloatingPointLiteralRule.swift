@@ -65,7 +65,9 @@ struct DecimalFloatingPointLiteralRule: AnalyzerRule {
         guard let item = current.parent?.as(LabeledExprSyntax.self),
               let call = item.parent?.parent?.as(FunctionCallExprSyntax.self),
               call.arguments.count == 1, call.trailingClosure == nil else { return nil }
-        if let label = item.label, label.text == "floatLiteral" { return (call, label) }
+        if let label = item.label, label.text == "floatLiteral" {
+            return (call, label)
+        }
         guard item.label == nil, let member = call.calledExpression.as(MemberAccessExprSyntax.self),
               member.declName.baseName.text == "init" else { return nil }
         return (call, member.declName.baseName)

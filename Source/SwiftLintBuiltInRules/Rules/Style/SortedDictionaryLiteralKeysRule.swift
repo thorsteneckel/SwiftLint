@@ -104,7 +104,9 @@ private extension ExprSyntax {
 
 private extension Trivia {
     var separatesGroups: Bool {
-        if containsComments { return true }
+        if containsComments {
+            return true
+        }
         var newlines = 0
         for piece in self {
             switch piece {

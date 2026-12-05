@@ -48,7 +48,9 @@ struct AdjacentPairIterationRule: AnalyzerRule {
         var loops = [Loop]()
 
         override func visitPost(_ node: ForStmtSyntax) {
-            if let loop = Loop(node) { loops.append(loop) }
+            if let loop = Loop(node) {
+                loops.append(loop)
+            }
         }
     }
 }
@@ -109,7 +111,9 @@ private extension AdjacentPairIterationRule {
         }
 
         private static func zipName(_ expression: ExprSyntax) -> TokenSyntax? {
-            if let name = expression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "zip" { return name }
+            if let name = expression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "zip" {
+                return name
+            }
             guard let member = expression.as(MemberAccessExprSyntax.self),
                   member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift",
                   member.declName.baseName.text == "zip" else { return nil }

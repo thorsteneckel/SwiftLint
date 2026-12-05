@@ -70,6 +70,8 @@ private final class ThrownErrorVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: ThrowStmtSyntax) {
-        if let match = ThrownErrorFactory(node) { candidates.append(match) }
+        if let match = ThrownErrorFactory(node) {
+            candidates.append(match)
+        }
     }
 }

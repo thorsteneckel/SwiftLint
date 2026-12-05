@@ -73,8 +73,12 @@ struct StringMethodPairs: Equatable, Sendable, AcceptableByConfigurationElement 
                 "receiver" => .string(pair.receiver)
                 "original" => .string(pair.original.path)
                 "preferred" => .string(pair.preferred.path)
-                if let usr = pair.originalUSR { "original_usr" => .string(usr) }
-                if let usr = pair.preferredUSR { "preferred_usr" => .string(usr) }
+                if let usr = pair.originalUSR {
+                    "original_usr" => .string(usr)
+                }
+                if let usr = pair.preferredUSR {
+                    "preferred_usr" => .string(usr)
+                }
             }
         })
     }

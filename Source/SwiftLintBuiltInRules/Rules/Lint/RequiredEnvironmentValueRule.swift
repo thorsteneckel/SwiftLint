@@ -91,7 +91,9 @@ private extension RequiredEnvironmentValueRule {
         }
 
         override func visitPost(_ node: SubscriptCallExprSyntax) {
-            if node.arguments.last?.label?.text == "default" { uses.append(.defaulted(node)) }
+            if node.arguments.last?.label?.text == "default" {
+                uses.append(.defaulted(node))
+            }
         }
     }
 

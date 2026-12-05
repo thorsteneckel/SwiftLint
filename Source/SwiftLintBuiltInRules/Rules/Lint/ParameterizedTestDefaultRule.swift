@@ -63,11 +63,15 @@ struct ParameterizedTestDefaultRule: AnalyzerRule {
         var conditional = Set<String>()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let function = TestFunction(node) { functions.append(function) }
+            if let function = TestFunction(node) {
+                functions.append(function)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
-            if let name = Identifier(node.baseName)?.name { references[name, default: []].append(node) }
+            if let name = Identifier(node.baseName)?.name {
+                references[name, default: []].append(node)
+            }
         }
 
         override func visitPost(_ node: IfConfigDeclSyntax) {
@@ -119,7 +123,9 @@ private extension ParameterizedTestDefaultRule {
             guard let usr = context.symbol(declaration.name)?.symbolIdentifier else { return false }
             return references.allSatisfy { reference in
                 guard let used = context.symbol(reference.baseName)?.symbolIdentifier else { return false }
-                if usr != used { return true }
+                if usr != used {
+                    return true
+                }
                 let expression = reference.parent?.as(MemberAccessExprSyntax.self).map(ExprSyntax.init) ??
                     ExprSyntax(reference)
                 guard let call = expression.parent?.as(FunctionCallExprSyntax.self),
@@ -149,7 +155,9 @@ private extension ParameterizedTestDefaultRule {
             let start = value.positionAfterSkippingLeadingTrivia.utf8Offset
             let end = value.endPositionBeforeTrailingTrivia.utf8Offset
             var bytes = Array(context.file.contents.utf8)
-            for index in start..<end where bytes[index] != 10 && bytes[index] != 13 { bytes[index] = 32 }
+            for index in start..<end where bytes[index] != 10 && bytes[index] != 13 {
+                bytes[index] = 32
+            }
             guard let source = String(bytes: bytes, encoding: .utf8) else { return false }
             return context.path.withTypeCheckedBuffer(contents: source, compilerArguments: context.arguments) {
                 attribute.atSign.systemMacroUSR(in: $0, arguments: $1) == macro
@@ -163,7 +171,9 @@ private extension ParameterizedTestDefaultRule {
         }
 
         private static func cases(_ sources: [ArrayExprSyntax], arity: Int) -> [[ExprSyntax]]? {
-            if sources.count == arity { return sources.map { $0.elements.map(\.expression) } }
+            if sources.count == arity {
+                return sources.map { $0.elements.map(\.expression) }
+            }
             guard arity == 2, let tuples = sources.onlyElement else { return nil }
             let pairs = tuples.elements.compactMap { item -> [ExprSyntax]? in
                 guard let tuple = item.expression.as(TupleExprSyntax.self), tuple.elements.count == 2,
@@ -175,9 +185,15 @@ private extension ParameterizedTestDefaultRule {
         }
 
         private static func literalType(_ expression: ExprSyntax) -> String? {
-            if expression.is(IntegerLiteralExprSyntax.self) { return "s:Si" }
-            if expression.is(BooleanLiteralExprSyntax.self) { return "s:Sb" }
-            if expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil { return "s:SS" }
+            if expression.is(IntegerLiteralExprSyntax.self) {
+                return "s:Si"
+            }
+            if expression.is(BooleanLiteralExprSyntax.self) {
+                return "s:Sb"
+            }
+            if expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil {
+                return "s:SS"
+            }
             return nil
         }
     }

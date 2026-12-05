@@ -90,7 +90,9 @@ private extension SwitchForTypeChecksRule {
                 return true
             }
             if let tuple = condition.as(TupleExprSyntax.self), let element = tuple.elements.onlyElement,
-               element.label == nil { return collect(element.expression) }
+               element.label == nil {
+                return collect(element.expression)
+            }
             guard let binary = condition.as(InfixOperatorExprSyntax.self),
                   let operation = binary.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                   operation.text == "||" else { return false }
@@ -128,9 +130,15 @@ private extension SwitchForTypeChecksRule {
             else { return false }
             var ancestor = node.parent
             while let parent = ancestor {
-                if parent.is(ClosureExprSyntax.self) { return false }
-                if let function = parent.as(FunctionDeclSyntax.self) { return function.attributes.isEmpty }
-                if parent.isProtocol((any DeclGroupSyntax).self) { return false }
+                if parent.is(ClosureExprSyntax.self) {
+                    return false
+                }
+                if let function = parent.as(FunctionDeclSyntax.self) {
+                    return function.attributes.isEmpty
+                }
+                if parent.isProtocol((any DeclGroupSyntax).self) {
+                    return false
+                }
                 ancestor = parent.parent
             }
             return true
@@ -141,7 +149,9 @@ private extension SwitchForTypeChecksRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: IfExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

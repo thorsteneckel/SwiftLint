@@ -31,7 +31,9 @@ final class URLSchemeEvidence: SyntaxVisitor {
         if node.arguments.first?.label?.text == "contentsOf" ||
             ["open", "data", "dataTask", "download", "downloadTask"].contains(node.calledExpression.lastToken(
                 viewMode: .sourceAccurate
-            )?.text ?? "") { consumers.append(node) }
+            )?.text ?? "") {
+            consumers.append(node)
+        }
     }
 
     func symbol(_ token: TokenSyntax) -> ResolvedSymbolPath? {
@@ -86,7 +88,9 @@ final class URLSchemeEvidence: SyntaxVisitor {
     }
 
     func permits(_ url: ExprSyntax, at consumer: FunctionCallExprSyntax, schemes: Set<String>) -> Bool {
-        if let scheme = knownScheme(url) { return schemes.contains(scheme) }
+        if let scheme = knownScheme(url) {
+            return schemes.contains(scheme)
+        }
         guard let identifier = identity(url) else { return false }
         var ancestor: Syntax? = Syntax(consumer)
         while let node = ancestor {
@@ -94,14 +98,18 @@ final class URLSchemeEvidence: SyntaxVisitor {
                let index = list.index(of: item) {
                 for prior in list[..<index] {
                     if let statement = prior.item.as(GuardStmtSyntax.self),
-                       checks(statement.conditions, identifier: identifier, schemes: schemes) { return true }
+                       checks(statement.conditions, identifier: identifier, schemes: schemes) {
+                        return true
+                    }
                 }
             }
             if let block = node.as(CodeBlockSyntax.self), let branch = block.parent?.as(IfExprSyntax.self),
                block.id == branch.body.id, checks(branch.conditions, identifier: identifier, schemes: schemes) {
                 return true
             }
-            if node.is(FunctionDeclSyntax.self) { break }
+            if node.is(FunctionDeclSyntax.self) {
+                break
+            }
             ancestor = node.parent
         }
         return false

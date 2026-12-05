@@ -31,7 +31,9 @@ struct LibarchiveSymbols {
     }
 
     static func directCall(_ item: CodeBlockItemSyntax) -> FunctionCallExprSyntax? {
-        if let call = item.item.as(FunctionCallExprSyntax.self) { return call }
+        if let call = item.item.as(FunctionCallExprSyntax.self) {
+            return call
+        }
         if let assignment = item.item.as(InfixOperatorExprSyntax.self),
            assignment.operator.is(AssignmentExprSyntax.self),
            assignment.leftOperand.is(DiscardAssignmentExprSyntax.self) {

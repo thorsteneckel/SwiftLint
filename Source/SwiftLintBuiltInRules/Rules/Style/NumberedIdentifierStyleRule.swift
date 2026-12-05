@@ -62,7 +62,9 @@ private extension NumberedIdentifierStyleRule {
                     else { return }
                     break
                 }
-                if current.is(CodeBlockSyntax.self) || current.is(SourceFileSyntax.self) { break }
+                if current.is(CodeBlockSyntax.self) || current.is(SourceFileSyntax.self) {
+                    break
+                }
                 ancestor = current.parent
             }
             check(node.identifier)
@@ -92,7 +94,9 @@ private extension NumberedIdentifierStyleRule {
                     else { return }
                     break
                 }
-                if current.is(CodeBlockSyntax.self) || current.is(SourceFileSyntax.self) { break }
+                if current.is(CodeBlockSyntax.self) || current.is(SourceFileSyntax.self) {
+                    break
+                }
                 ancestor = current.parent
             }
             check(node.secondName ?? node.firstName)
@@ -117,9 +121,12 @@ private extension NumberedIdentifierStyleRule {
             guard !configuration.allowedIdentifiers.contains(name) else { return }
             let bytes = Array(name.utf8)
             guard !bytes.isEmpty, bytes.allSatisfy({ (48...57).contains($0) || (65...90).contains($0) ||
-                (97...122).contains($0) || $0 == 95 }) else { return }
+                (97...122).contains($0) || $0 == 95
+            }) else { return }
             var start = bytes.count
-            while start > 0, (48...57).contains(bytes[start - 1]) { start -= 1 }
+            while start > 0, (48...57).contains(bytes[start - 1]) {
+                start -= 1
+            }
             guard start < bytes.count else { return }
             let precededByUnderscore = start > 0 && bytes[start - 1] == 95
             let isImplicitParameterName = start == 1 && precededByUnderscore
@@ -128,7 +135,9 @@ private extension NumberedIdentifierStyleRule {
             case .snakeCase: !precededByUnderscore
             case .nonInteger: !isImplicitParameterName
             }
-            if violates { violations.append(token.positionAfterSkippingLeadingTrivia) }
+            if violates {
+                violations.append(token.positionAfterSkippingLeadingTrivia)
+            }
         }
     }
 }

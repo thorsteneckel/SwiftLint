@@ -56,7 +56,9 @@ struct LiteralMetatypeRule: AnalyzerRule {
 private extension LiteralMetatypeRule {
     static func literalType(_ expression: ExprSyntax, types: SourceKitExpressionTypes, arguments: [String]) -> String? {
         guard let resolved = types[expression] else { return nil }
-        if expression.is(BooleanLiteralExprSyntax.self) { return resolved == "Swift.Bool" ? resolved : nil }
+        if expression.is(BooleanLiteralExprSyntax.self) {
+            return resolved == "Swift.Bool" ? resolved : nil
+        }
         if expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil {
             return resolved == "Swift.String" ? resolved : nil
         }

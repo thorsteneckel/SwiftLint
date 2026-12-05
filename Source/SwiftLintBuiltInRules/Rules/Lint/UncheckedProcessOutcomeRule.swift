@@ -74,6 +74,8 @@ private final class FinishedProcessVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let match = FinishedProcessOutcome(node) { candidates.append(match) }
+        if let match = FinishedProcessOutcome(node) {
+            candidates.append(match)
+        }
     }
 }

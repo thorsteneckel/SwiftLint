@@ -57,7 +57,9 @@ struct DocumentReplacement {
     private static let api = "replaceItemAt(_:withItemAt:backupItemName:options:)"
 
     func resolves(file: FoundationFileSymbols, constants: FileLocalConstants, types: SourceKitExpressionTypes) -> Bool {
-        if let pair { return pair.resolves(file, constants: constants) }
+        if let pair {
+            return pair.resolves(file, constants: constants)
+        }
         let args = file.arguments
         let path = file.path
         return types[manager] == "Foundation.FileManager" &&

@@ -68,24 +68,36 @@ private extension ClosingCallParenthesisIndentationRule {
         private func lineStart(_ offset: Int) -> Int? {
             guard offset >= 0, offset <= bytes.count else { return nil }
             var index = offset
-            while index > 0, bytes[index - 1] != 10, bytes[index - 1] != 13 { index -= 1 }
+            while index > 0, bytes[index - 1] != 10, bytes[index - 1] != 13 {
+                index -= 1
+            }
             return index
         }
 
         private func indentation(at start: Int, before end: Int, requireOnlySpaces: Bool) -> Int? {
             guard start <= end, end <= bytes.count else { return nil }
             var index = start
-            if start == 0, end >= 3, bytes.starts(with: [0xEF, 0xBB, 0xBF]) { index = 3 }
+            if start == 0, end >= 3, bytes.starts(with: [0xEF, 0xBB, 0xBF]) {
+                index = 3
+            }
             let indentationStart = index
-            while index < end, bytes[index] == 32 { index += 1 }
-            if index < end, beginsWithUnsupportedWhitespace(at: index, before: end) { return nil }
-            if requireOnlySpaces, index != end { return nil }
+            while index < end, bytes[index] == 32 {
+                index += 1
+            }
+            if index < end, beginsWithUnsupportedWhitespace(at: index, before: end) {
+                return nil
+            }
+            if requireOnlySpaces, index != end {
+                return nil
+            }
             return index - indentationStart
         }
 
         private func beginsWithUnsupportedWhitespace(at index: Int, before end: Int) -> Bool {
             let first = bytes[index]
-            if first < 0x80 { return (9...13).contains(first) }
+            if first < 0x80 {
+                return (9...13).contains(first)
+            }
             var iterator = bytes[index..<end].makeIterator()
             var decoder = UTF8()
             switch decoder.decode(&iterator) {

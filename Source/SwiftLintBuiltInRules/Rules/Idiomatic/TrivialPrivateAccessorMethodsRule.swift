@@ -89,7 +89,9 @@ struct TrivialPrivateAccessorMethodsRule: AnalyzerRule {
         var conformingExtensions = Set<String>()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
 
         override func visitPost(_ node: ExtensionDeclSyntax) {
@@ -212,7 +214,9 @@ private extension MemberBlockSyntax {
 
 private extension ExprSyntax {
     var fieldReference: TokenSyntax? {
-        if let local = `as`(DeclReferenceExprSyntax.self) { return local.baseName }
+        if let local = `as`(DeclReferenceExprSyntax.self) {
+            return local.baseName
+        }
         guard let member = `as`(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "self" else { return nil }
         return member.declName.baseName

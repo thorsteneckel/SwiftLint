@@ -85,7 +85,9 @@ struct ConcatenatedTarReaderRule: AnalyzerRule {
             let args = Array(setup.setter.arguments.map(\.expression))
             let tarOnly = format == "archive_read_support_format_tar"
             if setter == "archive_read_set_options", args.count == 2, let options = string(args[1]),
-               enables(options: options, tarOnly: tarOnly) { return args[1] }
+               enables(options: options, tarOnly: tarOnly) {
+                return args[1]
+            }
             guard ["archive_read_set_format_option", "archive_read_set_option"].contains(setter), args.count == 4,
                   string(args[1]) == "tar" || (tarOnly && args[1].is(NilLiteralExprSyntax.self)),
                   string(args[2]) == option, let value = string(args[3]), !value.isEmpty else { return nil }
@@ -96,7 +98,11 @@ struct ConcatenatedTarReaderRule: AnalyzerRule {
             var enabled = false
             for optionText in options.split(separator: ",") {
                 var field = optionText
-                if field.hasPrefix("tar:") { field = field.dropFirst(4) } else if !tarOnly { return false }
+                if field.hasPrefix("tar:") {
+                    field = field.dropFirst(4)
+                } else if !tarOnly {
+                    return false
+                }
                 let pair = field.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
                 if pair.first == Substring(option) {
                     enabled = pair.count == 1 || !pair[1].isEmpty
@@ -133,7 +139,9 @@ struct ConcatenatedTarReaderRule: AnalyzerRule {
                       let size = Int(text.replacingOccurrences(of: "_", with: "")), size > 0 else { return nil }
                 return size
             }
-            if let limit = positive(expression) { return limit }
+            if let limit = positive(expression) {
+                return limit
+            }
             guard let call = expression.as(FunctionCallExprSyntax.self), call.arguments.count == 2,
                   let name = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName ??
                     call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName,

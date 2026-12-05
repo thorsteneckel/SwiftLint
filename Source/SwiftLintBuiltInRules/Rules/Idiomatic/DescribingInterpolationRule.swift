@@ -147,7 +147,9 @@ private extension DescribingInterpolationRule {
         }
 
         private static func isOrdinary(_ literal: StringLiteralExprSyntax) -> Bool {
-            if literal.parent?.is(ReturnStmtSyntax.self) == true { return true }
+            if literal.parent?.is(ReturnStmtSyntax.self) == true {
+                return true
+            }
             if let initializer = literal.parent?.as(InitializerClauseSyntax.self) {
                 return initializer.parent?.is(PatternBindingSyntax.self) == true
             }

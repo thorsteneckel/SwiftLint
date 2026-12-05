@@ -69,6 +69,8 @@ private final class WholeFileVisitor: SyntaxVisitor {
     var candidates = [SmallFileRead]()
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let site = SmallFileRead(node) { candidates.append(site) }
+        if let site = SmallFileRead(node) {
+            candidates.append(site)
+        }
     }
 }

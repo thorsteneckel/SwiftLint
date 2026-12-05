@@ -32,7 +32,9 @@ struct SwiftScriptShebangRule: OptInRule, SourceKitFreeRule {
         let firstLine = file.contents.prefix { !$0.isNewline }
         if firstLine.hasPrefix("#!") {
             let launcher = firstLine.dropFirst(2).trimmingCharacters(in: CharacterSet(charactersIn: " \t"))
-            if !launcher.isEmpty, configuration.allowedLaunchers.contains(launcher) { return [] }
+            if !launcher.isEmpty, configuration.allowedLaunchers.contains(launcher) {
+                return []
+            }
         }
         let location = Location(file: path, line: 1, character: 1)
         return [StyleViolation(ruleDescription: Self.description, severity: configuration.severity, location: location)]

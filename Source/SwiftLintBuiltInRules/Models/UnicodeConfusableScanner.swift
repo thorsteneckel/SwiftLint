@@ -27,13 +27,17 @@ struct UnicodeConfusableScanner {
                    word.allSatisfy({ $0.isASCII || Self.hasASCIIWordTarget($0) }) {
                     var offset = wordStart
                     for scalar in word {
-                        if let finding = finding(for: scalar, at: offset) { result.append(finding) }
+                        if let finding = finding(for: scalar, at: offset) {
+                            result.append(finding)
+                        }
                         offset = offset.advanced(by: scalar.utf8.count)
                     }
                 }
             } else {
                 let scalar = scalars[index]
-                if checkPunctuation, let finding = finding(for: scalar, at: position) { result.append(finding) }
+                if checkPunctuation, let finding = finding(for: scalar, at: position) {
+                    result.append(finding)
+                }
                 position = position.advanced(by: scalar.utf8.count)
                 scalars.formIndex(after: &index)
             }

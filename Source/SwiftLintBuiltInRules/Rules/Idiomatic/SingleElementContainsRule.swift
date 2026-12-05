@@ -117,7 +117,9 @@ private extension SingleElementContainsRule {
                 )
                 guard let response = try? request.sendIfNotDisabled() else { return nil }
                 let info = SourceKittenDictionary(response)
-                if info.kind == "source.lang.swift.ref.module", let name = info.moduleName { return [name] }
+                if info.kind == "source.lang.swift.ref.module", let name = info.moduleName {
+                    return [name]
+                }
                 let resolved = [info] + info.secondarySymbols
                 let identities = resolved.compactMap(\.symbolIdentifier)
                 return identities.count == resolved.count ? identities.sorted() : nil

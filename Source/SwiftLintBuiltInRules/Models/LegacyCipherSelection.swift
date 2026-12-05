@@ -8,7 +8,9 @@ struct LegacyCipherSelection {
     func reason(for call: FunctionCallExprSyntax, purpose: CryptoProtectionContext.Purpose) -> String? {
         guard purpose != .compatibility, let usr = choices.symbols.identifier(of: call.calledExpression),
               let first = call.arguments.first?.expression else { return nil }
-        if usr == "c:@F@SecKeyCreateEncryptedData" { return rsaReason(call, purpose: purpose) }
+        if usr == "c:@F@SecKeyCreateEncryptedData" {
+            return rsaReason(call, purpose: purpose)
+        }
         guard choices.identifier(first) == "c:@Ea@kCCEncrypt@kCCEncrypt" else { return nil }
         let parameters = Array(call.arguments.map(\.expression).prefix(3))
         guard parameters.count == 3 else { return nil }

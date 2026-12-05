@@ -51,7 +51,9 @@ struct ExternalDocCSymbolPages {
                     $0.type == "heading" && $0.anchor == "return-value" &&
                         $1.type == "paragraph" && $1.inlineContent?.isEmpty == false
                 }
-            }) { content[id] = .returnValue }
+            }) {
+                content[id] = .returnValue
+            }
         }
     }
 }

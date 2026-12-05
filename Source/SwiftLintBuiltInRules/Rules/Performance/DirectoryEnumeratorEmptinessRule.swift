@@ -86,7 +86,9 @@ struct DirectoryEnumeratorEmptinessRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: MemberAccessExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }

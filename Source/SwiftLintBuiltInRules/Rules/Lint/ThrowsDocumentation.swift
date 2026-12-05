@@ -12,7 +12,9 @@ struct ThrowsDocumentation {
             switch piece {
             case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
                 newlines += count
-                if newlines > 1 { break scan }
+                if newlines > 1 {
+                    break scan
+                }
             case .spaces, .tabs:
                 break
             case let .docLineComment(comment):

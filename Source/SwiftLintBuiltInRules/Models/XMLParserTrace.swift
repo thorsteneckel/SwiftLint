@@ -77,7 +77,9 @@ struct XMLParserTrace {
     private static func statement(containing expression: ExprSyntax) -> CodeBlockItemSyntax? {
         var node = expression.parent
         while let current = node {
-            if let item = current.as(CodeBlockItemSyntax.self) { return item }
+            if let item = current.as(CodeBlockItemSyntax.self) {
+                return item
+            }
             node = current.parent
         }
         return nil

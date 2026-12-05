@@ -71,7 +71,9 @@ struct CommutativeIntegerLiteralOrderRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let operation = IntegerCommutation(node) { operations.append(operation) }
+            if let operation = IntegerCommutation(node) {
+                operations.append(operation)
+            }
         }
     }
 }

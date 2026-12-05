@@ -111,7 +111,9 @@ private extension PublicResultDocumentationRule {
         guard !source.hasError, let alias = source.statements.onlyElement?.item.as(TypeAliasDeclSyntax.self),
               let function = alias.initializer.value.as(FunctionTypeSyntax.self) else { return nil }
         let result = function.returnClause.type
-        if result.trimmedDescription == "Swift.Never" { return nil }
+        if result.trimmedDescription == "Swift.Never" {
+            return nil
+        }
         return result.as(TupleTypeSyntax.self)?.elements.isEmpty == true ? .void : .value
     }
 }

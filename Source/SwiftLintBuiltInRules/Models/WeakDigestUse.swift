@@ -44,8 +44,12 @@ struct WeakDigestUse {
     }
 
     private var isDirectlyReturned: Bool {
-        if returnedThroughBinding { return true }
-        if let statement = call.parent?.as(ReturnStmtSyntax.self) { return Self.returnsFromRoutine(statement) }
+        if returnedThroughBinding {
+            return true
+        }
+        if let statement = call.parent?.as(ReturnStmtSyntax.self) {
+            return Self.returnsFromRoutine(statement)
+        }
         guard let item = call.parent?.as(CodeBlockItemSyntax.self),
               let list = item.parent?.as(CodeBlockItemListSyntax.self), list.count == 1,
               let owner = list.parent?.as(CodeBlockSyntax.self)?.parent else { return false }
@@ -55,8 +59,12 @@ struct WeakDigestUse {
     static func returnsFromRoutine(_ statement: ReturnStmtSyntax) -> Bool {
         var ancestor = statement.parent
         while let node = ancestor {
-            if node.is(ClosureExprSyntax.self) { return false }
-            if node.is(FunctionDeclSyntax.self) || node.is(AccessorDeclSyntax.self) { return true }
+            if node.is(ClosureExprSyntax.self) {
+                return false
+            }
+            if node.is(FunctionDeclSyntax.self) || node.is(AccessorDeclSyntax.self) {
+                return true
+            }
             ancestor = node.parent
         }
         return false

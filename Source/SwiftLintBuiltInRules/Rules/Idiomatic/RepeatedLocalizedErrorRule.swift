@@ -85,6 +85,8 @@ private final class LocalizedThrowsVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: ThrowStmtSyntax) {
-        if let match = LocalizedErrorThrow(node) { candidates.append(match) }
+        if let match = LocalizedErrorThrow(node) {
+            candidates.append(match)
+        }
     }
 }

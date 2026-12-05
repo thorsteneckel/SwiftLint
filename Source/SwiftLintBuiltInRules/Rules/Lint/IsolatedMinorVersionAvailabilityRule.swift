@@ -226,8 +226,12 @@ private extension ExprSyntax {
     }
 
     var featureName: TokenSyntax? {
-        if let attempt = `as`(TryExprSyntax.self) { return attempt.expression.featureName }
-        if let suspension = `as`(AwaitExprSyntax.self) { return suspension.expression.featureName }
+        if let attempt = `as`(TryExprSyntax.self) {
+            return attempt.expression.featureName
+        }
+        if let suspension = `as`(AwaitExprSyntax.self) {
+            return suspension.expression.featureName
+        }
         if let call = `as`(FunctionCallExprSyntax.self) {
             return call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName ??
                 call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName
@@ -238,8 +242,12 @@ private extension ExprSyntax {
 
 private extension CodeBlockItemSyntax {
     var feature: TokenSyntax? {
-        if let expression = item.as(ExprSyntax.self) { return expression.featureName }
-        if let returned = item.as(ReturnStmtSyntax.self) { return returned.expression?.featureName }
+        if let expression = item.as(ExprSyntax.self) {
+            return expression.featureName
+        }
+        if let returned = item.as(ReturnStmtSyntax.self) {
+            return returned.expression?.featureName
+        }
         return item.as(VariableDeclSyntax.self)?.bindings.onlyElement?.initializer?.value.featureName
     }
 }
@@ -258,12 +266,16 @@ private extension FunctionDeclSyntax {
     var hasExplicitVersionConstraint: Bool {
         if tokens(viewMode: .sourceAccurate).contains(where: {
             ["majorVersion", "isOperatingSystemAtLeast", "#available", "#unavailable"].contains($0.text)
-        }) { return true }
+        }) {
+            return true
+        }
         var ancestor: Syntax? = Syntax(self)
         while let node = ancestor {
             if node.asProtocol(WithAttributesSyntax.self)?.attributes.contains(where: {
                 $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription == "available"
-            }) == true { return true }
+            }) == true {
+                return true
+            }
             ancestor = node.parent
         }
         return false

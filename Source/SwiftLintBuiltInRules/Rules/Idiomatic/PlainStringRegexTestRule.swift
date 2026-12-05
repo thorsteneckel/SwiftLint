@@ -158,7 +158,9 @@ struct PlainStringRegexTestRule: AnalyzerRule {
         var tests = [MatchTest]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let test = MatchTest(node) { tests.append(test) }
+            if let test = MatchTest(node) {
+                tests.append(test)
+            }
         }
     }
 }

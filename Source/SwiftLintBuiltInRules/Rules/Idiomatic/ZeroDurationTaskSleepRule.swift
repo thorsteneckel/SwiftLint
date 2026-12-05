@@ -86,7 +86,9 @@ private extension ZeroDurationTaskSleepRule {
 private extension TryExprSyntax {
     var isDiscardedSleepResult: Bool {
         if let assignment = parent?.as(InfixOperatorExprSyntax.self), assignment.operator.is(AssignmentExprSyntax.self),
-           assignment.leftOperand.is(DiscardAssignmentExprSyntax.self), assignment.rightOperand.id == id { return true }
+           assignment.leftOperand.is(DiscardAssignmentExprSyntax.self), assignment.rightOperand.id == id {
+            return true
+        }
         guard let item = parent?.as(CodeBlockItemSyntax.self), let list = item.parent?.as(CodeBlockItemListSyntax.self),
               let body = list.parent?.as(CodeBlockSyntax.self), let function = body.parent?.as(FunctionDeclSyntax.self),
               function.parent?.is(CodeBlockItemSyntax.self) == true, function.signature.returnClause == nil

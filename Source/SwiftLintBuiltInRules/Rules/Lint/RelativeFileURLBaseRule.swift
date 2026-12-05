@@ -61,6 +61,8 @@ private final class RelativeBaseVisitor: SyntaxVisitor {
     var candidates = [RelativeFileURLBase]()
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let match = RelativeFileURLBase(node) { candidates.append(match) }
+        if let match = RelativeFileURLBase(node) {
+            candidates.append(match)
+        }
     }
 }

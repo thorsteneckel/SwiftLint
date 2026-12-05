@@ -100,7 +100,9 @@ struct BusinessBitwiseOperationRule: AnalyzerRule {
             guard let info = try? request.sendIfNotDisabled(),
                   path.matchesSourceKitFilePath(info["key.filepath"] as? String),
                   let offset = info["key.offset"] as? Int64, visited.insert(Int(offset)).inserted else { return false }
-            if parameters.contains(Int(offset)) { return true }
+            if parameters.contains(Int(offset)) {
+                return true
+            }
             guard let alias = constants.initializer(for: token, in: path, arguments: arguments) else { return false }
             root = alias.expression
         }
@@ -111,7 +113,9 @@ struct BusinessBitwiseOperationRule: AnalyzerRule {
         _ function: FunctionDeclSyntax, file: SwiftLintFile, path: URL, arguments: [String]
     ) -> Bool {
         let scope = function.parent?.parent?.parent
-        if scope?.is(SourceFileSyntax.self) == true { return true }
+        if scope?.is(SourceFileSyntax.self) == true {
+            return true
+        }
         guard let block = scope?.as(MemberBlockSyntax.self), let nominal = block.parent,
               nominal.as(StructDeclSyntax.self).map({ $0.genericParameterClause == nil }) == true ||
                 nominal.as(ClassDeclSyntax.self).map({ $0.genericParameterClause == nil }) == true ||
@@ -150,9 +154,13 @@ private extension BusinessBitwiseOperationRule {
         var function: FunctionDeclSyntax? {
             var ancestor = token.parent
             while let node = ancestor {
-                if let function = node.as(FunctionDeclSyntax.self) { return function }
+                if let function = node.as(FunctionDeclSyntax.self) {
+                    return function
+                }
                 if node.is(ClosureExprSyntax.self) || node.is(MemberBlockSyntax.self) ||
-                    node.is(FunctionCallExprSyntax.self) || node.is(SubscriptCallExprSyntax.self) { return nil }
+                    node.is(FunctionCallExprSyntax.self) || node.is(SubscriptCallExprSyntax.self) {
+                    return nil
+                }
                 if let assignment = node.as(InfixOperatorExprSyntax.self),
                    assignment.operator.is(AssignmentExprSyntax.self),
                    assignment.leftOperand.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "rawValue" {

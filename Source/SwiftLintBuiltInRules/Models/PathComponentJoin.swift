@@ -126,7 +126,9 @@ extension FunctionCallExprSyntax {
             guard constructor["key.is_system"]?.isEqualTo(true) == true,
                   constructor["key.usr"] as? String == "s:6System8FilePathV" else { return false }
             symbols = constructor["key.secondary_symbols"] as? [[String: any SourceKitRepresentable]] ?? []
-            if literal, symbols.isEmpty { return true }
+            if literal, symbols.isEmpty {
+                return true
+            }
         } else {
             guard let owner = type.as(MemberAccessExprSyntax.self)?.base?.lastToken(viewMode: .sourceAccurate),
                   ResolvedSymbolPath(at: owner, in: file.path, compilerArguments: file.arguments,
@@ -158,7 +160,9 @@ final class PathComponentJoinVisitor: SyntaxVisitor {
             candidate = PathComponentJoin(ExprSyntax(node), source: node.leftOperand, piece: node.rightOperand,
                                           includesSlash: true, operations: [(plus, "+(_:_:)")])
         }
-        if let candidate { candidates.append(candidate) }
+        if let candidate {
+            candidates.append(candidate)
+        }
     }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
@@ -181,6 +185,8 @@ final class PathComponentJoinVisitor: SyntaxVisitor {
             candidate = PathComponentJoin(ExprSyntax(node), source: cast.expression, piece: arg.expression,
                                           cocoaCast: type, operations: [(token, "appendingPathComponent(_:)")])
         }
-        if let candidate { candidates.append(candidate) }
+        if let candidate {
+            candidates.append(candidate)
+        }
     }
 }

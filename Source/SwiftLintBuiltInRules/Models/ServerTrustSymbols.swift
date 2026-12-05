@@ -59,7 +59,9 @@ struct ServerTrustSymbols {
               let token = call.calledExpression.lastToken(viewMode: .sourceAccurate),
               let first = call.arguments.first, let id = trust(first.expression, challenge: challenge),
               let info = cursor(token), let usr = info["key.usr"] as? String else { return nil }
-        if usr == "c:@F@SecTrustEvaluateWithError", info["key.is_system"]?.isEqualTo(true) == true { return id }
+        if usr == "c:@F@SecTrustEvaluateWithError", info["key.is_system"]?.isEqualTo(true) == true {
+            return id
+        }
         return trustedValidators.contains(usr) ? id : nil
     }
 
@@ -74,7 +76,9 @@ struct ServerTrustSymbols {
         var original = parent
         var seen = Set<Int>()
         while let token = original.as(DeclReferenceExprSyntax.self)?.baseName {
-            if refers(token, to: challenge) { return member.positionAfterSkippingLeadingTrivia.utf8Offset }
+            if refers(token, to: challenge) {
+                return member.positionAfterSkippingLeadingTrivia.utf8Offset
+            }
             guard let alias = constants.initializer(for: token, in: path, arguments: arguments),
                   seen.insert(alias.offset).inserted else { return nil }
             original = alias.expression

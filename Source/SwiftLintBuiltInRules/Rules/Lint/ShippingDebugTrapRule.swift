@@ -90,7 +90,9 @@ private extension ShippingDebugTrapRule {
             var visited = Set<Int>()
             while let name = current.as(DeclReferenceExprSyntax.self)?.baseName ??
                 current.as(MemberAccessExprSyntax.self)?.declName.baseName {
-                if name.text == "SIGTRAP", module(for: name, usr: "c:@macro@SIGTRAP") != nil { return true }
+                if name.text == "SIGTRAP", module(for: name, usr: "c:@macro@SIGTRAP") != nil {
+                    return true
+                }
                 guard let identifier = current.as(DeclReferenceExprSyntax.self)?.baseName,
                       let binding = constants.initializer(for: identifier, in: path, arguments: arguments),
                       visited.insert(binding.offset).inserted else { return false }

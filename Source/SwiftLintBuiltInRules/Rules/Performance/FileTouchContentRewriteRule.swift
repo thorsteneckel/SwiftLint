@@ -99,7 +99,9 @@ struct FileTouchContentRewriteRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }

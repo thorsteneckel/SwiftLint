@@ -51,7 +51,9 @@ struct SideEffectOnlyReductionRule: AnalyzerRule {
         var calls = [Reduction]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let call = Reduction(node) { calls.append(call) }
+            if let call = Reduction(node) {
+                calls.append(call)
+            }
         }
     }
 }
@@ -162,7 +164,9 @@ private extension SideEffectOnlyReductionRule {
                assignment.rightOperand.id == expression.id,
                assignment.operator.is(AssignmentExprSyntax.self),
                assignment.leftOperand.is(DiscardAssignmentExprSyntax.self),
-               assignment.parent?.is(CodeBlockItemSyntax.self) == true { return Syntax(assignment) }
+               assignment.parent?.is(CodeBlockItemSyntax.self) == true {
+                return Syntax(assignment)
+            }
             guard let initializer = expression.parent?.as(InitializerClauseSyntax.self),
                   let binding = initializer.parent?.as(PatternBindingSyntax.self),
                   binding.pattern.is(WildcardPatternSyntax.self), binding.typeAnnotation == nil,

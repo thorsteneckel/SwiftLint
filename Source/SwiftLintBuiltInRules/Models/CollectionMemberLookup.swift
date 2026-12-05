@@ -92,7 +92,9 @@ struct CollectionMemberLookup {
         if let binding = condition.as(OptionalBindingConditionSyntax.self),
            binding.typeAnnotation == nil,
            let expression = binding.initializer?.value, let membership = optionalLookup(expression) {
-            if binding.pattern.trimmedDescription == "_" { return (membership, nil) }
+            if binding.pattern.trimmedDescription == "_" {
+                return (membership, nil)
+            }
             guard let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text else { return nil }
             let backticks = CharacterSet(charactersIn: "`")
             let references = [membership.base.baseName.text, membership.key.trimmedDescription]
@@ -122,7 +124,9 @@ struct CollectionMemberLookup {
     }
 
     private static func optionalLookup(_ expression: ExprSyntax) -> Self? {
-        if let subscriptCall = expression.as(SubscriptCallExprSyntax.self) { return Self(subscriptCall) }
+        if let subscriptCall = expression.as(SubscriptCallExprSyntax.self) {
+            return Self(subscriptCall)
+        }
         guard let call = expression.as(FunctionCallExprSyntax.self) else { return nil }
         return Self(call, named: "index", label: "forKey", dictionary: true)
     }

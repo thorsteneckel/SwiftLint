@@ -35,7 +35,9 @@ private extension RestrictedControlFlowLabelsRule {
         override func visitPost(_ node: LabeledStmtSyntax) {
             switch node.statement.kind {
             case .forStmt, .repeatStmt, .whileStmt:
-                if configuration.allowLoopLabels { return }
+                if configuration.allowLoopLabels {
+                    return
+                }
             case .expressionStmt:
                 if configuration.allowSwitchLabels,
                    node.statement.as(ExpressionStmtSyntax.self)?.expression.is(SwitchExprSyntax.self) == true {

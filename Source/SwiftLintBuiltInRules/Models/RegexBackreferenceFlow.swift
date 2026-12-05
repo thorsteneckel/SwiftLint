@@ -83,8 +83,12 @@ struct RegexBackreferenceFlow {
 
     private mutating func closeGroup(at start: Int) -> Bool {
         guard groups.count > 1, let group = groups.popLast() else { return false }
-        if let index = group.capture { captures[index].end = start }
-        if peek == "*" || peek == "+" { repeated.insert(group.start) }
+        if let index = group.capture {
+            captures[index].end = start
+        }
+        if peek == "*" || peek == "+" {
+            repeated.insert(group.start)
+        }
         return true
     }
 
@@ -108,12 +112,18 @@ struct RegexBackreferenceFlow {
 
     private mutating func skipClass() -> Bool {
         // An early closing bracket can be a literal. Quoting and nested classes have separate grammars.
-        if peek == "^" { offset += 1 }
+        if peek == "^" {
+            offset += 1
+        }
         guard peek != "]" else { return false }
         while let scalar = peek {
             offset += 1
-            if scalar == "]" { return true }
-            if scalar == "[" { return false }
+            if scalar == "]" {
+                return true
+            }
+            if scalar == "[" {
+                return false
+            }
             if scalar == "\\" {
                 guard let escaped = peek, "\\[]-dDsSwW".unicodeScalars.contains(escaped) else { return false }
                 offset += 1
@@ -133,7 +143,9 @@ struct RegexBackreferenceFlow {
     private mutating func consumeName() -> String? {
         let start = offset
         while let scalar = peek, scalar.isASCII,
-              scalar.properties.isAlphabetic || ("0"..."9").contains(scalar) || scalar == "_" { offset += 1 }
+              scalar.properties.isAlphabetic || ("0"..."9").contains(scalar) || scalar == "_" {
+            offset += 1
+        }
         guard offset > start, consume(">") else { return nil }
         return String(String.UnicodeScalarView(text[start..<offset - 1]))
     }

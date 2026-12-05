@@ -134,7 +134,9 @@ private extension ClosingBraceOnNewlineRule {
             let position = closing.positionAfterSkippingLeadingTrivia
             if configuration.allowSingleLine,
                locationConverter.location(for: opening.positionAfterSkippingLeadingTrivia).line ==
-                locationConverter.location(for: position).line { return }
+                locationConverter.location(for: position).line {
+                return
+            }
             let offset = position.utf8Offset
             guard offset > 0, offset <= bytes.count else { return }
             let prefix = bytes[..<offset].reversed().prefix { $0 != 10 && $0 != 13 }

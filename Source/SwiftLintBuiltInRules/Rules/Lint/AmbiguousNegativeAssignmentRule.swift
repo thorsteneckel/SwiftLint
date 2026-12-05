@@ -112,7 +112,9 @@ private struct Site {
               }) else { return nil }
         if initial.numericLiteral == 0,
            variable.parent?.lastToken(viewMode: .sourceAccurate)?.nextToken(viewMode: .sourceAccurate)?.id ==
-               branch.ifKeyword.id { return nil }
+               branch.ifKeyword.id {
+            return nil
+        }
         equal = assignment.equal
         self.negative = negative
         self.update = operation
@@ -142,7 +144,9 @@ private struct Site {
 
 private extension ExprSyntax {
     var numericLiteral: Double? {
-        if let integer = `as`(IntegerLiteralExprSyntax.self)?.representedLiteralValue { return Double(integer) }
+        if let integer = `as`(IntegerLiteralExprSyntax.self)?.representedLiteralValue {
+            return Double(integer)
+        }
         guard let fraction = `as`(FloatLiteralExprSyntax.self) else { return nil }
         return Double(fraction.literal.text.replacingOccurrences(of: "_", with: ""))
     }
@@ -152,7 +156,9 @@ private extension ExprSyntax {
             return literal != 0 && trimmedDescription == other.trimmedDescription
         }
         guard let localBinding, localBinding.id == other.localBinding?.id else { return false }
-        if localBinding.is(FunctionParameterSyntax.self) { return true }
+        if localBinding.is(FunctionParameterSyntax.self) {
+            return true
+        }
         return localBinding.parent?.parent?.as(VariableDeclSyntax.self)?.bindingSpecifier.tokenKind == .keyword(.let)
     }
 
@@ -164,7 +170,9 @@ private extension ExprSyntax {
             case let .fromScope(_, names):
                 guard let found = names.first?.syntax else { return nil }
                 if let parameter = found.as(FunctionParameterSyntax.self), parameter.attributes.isEmpty,
-                   !parameter.type.is(AttributedTypeSyntax.self) { return Syntax(parameter) }
+                   !parameter.type.is(AttributedTypeSyntax.self) {
+                    return Syntax(parameter)
+                }
                 guard let binding = found.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                       binding.accessorBlock == nil, let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),
                       variable.attributes.isEmpty, variable.modifiers.isEmpty,

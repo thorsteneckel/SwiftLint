@@ -75,13 +75,17 @@ private extension ToolchainPackageGraphRule {
                let operation = binary.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                operation.text == "+=", let array = binary.rightOperand.as(ArrayExprSyntax.self),
                !array.elements.isEmpty,
-               graphMember(binary.leftOperand), resolved(operation) == ["Swift", "Array", "+=(_:_:)"] { return true }
+               graphMember(binary.leftOperand), resolved(operation) == ["Swift", "Array", "+=(_:_:)"] {
+                return true
+            }
             guard let call = statement.item.as(FunctionCallExprSyntax.self), let item = call.arguments.onlyElement,
                   let member = call.calledExpression.as(MemberAccessExprSyntax.self),
                   member.declName.baseName.text == "append", let base = member.base,
                   graphMember(base) else { return false }
             let method = resolved(member.declName.baseName)
-            if item.label == nil { return method == ["Swift", "Array", "append(_:)"] }
+            if item.label == nil {
+                return method == ["Swift", "Array", "append(_:)"]
+            }
             return item.label?.text == "contentsOf" && method == ["Swift", "Array", "append(contentsOf:)"] &&
                 item.expression.as(ArrayExprSyntax.self)?.elements.isEmpty == false
         }

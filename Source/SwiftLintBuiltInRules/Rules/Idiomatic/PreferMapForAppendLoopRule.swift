@@ -98,7 +98,9 @@ struct PreferMapForAppendLoopRule: AnalyzerRule {
         var loops = [AppendLoop]()
 
         override func visitPost(_ loop: ForStmtSyntax) {
-            if let candidate = AppendLoop(loop) { loops.append(candidate) }
+            if let candidate = AppendLoop(loop) {
+                loops.append(candidate)
+            }
         }
     }
 }
@@ -210,7 +212,9 @@ private struct Projection {
 
     private mutating func collect(_ expression: ExprSyntax, element: IdentifierPatternSyntax) -> Bool {
         if let group = expression.as(TupleExprSyntax.self)?.elements.onlyElement, group.label == nil,
-           group.trailingComma == nil { return collect(group.expression, element: element) }
+           group.trailingComma == nil {
+            return collect(group.expression, element: element)
+        }
         operands.append(expression)
         if expression.refers(to: element) {
             usesElement = true
@@ -261,7 +265,9 @@ private extension CodeBlockItemSyntax {
 
 private extension ExprSyntax {
     var isEmptyArrayConstruction: Bool {
-        if let literal = `as`(ArrayExprSyntax.self) { return literal.elements.isEmpty }
+        if let literal = `as`(ArrayExprSyntax.self) {
+            return literal.elements.isEmpty
+        }
         guard let call = `as`(FunctionCallExprSyntax.self), call.arguments.isEmpty, call.trailingClosure == nil
         else { return false }
         return true

@@ -65,7 +65,9 @@ private final class SourceChildVisitor: SyntaxVisitor {
     var remapsLocation = false
 
     override func visitPost(_ node: MacroExpansionExprSyntax) {
-        if node.macroName.text == "filePath" { hasFileMacro = true }
+        if node.macroName.text == "filePath" {
+            hasFileMacro = true
+        }
     }
 
     override func visitPost(_: PoundSourceLocationSyntax) { remapsLocation = true }

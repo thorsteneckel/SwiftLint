@@ -92,7 +92,9 @@ struct PreferEnumeratedCounterRule: AnalyzerRule {
         var counters = [Counter]()
 
         override func visitPost(_ loop: ForStmtSyntax) {
-            if let counter = Counter(loop) { counters.append(counter) }
+            if let counter = Counter(loop) {
+                counters.append(counter)
+            }
         }
     }
 }
@@ -152,7 +154,9 @@ private struct Counter {
               increment.refersToStandardLibrarySymbol(named: "+=(_:_:)", in: path, compilerArguments: arguments)
         else { return false }
         return uses.allSatisfy { use in
-            if let base = use.array, types[base]?.hasPrefix("Swift.Array<") != true { return false }
+            if let base = use.array, types[base]?.hasPrefix("Swift.Array<") != true {
+                return false
+            }
             return use.token.refersToStandardLibrarySymbol(named: use.symbol, in: path, compilerArguments: arguments)
         }
     }
@@ -240,7 +244,9 @@ private extension CodeBlockItemSyntax {
     func executesDirectly(in loop: ForStmtSyntax) -> Bool {
         var current = self
         while let block = current.parent?.parent?.as(CodeBlockSyntax.self) {
-            if block.id == loop.body.id { return true }
+            if block.id == loop.body.id {
+                return true
+            }
             guard let branch = block.parent?.as(IfExprSyntax.self),
                   let statement = branch.parent?.as(ExpressionStmtSyntax.self)?.parent?.as(CodeBlockItemSyntax.self)
             else { return false }

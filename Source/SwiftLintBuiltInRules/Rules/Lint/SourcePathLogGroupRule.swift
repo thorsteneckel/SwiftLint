@@ -63,7 +63,9 @@ private extension SourcePathLogGroupRule {
         override func visitPost(_ node: FunctionCallExprSyntax) {
             guard node.arguments.map({ $0.label?.text }) == ["subsystem", "category"] else { return }
             for item in node.arguments {
-                if let label = item.label { labels.append((label, item.expression)) }
+                if let label = item.label {
+                    labels.append((label, item.expression))
+                }
             }
         }
     }
@@ -92,7 +94,9 @@ private extension SourcePathLogGroupRule {
 
         func hasSourcePath(_ expression: ExprSyntax, visited: inout Set<SyntaxIdentifier>) -> Bool {
             guard visited.insert(expression.id).inserted else { return false }
-            if let macro = expression.as(MacroExpansionExprSyntax.self) { return macro.macroName.text == "filePath" }
+            if let macro = expression.as(MacroExpansionExprSyntax.self) {
+                return macro.macroName.text == "filePath"
+            }
             if let reference = expression.as(DeclReferenceExprSyntax.self)?.baseName,
                let binding = constants.initializer(for: reference, in: path, arguments: arguments) {
                 return hasSourcePath(binding.expression, visited: &visited)

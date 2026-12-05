@@ -23,11 +23,17 @@ struct CryptoProtectionContext {
                     arguments: symbols.arguments
                 )
                 guard let usr = (try? request.sendIfNotDisabled())?["key.usr"] as? String else { return .unspecified }
-                if compatibility.contains(usr) { return .compatibility }
-                if !insideClosure, creation.contains(usr) { return .creation }
+                if compatibility.contains(usr) {
+                    return .compatibility
+                }
+                if !insideClosure, creation.contains(usr) {
+                    return .creation
+                }
                 return .unspecified
             }
-            if node.is(ClosureExprSyntax.self) { insideClosure = true }
+            if node.is(ClosureExprSyntax.self) {
+                insideClosure = true
+            }
             ancestor = node.parent
         }
         return .unspecified

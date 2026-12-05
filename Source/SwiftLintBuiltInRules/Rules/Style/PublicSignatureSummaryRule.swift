@@ -65,7 +65,9 @@ struct PublicSignatureSummaryRule: AnalyzerRule {
         guard markup.hasPrefix(start), let stop = markup.range(of: "</Para></Abstract>") else { return nil }
         var body = String(markup[markup.index(markup.startIndex, offsetBy: start.count)..<stop.lowerBound])
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        if body.last == "." { body.removeLast() }
+        if body.last == "." {
+            body.removeLast()
+        }
         if body.hasPrefix("<codeVoice>"), body.hasSuffix("</codeVoice>") {
             body = String(body.dropFirst("<codeVoice>".count).dropLast("</codeVoice>".count))
         }

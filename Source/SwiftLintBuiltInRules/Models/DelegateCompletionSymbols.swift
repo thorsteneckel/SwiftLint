@@ -104,7 +104,9 @@ struct DelegateCompletionSymbols {
 
     private func mayCompare(_ value: ExprSyntax, to literal: ExprSyntax) -> Bool {
         guard value.is(DeclReferenceExprSyntax.self) || value.is(MemberAccessExprSyntax.self) else { return false }
-        if literal.is(NilLiteralExprSyntax.self) { return types[value]?.hasPrefix("Swift.Optional<") == true }
+        if literal.is(NilLiteralExprSyntax.self) {
+            return types[value]?.hasPrefix("Swift.Optional<") == true
+        }
         guard let token = literal.as(IntegerLiteralExprSyntax.self)?.literal.text, let number = Int64(token),
               let name = value.as(MemberAccessExprSyntax.self)?.declName.baseName, name.text == "expectedContentLength",
               name.refersToSystemSymbol(named: "expectedContentLength", inModules: ["Foundation.NSURLResponse"],
@@ -160,7 +162,9 @@ private final class NeverCallVisitor: SyntaxVisitor {
     }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
-        if types[node] == "Swift.Never" { found = true }
+        if types[node] == "Swift.Never" {
+            found = true
+        }
     }
 }
 

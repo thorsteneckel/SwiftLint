@@ -99,7 +99,9 @@ struct ReusedAnyIteratorRule: AnalyzerRule {
         override func visitPost(_ node: TupleExprSyntax) {
             let drains = node.elements.map { Drain($0.expression) }
             for (prev, next) in zip(drains, drains.dropFirst()) {
-                if let prev, let next { pairs.append((prev, next)) }
+                if let prev, let next {
+                    pairs.append((prev, next))
+                }
             }
         }
 
@@ -113,12 +115,16 @@ struct ReusedAnyIteratorRule: AnalyzerRule {
                     for binding in declaration.bindings {
                         let value = binding.accessorBlock == nil ? binding.initializer?.value : nil
                         let current = value.flatMap(Drain.init)
-                        if let previous, let current { pairs.append((previous, current)) }
+                        if let previous, let current {
+                            pairs.append((previous, current))
+                        }
                         previous = current
                     }
                 } else {
                     if let previous, let returned = item.item.as(ReturnStmtSyntax.self)?.expression,
-                       let current = Drain(returned) { pairs.append((previous, current)) }
+                       let current = Drain(returned) {
+                        pairs.append((previous, current))
+                    }
                     previous = nil
                 }
             }

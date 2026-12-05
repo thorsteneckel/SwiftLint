@@ -62,7 +62,9 @@ private extension TokenSyntax {
     func hasVisibleLocal(named identifier: Identifier) -> Bool {
         for result in lookup(identifier) {
             // A member lookup may hide declarations from an enclosing scope.
-            if case .lookForMembers = result { return false }
+            if case .lookForMembers = result {
+                return false
+            }
             for name in result.names where name.identifier.name.utf8.elementsEqual(identifier.name.utf8) {
                 guard name.isInSameCompilationBranch(as: self) else { continue }
                 return name.isVariable

@@ -35,7 +35,9 @@ struct PrivilegedExecutableLookupRule: AnalyzerRule {
             compilerArguments.dropFirst(index + 1).first
         }
         func inScope(_ call: FunctionCallExprSyntax) -> Bool {
-            if let module, modules.contains(module) { return true }
+            if let module, modules.contains(module) {
+                return true
+            }
             var ancestor = Syntax(call).parent
             while let node = ancestor {
                 if let function = node.as(FunctionDeclSyntax.self) {

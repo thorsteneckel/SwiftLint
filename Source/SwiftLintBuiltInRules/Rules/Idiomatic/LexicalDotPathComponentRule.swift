@@ -128,7 +128,9 @@ private struct DotComponent {
                       "lexicallyNormalized()", path: file, args: arguments
                   )
             else { return false }
-            if append != nil, withoutDots.isEmpty { return true }
+            if append != nil, withoutDots.isEmpty {
+                return true
+            }
             guard let call = normalization.base?.as(FunctionCallExprSyntax.self) else { return false }
             if append != nil {
                 return call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName
@@ -165,7 +167,9 @@ private final class DotVisitor: SyntaxVisitor {
         let append = call.calledExpression.as(MemberAccessExprSyntax.self).flatMap {
             $0.declName.baseName.text == "appending" ? $0 : nil
         }
-        if append != nil, text.utf8.first == 47 { return }
+        if append != nil, text.utf8.first == 47 {
+            return
+        }
         let withoutDots = (text.utf8.first == 47 ? "/" : "") + clean
         candidates.append(DotComponent(expression: node, normalize: normalize.declName.baseName, call: call,
                                        argument: literal, text: text, withoutDots: withoutDots, append: append))

@@ -52,15 +52,21 @@ enum ExternalArchiveUse {
         guard let left = item(containing: creation), let right = item(containing: use),
               let list = left.parent?.as(CodeBlockItemListSyntax.self), list.id == right.parent?.id
         else { return false }
-        if left.id == right.id { return true }
+        if left.id == right.id {
+            return true
+        }
         return list.index(of: left).map { list.index(after: $0) } == list.index(of: right)
     }
 
     private func item(containing node: FunctionCallExprSyntax) -> CodeBlockItemSyntax? {
         var parent = node.parent
         while let current = parent {
-            if let item = current.as(CodeBlockItemSyntax.self) { return item }
-            if current.is(ClosureExprSyntax.self) { return nil }
+            if let item = current.as(CodeBlockItemSyntax.self) {
+                return item
+            }
+            if current.is(ClosureExprSyntax.self) {
+                return nil
+            }
             parent = current.parent
         }
         return nil

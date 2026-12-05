@@ -93,14 +93,18 @@ struct SelfRetainingMethodCacheRule: AnalyzerRule {
         var possibleWrites = [String: [TokenSyntax]]()
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
             let member = node.parent?.as(MemberAccessExprSyntax.self)
             let selected = member.flatMap { $0.declName.id == node.id ? Syntax($0) : nil } ?? Syntax(node)
             if let subscriptCall = selected.parent?.as(SubscriptCallExprSyntax.self),
-               subscriptCall.calledExpression.id == selected.id, subscriptCall.isReadOnlyUse { return }
+               subscriptCall.calledExpression.id == selected.id, subscriptCall.isReadOnlyUse {
+                return
+            }
             possibleWrites[node.baseName.text, default: []].append(node.baseName)
         }
     }
@@ -155,7 +159,9 @@ private struct Site {
             if let property = member.decl.as(VariableDeclSyntax.self), property.isPlainCache(at: declaration) {
                 storage = true
             }
-            if member.decl.as(FunctionDeclSyntax.self)?.name.offset == function { operation = true }
+            if member.decl.as(FunctionDeclSyntax.self)?.name.offset == function {
+                operation = true
+            }
         }
         return storage && operation ? declaration : nil
     }
@@ -165,9 +171,13 @@ private extension SyntaxProtocol {
     var enclosingOwner: ClassDeclSyntax? {
         var ancestor = parent
         while let node = ancestor {
-            if let type = node.as(ClassDeclSyntax.self) { return type }
+            if let type = node.as(ClassDeclSyntax.self) {
+                return type
+            }
             if node.is(ClosureExprSyntax.self) || node.is(StructDeclSyntax.self) || node.is(ActorDeclSyntax.self) ||
-                node.is(EnumDeclSyntax.self) || node.is(ExtensionDeclSyntax.self) { return nil }
+                node.is(EnumDeclSyntax.self) || node.is(ExtensionDeclSyntax.self) {
+                return nil
+            }
             ancestor = node.parent
         }
         return nil
@@ -176,7 +186,9 @@ private extension SyntaxProtocol {
 
 private extension ExprSyntax {
     var ownMember: TokenSyntax? {
-        if let reference = `as`(DeclReferenceExprSyntax.self) { return reference.baseName }
+        if let reference = `as`(DeclReferenceExprSyntax.self) {
+            return reference.baseName
+        }
         guard let member = `as`(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "self" else { return nil }
         return member.declName.baseName
@@ -204,7 +216,9 @@ private extension ClosureExprSyntax {
 
 private extension SubscriptCallExprSyntax {
     var isReadOnlyUse: Bool {
-        if parent?.is(ReturnStmtSyntax.self) == true || parent?.is(InitializerClauseSyntax.self) == true { return true }
+        if parent?.is(ReturnStmtSyntax.self) == true || parent?.is(InitializerClauseSyntax.self) == true {
+            return true
+        }
         let selected = parent?.as(OptionalChainingExprSyntax.self).map(Syntax.init) ??
             parent?.as(ForceUnwrapExprSyntax.self).map(Syntax.init)
         guard let selected, let call = selected.parent?.as(FunctionCallExprSyntax.self) else { return false }

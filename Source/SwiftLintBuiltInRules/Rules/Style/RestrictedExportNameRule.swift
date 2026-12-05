@@ -40,7 +40,9 @@ struct RestrictedExportNameRule: RestrictedSymbolRule {
         var symbols = [AbsolutePosition: ResolvedSymbolPath]()
         func resolve(_ token: TokenSyntax) -> ResolvedSymbolPath? {
             let position = token.positionAfterSkippingLeadingTrivia
-            if let cached = symbols[position] { return cached }
+            if let cached = symbols[position] {
+                return cached
+            }
             let value = ResolvedSymbolPath(at: token, in: path, compilerArguments: compilerArguments)
             symbols[position] = value
             return value
@@ -92,17 +94,25 @@ private extension RestrictedExportNameRule {
     static func authorOwnsName(_ declaration: DeclSyntax) -> Bool {
         let ancestors = sequence(first: Syntax(declaration), next: \.parent)
         for node in ancestors {
-            if node.is(ClosureExprSyntax.self) || node.is(CodeBlockSyntax.self) { return false }
+            if node.is(ClosureExprSyntax.self) || node.is(CodeBlockSyntax.self) {
+                return false
+            }
             let attrs = node.asProtocol((any WithAttributesSyntax).self)?.attributes
             if attrs?.contains(where: { attribute in
                 guard let attr = attribute.as(AttributeSyntax.self) else { return true }
                 let name = attr.attributeName.trimmedDescription
-                if ["MainActor", "Swift.MainActor"].contains(name) { return false }
+                if ["MainActor", "Swift.MainActor"].contains(name) {
+                    return false
+                }
                 let migration = ["deprecated", "renamed", "unavailable", "obsoleted"]
                 return name != "available" || migration.contains(where: attr.trimmedDescription.contains)
-            }) == true { return false }
+            }) == true {
+                return false
+            }
             let modifiers = node.asProtocol((any WithModifiersSyntax).self)?.modifiers
-            if modifiers?.contains(where: { ["override", "dynamic"].contains($0.name.text) }) == true { return false }
+            if modifiers?.contains(where: { ["override", "dynamic"].contains($0.name.text) }) == true {
+                return false
+            }
         }
         return true
     }
@@ -125,9 +135,13 @@ private extension RestrictedExportNameRule {
     }
 
     static func qualifiedName(_ type: TypeSyntax) -> [TokenSyntax]? {
-        if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil { return [simple.name] }
+        if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil {
+            return [simple.name]
+        }
         if let member = type.as(MemberTypeSyntax.self), member.genericArgumentClause == nil,
-           let base = qualifiedName(member.baseType) { return base + [member.name] }
+           let base = qualifiedName(member.baseType) {
+            return base + [member.name]
+        }
         return nil
     }
 

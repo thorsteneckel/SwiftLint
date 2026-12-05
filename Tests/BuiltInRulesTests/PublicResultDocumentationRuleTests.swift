@@ -31,7 +31,9 @@ struct PublicResultDocumentationRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let shared = try PublicResultDocumentationRule(configuration: [
             "shared_overload_families": ["Docs.Client.lookup(_:)"],
         ])

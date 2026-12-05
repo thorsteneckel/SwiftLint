@@ -8,7 +8,9 @@ extension Trivia {
             switch piece {
             case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
                 consecutiveNewlines += count
-                if consecutiveNewlines >= 2 { return true }
+                if consecutiveNewlines >= 2 {
+                    return true
+                }
             case .spaces, .tabs:
                 break
             case .docLineComment, .docBlockComment:

@@ -116,7 +116,9 @@ private enum ComparedLiteral: Hashable {
     }
 
     var isInteger: Bool {
-        if case .integer = self { return true }
+        if case .integer = self {
+            return true
+        }
         return false
     }
 
@@ -146,7 +148,9 @@ private extension IdentifierTypeSyntax {
         // SwiftLexicalLookup leaves top-level declarations to the client.
         if file.statements.contains(where: {
             $0.item.asProtocol((any NamedDeclSyntax).self).map { Identifier($0.name) == identifier } == true
-        }) { return false }
+        }) {
+            return false
+        }
         return lookup(identifier).allSatisfy { result in
             switch result {
             case .lookForImplicitClosureParameters: return true

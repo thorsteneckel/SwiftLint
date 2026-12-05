@@ -16,8 +16,12 @@ struct FileHandleCleanupPaths {
         case open, handled, missed, unknown
 
         func joined(with other: Self) -> Self {
-            if self == .missed || other == .missed { return .missed }
-            if self == .unknown || other == .unknown { return .unknown }
+            if self == .missed || other == .missed {
+                return .missed
+            }
+            if self == .unknown || other == .unknown {
+                return .unknown
+            }
             return self == .open || other == .open ? .open : .handled
         }
     }
@@ -30,34 +34,52 @@ struct FileHandleCleanupPaths {
     private func scan(_ items: some Sequence<CodeBlockItemSyntax>) -> Flow {
         for item in items {
             let flow = step(item)
-            if flow != .open { return flow }
+            if flow != .open {
+                return flow
+            }
         }
         return .open
     }
 
     private func step(_ item: CodeBlockItemSyntax) -> Flow {
         if let deferred = item.item.as(DeferStmtSyntax.self) {
-            if cleanup(deferred.body) { return .handled }
+            if cleanup(deferred.body) {
+                return .handled
+            }
             return facts(in: deferred.body).usesHandle ? .unknown : .open
         }
         if let block = item.item.as(DoStmtSyntax.self) {
-            if cleanup(block.body) { return .handled }
+            if cleanup(block.body) {
+                return .handled
+            }
             return block.catchClauses.isEmpty ? scan(block.body.statements) : .unknown
         }
         let expression = item.item.as(ExprSyntax.self) ?? item.item.as(ExpressionStmtSyntax.self)?.expression
-        if let branch = expression?.as(IfExprSyntax.self) { return conditional(branch) }
-        if let branch = item.item.as(GuardStmtSyntax.self) { return guarded(branch) }
-        if let expression, types[expression] == "Swift.Never" { return .handled }
-        if closes(item) { return .handled }
+        if let branch = expression?.as(IfExprSyntax.self) {
+            return conditional(branch)
+        }
+        if let branch = item.item.as(GuardStmtSyntax.self) {
+            return guarded(branch)
+        }
+        if let expression, types[expression] == "Swift.Never" {
+            return .handled
+        }
+        if closes(item) {
+            return .handled
+        }
         if item.item.is(IfConfigDeclSyntax.self) || expression?.is(SwitchExprSyntax.self) == true ||
             item.item.is(WhileStmtSyntax.self) || item.item.is(RepeatStmtSyntax.self) ||
             item.item.is(ForStmtSyntax.self) {
             return .unknown
         }
         let use = facts(in: item)
-        if use.escapes { return .unknown }
+        if use.escapes {
+            return .unknown
+        }
         if use.throwsOut || item.item.is(ReturnStmtSyntax.self) || item.item.is(ThrowStmtSyntax.self) ||
-            item.item.is(BreakStmtSyntax.self) || item.item.is(ContinueStmtSyntax.self) { return .missed }
+            item.item.is(BreakStmtSyntax.self) || item.item.is(ContinueStmtSyntax.self) {
+            return .missed
+        }
         return .open
     }
 
@@ -66,8 +88,12 @@ struct FileHandleCleanupPaths {
             return constant == .keyword(.true) ? .open : scan(branch.body.statements)
         }
         let condition = facts(in: branch.conditions)
-        if condition.escapes { return .unknown }
-        if condition.throwsOut { return .missed }
+        if condition.escapes {
+            return .unknown
+        }
+        if condition.throwsOut {
+            return .missed
+        }
         return scan(branch.body.statements).joined(with: .open)
     }
 
@@ -77,21 +103,31 @@ struct FileHandleCleanupPaths {
 
     private func conditional(_ branch: IfExprSyntax) -> Flow {
         let condition = facts(in: branch.conditions)
-        if condition.escapes { return .unknown }
-        if condition.throwsOut { return .missed }
+        if condition.escapes {
+            return .unknown
+        }
+        if condition.throwsOut {
+            return .missed
+        }
         let constant = literalCondition(branch.conditions)
-        if constant == .keyword(.true) { return scan(branch.body.statements) }
+        if constant == .keyword(.true) {
+            return scan(branch.body.statements)
+        }
         let then = constant == .keyword(.false) ? Flow.handled : scan(branch.body.statements)
         if let alternate = branch.elseBody?.as(CodeBlockSyntax.self) {
             return then.joined(with: scan(alternate.statements))
         }
-        if let alternate = branch.elseBody?.as(IfExprSyntax.self) { return then.joined(with: conditional(alternate)) }
+        if let alternate = branch.elseBody?.as(IfExprSyntax.self) {
+            return then.joined(with: conditional(alternate))
+        }
         return then.joined(with: .open)
     }
 
     private func cleanup(_ block: CodeBlockSyntax) -> Bool {
         guard let item = block.statements.onlyElement else { return false }
-        if let nested = item.item.as(DoStmtSyntax.self) { return cleanup(nested.body) }
+        if let nested = item.item.as(DoStmtSyntax.self) {
+            return cleanup(nested.body)
+        }
         return closes(item)
     }
 
@@ -154,7 +190,9 @@ struct FileHandleCleanupPaths {
            let binding = clause.parent?.as(PatternBindingSyntax.self),
            let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self),
            declaration.bindingSpecifier.tokenKind == .keyword(.let), declaration.attributes.isEmpty,
-           binding.pattern.is(IdentifierPatternSyntax.self) { return true }
+           binding.pattern.is(IdentifierPatternSyntax.self) {
+            return true
+        }
         var base = Syntax(reference)
         if let wrapped = base.parent,
            wrapped.is(OptionalChainingExprSyntax.self) || wrapped.is(ForceUnwrapExprSyntax.self) {
@@ -171,8 +209,12 @@ struct FileHandleCleanupPaths {
     ) -> Bool {
         var node = Syntax(child)
         while node.id != boundary.id, let parent = node.parent {
-            if includeRecovery, parent.as(TryExprSyntax.self)?.questionOrExclamationMark != nil { return true }
-            if parent.is(ClosureExprSyntax.self) || parent.is(FunctionDeclSyntax.self) { return true }
+            if includeRecovery, parent.as(TryExprSyntax.self)?.questionOrExclamationMark != nil {
+                return true
+            }
+            if parent.is(ClosureExprSyntax.self) || parent.is(FunctionDeclSyntax.self) {
+                return true
+            }
             node = parent
         }
         return false
@@ -206,7 +248,9 @@ struct FileHandleCleanupPaths {
         override func visitPost(_ node: DeclReferenceExprSyntax) { names.append(node) }
 
         override func visitPost(_ node: TryExprSyntax) {
-            if node.questionOrExclamationMark == nil { attempts.append(node) }
+            if node.questionOrExclamationMark == nil {
+                attempts.append(node)
+            }
         }
     }
 }

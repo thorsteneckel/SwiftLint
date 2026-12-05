@@ -69,7 +69,9 @@ private extension FoundationFormatString {
 
         mutating func parse() -> Bool {
             while let next = input.popFirst() {
-                if next == "%", !consume("%"), !consumeDirective() { return false }
+                if next == "%", !consume("%"), !consumeDirective() {
+                    return false
+                }
             }
             return true
         }
@@ -80,11 +82,15 @@ private extension FoundationFormatString {
             let flags = input.prefix { "-+ #0".unicodeScalars.contains($0) }
             input = input[flags.endIndex...]
             guard consumeField() else { return false }
-            if consume("."), !consumeField() { return false }
+            if consume("."), !consumeField() {
+                return false
+            }
             var length = ""
             if let modifier = input.first, "hlqztjL".unicodeScalars.contains(modifier) {
                 length = String(input.removeFirst())
-                if ["h", "l"].contains(modifier), consume(modifier) { length += String(modifier) }
+                if ["h", "l"].contains(modifier), consume(modifier) {
+                    length += String(modifier)
+                }
             }
             guard let conversion = input.popFirst() else {
                 issue = .syntax("Complete the format directive or use '%%' for a literal percent sign")
@@ -97,7 +103,9 @@ private extension FoundationFormatString {
         }
 
         private mutating func consumeField() -> Bool {
-            if consume("*") { return record(consumePosition(), conversion: "*", length: "") }
+            if consume("*") {
+                return record(consumePosition(), conversion: "*", length: "")
+            }
             let digits = consumeDigits()
             guard digits.isEmpty || Int32(String(digits)) != nil else {
                 issue = .syntax("A literal format width or precision must fit in a signed 32-bit integer")

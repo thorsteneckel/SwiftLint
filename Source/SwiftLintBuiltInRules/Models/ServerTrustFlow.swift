@@ -31,7 +31,9 @@ struct ServerTrustFlow {
                 }
                 break
             }
-            if item.item.is(ThrowStmtSyntax.self) { break }
+            if item.item.is(ThrowStmtSyntax.self) {
+                break
+            }
             if let guardStmt = item.item.as(GuardStmtSyntax.self) {
                 let (success, failure) = branches(guardStmt.conditions, from: state)
                 results += scan(guardStmt.body.statements, from: failure)
@@ -41,7 +43,9 @@ struct ServerTrustFlow {
                 results += outcome.findings
                 state = outcome.after
             } else if let call = item.item.as(FunctionCallExprSyntax.self) {
-                if let result = finding(at: ExprSyntax(call), state: state) { results.append(result) }
+                if let result = finding(at: ExprSyntax(call), state: state) {
+                    results.append(result)
+                }
                 state.invalidate()
             } else if !isSimpleBinding(item) {
                 state.invalidate()
@@ -77,7 +81,9 @@ struct ServerTrustFlow {
         for item in conditions {
             if let binding = item.condition.as(OptionalBindingConditionSyntax.self),
                let expression = binding.initializer?.value, expression.is(MemberAccessExprSyntax.self) ||
-                expression.is(DeclReferenceExprSyntax.self) { continue }
+                expression.is(DeclReferenceExprSyntax.self) {
+                continue
+            }
             guard let expression = item.condition.as(ExprSyntax.self) else {
                 success.invalidate()
                 failure.invalidate()
@@ -110,7 +116,9 @@ struct ServerTrustFlow {
               variable.bindingSpecifier.tokenKind == .keyword(.let),
               variable.attributes.isEmpty, let binding = variable.bindings.onlyElement,
               let value = binding.initializer?.value else { return false }
-        if value.is(DeclReferenceExprSyntax.self) { return true }
+        if value.is(DeclReferenceExprSyntax.self) {
+            return true
+        }
         return symbols.isCredentialCreation(value)
     }
 }

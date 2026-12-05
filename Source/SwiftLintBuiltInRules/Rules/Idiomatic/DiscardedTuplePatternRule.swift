@@ -63,7 +63,9 @@ private extension PatternSyntax {
     }
 
     func matchesShape(of value: ExprSyntax) -> Bool {
-        if `is`(WildcardPatternSyntax.self) { return true }
+        if `is`(WildcardPatternSyntax.self) {
+            return true
+        }
         guard let pattern = `as`(TuplePatternSyntax.self), let tuple = value.as(TupleExprSyntax.self),
               pattern.elements.count == tuple.elements.count else { return false }
         return zip(pattern.elements, tuple.elements).allSatisfy { $0.pattern.matchesShape(of: $1.expression) }

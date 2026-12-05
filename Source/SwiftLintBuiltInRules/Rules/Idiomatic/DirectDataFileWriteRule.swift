@@ -68,6 +68,8 @@ private final class CompleteWriteVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
-        if let match = DirectDataWrite(node) { candidates.append(match) }
+        if let match = DirectDataWrite(node) {
+            candidates.append(match)
+        }
     }
 }

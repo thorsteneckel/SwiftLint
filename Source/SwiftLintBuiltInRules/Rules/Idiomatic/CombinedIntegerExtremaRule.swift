@@ -48,7 +48,9 @@ struct CombinedIntegerExtremaRule: AnalyzerRule {
         var pairs = [Pair]()
 
         override func visitPost(_ node: ConditionElementListSyntax) {
-            if let pair = Pair(node) { pairs.append(pair) }
+            if let pair = Pair(node) {
+                pairs.append(pair)
+            }
         }
     }
 }

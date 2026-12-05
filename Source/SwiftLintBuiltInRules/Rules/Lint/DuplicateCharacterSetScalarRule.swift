@@ -57,7 +57,9 @@ private extension DuplicateCharacterSetScalarRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if node.arguments.onlyElement?.label?.text == "charactersIn" { calls.append(node) }
+            if node.arguments.onlyElement?.label?.text == "charactersIn" {
+                calls.append(node)
+            }
         }
     }
 }

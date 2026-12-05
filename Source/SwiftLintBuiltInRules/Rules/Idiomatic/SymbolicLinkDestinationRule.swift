@@ -66,6 +66,8 @@ private final class LinkReaderVisitor: SyntaxVisitor {
     var readers = [SymbolicLinkReader]()
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let reader = SymbolicLinkReader(node) { readers.append(reader) }
+        if let reader = SymbolicLinkReader(node) {
+            readers.append(reader)
+        }
     }
 }

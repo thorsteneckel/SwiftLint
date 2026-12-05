@@ -17,7 +17,9 @@ struct AppStoragePath {
                symbols.isKnownManager(base, constants: constants),
                symbols.isFoundation(home.declName.baseName, owner: .manager, matching: {
                    $0 == "homeDirectoryForCurrentUser"
-               }) { return components }
+               }) {
+                return components
+            }
             guard let call = value.as(FunctionCallExprSyntax.self), let first = call.arguments.first,
                   let name = call.calledExpression.lastToken(viewMode: .sourceAccurate), call.trailingClosure == nil
             else { return nil }
@@ -53,7 +55,9 @@ struct AppStoragePath {
 
     private func homePath(_ input: ExprSyntax) -> [String]? {
         guard let value = resolved(input) else { return nil }
-        if isHome(value) { return [] }
+        if isHome(value) {
+            return []
+        }
         guard let binary = value.as(InfixOperatorExprSyntax.self),
               let plus = binary.operator.as(BinaryOperatorExprSyntax.self)?.operator,
               plus.text == "+", standard(plus, "+(_:_:)"), let lhs = resolved(binary.leftOperand), isHome(lhs),
@@ -62,7 +66,9 @@ struct AppStoragePath {
     }
 
     private func isHome(_ value: ExprSyntax) -> Bool {
-        if homeFunction(value) || processHome(value) { return true }
+        if homeFunction(value) || processHome(value) {
+            return true
+        }
         if let unwrap = value.as(ForceUnwrapExprSyntax.self), let inner = resolved(unwrap.expression) {
             return processHome(inner)
         }

@@ -73,7 +73,9 @@ struct ExpandingProcessWildcardRule: AnalyzerRule {
     }
 
     private static func containsPattern(_ literal: StringLiteralExprSyntax) -> Bool {
-        if let text = literal.representedLiteralValue { return unescapedWildcard(text) }
+        if let text = literal.representedLiteralValue {
+            return unescapedWildcard(text)
+        }
         return literal.segments.contains { segment in
             guard segment.is(StringSegmentSyntax.self),
                   let text = literal.with(\.segments, [segment]).representedLiteralValue,
@@ -121,18 +123,24 @@ struct ExpandingProcessWildcardRule: AnalyzerRule {
                 quote = char
                 active = true
             } else if quote == nil, char == " " || char == "\t" {
-                if active { words.append(word) }
+                if active {
+                    words.append(word)
+                }
                 word = ""
                 active = false
             } else {
                 guard !"\n\r".contains(char), !(quote == nil && ";&|<>()#{}[]".contains(char)),
                       !(quote != "'" && "$`".contains(char)) else { return false }
-                if quote == nil, !words.isEmpty, "*?".contains(char) { wildcard = true }
+                if quote == nil, !words.isEmpty, "*?".contains(char) {
+                    wildcard = true
+                }
                 word.append(char)
                 active = true
             }
         }
-        if active { words.append(word) }
+        if active {
+            words.append(word)
+        }
         return !escaped && quote == nil && wildcard && isSimpleCommand(words.first)
     }
 

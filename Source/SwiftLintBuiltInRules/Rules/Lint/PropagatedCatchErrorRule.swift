@@ -125,7 +125,9 @@ struct PropagatedCatchErrorRule: AnalyzerRule {
                 if let accessor = current.as(AccessorDeclSyntax.self) {
                     return isUntyped(accessor.effectSpecifiers?.throwsClause)
                 }
-                if current.as(DoStmtSyntax.self)?.throwsClause != nil { return false }
+                if current.as(DoStmtSyntax.self)?.throwsClause != nil {
+                    return false
+                }
                 parent = current.parent
             }
             return false

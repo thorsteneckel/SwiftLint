@@ -48,11 +48,15 @@ struct FinishedProcessOutcome {
 
     private static func outcome(_ result: ExprSyntax, name: String) -> Outcome? {
         if result.as(IntegerLiteralExprSyntax.self)?.literal.text == "0",
-           ["terminationstatus", "exitstatus", "exitcode"].contains(where: name.hasSuffix) { return .status(result) }
+           ["terminationstatus", "exitstatus", "exitcode"].contains(where: name.hasSuffix) {
+            return .status(result)
+        }
         guard !["launch", "spawn", "start"].contains(where: name.contains),
               ["succeeded", "successful", "successfully", "succeeds", "checked"].contains(where: name.hasSuffix)
         else { return nil }
-        if result.as(BooleanLiteralExprSyntax.self)?.literal.text == "true" { return .flag(result) }
+        if result.as(BooleanLiteralExprSyntax.self)?.literal.text == "true" {
+            return .flag(result)
+        }
         guard let call = result.as(FunctionCallExprSyntax.self), let arg = call.arguments.onlyElement,
               arg.label == nil, arg.expression.as(TupleExprSyntax.self)?.elements.isEmpty == true,
               call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "success"
@@ -76,7 +80,9 @@ struct FinishedProcessOutcome {
         let expr: ExprSyntax?
         if let ignored = start.item.as(InfixOperatorExprSyntax.self),
            ignored.leftOperand.is(DiscardAssignmentExprSyntax.self),
-           ignored.operator.is(AssignmentExprSyntax.self) { expr = ignored.rightOperand } else {
+           ignored.operator.is(AssignmentExprSyntax.self) {
+            expr = ignored.rightOperand
+        } else {
             expr = start.item.as(ExprSyntax.self)
         }
         guard let attempt = expr?.as(TryExprSyntax.self),

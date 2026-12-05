@@ -129,7 +129,9 @@ private extension LoopCounterDirectionRule {
         }
 
         private func entersLoop(initial: Int64, bound: Int64) -> Bool {
-            if initial == bound { return comparison.text.hasSuffix("=") }
+            if initial == bound {
+                return comparison.text.hasSuffix("=")
+            }
             return upperBound ? initial < bound : initial > bound
         }
     }

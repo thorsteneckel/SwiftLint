@@ -92,7 +92,9 @@ struct RegularFileEmptinessReadRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -121,7 +123,9 @@ private struct Site {
         guard let body = function.body else { return nil }
         var items = Array(body.statements)[...]
         let metadata = items.first?.immutableValue
-        if metadata != nil { items = items.dropFirst() }
+        if metadata != nil {
+            items = items.dropFirst()
+        }
         guard let statement = items.first else { return nil }
         let conditions: ConditionElementListSyntax
         if let check = statement.item.as(GuardStmtSyntax.self) {

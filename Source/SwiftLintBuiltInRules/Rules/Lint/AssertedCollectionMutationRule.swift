@@ -67,7 +67,9 @@ private enum CollectionKind: String {
 
     func recognizes(_ method: String, arguments: LabeledExprListSyntax, checksInsertion: Bool) -> Bool {
         let labels = arguments.map { $0.label?.text }
-        if checksInsertion { return self == .set && method == "insert" && labels == [nil] }
+        if checksInsertion {
+            return self == .set && method == "insert" && labels == [nil]
+        }
         switch (self, method) {
         case (.set, "remove"): return labels == [nil]
         case (.set, "update"): return labels == ["with"]
@@ -117,7 +119,9 @@ private enum CollectionKind: String {
 
 private extension FunctionCallExprSyntax {
     var assertName: String? {
-        if calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text == "assert" { return "assert" }
+        if calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text == "assert" {
+            return "assert"
+        }
         guard let member = calledExpression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "assert",
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
         return "Swift"
@@ -127,10 +131,16 @@ private extension FunctionCallExprSyntax {
         guard let item = parent?.as(CodeBlockItemSyntax.self), let list = item.parent?.as(CodeBlockItemListSyntax.self),
               let index = list.index(of: item) else { return false }
         for next in list[list.index(after: index)...] {
-            if let statement = next.item.as(ReturnStmtSyntax.self) { return statement.expression?.reads(name) == true }
+            if let statement = next.item.as(ReturnStmtSyntax.self) {
+                return statement.expression?.reads(name) == true
+            }
             guard let call = next.item.as(FunctionCallExprSyntax.self), call.assertName == nil else { return false }
-            if call.arguments.contains(where: { $0.expression.reads(name) }) { return true }
-            if next.tokens(viewMode: .sourceAccurate).contains(where: { $0.text == name }) { return false }
+            if call.arguments.contains(where: { $0.expression.reads(name) }) {
+                return true
+            }
+            if next.tokens(viewMode: .sourceAccurate).contains(where: { $0.text == name }) {
+                return false
+            }
         }
         return false
     }
@@ -145,7 +155,9 @@ private extension ExprSyntax {
             return element.expression.collectionMutation
         }
         if let member = `as`(MemberAccessExprSyntax.self), ["inserted", "0"].contains(member.declName.baseName.text),
-           let call = member.base?.as(FunctionCallExprSyntax.self) { return (call, true) }
+           let call = member.base?.as(FunctionCallExprSyntax.self) {
+            return (call, true)
+        }
         guard let comparison = `as`(InfixOperatorExprSyntax.self),
               let operation = comparison.operator.as(BinaryOperatorExprSyntax.self),
               ["==", "!="].contains(operation.operator.text)
@@ -162,7 +174,9 @@ private extension ExprSyntax {
     }
 
     func reads(_ name: String) -> Bool {
-        if `as`(DeclReferenceExprSyntax.self)?.baseName.text == name { return true }
+        if `as`(DeclReferenceExprSyntax.self)?.baseName.text == name {
+            return true
+        }
         let call = `as`(FunctionCallExprSyntax.self)
         guard let member = (call?.calledExpression ?? self).as(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == name else { return false }
@@ -211,7 +225,9 @@ private extension PatternBindingSyntax {
         guard accessorBlock == nil, let variable = parent?.parent?.as(VariableDeclSyntax.self),
               variable.attributes.isEmpty, variable.bindingSpecifier.tokenKind == .keyword(.var),
               variable.parent?.is(CodeBlockItemSyntax.self) == true else { return nil }
-        if let type = typeAnnotation?.type { return CollectionKind(type: type) }
+        if let type = typeAnnotation?.type {
+            return CollectionKind(type: type)
+        }
         return initializer.flatMap { CollectionKind(initializer: $0.value) }
     }
 }
@@ -222,7 +238,9 @@ private extension Syntax {
         return tokens(viewMode: .sourceAccurate).contains { token in
             guard shadowable.contains(String(token.text.filter { $0 != "`" })),
                   let parent = token.parent else { return false }
-            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token { return true }
+            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token {
+                return true
+            }
             switch parent.as(SyntaxEnum.self) {
             case .identifierPattern, .genericParameter, .closureShorthandParameter: return true
             case let .functionParameter(parameter): return (parameter.secondName ?? parameter.firstName) == token

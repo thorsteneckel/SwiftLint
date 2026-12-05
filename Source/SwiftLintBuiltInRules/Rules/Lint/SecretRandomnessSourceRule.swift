@@ -83,8 +83,12 @@ struct SecretRandomnessSourceRule: AnalyzerRule {
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
             let name = node.calledExpression.lastToken(viewMode: .sourceAccurate)?.text
-            if ["SecRandomCopyBytes", "random", "next"].contains(name) { hasDraw = true }
-            if !node.arguments.isEmpty { calls.append(node) }
+            if ["SecRandomCopyBytes", "random", "next"].contains(name) {
+                hasDraw = true
+            }
+            if !node.arguments.isEmpty {
+                calls.append(node)
+            }
         }
     }
 }

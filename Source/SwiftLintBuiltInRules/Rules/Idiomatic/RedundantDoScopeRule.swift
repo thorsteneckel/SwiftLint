@@ -89,7 +89,9 @@ struct RedundantDoScopeRule: AnalyzerRule {
         var scopes = [Scope]()
 
         override func visitPost(_ node: DoStmtSyntax) {
-            if let scope = Scope(node) { scopes.append(scope) }
+            if let scope = Scope(node) {
+                scopes.append(scope)
+            }
         }
     }
 
@@ -131,8 +133,12 @@ private extension CodeBlockItemSyntax {
             guard let value = returned.expression else { return [] }
             return value.isPlainValue ? [value] : nil
         }
-        if let jump = item.as(BreakStmtSyntax.self) { return jump.label == nil ? [] : nil }
-        if let jump = item.as(ContinueStmtSyntax.self) { return jump.label == nil ? [] : nil }
+        if let jump = item.as(BreakStmtSyntax.self) {
+            return jump.label == nil ? [] : nil
+        }
+        if let jump = item.as(ContinueStmtSyntax.self) {
+            return jump.label == nil ? [] : nil
+        }
         if let thrown = item.as(ThrowStmtSyntax.self),
            thrown.expression.local?.is(FunctionParameterSyntax.self) == true {
             return []
@@ -159,7 +165,9 @@ private extension ExprSyntax {
             case let .fromScope(_, names):
                 guard let found = names.first?.syntax else { return nil }
                 if let parameter = found.as(FunctionParameterSyntax.self), parameter.attributes.isEmpty,
-                   !parameter.type.is(AttributedTypeSyntax.self) { return Syntax(parameter) }
+                   !parameter.type.is(AttributedTypeSyntax.self) {
+                    return Syntax(parameter)
+                }
                 guard let binding = found.as(IdentifierPatternSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                       binding.accessorBlock == nil, let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),
                       variable.modifiers.isEmpty, variable.attributes.isEmpty,

@@ -64,6 +64,8 @@ private final class TildeExpansionVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: MemberAccessExprSyntax) {
-        if let match = CurrentHomeTilde(node) { candidates.append(match) }
+        if let match = CurrentHomeTilde(node) {
+            candidates.append(match)
+        }
     }
 }

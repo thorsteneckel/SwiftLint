@@ -98,7 +98,9 @@ struct XMLReaderContractRule: AnalyzerRule {
             let constructors = candidates.filter {
                 $0["key.kind"]?.isEqualTo("source.lang.swift.ref.function.constructor") == true
             }
-            if !constructors.isEmpty { return constructors.onlyElement?["key.usr"] as? String }
+            if !constructors.isEmpty {
+                return constructors.onlyElement?["key.usr"] as? String
+            }
         }
         guard let kind = info["key.kind"] as? String, kind.hasPrefix("source.lang.swift.ref.function.")
         else { return nil }
@@ -114,7 +116,9 @@ struct XMLReaderContractRule: AnalyzerRule {
         override func visitPost(_ node: FunctionParameterSyntax) { origins.record(node) }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if !node.arguments.isEmpty { calls.append(node) }
+            if !node.arguments.isEmpty {
+                calls.append(node)
+            }
         }
     }
 }

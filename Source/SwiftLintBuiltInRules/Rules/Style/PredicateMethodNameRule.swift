@@ -141,7 +141,9 @@ private extension PredicateMethodNameRule {
 
         private static func owner(of block: MemberBlockSyntax) -> String? {
             guard block.parent?.parent?.parent?.parent?.is(SourceFileSyntax.self) == true else { return nil }
-            if let value = block.parent?.as(StructDeclSyntax.self), value.attributes.isEmpty { return value.name.text }
+            if let value = block.parent?.as(StructDeclSyntax.self), value.attributes.isEmpty {
+                return value.name.text
+            }
             guard let type = block.parent?.as(ClassDeclSyntax.self), type.attributes.isEmpty,
                   type.inheritanceClause == nil,
                   type.modifiers.contains(where: { $0.name.tokenKind == .keyword(.final) }) else { return nil }

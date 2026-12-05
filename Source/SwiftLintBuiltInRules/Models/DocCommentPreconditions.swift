@@ -36,7 +36,9 @@ final class DocCommentPreconditions: NSObject, XMLParserDelegate {
     func parser(_: XMLParser, didEndElement name: String, namespaceURI _: String?, qualifiedName _: String?) {
         if name == "Para", var text = paragraph {
             text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            if text.last == "." { text.removeLast() }
+            if text.last == "." {
+                text.removeLast()
+            }
             paragraphs.append(text)
             paragraph = nil
         }

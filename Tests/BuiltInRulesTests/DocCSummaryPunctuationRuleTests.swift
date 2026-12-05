@@ -32,7 +32,9 @@ struct DocCSummaryPunctuationRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let rule = try DocCSummaryPunctuationRule(configuration: ["allowed_endings": [".", "？"]])
         #expect(rule.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [2, 8])
         let defaults = DocCSummaryPunctuationRule().validate(file: file, compilerArguments: args)

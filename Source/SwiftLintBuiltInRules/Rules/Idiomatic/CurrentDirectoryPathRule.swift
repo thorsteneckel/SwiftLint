@@ -115,7 +115,9 @@ private final class WorkingDirectoryPaths: SyntaxVisitor {
     }
 
     private func urlType(_ expression: ExprSyntax?) -> TokenSyntax? {
-        if let name = expression?.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "URL" { return name }
+        if let name = expression?.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "URL" {
+            return name
+        }
         guard let member = expression?.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "URL",
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Foundation" else { return nil }
         return member.declName.baseName

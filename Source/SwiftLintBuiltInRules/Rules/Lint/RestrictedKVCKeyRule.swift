@@ -73,6 +73,8 @@ private final class RestrictedKVCVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
-        if let match = RestrictedKVCAccess(node) { candidates.append(match) }
+        if let match = RestrictedKVCAccess(node) {
+            candidates.append(match)
+        }
     }
 }

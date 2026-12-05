@@ -25,7 +25,9 @@ enum StandardArrayInitializers {
     }
 
     private static func isType(_ expression: ExprSyntax, path: URL, arguments: [String]) -> Bool {
-        if expression.is(ArrayExprSyntax.self) { return true }
+        if expression.is(ArrayExprSyntax.self) {
+            return true
+        }
         if let specialization = expression.as(GenericSpecializationExprSyntax.self) {
             return isType(specialization.expression, path: path, arguments: arguments)
         }
@@ -33,7 +35,9 @@ enum StandardArrayInitializers {
         if let member = expression.as(MemberAccessExprSyntax.self) {
             guard let base = member.base, isType(base, path: path, arguments: arguments) else { return false }
             name = member.declName.baseName
-            if name.tokenKind == .keyword(.self) { return true }
+            if name.tokenKind == .keyword(.self) {
+                return true
+            }
         } else {
             guard let reference = expression.as(DeclReferenceExprSyntax.self) else { return false }
             name = reference.baseName

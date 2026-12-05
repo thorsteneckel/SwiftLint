@@ -87,7 +87,9 @@ private extension Syntax {
     func shadows(_ name: String) -> Bool {
         tokens(viewMode: .sourceAccurate).contains { token in
             guard token.text == name || token.text == "`\(name)`", let parent = token.parent else { return false }
-            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token { return true }
+            if parent.asProtocol((any NamedDeclSyntax).self)?.name == token {
+                return true
+            }
             switch parent.as(SyntaxEnum.self) {
             case .identifierPattern, .closureShorthandParameter, .genericParameter: return true
             case let .functionParameter(parameter): return (parameter.secondName ?? parameter.firstName) == token

@@ -64,6 +64,8 @@ private final class ReplacementVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
-        if let candidate = DocumentReplacement(node) { candidates.append(candidate) }
+        if let candidate = DocumentReplacement(node) {
+            candidates.append(candidate)
+        }
     }
 }

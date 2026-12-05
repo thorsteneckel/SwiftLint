@@ -75,7 +75,9 @@ private extension HardcodedPasswordArgumentRule {
             guard let argument = node.arguments.first(where: { $0.label?.text == "password" }),
                   isHardcoded(argument.expression),
                   var path = node.calledExpression.credentialPath, let root = path.first else { return }
-            if path.last?.text == "init" { path.removeLast() }
+            if path.last?.text == "init" {
+                path.removeLast()
+            }
             let name = path.map(\.text).joined(separator: ".")
             if !configuration.additionalCalls.contains(name), !isFoundationCredential(name, root: root, call: node) {
                 return
@@ -121,7 +123,9 @@ private extension HardcodedPasswordArgumentRule {
                   call.arguments.count == 3, call.trailingClosure == nil,
                   !hiddenNames.contains(root.text), let identifier = Identifier(root) else { return false }
             for result in root.lookup(identifier) {
-                if result.names.isNotEmpty { return false }
+                if result.names.isNotEmpty {
+                    return false
+                }
                 if case let .lookForMembers(scope) = result, let group = scope.asProtocol(DeclGroupSyntax.self),
                    group.memberBlock.members.contains(where: { $0.decl.credentialNames.contains(root.text) }) {
                     return false
@@ -146,7 +150,9 @@ private extension ExprSyntax {
 
 private extension DeclSyntax {
     var credentialNames: [String] {
-        if let named = asProtocol(NamedDeclSyntax.self) { return [named.name.text] }
+        if let named = asProtocol(NamedDeclSyntax.self) {
+            return [named.name.text]
+        }
         if let conditional = `as`(IfConfigDeclSyntax.self) {
             return conditional.clauses.flatMap { clause in
                 clause.elements?.as(CodeBlockItemListSyntax.self)?.flatMap {
@@ -156,7 +162,11 @@ private extension DeclSyntax {
         }
         return `as`(VariableDeclSyntax.self)?.bindings.flatMap { binding in
             binding.pattern.tokens(viewMode: .sourceAccurate).compactMap { token in
-                if case let .identifier(name) = token.tokenKind { name } else { nil }
+                if case let .identifier(name) = token.tokenKind {
+                    name
+                } else {
+                    nil
+                }
             }
         } ?? []
     }
@@ -167,7 +177,9 @@ private extension FunctionDeclSyntax {
         var names = [name.text]
         var ancestor = parent
         while let scope = ancestor {
-            if scope.is(FunctionDeclSyntax.self) || scope.is(ClosureExprSyntax.self) { return nil }
+            if scope.is(FunctionDeclSyntax.self) || scope.is(ClosureExprSyntax.self) {
+                return nil
+            }
             if let type = scope.as(ExtensionDeclSyntax.self) {
                 names.append(type.extendedType.trimmedDescription)
             } else if scope.isProtocol(DeclGroupSyntax.self), let named = scope.asProtocol(NamedDeclSyntax.self) {

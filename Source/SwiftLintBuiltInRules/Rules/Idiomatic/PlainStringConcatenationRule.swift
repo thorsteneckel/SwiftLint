@@ -107,7 +107,9 @@ private struct PlainTextCandidate {
         // SourceKit exposes implicit appendInterpolation calls at the opening parentheses in an assignment.
         var name = "_swiftlintPlainText"
         let identifiers = interpolation.segments.map { $0.name.trimmingCharacters(in: CharacterSet(charactersIn: "`")) }
-        while identifiers.contains(name) { name += "_" }
+        while identifiers.contains(name) {
+            name += "_"
+        }
         let setup = "({ () -> Swift.String in var " + name + ": Swift.String = \"\"; " + name + " = "
         guard let proof = source(setup + literal + "; return " + name + " }())"),
               context.path.withTypeCheckedBuffer(contents: proof, compilerArguments: context.arguments, check: {

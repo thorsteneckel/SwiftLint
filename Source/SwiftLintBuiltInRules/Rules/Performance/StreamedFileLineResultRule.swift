@@ -70,10 +70,14 @@ private final class BufferedLineVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: CodeBlockSyntax) {
-        if let match = BufferedFileLines(loopIn: node) { candidates.append(match) }
+        if let match = BufferedFileLines(loopIn: node) {
+            candidates.append(match)
+        }
     }
 
     override func visitPost(_ node: MemberAccessExprSyntax) {
-        if let match = BufferedFileLines(reductionResult: node) { candidates.append(match) }
+        if let match = BufferedFileLines(reductionResult: node) {
+            candidates.append(match)
+        }
     }
 }

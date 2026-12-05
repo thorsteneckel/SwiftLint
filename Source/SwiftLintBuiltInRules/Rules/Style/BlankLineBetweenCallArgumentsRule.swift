@@ -68,7 +68,9 @@ private extension BlankLineBetweenCallArgumentsRule {
                 case 13:
                     lineBreaks += 1
                     index += 1
-                    if index < end, bytes[index] == 10 { index += 1 }
+                    if index < end, bytes[index] == 10 {
+                        index += 1
+                    }
                 case 10:
                     lineBreaks += 1
                     index += 1

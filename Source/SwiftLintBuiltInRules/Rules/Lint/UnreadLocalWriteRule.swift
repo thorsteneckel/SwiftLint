@@ -78,7 +78,9 @@ struct UnreadLocalWriteRule: AnalyzerRule {
                   }) else { return }
             // Protocol requirements and overrides can inherit a result builder that defers assignment expressions.
             if node.parent?.is(MemberBlockItemSyntax.self) == true,
-               !body.statements.contains(where: { $0.item.is(ReturnStmtSyntax.self) }) { return }
+               !body.statements.contains(where: { $0.item.is(ReturnStmtSyntax.self) }) {
+                return
+            }
             for index in body.statements.indices {
                 let item = body.statements[index]
                 guard let variable = item.item.as(VariableDeclSyntax.self), variable.bindingSpecifier.text == "var",
@@ -89,7 +91,9 @@ struct UnreadLocalWriteRule: AnalyzerRule {
                 var flow = LocalWriteFlow(name: name)
                 let suffix = body.statements[body.statements.index(after: index)...]
                 let dead = flow.analyze(suffix, deadAtEnd: true)
-                if dead, binding.initializer != nil { flow.writes.append(name) }
+                if dead, binding.initializer != nil {
+                    flow.writes.append(name)
+                }
                 if flow.writes.isNotEmpty,
                    let read = body.unambiguousRead(of: name, after: variable.endPositionBeforeTrailingTrivia) {
                     flows.append((read, flow.writes))
@@ -108,7 +112,9 @@ private struct LocalWriteFlow {
         for item in items.reversed() {
             if let assignment = item.item.as(InfixOperatorExprSyntax.self),
                let target = assignment.localAssignmentTarget, target.text == name.text {
-                if dead { writes.append(target) }
+                if dead {
+                    writes.append(target)
+                }
                 dead = !assignment.rightOperand.mentions(name)
             } else if let branch = item.item.as(ExpressionStmtSyntax.self)?.expression.as(IfExprSyntax.self) {
                 dead = analyze(branch, deadAtEnd: dead)
@@ -163,10 +169,14 @@ private extension CodeBlockSyntax {
                   reference.isUncaptured(in: self), let parent = reference.parent else { return nil }
             if let assignment = parent.as(InfixOperatorExprSyntax.self),
                assignment.operator.is(AssignmentExprSyntax.self) {
-                if assignment.rightOperand.id == reference.id, token.position >= declaration { read = reference }
+                if assignment.rightOperand.id == reference.id, token.position >= declaration {
+                    read = reference
+                }
             } else if parent.is(ReturnStmtSyntax.self) || parent.is(InitializerClauseSyntax.self) ||
                         parent.is(ConditionElementSyntax.self) || parent.is(SwitchExprSyntax.self) {
-                if token.position >= declaration { read = reference }
+                if token.position >= declaration {
+                    read = reference
+                }
             } else {
                 // In particular, a function or operator argument may be an escaping autoclosure.
                 return nil
@@ -205,7 +215,9 @@ private extension SyntaxProtocol {
 
 private extension TokenSyntax {
     func matches(_ name: TokenSyntax) -> Bool {
-        if text == name.text { return true }
+        if text == name.text {
+            return true
+        }
         return (text.hasPrefix("`") || name.text.hasPrefix("`")) && Identifier(self) == Identifier(name)
     }
 }

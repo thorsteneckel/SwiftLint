@@ -77,7 +77,9 @@ struct OptionalBindingSingleCallRule: AnalyzerRule {
         var sites = [Site]()
 
         override func visitPost(_ node: IfExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -151,7 +153,9 @@ private extension ExprSyntax {
             guard attempt.questionOrExclamationMark == nil else { return nil }
             return attempt.expression.instanceCall
         }
-        if let wait = `as`(AwaitExprSyntax.self) { return wait.expression.instanceCall }
+        if let wait = `as`(AwaitExprSyntax.self) {
+            return wait.expression.instanceCall
+        }
         return `as`(FunctionCallExprSyntax.self)
     }
 }
@@ -161,7 +165,9 @@ private extension FunctionCallExprSyntax {
         let quotes = CharacterSet(charactersIn: "`")
         let unquoted = name.text.trimmingCharacters(in: quotes)
         return tokens(viewMode: .sourceAccurate).contains { token in
-            if [.pound, .poundIf].contains(token.tokenKind) { return true }
+            if [.pound, .poundIf].contains(token.tokenKind) {
+                return true
+            }
             guard token.id != base.baseName.id, case .identifier = token.tokenKind else { return false }
             return token.text.trimmingCharacters(in: quotes) == unquoted
         }

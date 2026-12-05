@@ -128,7 +128,9 @@ private struct AppendGroup {
 
     private func storageIsPrivate(_ declaration: VariableDeclSyntax, path: URL, arguments: [String]) -> Bool {
         var scope = declaration.parent
-        while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) { scope = node.parent }
+        while let node = scope, !node.is(CodeBlockSyntax.self), !node.is(ClosureExprSyntax.self) {
+            scope = node.parent
+        }
         guard let scope else { return false }
         let range = first.base.positionAfterSkippingLeadingTrivia..<end
         let backticks = CharacterSet(charactersIn: "`")
@@ -183,7 +185,10 @@ private final class AppendGroupVisitor: SyntaxVisitor {
         let items = Array(node)
         var start = 0
         while start < items.count {
-            guard let first = LiteralAppend(items[start]) else { start += 1; continue }
+            guard let first = LiteralAppend(items[start]) else {
+                start += 1
+                continue
+            }
             var rest = [LiteralAppend]()
             var next = start + 1
             while next < items.count, let append = LiteralAppend(items[next]),

@@ -21,8 +21,12 @@ struct NumericIPAddress: Hashable {
     }
 
     var isLoopback: Bool {
-        if bytes.count == 4 { return bytes[0] == 127 }
-        if bytes.dropLast().allSatisfy({ $0 == 0 }), bytes.last == 1 { return true }
+        if bytes.count == 4 {
+            return bytes[0] == 127
+        }
+        if bytes.dropLast().allSatisfy({ $0 == 0 }), bytes.last == 1 {
+            return true
+        }
         return bytes.prefix(10).allSatisfy { $0 == 0 } && bytes[10...12] == [255, 255, 127]
     }
 

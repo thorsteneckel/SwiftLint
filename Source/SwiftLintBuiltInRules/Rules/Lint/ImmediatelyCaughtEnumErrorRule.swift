@@ -91,11 +91,15 @@ struct ImmediatelyCaughtEnumErrorRule: AnalyzerRule {
                       group.elements.allSatisfy({ $0.parameterClause == nil }) else { return }
                 offsets.append(contentsOf: group.elements.map(\.name.positionAfterSkippingLeadingTrivia.utf8Offset))
             }
-            for offset in offsets { cases[offset] = node.name.positionAfterSkippingLeadingTrivia.utf8Offset }
+            for offset in offsets {
+                cases[offset] = node.name.positionAfterSkippingLeadingTrivia.utf8Offset
+            }
         }
 
         override func visitPost(_ node: DoStmtSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }

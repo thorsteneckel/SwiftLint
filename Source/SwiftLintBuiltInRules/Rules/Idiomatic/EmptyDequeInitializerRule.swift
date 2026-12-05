@@ -115,7 +115,9 @@ private extension EmptyDequeInitializerRule {
             let explicit = expression.as(MemberAccessExprSyntax.self).flatMap {
                 $0.declName.baseName.tokenKind == .keyword(.`init`) ? $0 : nil
             }
-            if let explicit, explicit.base == nil { return explicit.declName.baseName }
+            if let explicit, explicit.base == nil {
+                return explicit.declName.baseName
+            }
             let base = explicit?.base ?? expression
             let nominal = base.as(GenericSpecializationExprSyntax.self)?.expression ?? base
             let token = nominal.as(DeclReferenceExprSyntax.self)?.baseName ??

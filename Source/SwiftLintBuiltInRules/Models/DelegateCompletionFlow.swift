@@ -66,8 +66,12 @@ struct DelegateCompletionFlow {
 
     private func advance(_ item: CodeBlockItemSyntax.Item, from route: Route) -> [Route] {
         let expression = item.as(ExpressionStmtSyntax.self)?.expression ?? item.as(ExprSyntax.self)
-        if let branch = expression?.as(IfExprSyntax.self) { return branches(branch, from: route) }
-        if let branch = expression?.as(SwitchExprSyntax.self) { return cases(branch, from: route) }
+        if let branch = expression?.as(IfExprSyntax.self) {
+            return branches(branch, from: route)
+        }
+        if let branch = expression?.as(SwitchExprSyntax.self) {
+            return cases(branch, from: route)
+        }
         if let guardStmt = item.as(GuardStmtSyntax.self) {
             guard let predicate = symbols.predicate(guardStmt.conditions, handler: handler) else { return [] }
             let success = route.taking(true, for: predicate).map { [$0] } ?? []
@@ -83,10 +87,16 @@ struct DelegateCompletionFlow {
             next.exit = returned.returnKeyword
             return [next]
         }
-        if let deferred = item.as(DeferStmtSyntax.self) { return registered(deferred, from: route) }
-        if let expression, let next = simple(expression, from: route) { return [next] }
+        if let deferred = item.as(DeferStmtSyntax.self) {
+            return registered(deferred, from: route)
+        }
+        if let expression, let next = simple(expression, from: route) {
+            return [next]
+        }
         if let variable = item.as(VariableDeclSyntax.self), !symbols.references(variable, handler: handler),
-           !symbols.containsNever(variable) { return [route] }
+           !symbols.containsNever(variable) {
+            return [route]
+        }
         return []
     }
 
@@ -107,7 +117,9 @@ struct DelegateCompletionFlow {
            name.text == handler.text, symbols.selectsHandler(name, handler: handler) {
             guard !symbols.references(call.arguments, handler: handler), call.trailingClosure == nil else { return nil }
             var next = route
-            if next.called, next.duplicate == nil { next.duplicate = name }
+            if next.called, next.duplicate == nil {
+                next.duplicate = name
+            }
             next.called = true
             return next
         }
@@ -118,8 +130,12 @@ struct DelegateCompletionFlow {
         guard let predicate = symbols.predicate(stmt.conditions, handler: handler) else { return [] }
         let taken = route.taking(true, for: predicate).map { block(stmt.body.statements, from: $0) } ?? []
         guard let other = route.taking(false, for: predicate) else { return taken }
-        if let body = stmt.elseBody?.as(CodeBlockSyntax.self) { return taken + block(body.statements, from: other) }
-        if let nested = stmt.elseBody?.as(IfExprSyntax.self) { return taken + branches(nested, from: other) }
+        if let body = stmt.elseBody?.as(CodeBlockSyntax.self) {
+            return taken + block(body.statements, from: other)
+        }
+        if let nested = stmt.elseBody?.as(IfExprSyntax.self) {
+            return taken + branches(nested, from: other)
+        }
         return taken + [other]
     }
 
@@ -135,7 +151,9 @@ struct DelegateCompletionFlow {
             if type == "Swift.Bool", let predicate = symbols.predicate(stmt.subject) {
                 guard let values = booleanValues(items, seen: booleanCases) else { return [] }
                 for value in values.subtracting(booleanCases) {
-                    if let next = route.taking(value, for: predicate) { paths += block(clause.statements, from: next) }
+                    if let next = route.taking(value, for: predicate) {
+                        paths += block(clause.statements, from: next)
+                    }
                 }
                 booleanCases.formUnion(values)
             } else if type == "WebKit.WKNavigationType", symbols.isNavigationTypeInput(stmt.subject),

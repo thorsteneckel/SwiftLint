@@ -72,7 +72,9 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
                 let program = calls.executablePath(launch)
                 let allowed = configuration.allowedArguments.filter { $0.executable == program }.map(\.index)
                 for (index, arg) in args.enumerated() where !allowed.contains(index) {
-                    if origins.reaches(arg, parameters: parameters) { findings.append(arg) }
+                    if origins.reaches(arg, parameters: parameters) {
+                        findings.append(arg)
+                    }
                 }
             } else if let args = launch.arguments, origins.reaches(args, parameters: parameters) {
                 findings.append(args)
@@ -88,7 +90,9 @@ struct ExternalProcessArgumentRule: AnalyzerRule {
     private func externalProgram(
         _ program: ExprSyntax, calls: FoundationProcessCalls, origins: ConfiguredInputOrigins, parameters: Set<Int>
     ) -> ExprSyntax? {
-        if origins.reaches(program, parameters: parameters) { return program }
+        if origins.reaches(program, parameters: parameters) {
+            return program
+        }
         guard let url = calls.value(program)?.as(FunctionCallExprSyntax.self), let first = url.arguments.first,
               let label = first.label, ["fileURLWithPath", "filePath"].contains(label.text),
               let target = calls.symbol(label)?.components, target.count == 3, target[1] == "URL",

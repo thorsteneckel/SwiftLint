@@ -82,7 +82,9 @@ struct DependentRuleMessageExpectationRule: AnalyzerRule {
             aliases(of: expression).contains { value in
                 guard let name = value.lastToken(viewMode: .sourceAccurate), let selected = symbol(name)
                 else { return false }
-                if sources.contains(selected.joined(separator: ".")) { return true }
+                if sources.contains(selected.joined(separator: ".")) {
+                    return true
+                }
                 guard selected == ["SwiftLintCore", "RuleDescription", "description"],
                       let base = value.as(MemberAccessExprSyntax.self)?.base else { return false }
                 return aliases(of: base).contains { metadata in

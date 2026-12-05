@@ -73,7 +73,9 @@ struct ConditionalReturnExpressionRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: IfExprSyntax) {
-            if let choice = ReturnChoice(node) { choices.append(choice) }
+            if let choice = ReturnChoice(node) {
+                choices.append(choice)
+            }
         }
     }
 }
@@ -169,10 +171,14 @@ private struct ReturnChoice {
             text += prefix
             let group = ternary && (operand.root.is(InfixOperatorExprSyntax.self) ||
                 operand.root.is(TryExprSyntax.self) || operand.root.is(AwaitExprSyntax.self))
-            if group { text += "(" }
+            if group {
+                text += "("
+            }
             starts.append(text.utf8.count)
             text += operand.root.trimmedDescription
-            if group { text += ")" }
+            if group {
+                text += ")"
+            }
         }
         return (text + (ternary ? "" : " }"), starts)
     }

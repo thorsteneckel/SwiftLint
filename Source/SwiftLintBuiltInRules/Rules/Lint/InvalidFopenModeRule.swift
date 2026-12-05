@@ -135,7 +135,9 @@ struct InvalidFopenModeRule: AnalyzerRule {
                 return "Choose one leading access mode and use '+' when both reading and writing are required"
             }
             let supported = self == .darwin ? "b+ex" : "b+cemx"
-            if modifiers.utf8.allSatisfy(supported.utf8.contains) { return nil }
+            if modifiers.utf8.allSatisfy(supported.utf8.contains) {
+                return nil
+            }
             return self == .darwin
                 ? "This fopen modifier is unsupported on Darwin"
                 : "This fopen modifier is unsupported by glibc"

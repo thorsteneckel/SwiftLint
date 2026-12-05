@@ -73,7 +73,9 @@ private extension HashableFieldAnalysis.Fields {
     func hashed(
         in source: String, type: StructDeclSyntax, context: HashableFieldAnalysis.Context
     ) -> [HashableFieldAnalysis.Component]? {
-        if hash != nil { return manuallyHashed(context: context) }
+        if hash != nil {
+            return manuallyHashed(context: context)
+        }
         guard isSynthesized(in: source, type: type, context: context) else { return nil }
         return stored.map { HashableFieldAnalysis.Component(token: $0.value, usr: $0.key, form: .raw) }
             .sorted { $0.token.position < $1.token.position }

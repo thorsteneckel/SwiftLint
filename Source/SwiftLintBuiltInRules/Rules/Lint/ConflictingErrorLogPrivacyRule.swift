@@ -67,7 +67,9 @@ struct ConflictingErrorLogPrivacyRule: AnalyzerRule {
         var logs = [CaughtErrorLog]()
 
         override func visitPost(_ node: CatchClauseSyntax) {
-            if let entry = CaughtErrorLog(node) { logs.append(entry) }
+            if let entry = CaughtErrorLog(node) {
+                logs.append(entry)
+            }
         }
     }
 }
@@ -164,7 +166,9 @@ private extension ReturnStmtSyntax {
 
 private extension CatchClauseSyntax {
     func loggedErrorPosition(named name: String) -> AbsolutePosition? {
-        if catchItems.isEmpty, name == "error" { return body.leftBrace.positionAfterSkippingLeadingTrivia }
+        if catchItems.isEmpty, name == "error" {
+            return body.leftBrace.positionAfterSkippingLeadingTrivia
+        }
         guard let clause = catchItems.onlyElement, clause.whereClause == nil,
               let binding = clause.pattern?.as(ValueBindingPatternSyntax.self), binding.bindingSpecifier.text == "let",
               let pattern = binding.pattern.as(IdentifierPatternSyntax.self), pattern.identifier.text == name

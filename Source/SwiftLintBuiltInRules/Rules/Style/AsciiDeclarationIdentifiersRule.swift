@@ -82,22 +82,32 @@ private extension AsciiDeclarationIdentifiersRule {
 
         override func visitPost(_ node: FunctionParameterSyntax) {
             check(node.firstName)
-            if let second = node.secondName { check(second) }
+            if let second = node.secondName {
+                check(second)
+            }
         }
 
         override func visitPost(_ node: ClosureParameterSyntax) {
             check(node.firstName)
-            if let second = node.secondName { check(second) }
+            if let second = node.secondName {
+                check(second)
+            }
         }
 
         override func visitPost(_ node: EnumCaseParameterSyntax) {
-            if let first = node.firstName { check(first) }
-            if let second = node.secondName { check(second) }
+            if let first = node.firstName {
+                check(first)
+            }
+            if let second = node.secondName {
+                check(second)
+            }
         }
 
         override func visitPost(_ node: ImportDeclSyntax) {
             guard configuration.checkImports else { return }
-            for component in node.path { check(component.name) }
+            for component in node.path {
+                check(component.name)
+            }
         }
 
         private func check(_ token: TokenSyntax) {

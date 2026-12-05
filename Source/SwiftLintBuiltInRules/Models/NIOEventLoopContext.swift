@@ -25,7 +25,9 @@ final class NIOEventLoopContext {
             }
             if let function = node.as(FunctionDeclSyntax.self) {
                 guard let body = function.body, body.position <= start else { return false }
-                if let result = handlers[function.id] { return result }
+                if let result = handlers[function.id] {
+                    return result
+                }
                 let result = matches(function.name, owner: [
                     "s:7NIOCore14ChannelHandlerP",
                     "s:7NIOCore22_ChannelInboundHandlerP",
@@ -36,7 +38,9 @@ final class NIOEventLoopContext {
                 return result
             }
             if node.is(AccessorDeclSyntax.self) || node.is(InitializerDeclSyntax.self) ||
-                node.is(DeinitializerDeclSyntax.self) { return false }
+                node.is(DeinitializerDeclSyntax.self) {
+                return false
+            }
             ancestor = node.parent
         }
         return false
@@ -58,7 +62,9 @@ final class NIOEventLoopContext {
         let name = member.declName.baseName
         if !dedicatedExecutors.isEmpty,
            let selected = ResolvedSymbolPath(at: name, in: path, compilerArguments: arguments),
-           dedicatedExecutors.contains(selected.components.joined(separator: ".")) { return false }
+           dedicatedExecutors.contains(selected.components.joined(separator: ".")) {
+            return false
+        }
         return matches(name, owner: ["s:7NIOCore9EventLoopP"], expectedNames: [
             "execute(_:)",
             "submit(_:)",
@@ -77,7 +83,9 @@ final class NIOEventLoopContext {
         let witnesses = info["key.overrides"] as? [[String: any SourceKitRepresentable]] ?? []
         let swiftName = String(name.text.utf8.count) + name.text
         if info["key.modulename"] as? String == "NIOCore",
-           prefixes.contains(where: { usr.hasPrefix($0 + swiftName) }) { return true }
+           prefixes.contains(where: { usr.hasPrefix($0 + swiftName) }) {
+            return true
+        }
         let identifiers = witnesses.compactMap { $0["key.usr"] as? String }
         return identifiers.contains { identifier in prefixes.contains(where: identifier.hasPrefix) }
     }

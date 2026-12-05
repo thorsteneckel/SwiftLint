@@ -81,7 +81,9 @@ struct ImmediateRegexLiteralRule: AnalyzerRule {
                 else { return false }
                 let outerStart = match.outer.positionAfterSkippingLeadingTrivia.utf8Offset
                 let outerEnd = match.outer.endPositionBeforeTrailingTrivia.utf8Offset
-                if after[outerStart..<(outerEnd + delta)] == output { return true }
+                if after[outerStart..<(outerEnd + delta)] == output {
+                    return true
+                }
                 guard let comparison else { return false }
                 let offset = comparison.offset + (comparison.offset >= end ? delta : 0)
                 return StandardRegexConstruction.symbols(at: offset, in: virtual, arguments: inputs)
@@ -137,7 +139,9 @@ struct ImmediateRegexLiteralRule: AnalyzerRule {
         var calls = [Match]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let call = Match(node) { calls.append(call) }
+            if let call = Match(node) {
+                calls.append(call)
+            }
         }
     }
 }

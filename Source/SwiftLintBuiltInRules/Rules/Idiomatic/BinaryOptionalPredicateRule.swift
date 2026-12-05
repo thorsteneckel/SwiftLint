@@ -68,7 +68,9 @@ struct BinaryOptionalPredicateRule: AnalyzerRule {
         var hasGeneratedUses = false
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let predicate = OptionalPredicate(node) { predicates.append(predicate) }
+            if let predicate = OptionalPredicate(node) {
+                predicates.append(predicate)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
@@ -84,7 +86,9 @@ struct BinaryOptionalPredicateRule: AnalyzerRule {
         override func visitPost(_: MacroExpansionDeclSyntax) { hasGeneratedUses = true }
 
         override func visitPost(_ node: AttributeSyntax) {
-            if node.parent?.parent?.is(ImportDeclSyntax.self) != true { hasGeneratedUses = true }
+            if node.parent?.parent?.is(ImportDeclSyntax.self) != true {
+                hasGeneratedUses = true
+            }
         }
     }
 }
@@ -113,7 +117,9 @@ private struct OptionalPredicate {
             } else if let qualified = type.as(MemberTypeSyntax.self), qualified.baseType.trimmedDescription == "Swift" {
                 optional = qualified.name
                 arguments = qualified.genericArgumentClause
-            } else { return nil }
+            } else {
+                return nil
+            }
             guard optional?.text == "Optional",
                   let value = arguments?.arguments.onlyElement?.argument.as(TypeSyntax.self)
             else { return nil }
@@ -219,7 +225,9 @@ private extension CodeBlockSyntax {
                 right = other.statements.onlyElement?.item.as(ReturnStmtSyntax.self)?.expression
             } else if branch.elseBody == nil, statements.count == 2 {
                 right = statements.last?.item.as(ReturnStmtSyntax.self)?.expression
-            } else { return nil }
+            } else {
+                return nil
+            }
         }
         guard let expression = left.statements.onlyElement?.item.as(ReturnStmtSyntax.self)?.expression, let right
         else { return nil }

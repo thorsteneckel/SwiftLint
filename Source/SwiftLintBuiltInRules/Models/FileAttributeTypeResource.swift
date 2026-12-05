@@ -94,7 +94,9 @@ private struct AttributeComparison {
     private static func unwrap(_ expression: ExprSyntax) -> ExprSyntax {
         var value = expression
         while let tuple = value.as(TupleExprSyntax.self), let field = tuple.elements.onlyElement,
-              field.label == nil, field.trailingComma == nil { value = field.expression }
+              field.label == nil, field.trailingComma == nil {
+            value = field.expression
+        }
         return value
     }
 
@@ -176,7 +178,9 @@ private final class AttributeVisitor: SyntaxVisitor {
         var ancestor = expression.parent
         while let node = ancestor {
             if let item = node.as(CodeBlockItemSyntax.self) {
-                if let candidate = AttributeComparison(expression, in: item) { candidates.append(candidate) }
+                if let candidate = AttributeComparison(expression, in: item) {
+                    candidates.append(candidate)
+                }
                 return
             }
             ancestor = node.parent

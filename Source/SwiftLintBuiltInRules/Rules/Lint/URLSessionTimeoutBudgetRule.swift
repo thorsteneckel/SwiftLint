@@ -99,8 +99,12 @@ private extension URLSessionTimeoutBudgetRule {
             guard let parts = symbol(setting.token), parts.count == 3,
                   ["Foundation", "FoundationNetworking"].contains(parts[0]) else { return nil }
             if parts[1] == "URLSessionConfiguration", !setting.initializer {
-                if parts[2] == "timeoutIntervalForResource" { return .resource }
-                if parts[2] == "timeoutIntervalForRequest" { return .idle }
+                if parts[2] == "timeoutIntervalForResource" {
+                    return .resource
+                }
+                if parts[2] == "timeoutIntervalForRequest" {
+                    return .idle
+                }
             }
             guard ["URLRequest", "NSMutableURLRequest", "NSURLRequest"].contains(parts[1]),
                   parts[2] == (setting.initializer ? "init(url:cachePolicy:timeoutInterval:)" : "timeoutInterval")
@@ -127,7 +131,9 @@ private extension URLSessionTimeoutBudgetRule {
                 return number(in: binding.expression, remaining: &remaining)
             }
             if let member = expression.as(MemberAccessExprSyntax.self)?.declName.baseName, member.text == "infinity",
-               symbol(member) == ["Swift", "Double", "infinity"] { return .infinity }
+               symbol(member) == ["Swift", "Double", "infinity"] {
+                return .infinity
+            }
             if let tuple = expression.as(TupleExprSyntax.self), let item = tuple.elements.onlyElement,
                item.label == nil, item.trailingComma == nil {
                 return number(in: item.expression, remaining: &remaining)

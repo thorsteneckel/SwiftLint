@@ -33,10 +33,14 @@ struct ThrownErrorFactory {
         }
         guard value(first.expression)?.as(StringLiteralExprSyntax.self)?.representedLiteralValue?.isEmpty == true,
               let code = value(second.expression), Self.isZero(code) else { return false }
-        if call.arguments.count == 2 { return true }
+        if call.arguments.count == 2 {
+            return true
+        }
         guard let last = call.arguments.last, last.label?.text == "userInfo", let info = value(last.expression)
         else { return false }
-        if info.is(NilLiteralExprSyntax.self) { return true }
+        if info.is(NilLiteralExprSyntax.self) {
+            return true
+        }
         return info.as(DictionaryExprSyntax.self)?.content.as(TokenSyntax.self)?.tokenKind == .colon
     }
 
@@ -65,7 +69,9 @@ struct ThrownErrorFactory {
             "source.lang.swift.ref.function.method.instance",
             "source.lang.swift.ref.function.constructor",
         ]
-        if functions.contains(kind), let usr = info["key.usr"] as? String { return usrs.contains(usr) }
+        if functions.contains(kind), let usr = info["key.usr"] as? String {
+            return usrs.contains(usr)
+        }
         let types = [
             "source.lang.swift.ref.struct",
             "source.lang.swift.ref.class",

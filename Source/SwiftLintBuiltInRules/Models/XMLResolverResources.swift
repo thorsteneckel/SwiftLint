@@ -39,7 +39,9 @@ struct XMLResolverResources {
               let string = arg.expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
               XMLInputOrigins.isFoundation(label, named: ["URL", "init(\(label.text):)"], path: trace.path,
                                            arguments: trace.arguments) else { return nil }
-        if label.text == "string" { return XMLResolverResourcePolicyConfiguration.resource(string).map { [$0] } }
+        if label.text == "string" {
+            return XMLResolverResourcePolicyConfiguration.resource(string).map { [$0] }
+        }
         guard label.text == "fileURLWithPath", string.hasPrefix("/"), !string.utf8.contains(0),
               !string.split(separator: "/").contains(where: { $0 == "." || $0 == ".." }) else { return nil }
         let directory = URL(fileURLWithPath: string, isDirectory: true)

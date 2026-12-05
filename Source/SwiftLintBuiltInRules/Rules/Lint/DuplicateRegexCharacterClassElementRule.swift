@@ -77,7 +77,9 @@ private extension DuplicateRegexCharacterClassElementRule {
                 }
                 guard bytes[index] == 91 else { return }  // [
                 index += 1
-                if index < end, bytes[index] == 94 { index += 1 }  // ^
+                if index < end, bytes[index] == 94 {
+                    index += 1
+                }  // ^
                 let classStart = index
                 var seen = Set<UInt8>()
                 while index < end, isASCIIAlphanumeric(bytes[index]) {

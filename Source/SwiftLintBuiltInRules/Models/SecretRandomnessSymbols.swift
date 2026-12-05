@@ -60,7 +60,9 @@ struct SecretRandomnessSymbols {
         }
         guard let call = input.as(FunctionCallExprSyntax.self),
               let name = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return [] }
-        if let generator = generatorType(call, name: name) { return generatorFinding(at: call, name: generator) }
+        if let generator = generatorType(call, name: name) {
+            return generatorFinding(at: call, name: generator)
+        }
         guard let item = call.arguments.onlyElement, let info = cursor(name),
               let module = info["key.modulename"] as? String,
               ["Foundation", "FoundationEssentials"].contains(module), info["key.name"] as? String == "Data",

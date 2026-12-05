@@ -71,7 +71,9 @@ struct DebugOnlyDecodingInvariantRule: AnalyzerRule {
         var sites = [DecodingInvariant]()
 
         override func visitPost(_ node: StructDeclSyntax) {
-            if let site = DecodingInvariant(node) { sites.append(site) }
+            if let site = DecodingInvariant(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -202,7 +204,9 @@ private extension CodeBlockItemSyntax {
 
 private extension FunctionCallExprSyntax {
     var assertFunction: TokenSyntax? {
-        if let name = calledExpression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "assert" { return name }
+        if let name = calledExpression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "assert" {
+            return name
+        }
         guard let member = calledExpression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "assert",
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
         return member.declName.baseName

@@ -126,7 +126,8 @@ private extension InitializerDeclSyntax {
             guard let variable = member.decl.as(VariableDeclSyntax.self),
                   variable.bindingSpecifier.tokenKind == .keyword(.var), variable.attributes.isEmpty,
                   variable.modifiers.allSatisfy({ ["private", "fileprivate", "internal", "package", "public"]
-                          .contains($0.name.text) }) else { continue }
+                          .contains($0.name.text)
+                  }) else { continue }
             for binding in variable.bindings where binding.accessorBlock == nil {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier {
                     let type = binding.typeAnnotation?.type
@@ -215,7 +216,9 @@ private struct Site {
             }
             guard Self.scalars.contains(type) || Self.scalars.contains(where: { type == "Swift.Optional<\($0)>" })
             else { return false }
-            if field == target { empty = false }
+            if field == target {
+                empty = false
+            }
         }
         return empty
     }
@@ -244,7 +247,9 @@ private struct Site {
 
 private extension ExprSyntax {
     var fieldName: TokenSyntax? {
-        if let name = `as`(DeclReferenceExprSyntax.self) { return name.baseName }
+        if let name = `as`(DeclReferenceExprSyntax.self) {
+            return name.baseName
+        }
         guard let member = `as`(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.tokenKind == .keyword(.self)
         else { return nil }

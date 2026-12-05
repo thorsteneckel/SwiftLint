@@ -32,7 +32,9 @@ struct NetworkJSONPrelude {
     }
 
     private static func name(of pattern: PatternSyntax) -> TokenSyntax? {
-        if let identifier = pattern.as(IdentifierPatternSyntax.self) { return identifier.identifier }
+        if let identifier = pattern.as(IdentifierPatternSyntax.self) {
+            return identifier.identifier
+        }
         guard let tuple = pattern.as(TuplePatternSyntax.self), tuple.elements.count == 2,
               tuple.elements.last?.pattern.is(WildcardPatternSyntax.self) == true else { return nil }
         return tuple.elements.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier

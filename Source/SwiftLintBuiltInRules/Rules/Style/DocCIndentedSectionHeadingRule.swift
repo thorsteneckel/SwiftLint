@@ -68,7 +68,9 @@ struct DocCIndentedSectionHeadingRule: AnalyzerRule {
                 let content = block && stripped.first == "*" ? stripped.dropFirst() : raw
                 let heading = content.drop(while: { $0 == " " })
                 let text = heading.trimmingCharacters(in: .whitespaces)
-                if text.contains("```") || text.contains("~~~") || introducesExample(text) { return nil }
+                if text.contains("```") || text.contains("~~~") || introducesExample(text) {
+                    return nil
+                }
                 guard text.hasPrefix("## "), content[..<heading.startIndex].count >= 4 else { continue }
                 let title = String(text.dropFirst(3))
                 guard configuration.expectedSections.contains(title),
@@ -107,7 +109,9 @@ private extension DocCIndentedSectionHeadingRule {
             for ending in ["</CodeListing>", "<zCodeLineNumbered></zCodeLineNumbered></CodeListing>"] {
                 guard let block = before.range(of: code + ending) else { continue }
                 let expected = before.replacingCharacters(in: block, with: heading)
-                if expected.utf8.elementsEqual(after.utf8) { return true }
+                if expected.utf8.elementsEqual(after.utf8) {
+                    return true
+                }
             }
             return false
         }

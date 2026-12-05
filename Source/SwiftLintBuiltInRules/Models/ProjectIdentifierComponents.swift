@@ -20,7 +20,9 @@ struct ProjectIdentifierComponents {
         var start: Int?
         for (index, char) in chars.enumerated() {
             if !char.isLetter, !char.isNumber {
-                if let start { words.append(String(chars[start..<index])) }
+                if let start {
+                    words.append(String(chars[start..<index]))
+                }
                 start = nil
             } else if let from = start {
                 let previous = chars[index - 1]
@@ -34,7 +36,9 @@ struct ProjectIdentifierComponents {
                 start = index
             }
         }
-        if let start { words.append(String(chars[start...])) }
+        if let start {
+            words.append(String(chars[start...]))
+        }
         guard words.count > 1 else { return nil }
         return words.first { terms.contains(Data((caseSensitive ? $0 : $0.lowercased()).utf8)) }
     }

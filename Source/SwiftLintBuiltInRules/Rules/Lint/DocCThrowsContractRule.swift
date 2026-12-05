@@ -102,7 +102,9 @@ private final class ErrorTypeNames: SyntaxAnyVisitor {
     private var casesByType = [String: Set<String>]()
 
     func errorType(for symbol: String) -> String? {
-        if isUnambiguousError(symbol) { return symbol }
+        if isUnambiguousError(symbol) {
+            return symbol
+        }
         let parts = symbol.split(separator: ".", omittingEmptySubsequences: false)
         guard parts.count == 2 else { return nil }
         let type = String(parts[0])

@@ -89,7 +89,9 @@ private final class DocCProseAbstract: NSObject, XMLParserDelegate {
         var text = reader.content.trimmingCharacters(in: .whitespacesAndNewlines)
         let directives = ["@", "{@inheritdoc", "{@link", "\\inheritdoc", "\\copydoc"]
         guard !directives.contains(where: text.lowercased().hasPrefix) else { return nil }
-        while let last = text.last, "\"'”’»›)]}」』".contains(last) { text.removeLast() }
+        while let last = text.last, "\"'”’»›)]}」』".contains(last) {
+            text.removeLast()
+        }
         return text
     }
 
@@ -108,7 +110,9 @@ private final class DocCProseAbstract: NSObject, XMLParserDelegate {
 
     func parser(_: XMLParser, foundCharacters characters: String) {
         content += characters
-        if !elements.contains("codeVoice"), characters.contains(where: \.isLetter) { hasProse = true }
+        if !elements.contains("codeVoice"), characters.contains(where: \.isLetter) {
+            hasProse = true
+        }
     }
 
     func parser(_: XMLParser, didEndElement _: String, namespaceURI _: String?, qualifiedName _: String?) {

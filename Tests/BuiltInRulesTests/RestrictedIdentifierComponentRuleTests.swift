@@ -26,7 +26,9 @@ struct RestrictedIdentifierComponentRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Words"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let insensitive = try RestrictedIdentifierComponentRule(configuration: ["terms": ["legacy"]])
         #expect(insensitive.validate(file: file, compilerArguments: args).compactMap(\.location.line) == [4, 6, 7])
         let sensitive = try RestrictedIdentifierComponentRule(configuration: [

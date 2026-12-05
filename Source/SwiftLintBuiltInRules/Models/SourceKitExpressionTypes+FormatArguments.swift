@@ -6,7 +6,9 @@ import SwiftSyntax
 extension SourceKitExpressionTypes {
     // SourceKit can fold a literal constructor and report only the type of the enclosed literal.
     func formatArgumentType(of expression: ExprSyntax, in path: URL, arguments: [String]) -> String? {
-        if let type = self[expression] { return type }
+        if let type = self[expression] {
+            return type
+        }
         guard let call = expression.as(FunctionCallExprSyntax.self),
               let name = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return nil }
         let request = Request.cursorInfoWithoutSymbolGraph(

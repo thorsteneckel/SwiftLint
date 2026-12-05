@@ -42,7 +42,9 @@ struct FoundationFileSymbols {
         var visited = Set<Int>()
         guard let value = constants.value(of: expression, in: path, arguments: arguments, visited: &visited)
         else { return false }
-        if isDefaultManager(value) { return true }
+        if isDefaultManager(value) {
+            return true
+        }
         guard let call = value.as(FunctionCallExprSyntax.self), call.arguments.isEmpty, call.trailingClosure == nil
         else { return false }
         return isManagerType(call.calledExpression)

@@ -130,7 +130,9 @@ private extension OptionalTryForIgnoredErrorRule {
             var cases = [EnumCaseElementSyntax]()
             for member in domain.memberBlock.members {
                 guard !member.decl.is(IfConfigDeclSyntax.self) else { return false }
-                if let group = member.decl.as(EnumCaseDeclSyntax.self) { cases.append(contentsOf: group.elements) }
+                if let group = member.decl.as(EnumCaseDeclSyntax.self) {
+                    cases.append(contentsOf: group.elements)
+                }
             }
             return !cases.isEmpty && cases.allSatisfy {
                 $0.parameterClause == nil && !Self.suggestsCancellation($0.name.text)
@@ -139,7 +141,9 @@ private extension OptionalTryForIgnoredErrorRule {
 
         private func returnsVoid(_ function: FunctionDeclSyntax, at path: URL) -> Bool {
             guard let output = function.signature.returnClause?.type else { return true }
-            if output.as(TupleTypeSyntax.self)?.elements.isEmpty == true { return true }
+            if output.as(TupleTypeSyntax.self)?.elements.isEmpty == true {
+                return true
+            }
             guard let name = output.as(IdentifierTypeSyntax.self)?.name ?? output.as(MemberTypeSyntax.self)?.name
             else { return false }
             let request = Request.cursorInfoWithoutSymbolGraph(
@@ -161,7 +165,9 @@ private extension OptionalTryForIgnoredErrorRule {
                   sourcePaths.contains(where: { URL(fileURLWithPath: $0).matchesSourceKitFilePath(source) }),
                   let offset = info["key.offset"] as? Int64 else { return nil }
             let target = URL(fileURLWithPath: source)
-            if files[source] == nil { files[source] = SwiftLintFile(path: target) }
+            if files[source] == nil {
+                files[source] = SwiftLintFile(path: target)
+            }
             guard let token = files[source]?.syntaxTree.token(at: AbsolutePosition(utf8Offset: Int(offset)))
             else { return nil }
             return (token, target)
@@ -172,7 +178,9 @@ private extension OptionalTryForIgnoredErrorRule {
         var sites = [Site]()
 
         override func visitPost(_ node: DoStmtSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }

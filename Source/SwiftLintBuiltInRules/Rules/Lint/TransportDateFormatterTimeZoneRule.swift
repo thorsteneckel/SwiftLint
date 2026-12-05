@@ -76,7 +76,11 @@ struct TransportDateFormatterTimeZoneRule: AnalyzerRule {
     private func hasNoZoneField(_ format: String) -> Bool {
         var quoted = false
         for char in format {
-            if char == "'" { quoted.toggle() } else if !quoted, "zZvVOXx".contains(char) { return false }
+            if char == "'" {
+                quoted.toggle()
+            } else if !quoted, "zZvVOXx".contains(char) {
+                return false
+            }
         }
         return !quoted
     }

@@ -138,7 +138,9 @@ private extension ExprSyntax {
     }
 
     var branchValues: [DeclReferenceExprSyntax] {
-        if let reference = `as`(DeclReferenceExprSyntax.self) { return [reference] }
+        if let reference = `as`(DeclReferenceExprSyntax.self) {
+            return [reference]
+        }
         return branchReferences
     }
 }
@@ -158,10 +160,14 @@ private extension TokenSyntax {
               variable.modifiers.isEmpty, variable.parent?.is(CodeBlockItemSyntax.self) == true,
               let function = enclosingFunction, !function.hasError else { return false }
         return function.tokens(viewMode: .sourceAccurate).allSatisfy { token in
-            if [.pound, .atSign].contains(token.tokenKind) { return false }
+            if [.pound, .atSign].contains(token.tokenKind) {
+                return false
+            }
             guard Identifier(token) == identifier, token.id != id else { return true }
             guard token.enclosingFunction?.id == function.id else { return false }
-            if allowedUses.contains(token.positionAfterSkippingLeadingTrivia) { return true }
+            if allowedUses.contains(token.positionAfterSkippingLeadingTrivia) {
+                return true
+            }
             guard let reference = token.parent?.as(DeclReferenceExprSyntax.self) else { return false }
             return reference.parent?.is(ReturnStmtSyntax.self) == true
         }

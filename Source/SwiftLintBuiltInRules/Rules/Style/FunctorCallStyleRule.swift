@@ -55,7 +55,9 @@ struct FunctorCallStyleRule: AnalyzerRule {
         var calls = [Call]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let call = Call(node) { calls.append(call) }
+            if let call = Call(node) {
+                calls.append(call)
+            }
         }
     }
 }

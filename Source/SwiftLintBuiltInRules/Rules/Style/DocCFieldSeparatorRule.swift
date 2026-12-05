@@ -42,7 +42,9 @@ struct DocCFieldSeparatorRule: AnalyzerRule {
                 let body = piece.text.dropFirst(3).dropLast(block ? 2 : 0)
                 return body.split(whereSeparator: \.isNewline).compactMap { line -> StyleViolation? in
                     var content = line.drop(while: \.isWhitespace)
-                    if block, content.first == "*" { content = content.dropFirst().drop(while: \.isWhitespace) }
+                    if block, content.first == "*" {
+                        content = content.dropFirst().drop(while: \.isWhitespace)
+                    }
                     guard content.hasPrefix("- "), let candidate = Candidate(
                         line: content.dropFirst(2), signature: signature, parameters: parameters
                     ) else { return nil }
@@ -127,7 +129,9 @@ private extension DocCFieldSeparatorRule {
         }
 
         func becomesField(_ before: String, _ after: String) -> Bool {
-            if field == "Parameters" { return promotesParameters(before, after) }
+            if field == "Parameters" {
+                return promotesParameters(before, after)
+            }
             if let parameter {
                 let name = prefix.dropFirst("Parameter ".count) + text
                 // The compiler preserves an unescaped malformed name, but escapes plain text in a paragraph.

@@ -155,7 +155,9 @@ private extension SwitchForEqualityAlternativesRule {
             var operators = [Int]()
             var literals = [Range<Int>]()
             for alternative in alternatives {
-                if !replacement.isEmpty { replacement += " || " }
+                if !replacement.isEmpty {
+                    replacement += " || "
+                }
                 let literalStart = start + replacement.utf8.count
                 replacement += alternative.literal.trimmedDescription
                 literals.append(literalStart..<(start + replacement.utf8.count))
@@ -191,7 +193,9 @@ private extension SwitchForEqualityAlternativesRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: IfExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

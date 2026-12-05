@@ -54,7 +54,9 @@ private func shuffledArrayMethod(before first: MemberAccessExprSyntax) -> TokenS
 }
 
 private func isKnownArray(_ expression: ExprSyntax) -> Bool {
-    if expression.is(ArrayExprSyntax.self) { return true }
+    if expression.is(ArrayExprSyntax.self) {
+        return true
+    }
     guard let name = expression.as(DeclReferenceExprSyntax.self)?.baseName.text else { return false }
     var ancestor: Syntax? = Syntax(expression)
     while let node = ancestor {
@@ -69,13 +71,19 @@ private func isKnownArray(_ expression: ExprSyntax) -> Bool {
 private func hasArrayBinding(_ name: String, before use: CodeBlockItemSyntax, in siblings: CodeBlockItemListSyntax)
     -> Bool {
     for prior in siblings.prefix(while: { $0.id != use.id }).reversed() {
-        if prior.item.is(IfConfigDeclSyntax.self) { return false }
-        if let statement = prior.item.as(GuardStmtSyntax.self), guardBinds(name, in: statement) { return false }
+        if prior.item.is(IfConfigDeclSyntax.self) {
+            return false
+        }
+        if let statement = prior.item.as(GuardStmtSyntax.self), guardBinds(name, in: statement) {
+            return false
+        }
         if let declaration = prior.item.as(VariableDeclSyntax.self),
            let binding = declaration.bindings.first(where: { binding in
                binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name
            }) {
-            if let type = binding.typeAnnotation?.type { return isArrayType(type) }
+            if let type = binding.typeAnnotation?.type {
+                return isArrayType(type)
+            }
             return binding.initializer?.value.is(ArrayExprSyntax.self) == true && declaration.attributes.isEmpty
         }
     }
@@ -96,7 +104,9 @@ private func guardBinds(_ name: String, in statement: GuardStmtSyntax) -> Bool {
 }
 
 private func isArrayType(_ type: TypeSyntax) -> Bool {
-    if type.is(ArrayTypeSyntax.self) { return true }
+    if type.is(ArrayTypeSyntax.self) {
+        return true
+    }
     if let member = type.as(MemberTypeSyntax.self) {
         return member.baseType.trimmedDescription == "Swift" && member.name.text == "Array"
     }

@@ -102,7 +102,9 @@ struct SharedTestDateProviderRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let window = TestWindow(node) { tests.append(window) }
+            if let window = TestWindow(node) {
+                tests.append(window)
+            }
         }
     }
 }

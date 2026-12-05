@@ -93,13 +93,17 @@ private extension EnvironmentKeySpellingRule {
             case ["ProcessInfo", "processInfo", "environment"] where importsProcessInfo: break
             default: return
             }
-            if isUnshadowed(root) { check(argument.expression) }
+            if isUnshadowed(root) {
+                check(argument.expression)
+            }
         }
 
         private func isUnshadowed(_ root: TokenSyntax) -> Bool {
             guard let identifier = Identifier(root), !fileNames.contains(root.text) else { return false }
             for result in root.lookup(identifier) {
-                if result.names.isNotEmpty { return false }
+                if result.names.isNotEmpty {
+                    return false
+                }
                 if case let .lookForMembers(scope) = result, let group = scope.asProtocol(DeclGroupSyntax.self),
                    group.memberBlock.members.contains(where: { $0.decl.environmentLookupNames.contains(root.text) }) {
                     return false
@@ -136,7 +140,9 @@ private extension ExprSyntax {
 
 private extension DeclSyntax {
     var environmentLookupNames: [String] {
-        if let name = asProtocol(NamedDeclSyntax.self)?.name.text { return [name] }
+        if let name = asProtocol(NamedDeclSyntax.self)?.name.text {
+            return [name]
+        }
         if let conditional = `as`(IfConfigDeclSyntax.self) {
             return conditional.clauses.flatMap { clause in
                 clause.elements?.as(CodeBlockItemListSyntax.self)?.flatMap {
@@ -146,7 +152,11 @@ private extension DeclSyntax {
         }
         return `as`(VariableDeclSyntax.self)?.bindings.flatMap { binding in
             binding.pattern.tokens(viewMode: .sourceAccurate).compactMap { token in
-                if case let .identifier(name) = token.tokenKind { name } else { nil }
+                if case let .identifier(name) = token.tokenKind {
+                    name
+                } else {
+                    nil
+                }
             }
         } ?? []
     }

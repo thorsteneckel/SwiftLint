@@ -91,7 +91,9 @@ private extension DocCReturnBeforeParameterRule {
 
         private func matchingField(in comments: [(text: String, position: AbsolutePosition)]) -> AbsolutePosition? {
             guard (2...3).contains(comments.count) else { return nil }
-            if comments.count == 3, !isSummary(comments[0].text) { return nil }
+            if comments.count == 3, !isSummary(comments[0].text) {
+                return nil
+            }
             let returnLine = comments[comments.count - 2].text
             let parameterLine = comments[comments.count - 1]
             guard let returnText = returnLine.stripPrefix("/// - Returns: "), isSimpleText(returnText),

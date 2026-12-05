@@ -117,7 +117,9 @@ private extension TaskCommentMarkerRule {
 
                 guard let next = (index..<end).first(where: {
                     guard bytes[$0] == 47, $0 + 1 < end else { return false }
-                    if block, bytes[$0 + 1] == 42 { return true }
+                    if block, bytes[$0 + 1] == 42 {
+                        return true
+                    }
                     return bytes[$0 + 1] == 47 && $0 > start &&
                         (bytes[$0 - 1] == 32 || bytes[$0 - 1] == 9)
                 }) else { return }

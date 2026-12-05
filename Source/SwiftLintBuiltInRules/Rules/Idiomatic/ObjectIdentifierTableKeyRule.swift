@@ -74,7 +74,9 @@ struct ObjectIdentifierTableKeyRule: AnalyzerRule {
         var tables = [IdentityTable]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let table = IdentityTable(node) { tables.append(table) }
+            if let table = IdentityTable(node) {
+                tables.append(table)
+            }
         }
     }
 }
@@ -270,7 +272,9 @@ private struct UnretainedAddress {
 private extension ExprSyntax {
     func identityTableResult(named name: String) -> [(TokenSyntax, String)]? {
         if let member = `as`(MemberAccessExprSyntax.self), member.base?.trimmedDescription == name,
-           member.declName.baseName.text == "count" { return [(member.declName.baseName, "count")] }
+           member.declName.baseName.text == "count" {
+            return [(member.declName.baseName, "count")]
+        }
         guard let call = `as`(FunctionCallExprSyntax.self), call.arguments.isEmpty,
               let maximum = call.calledExpression.as(MemberAccessExprSyntax.self),
               maximum.declName.baseName.text == "max",

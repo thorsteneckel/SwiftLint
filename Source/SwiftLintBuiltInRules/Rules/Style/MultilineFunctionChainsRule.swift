@@ -268,8 +268,12 @@ private final class ClosureChainVisitor: SyntaxVisitor {
 
 private extension ExprSyntax {
     var closureChainCall: FunctionCallExprSyntax? {
-        if let optional = `as`(OptionalChainingExprSyntax.self) { return optional.expression.closureChainCall }
-        if let force = `as`(ForceUnwrapExprSyntax.self) { return force.expression.closureChainCall }
+        if let optional = `as`(OptionalChainingExprSyntax.self) {
+            return optional.expression.closureChainCall
+        }
+        if let force = `as`(ForceUnwrapExprSyntax.self) {
+            return force.expression.closureChainCall
+        }
         if let tuple = `as`(TupleExprSyntax.self) {
             guard let element = tuple.elements.onlyElement, element.label == nil else { return nil }
             return element.expression.closureChainCall

@@ -111,7 +111,9 @@ struct BusinessCalendarComponentsZoneRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: MemberAccessExprSyntax) {
-            if node.declName.baseName.text == "date" { dates.append(node) }
+            if node.declName.baseName.text == "date" {
+                dates.append(node)
+            }
         }
     }
 }

@@ -94,7 +94,9 @@ private extension RepeatedArrayMembershipRule {
         var conditionalNames = Set<String>()
 
         override func visitPost(_ node: VariableDeclSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {

@@ -71,7 +71,9 @@ private extension MemoizedFieldNameRule {
         var sites = [Site]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 
@@ -151,7 +153,9 @@ private extension MemoizedFieldNameRule {
         }
 
         private static func owner(of block: MemberBlockSyntax) -> TokenSyntax? {
-            if let owner = block.parent?.as(StructDeclSyntax.self), owner.attributes.isEmpty { return owner.name }
+            if let owner = block.parent?.as(StructDeclSyntax.self), owner.attributes.isEmpty {
+                return owner.name
+            }
             guard let owner = block.parent?.as(ClassDeclSyntax.self), owner.attributes.isEmpty,
                   owner.inheritanceClause == nil, owner.modifiers.contains(where: { $0.name.text == "final" })
             else { return nil }
@@ -226,7 +230,9 @@ private extension CodeBlockItemSyntax {
 
 private extension ExprSyntax {
     var storageName: TokenSyntax? {
-        if let reference = `as`(DeclReferenceExprSyntax.self) { return reference.baseName }
+        if let reference = `as`(DeclReferenceExprSyntax.self) {
+            return reference.baseName
+        }
         guard let member = `as`(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "self" else { return nil }
         return member.declName.baseName

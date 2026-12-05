@@ -41,7 +41,9 @@ struct XMLInputOrigins {
         guard let call = source.as(FunctionCallExprSyntax.self),
               let callee = call.calledExpression.lastToken(viewMode: .sourceAccurate) else { return false }
         if !configured.isEmpty, let name = ResolvedSymbolPath(at: callee, in: path, compilerArguments: arguments),
-           configured.contains(name.components.joined(separator: ".")) { return true }
+           configured.contains(name.components.joined(separator: ".")) {
+            return true
+        }
         guard networkURL, let item = call.arguments.onlyElement, let label = item.label, label.text == "string",
               let text = item.expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
               let url = URLComponents(string: text), ["http", "https"].contains(url.scheme?.lowercased() ?? ""),

@@ -51,7 +51,9 @@ struct StandardRegexConstruction {
     func literal(in path: URL, arguments: [String]) -> String? {
         guard usesStandardInitializer(in: path, arguments: arguments) else { return nil }
         var pounds = "#"
-        while pattern.contains("/" + pounds) || pattern.contains("\\" + pounds + "(") { pounds.append("#") }
+        while pattern.contains("/" + pounds) || pattern.contains("\\" + pounds + "(") {
+            pounds.append("#")
+        }
         let source = pounds + "/" + pattern + "/" + pounds
         let parsed = Parser.parse(source: source)
         guard !parsed.hasError, let literal = parsed.statements.onlyElement?.item.as(RegexLiteralExprSyntax.self),

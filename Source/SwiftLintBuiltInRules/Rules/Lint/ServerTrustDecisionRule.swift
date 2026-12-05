@@ -92,7 +92,9 @@ struct ServerTrustDecisionRule: AnalyzerRule {
         override func visitPost(_ node: FunctionDeclSyntax) {
             if node.name.text == "urlSession", node.signature.parameterClause.parameters.contains(where: {
                 $0.firstName.text == "didReceive"
-            }) { methods.append(node) }
+            }) {
+                methods.append(node)
+            }
         }
     }
 }

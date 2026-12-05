@@ -162,14 +162,18 @@ private struct NetworkJSONLookup {
     }
 
     private func isJSONValue(_ type: TypeSyntax) -> Bool {
-        if type.trimmedDescription == "Any" { return true }
+        if type.trimmedDescription == "Any" {
+            return true
+        }
         guard let token = type.lastToken(viewMode: .sourceAccurate) else { return false }
         return systemUSR(token) == "s:SS"
     }
 
     private func isOpenTarget(_ token: TokenSyntax) -> Bool {
         guard let info = cursor(token) else { return false }
-        if info["key.kind"]?.isEqualTo("source.lang.swift.ref.protocol") == true { return true }
+        if info["key.kind"]?.isEqualTo("source.lang.swift.ref.protocol") == true {
+            return true
+        }
         return info["key.kind"]?.isEqualTo("source.lang.swift.ref.class") == true &&
             (info["key.annotated_decl"] as? String)?.contains("open class ") == true
     }

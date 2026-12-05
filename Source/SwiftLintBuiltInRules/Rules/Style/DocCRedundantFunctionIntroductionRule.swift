@@ -56,7 +56,9 @@ private extension DocCRedundantFunctionIntroductionRule {
                     break
                 case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
                     lineBreaks += count
-                    if lineBreaks > 1 { break scan }
+                    if lineBreaks > 1 {
+                        break scan
+                    }
                 case let .docLineComment(comment) where lineBreaks == 1:
                     let body = comment.dropFirst(3)
                     let text = body.first == " " ? body.dropFirst() : body

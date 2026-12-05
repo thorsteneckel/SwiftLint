@@ -100,7 +100,9 @@ private extension ConditionalIntegerMinMaxRule {
 
         func stableOperands(in file: SwiftLintFile, path: URL, arguments: [String]) -> Bool {
             [left, right].allSatisfy { operand in
-                if operand.is(IntegerLiteralExprSyntax.self) { return true }
+                if operand.is(IntegerLiteralExprSyntax.self) {
+                    return true
+                }
                 return operand.as(DeclReferenceExprSyntax.self)?.baseName.refersToImmutableLocalValue(
                     in: file, path: path, compilerArguments: arguments
                 ) == true

@@ -55,7 +55,9 @@ private extension RedundantJumpLabelRule {
                     return
                 case .labeledStmt:
                     // The explicit target is closer than any implicit target.
-                    if ancestor.hasLabel(named: name) { return }
+                    if ancestor.hasLabel(named: name) {
+                        return
+                    }
                 case .closureExpr, .functionDecl, .memberBlock, .accessorDecl, .initializerDecl,
                      .deinitializerDecl, .subscriptDecl, .deferStmt:
                     return

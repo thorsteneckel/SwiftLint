@@ -100,7 +100,9 @@ struct PreferLiteralLookupTableRule: AnalyzerRule {
         var mappings = [Mapping]()
 
         override func visitPost(_ node: SwitchExprSyntax) {
-            if let mapping = Mapping(node) { mappings.append(mapping) }
+            if let mapping = Mapping(node) {
+                mappings.append(mapping)
+            }
         }
     }
 
@@ -187,7 +189,9 @@ private extension SwitchCaseSyntax {
 
 private extension SwitchExprSyntax {
     var hasExplicitValueContext: Bool {
-        if parent?.is(ReturnStmtSyntax.self) == true { return true }
+        if parent?.is(ReturnStmtSyntax.self) == true {
+            return true
+        }
         return parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self)?
             .pattern.is(IdentifierPatternSyntax.self) == true
     }

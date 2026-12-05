@@ -64,7 +64,9 @@ struct TolerantFoundationIntegerParsingRule: AnalyzerRule {
         guard let name, name.text == "Int",
               ResolvedSymbolPath(at: name, in: path, compilerArguments: arguments, requiringSystem: true)?.components ==
                 ["Swift", "Int"] else { return nil }
-        if optional != nil { return .optional }
+        if optional != nil {
+            return .optional
+        }
         guard let clause = owner.signature.effectSpecifiers?.throwsClause, clause.type == nil,
               clause.throwsSpecifier.text == "throws" else { return nil }
         return .throwing
@@ -104,7 +106,9 @@ struct TolerantFoundationIntegerParsingRule: AnalyzerRule {
         var members = [MemberAccessExprSyntax]()
 
         override func visitPost(_ node: MemberAccessExprSyntax) {
-            if node.declName.baseName.text == "integerValue" { members.append(node) }
+            if node.declName.baseName.text == "integerValue" {
+                members.append(node)
+            }
         }
     }
 }

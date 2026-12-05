@@ -44,7 +44,9 @@ struct RedundantSortedArrayRule: AnalyzerRule {
         var reported = Set<AbsolutePosition>()
         return finder.candidates.compactMap { candidate in
             let sort = candidate.sortedMember.positionAfterSkippingLeadingTrivia
-            if let wrapper = candidate.wrapper, !arrays.contains(wrapper) { return nil }
+            if let wrapper = candidate.wrapper, !arrays.contains(wrapper) {
+                return nil
+            }
             guard !reported.contains(sort), let array = types[candidate.outer], array.hasPrefix("Swift.Array<"),
                   types[candidate.sortedCall] == array,
                   candidate.isEquivalent(array: array, bytes: bytes, path: path, arguments: compilerArguments)
@@ -135,7 +137,9 @@ private extension RedundantSortedArrayRule {
                 let proposed = SourceKitExpressionTypes(file: file, compilerArguments: args)
                 guard proposed[value] == array else { return false }
                 let selected = systemSymbol(at: sortOffset, path: file, arguments: args)
-                if reversedMember == nil { return selected == original }
+                if reversedMember == nil {
+                    return selected == original
+                }
                 let operatorOffset = sortedMember.endPositionBeforeTrailingTrivia.utf8Offset + "(by: ".utf8.count
                 return selected == "sorted(by:)" && systemSymbol(at: operatorOffset, path: file, arguments: args) ==
                     ">(_:_:)"

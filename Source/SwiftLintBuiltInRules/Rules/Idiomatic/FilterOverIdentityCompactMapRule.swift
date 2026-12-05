@@ -98,7 +98,9 @@ private extension FilterOverIdentityCompactMapRule {
                       let operation = infix.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                       ["<", ">", "==", "!=", "<=", ">="].contains(operation.text) {
                 let literal: ExprSyntax
-                if matches(infix.leftOperand) { literal = infix.rightOperand } else if matches(infix.rightOperand) {
+                if matches(infix.leftOperand) {
+                    literal = infix.rightOperand
+                } else if matches(infix.rightOperand) {
                     literal = infix.leftOperand
                 } else {
                     return nil
@@ -201,7 +203,9 @@ private extension FilterOverIdentityCompactMapRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

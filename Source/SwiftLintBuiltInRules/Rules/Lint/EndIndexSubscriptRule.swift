@@ -107,7 +107,9 @@ private extension EndIndexSubscriptRule {
 
         private func matchesRequirement(_ token: TokenSyntax, usr: String, _ path: URL, _ args: [String]) -> Bool {
             guard let info = symbol(token, path, args) else { return false }
-            if info.symbolIdentifier == usr { return true }
+            if info.symbolIdentifier == usr {
+                return true
+            }
             let requirements = info.value["key.overrides"] as? [[String: any SourceKitRepresentable]]
             return requirements?.contains { $0["key.usr"] as? String == usr } == true
         }
@@ -127,7 +129,9 @@ private extension EndIndexSubscriptRule {
         var hasEndIndex = false
 
         override func visitPost(_ node: MemberAccessExprSyntax) {
-            if node.declName.baseName.text == "endIndex" { hasEndIndex = true }
+            if node.declName.baseName.text == "endIndex" {
+                hasEndIndex = true
+            }
         }
 
         override func visitPost(_ node: VariableDeclSyntax) {
@@ -136,7 +140,9 @@ private extension EndIndexSubscriptRule {
 
         override func visitPost(_ node: SubscriptCallExprSyntax) {
             guard let candidate = Candidate(node) else { return }
-            if candidate.index.is(DeclReferenceExprSyntax.self) { needsTypes = true }
+            if candidate.index.is(DeclReferenceExprSyntax.self) {
+                needsTypes = true
+            }
             candidates.append(candidate)
         }
     }

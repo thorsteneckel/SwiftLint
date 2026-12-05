@@ -168,7 +168,9 @@ private extension ExcessiveFilePermissionsRule {
             else { return nil }
             let lhs = evaluate(binary.leftOperand, remaining: &remaining, flags: flags)
             let rhs = evaluate(binary.rightOperand, remaining: &remaining, flags: flags)
-            if flags { return lhs == 1 || rhs == 1 ? 1 : nil }
+            if flags {
+                return lhs == 1 || rhs == 1 ? 1 : nil
+            }
             guard let lhs, let rhs else { return nil }
             return operation.text == "|" ? lhs | rhs : lhs & rhs
         }

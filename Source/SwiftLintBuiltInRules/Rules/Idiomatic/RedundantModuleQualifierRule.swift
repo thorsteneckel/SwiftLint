@@ -144,7 +144,9 @@ private extension RedundantModuleQualifierRule {
         }
 
         override func visitPost(_ node: ImportDeclSyntax) {
-            if let module = node.path.first?.name.text, ["XCTest", "Testing"].contains(module) { importsTests = true }
+            if let module = node.path.first?.name.text, ["XCTest", "Testing"].contains(module) {
+                importsTests = true
+            }
         }
 
         override func visitPost(_ token: TokenSyntax) {

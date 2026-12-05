@@ -112,7 +112,9 @@ struct SyntaxKindGroupRule: AnalyzerRule {
             return path.withTypeCheckedBuffer(contents: source, compilerArguments: arguments) { virtual, inputs in
                 let predicate = ResolvedSymbolPath(at: method, in: virtual, compilerArguments: inputs)
                 guard predicate?.components == ["SwiftSyntax", "Syntax", "is(_:)"] else { return false }
-                if let known = layouts[group] { return known == names }
+                if let known = layouts[group] {
+                    return known == names
+                }
                 let offset = ByteCount(start + prefix.utf8.count)
                 guard let known = SyntaxKindGroupLayout.members(of: group, at: offset, in: virtual,
                                                                 contents: source, arguments: inputs)
@@ -127,7 +129,9 @@ struct SyntaxKindGroupRule: AnalyzerRule {
         var lists = [List]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let list = List(node) { lists.append(list) }
+            if let list = List(node) {
+                lists.append(list)
+            }
         }
     }
 }

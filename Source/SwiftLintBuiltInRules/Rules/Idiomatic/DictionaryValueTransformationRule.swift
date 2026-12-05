@@ -137,7 +137,9 @@ private extension DictionaryValueTransformationRule {
 
         private static func dictionary(_ expression: ExprSyntax) -> TokenSyntax? {
             let nominal = expression.as(GenericSpecializationExprSyntax.self)?.expression ?? expression
-            if let name = nominal.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "Dictionary" { return name }
+            if let name = nominal.as(DeclReferenceExprSyntax.self)?.baseName, name.text == "Dictionary" {
+                return name
+            }
             guard let member = nominal.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "Dictionary",
                   member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
             return member.declName.baseName
@@ -188,7 +190,9 @@ private extension DictionaryValueTransformationRule {
                 return symbol(subscriptCall.leftSquare.positionAfterSkippingLeadingTrivia.utf8Offset,
                               path: path, args: args)?.symbolIdentifier == "s:SDyq_Sgxcip"
             }
-            if lookup(ExprSyntax(call)) { return true }
+            if lookup(ExprSyntax(call)) {
+                return true
+            }
             guard let binding = call.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                   let token = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
                   let declared = symbol(token.positionAfterSkippingLeadingTrivia.utf8Offset, path: path, args: args),
@@ -239,7 +243,9 @@ private extension DictionaryValueTransformationRule {
         var reads = [String: [DeclReferenceExprSyntax]]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {

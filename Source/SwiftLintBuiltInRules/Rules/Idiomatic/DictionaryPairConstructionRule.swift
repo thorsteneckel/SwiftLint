@@ -91,8 +91,12 @@ struct DictionaryPairConstructionRule: AnalyzerRule {
         var mapped = [IdentityPairMap]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = PairReduction(node) { candidates.append(candidate) }
-            if let candidate = IdentityPairMap(node) { mapped.append(candidate) }
+            if let candidate = PairReduction(node) {
+                candidates.append(candidate)
+            }
+            if let candidate = IdentityPairMap(node) {
+                mapped.append(candidate)
+            }
         }
     }
 }
@@ -293,7 +297,9 @@ private extension ClosureExprSyntax {
             parameter = "$0"
         }
         let result = item.item.as(ReturnStmtSyntax.self)?.expression ?? item.item.as(ExprSyntax.self)
-        if let name = result?.as(DeclReferenceExprSyntax.self) { return name.baseName.text == parameter }
+        if let name = result?.as(DeclReferenceExprSyntax.self) {
+            return name.baseName.text == parameter
+        }
         guard let pair = result?.as(TupleExprSyntax.self), pair.elements.count == 2 else { return false }
         return pair.elements.enumerated().allSatisfy { index, element in
             guard element.label == nil, let member = element.expression.as(MemberAccessExprSyntax.self),
@@ -311,26 +317,34 @@ private extension ClosureExprSyntax {
 
 private extension FunctionCallExprSyntax {
     var pairProjection: ClosureExprSyntax? {
-        if arguments.isEmpty { return trailingClosure }
+        if arguments.isEmpty {
+            return trailingClosure
+        }
         guard trailingClosure == nil, let argument = arguments.onlyElement, argument.label == nil else { return nil }
         return argument.expression.as(ClosureExprSyntax.self)
     }
 
     var dictionaryConstructor: TokenSyntax? {
         let specialized = calledExpression.as(GenericSpecializationExprSyntax.self)?.expression ?? calledExpression
-        if let literal = specialized.as(DictionaryExprSyntax.self) { return literal.leftSquare }
+        if let literal = specialized.as(DictionaryExprSyntax.self) {
+            return literal.leftSquare
+        }
         let name = specialized.lastToken(viewMode: .sourceAccurate)
         return name?.text == "Dictionary" || name?.text == "init" ? name : nil
     }
 
     var dictionaryTypeToken: TokenSyntax? {
-        if let dictionary = calledExpression.as(DictionaryExprSyntax.self) { return dictionary.leftSquare }
+        if let dictionary = calledExpression.as(DictionaryExprSyntax.self) {
+            return dictionary.leftSquare
+        }
         let specialized = calledExpression.as(GenericSpecializationExprSyntax.self)
         return specialized?.expression.lastToken(viewMode: .sourceAccurate)
     }
 
     var onlyLookup: SubscriptCallExprSyntax? {
-        if let lookup = parent?.as(SubscriptCallExprSyntax.self), lookup.calledExpression.id == id { return lookup }
+        if let lookup = parent?.as(SubscriptCallExprSyntax.self), lookup.calledExpression.id == id {
+            return lookup
+        }
         guard let binding = parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
               let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
               let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),

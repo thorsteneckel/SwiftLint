@@ -60,14 +60,18 @@ private extension DocCImplicitVoidReturnsRule {
                 defer { offset += piece.sourceLength }
                 switch piece {
                 case .docLineComment(let comment) where !comment.hasPrefix("////"):
-                    if inGroup, lineBreaks != 1 { return nil }
+                    if inGroup, lineBreaks != 1 {
+                        return nil
+                    }
                     comments.append((comment, offset))
                     inGroup = true
                     lineBreaks = 0
                 case .docBlockComment:
                     return nil
                 case .newlines(let count), .carriageReturns(let count), .carriageReturnLineFeeds(let count):
-                    if inGroup { lineBreaks += count }
+                    if inGroup {
+                        lineBreaks += count
+                    }
                 case .spaces, .tabs:
                     break
                 default:
@@ -82,7 +86,9 @@ private extension DocCImplicitVoidReturnsRule {
 
         private func matchingField(in comments: [(text: String, position: AbsolutePosition)]) -> AbsolutePosition? {
             guard (1...2).contains(comments.count) else { return nil }
-            if comments.count == 2, !isSimpleSummary(comments[0].text) { return nil }
+            if comments.count == 2, !isSimpleSummary(comments[0].text) {
+                return nil
+            }
             guard let last = comments.last, isSimpleLine(last.text, prefix: "/// - Returns: ") else { return nil }
             return last.position
         }

@@ -58,7 +58,9 @@ struct ValueDataClassRule: AnalyzerRule {
         var hasMacros = false
 
         override func visitPost(_ node: ClassDeclSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
 
         override func visitPost(_ node: IfConfigDeclSyntax) {
@@ -210,14 +212,18 @@ private extension ValueDataClassRule {
             self.conditional = conditional
             var tokens = [String: [TokenSyntax]]()
             for token in file.syntaxTree.tokens(viewMode: .sourceAccurate) {
-                if let name = Identifier(token)?.name { tokens[name, default: []].append(token) }
+                if let name = Identifier(token)?.name {
+                    tokens[name, default: []].append(token)
+                }
             }
             self.tokens = tokens
         }
 
         func symbol(_ token: TokenSyntax) -> SourceKittenDictionary? {
             let position = token.positionAfterSkippingLeadingTrivia.utf8Offset
-            if let result = resolved[position] { return result }
+            if let result = resolved[position] {
+                return result
+            }
             let request = Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(position), arguments: arguments
             )

@@ -132,7 +132,9 @@ private final class ImmediateStreamOperations: SyntaxVisitor {
               let member = node.parent?.as(MemberAccessExprSyntax.self),
               let operation = synchronousOperation(member) else { return .visitChildren }
         if arguments.count == 2, arguments[1].label?.text != "closeOnDealloc" ||
-            arguments[1].expression.as(BooleanLiteralExprSyntax.self)?.literal.text != "false" { return .visitChildren }
+            arguments[1].expression.as(BooleanLiteralExprSyntax.self)?.literal.text != "false" {
+            return .visitChildren
+        }
         let descriptor = arguments[0].expression
         let token = descriptor.lastToken(viewMode: .sourceAccurate)
         let constant = descriptor.is(IntegerLiteralExprSyntax.self) ? nil : token

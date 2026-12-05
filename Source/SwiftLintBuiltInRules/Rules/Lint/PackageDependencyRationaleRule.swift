@@ -43,7 +43,9 @@ private extension PackageDependencyRationaleRule {
             for item in node.statements {
                 guard let variable = item.item.as(VariableDeclSyntax.self) else { continue }
                 for binding in variable.bindings {
-                    if let array = dependencies(in: binding, allowUnqualified: unqualified) { check(array) }
+                    if let array = dependencies(in: binding, allowUnqualified: unqualified) {
+                        check(array)
+                    }
                 }
             }
             return .skipChildren
@@ -79,9 +81,13 @@ private extension PackageDependencyRationaleRule {
 
         private func needsComment(_ call: FunctionCallExprSyntax, url: ExprSyntax) -> Bool {
             if let value = url.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
-               configuration.reviewURLs.contains(value) { return true }
+               configuration.reviewURLs.contains(value) {
+                return true
+            }
             return call.arguments.contains { argument in
-                if let label = argument.label { return ["branch", "revision"].contains(label.text) }
+                if let label = argument.label {
+                    return ["branch", "revision"].contains(label.text)
+                }
                 guard let requirement = argument.expression.as(FunctionCallExprSyntax.self),
                       let member = requirement.calledExpression.as(MemberAccessExprSyntax.self),
                       member.base == nil, requirement.arguments.count == 1 else { return false }
@@ -95,12 +101,16 @@ private extension PackageDependencyRationaleRule {
                 switch piece {
                 case let .newlines(count), let .carriageReturns(count), let .carriageReturnLineFeeds(count):
                     newlines += count
-                    if newlines > newlinesAllowed { return false }
+                    if newlines > newlinesAllowed {
+                        return false
+                    }
                 case let .lineComment(text), let .blockComment(text),
                      let .docLineComment(text), let .docBlockComment(text):
                     let body = text.trimmingCharacters(in: .init(charactersIn: "/* \t\r\n")).lowercased()
                     if !["swiftlint:", "swiftformat:", "swift-tools-version:", "mark:"].contains(where: body.hasPrefix),
-                       body.contains(where: { $0.isLetter || $0.isNumber }) { return true }
+                       body.contains(where: { $0.isLetter || $0.isNumber }) {
+                        return true
+                    }
                 default: continue
                 }
             }

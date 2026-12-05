@@ -81,7 +81,9 @@ struct DuplicateGuardedCatchRule: AnalyzerRule {
 
         override func visitPost(_ node: DoStmtSyntax) {
             let items = node.catchClauses.flatMap { $0.catchItems.compactMap(CatchAlternative.init) }
-            if items.count > 1 { groups.append((node, items)) }
+            if items.count > 1 {
+                groups.append((node, items))
+            }
         }
     }
 }
@@ -173,8 +175,12 @@ private extension IntegerLiteralExprSyntax {
         default: radix = 10
         }
         let digits = spelling.dropFirst(radix == 10 ? 0 : 2).drop { $0 == "0" }
-        if digits.isEmpty { return "0" }
-        if let value = UInt64(digits, radix: radix) { return String(value) }
+        if digits.isEmpty {
+            return "0"
+        }
+        if let value = UInt64(digits, radix: radix) {
+            return String(value)
+        }
         return "\(radix)#\(digits)"
     }
 }

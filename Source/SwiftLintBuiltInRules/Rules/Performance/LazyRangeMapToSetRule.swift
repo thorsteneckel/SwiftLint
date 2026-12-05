@@ -152,7 +152,9 @@ private extension LazyRangeMapToSetRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

@@ -101,7 +101,9 @@ private final class ComponentVisitor: SyntaxVisitor {
 
     override func visitPost(_ node: MemberAccessExprSyntax) {
         if let candidate = FileURLStringExtraction.cocoaProperty(node, named: "lastPathComponent"),
-           candidate.property.text == "path" { candidates.append(candidate) }
+           candidate.property.text == "path" {
+            candidates.append(candidate)
+        }
     }
 
     override func visitPost(_ node: InfixOperatorExprSyntax) {

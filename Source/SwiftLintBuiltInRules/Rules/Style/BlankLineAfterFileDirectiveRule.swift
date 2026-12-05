@@ -66,7 +66,9 @@ struct BlankLineAfterFileDirectiveRule: OptInRule, SourceKitFreeRule {
         let parts = match.2.split(separator: ".")
         let numbers = parts.compactMap { Int($0) }
         guard numbers.count == parts.count, let major = numbers.first else { return false }
-        if major > 5 || (major == 5 && numbers[1] >= 4) { return true }
+        if major > 5 || (major == 5 && numbers[1] >= 4) {
+            return true
+        }
         return match.1 == "// swift-tools-version:"
     }
 }

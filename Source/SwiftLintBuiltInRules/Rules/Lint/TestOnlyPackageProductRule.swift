@@ -96,7 +96,9 @@ private extension TestOnlyPackageProductRule {
                     let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text
                     guard name == "package" else { continue }
                     if let call = value(binding.initializer?.value)?.as(FunctionCallExprSyntax.self),
-                       method(call, owner: ["Package"]) == "init" { return call }
+                       method(call, owner: ["Package"]) == "init" {
+                        return call
+                    }
                 }
             }
             return nil
@@ -112,12 +114,17 @@ private extension TestOnlyPackageProductRule {
             while let name = pending.popLast() {
                 guard visited.insert(name).inserted, let target = targets.declarations[name] else { continue }
                 for item in elements(argument("dependencies", in: target)) {
-                    if let local = literal(item.expression) { pending.append(local); continue }
+                    if let local = literal(item.expression) {
+                        pending.append(local)
+                        continue
+                    }
                     guard let dependency = value(item.expression)?.as(FunctionCallExprSyntax.self),
                           isUnconditional(dependency),
                           let kind = method(dependency, owner: ["Target", "Dependency"]),
                           let name = literal(argument("name", in: dependency)) else { continue }
-                    if ["target", "byName"].contains(kind) { pending.append(name) }
+                    if ["target", "byName"].contains(kind) {
+                        pending.append(name)
+                    }
                     if kind == "product", let owner = literal(argument("package", in: dependency)),
                        restricted.contains(owner + ":" + name) {
                         positions.insert(item.expression.positionAfterSkippingLeadingTrivia)
@@ -130,7 +137,9 @@ private extension TestOnlyPackageProductRule {
         private func shippedTargets(in package: FunctionCallExprSyntax, implicitExecutables: Set<String>) -> [String] {
             let declared = argument("products", in: package)
             var implicit = implicitExecutables
-            if declared != nil, value(declared)?.is(ArrayExprSyntax.self) != true { implicit.removeAll() }
+            if declared != nil, value(declared)?.is(ArrayExprSyntax.self) != true {
+                implicit.removeAll()
+            }
             var shipped = [String]()
             for item in elements(declared) {
                 guard let product = value(item.expression)?.as(FunctionCallExprSyntax.self),
@@ -161,11 +170,15 @@ private extension TestOnlyPackageProductRule {
                     mayHaveTests = true
                     continue
                 }
-                if kind == "testTarget" { mayHaveTests = true }
+                if kind == "testTarget" {
+                    mayHaveTests = true
+                }
                 guard ["target", "executableTarget"].contains(kind),
                       let name = literal(argument("name", in: target)) else { continue }
                 targets[name] = target
-                if kind == "executableTarget" { executables.insert(name) }
+                if kind == "executableTarget" {
+                    executables.insert(name)
+                }
             }
             if mayHaveTests {
                 if let name = literal(argument("name", in: package)) {

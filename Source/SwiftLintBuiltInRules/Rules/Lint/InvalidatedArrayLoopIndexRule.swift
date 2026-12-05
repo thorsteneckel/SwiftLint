@@ -74,7 +74,9 @@ struct InvalidatedArrayLoopIndexRule: AnalyzerRule {
         var candidates = [IndexUse]()
 
         override func visitPost(_ loop: ForStmtSyntax) {
-            if let use = IndexUse(loop) { candidates.append(use) }
+            if let use = IndexUse(loop) {
+                candidates.append(use)
+            }
         }
     }
 }

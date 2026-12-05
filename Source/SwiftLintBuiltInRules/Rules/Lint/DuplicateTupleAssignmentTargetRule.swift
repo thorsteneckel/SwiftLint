@@ -89,7 +89,9 @@ private extension DuplicateTupleAssignmentTargetRule {
             var result: [TokenSyntax] = []
             for element in tuple.elements {
                 guard element.label == nil else { return nil }
-                if element.expression.is(DiscardAssignmentExprSyntax.self) { continue }
+                if element.expression.is(DiscardAssignmentExprSyntax.self) {
+                    continue
+                }
                 if let nested = element.expression.as(TupleExprSyntax.self), let names = targets(in: nested) {
                     result.append(contentsOf: names)
                 } else if let reference = element.expression.as(DeclReferenceExprSyntax.self),
@@ -128,7 +130,9 @@ private extension DuplicateTupleAssignmentTargetRule {
                     break
                 }
             }
-            if found { return true }
+            if found {
+                return true
+            }
 
             guard let parent = items.parent, canSearchOuterScope(from: parent),
                   let (outer, outerItemID) = enclosingItem(from: parent) else { return false }
@@ -186,7 +190,9 @@ private extension DuplicateTupleAssignmentTargetRule {
                    let outer = item.parent?.as(CodeBlockItemListSyntax.self) {
                     return (outer, item.id)
                 }
-                if node.is(SourceFileSyntax.self) || node.is(MemberBlockSyntax.self) { return nil }
+                if node.is(SourceFileSyntax.self) || node.is(MemberBlockSyntax.self) {
+                    return nil
+                }
                 ancestor = node.parent
             }
             return nil
@@ -195,12 +201,16 @@ private extension DuplicateTupleAssignmentTargetRule {
         private func hasIncompleteEnclosingBody(_ items: CodeBlockItemListSyntax) -> Bool {
             var ancestor = items.parent
             while let node = ancestor {
-                if node.is(IfConfigDeclSyntax.self), node.hasError { return true }
+                if node.is(IfConfigDeclSyntax.self), node.hasError {
+                    return true
+                }
                 if node.is(CodeBlockSyntax.self) || node.is(ClosureExprSyntax.self) ||
                     node.is(AccessorBlockSyntax.self) || node.is(SwitchExprSyntax.self) {
                     return node.hasError
                 }
-                if node.is(SourceFileSyntax.self) { return false }
+                if node.is(SourceFileSyntax.self) {
+                    return false
+                }
                 ancestor = node.parent
             }
             return false
@@ -211,8 +221,12 @@ private extension DuplicateTupleAssignmentTargetRule {
             while let current = ancestor {
                 if current.is(FunctionDeclSyntax.self) || current.is(InitializerDeclSyntax.self) ||
                     current.is(DeinitializerDeclSyntax.self) || current.is(ClosureExprSyntax.self) ||
-                    current.is(AccessorBlockSyntax.self) { return true }
-                if current.is(SourceFileSyntax.self) || current.is(MemberBlockSyntax.self) { return false }
+                    current.is(AccessorBlockSyntax.self) {
+                    return true
+                }
+                if current.is(SourceFileSyntax.self) || current.is(MemberBlockSyntax.self) {
+                    return false
+                }
                 ancestor = current.parent
             }
             return false

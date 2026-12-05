@@ -102,7 +102,9 @@ struct LoopClosureCapturesChangingValueRule: AnalyzerRule {
         override func visitPost(_ node: RepeatStmtSyntax) { collect(node.body) }
 
         private func collect(_ body: CodeBlockSyntax) {
-            if let capture = Capture(body) { captures.append(capture) }
+            if let capture = Capture(body) {
+                captures.append(capture)
+            }
         }
     }
 }
@@ -148,7 +150,9 @@ private struct Capture {
 private extension FunctionCallExprSyntax {
     var singleClosure: ClosureExprSyntax? {
         guard additionalTrailingClosures.isEmpty else { return nil }
-        if let trailingClosure { return arguments.isEmpty ? trailingClosure : nil }
+        if let trailingClosure {
+            return arguments.isEmpty ? trailingClosure : nil
+        }
         guard let argument = arguments.onlyElement, argument.label == nil else { return nil }
         return argument.expression.as(ClosureExprSyntax.self)
     }
@@ -166,7 +170,9 @@ private extension InfixOperatorExprSyntax {
             return [(token, token.text + "(_:_:)")]
         }
         if token.text == "+=", let string = rightOperand.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
-           !string.isEmpty { return [(token, "+=(_:_:)")] }
+           !string.isEmpty {
+            return [(token, "+=(_:_:)")]
+        }
         return nil
     }
 }
@@ -175,7 +181,9 @@ private extension ExprSyntax {
     typealias Read = (value: ExprSyntax, symbols: [(TokenSyntax, String)])
 
     func read(of changed: PatternBindingSyntax) -> Read? {
-        if mutableLocal?.id == changed.id { return (self, []) }
+        if mutableLocal?.id == changed.id {
+            return (self, [])
+        }
         if let expression = `as`(InfixOperatorExprSyntax.self), expression.leftOperand.mutableLocal?.id == changed.id,
            let token = expression.operator.as(BinaryOperatorExprSyntax.self)?.operator,
            ["+", "-", "*"].contains(token.text), expression.rightOperand.is(IntegerLiteralExprSyntax.self) {

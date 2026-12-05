@@ -67,12 +67,16 @@ private final class AppDirectoryVisitor: SyntaxVisitor {
 
     override func visitPost(_ node: VariableDeclSyntax) {
         constants.record(node)
-        if let match = NamedAppStorageDirectory(variable: node) { candidates.append(match) }
+        if let match = NamedAppStorageDirectory(variable: node) {
+            candidates.append(match)
+        }
     }
 
     override func visitPost(_ node: OptionalBindingConditionSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let match = NamedAppStorageDirectory(function: node) { candidates.append(match) }
+        if let match = NamedAppStorageDirectory(function: node) {
+            candidates.append(match)
+        }
     }
 }

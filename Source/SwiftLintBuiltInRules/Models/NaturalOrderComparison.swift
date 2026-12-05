@@ -71,7 +71,9 @@ private extension NaturalOrderComparison {
 
 private extension FunctionCallExprSyntax {
     var naturalOrderPredicate: TokenSyntax? {
-        if arguments.isEmpty { return trailingClosure?.naturalOrderToken }
+        if arguments.isEmpty {
+            return trailingClosure?.naturalOrderToken
+        }
         guard trailingClosure == nil, let argument = arguments.onlyElement, argument.label?.text == "by"
         else { return nil }
         if let reference = argument.expression.as(DeclReferenceExprSyntax.self), reference.baseName.text == "<" {

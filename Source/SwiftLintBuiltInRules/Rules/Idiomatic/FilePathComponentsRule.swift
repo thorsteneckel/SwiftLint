@@ -135,7 +135,9 @@ private struct ComponentMap {
             parameter = "$0"
         }
         initializers.append((name, Self.componentInitializer))
-        if stringField { return value.as(DeclReferenceExprSyntax.self)?.baseName.text == parameter }
+        if stringField {
+            return value.as(DeclReferenceExprSyntax.self)?.baseName.text == parameter
+        }
         guard let cast = value.as(FunctionCallExprSyntax.self),
               ["String", "Swift.String"].contains(cast.calledExpression.trimmedDescription),
               let string = cast.calledExpression.lastToken(viewMode: .sourceAccurate),
@@ -193,6 +195,8 @@ private final class ComponentMapVisitor: SyntaxVisitor {
             (split.declName.baseName, field),
             (map.declName.baseName, ["Swift", "Array", "compactMap(_:)"]),
         ])
-        if candidate.converts(transform, stringField: stringField) { candidates.append(candidate) }
+        if candidate.converts(transform, stringField: stringField) {
+            candidates.append(candidate)
+        }
     }
 }

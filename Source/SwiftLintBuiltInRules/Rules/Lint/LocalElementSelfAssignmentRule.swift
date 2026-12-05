@@ -88,7 +88,9 @@ struct LocalElementSelfAssignmentRule: AnalyzerRule {
         let subscripts: [SubscriptCallExprSyntax]
 
         func hasStandardAccess(types: SourceKitExpressionTypes, file: URL, arguments: [String]) -> Bool {
-            if subscripts.isEmpty { return types[literal]?.hasPrefix("(") == true }
+            if subscripts.isEmpty {
+                return types[literal]?.hasPrefix("(") == true
+            }
             guard types[literal]?.hasPrefix("Swift.Array<") == true else { return false }
             return subscripts.allSatisfy {
                 guard let index = $0.arguments.onlyElement?.expression, types[index] == "Swift.Int"
@@ -157,7 +159,9 @@ private extension MemberAccessExprSyntax {
     func field(in tuple: TupleExprSyntax, of pattern: IdentifierPatternSyntax) -> Int? {
         guard base?.localPattern?.id == pattern.id else { return nil }
         let name = declName.baseName
-        if let index = Int(name.text), (0..<tuple.elements.count).contains(index) { return index }
+        if let index = Int(name.text), (0..<tuple.elements.count).contains(index) {
+            return index
+        }
         guard let identifier = Identifier(name)
         else { return nil }
         return tuple.elements.enumerated().first { $0.element.label.flatMap(Identifier.init) == identifier }?.offset

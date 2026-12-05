@@ -94,7 +94,9 @@ private extension ContextualCollectionLiteralRule {
                           Self.stable(element, type: type, file: file, arguments: arguments) else { return nil }
                     if type == "Swift.String" || type == "Swift.Character" {
                         guard let key = Self.key(element, type: type), texts.insert(key).inserted else { return nil }
-                    } else if !Self.integerTypes.contains(type), type != "Swift.Bool" { return nil }
+                    } else if !Self.integerTypes.contains(type), type != "Swift.Bool" {
+                        return nil
+                    }
                 }
                 return Layout(source: array.trimmedDescription, inputTypes: elements.compactMap { types[$0] })
             }
@@ -126,7 +128,9 @@ private extension ContextualCollectionLiteralRule {
             if type == "Swift.String" || type == "Swift.Character" {
                 return expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue
             }
-            if type == "Swift.Bool" { return expression.as(BooleanLiteralExprSyntax.self)?.literal.text }
+            if type == "Swift.Bool" {
+                return expression.as(BooleanLiteralExprSyntax.self)?.literal.text
+            }
             guard integerTypes.contains(type), let token = expression.as(IntegerLiteralExprSyntax.self)?.literal
             else { return nil }
             let text = token.text.replacingOccurrences(of: "_", with: "")
@@ -140,7 +144,9 @@ private extension ContextualCollectionLiteralRule {
             if let ref = value.as(DeclReferenceExprSyntax.self), let path = file.path {
                 return ref.baseName.refersToImmutableLocalValue(in: file, path: path, compilerArguments: arguments)
             }
-            if key(value, type: type) != nil { return true }
+            if key(value, type: type) != nil {
+                return true
+            }
             return ["Swift.Double", "Swift.Float"].contains(type) && value.is(FloatLiteralExprSyntax.self)
         }
 

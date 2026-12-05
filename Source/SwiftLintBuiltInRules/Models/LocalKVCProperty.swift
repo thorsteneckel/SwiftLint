@@ -66,7 +66,9 @@ struct LocalKVCProperty {
 
     private static func competing(_ decl: DeclSyntax, key: String, reserved: Set<String>) -> Bool {
         if let function = decl.as(FunctionDeclSyntax.self) {
-            if reserved.contains(function.name.text) { return true }
+            if reserved.contains(function.name.text) {
+                return true
+            }
             return function.attributes.contains { element in
                 guard let attr = element.as(AttributeSyntax.self) else { return true }
                 return attr.attributeName.trimmedDescription == "objc" && attr.arguments != nil

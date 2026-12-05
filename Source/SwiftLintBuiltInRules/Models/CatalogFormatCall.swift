@@ -64,7 +64,9 @@ struct CatalogFormatCall {
               context.isFoundation(constructor, matching: { $0.hasPrefix("s:SS10FoundationE6format") })
         else { return nil }
         var remaining = call.arguments.dropFirst()
-        if remaining.first?.label?.text == "locale" { remaining = remaining.dropFirst() }
+        if remaining.first?.label?.text == "locale" {
+            remaining = remaining.dropFirst()
+        }
         if let one = remaining.onlyElement, one.label?.text == "arguments",
            let array = context.value(of: one.expression)?.as(ArrayExprSyntax.self) {
             values = array.elements.map(\.expression)
@@ -108,7 +110,9 @@ struct CatalogFormatCall {
 
     private static func keys(for expression: ExprSyntax, context: Context) -> [String]? {
         guard let value = context.value(of: expression) else { return nil }
-        if let key = value.as(StringLiteralExprSyntax.self)?.representedLiteralValue { return [key] }
+        if let key = value.as(StringLiteralExprSyntax.self)?.representedLiteralValue {
+            return [key]
+        }
         func literal(_ expression: ExprSyntax) -> String? {
             context.value(of: expression)?.as(StringLiteralExprSyntax.self)?.representedLiteralValue
         }

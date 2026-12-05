@@ -88,7 +88,9 @@ private extension PropertyGetterMethodNameRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 
@@ -98,7 +100,9 @@ private extension PropertyGetterMethodNameRule {
         var hasConformance = false
 
         override func visitPost(_ node: ExtensionDeclSyntax) {
-            if node.inheritanceClause != nil { hasConformance = true }
+            if node.inheritanceClause != nil {
+                hasConformance = true
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {
@@ -106,7 +110,9 @@ private extension PropertyGetterMethodNameRule {
             let member = node.parent?.as(MemberAccessExprSyntax.self)
             let expression = member.flatMap { $0.declName.id == node.id ? Syntax($0) : nil } ?? Syntax(node)
             if let call = expression.parent?.as(FunctionCallExprSyntax.self),
-               call.calledExpression.id == expression.id { return }
+               call.calledExpression.id == expression.id {
+                return
+            }
             references.append(node.baseName)
         }
     }
@@ -123,7 +129,8 @@ private extension PropertyGetterMethodNameRule {
             guard snake || (name.hasPrefix("get") && name.dropFirst(3).first?.isUppercase == true),
                   method.attributes.isEmpty,
                   method.modifiers.allSatisfy({ ["internal", "fileprivate", "final"].contains($0.name.text) ||
-                      (snake && $0.name.text == "private") }),
+                      (snake && $0.name.text == "private")
+                  }),
                   method.genericParameterClause == nil, method.genericWhereClause == nil,
                   method.signature.parameterClause.parameters.isEmpty, method.signature.effectSpecifiers == nil,
                   let result = method.signature.returnClause?.type, let statement = method.body?.statements.onlyElement,
@@ -186,7 +193,9 @@ private extension PropertyGetterMethodNameRule {
         }
 
         private static func reference(in expression: ExprSyntax) -> TokenSyntax? {
-            if let reference = expression.as(DeclReferenceExprSyntax.self) { return reference.baseName }
+            if let reference = expression.as(DeclReferenceExprSyntax.self) {
+                return reference.baseName
+            }
             guard let access = expression.as(MemberAccessExprSyntax.self),
                   access.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "self" else { return nil }
             return access.declName.baseName

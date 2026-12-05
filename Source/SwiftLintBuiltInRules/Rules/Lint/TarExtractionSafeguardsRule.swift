@@ -135,7 +135,9 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
 
         private func previousStatement(_ call: FunctionCallExprSyntax) -> CodeBlockItemSyntax? {
             var ancestor = Syntax(call).parent
-            while let node = ancestor, !node.is(CodeBlockItemSyntax.self) { ancestor = node.parent }
+            while let node = ancestor, !node.is(CodeBlockItemSyntax.self) {
+                ancestor = node.parent
+            }
             guard let item = ancestor?.as(CodeBlockItemSyntax.self), LibarchiveSymbols.directCall(item)?.id == call.id,
                   let list = item.parent?.as(CodeBlockItemListSyntax.self), let index = list.index(of: item),
                   index != list.startIndex else { return nil }
@@ -157,7 +159,9 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
                let token = infix.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                let operation = symbols.cursor(token), operation.moduleName == "Swift", operation.name == "|(_:_:)",
                let lhs = mask(infix.leftOperand, visited: visited, depth: depth + 1),
-               let rhs = mask(infix.rightOperand, visited: visited, depth: depth + 1) { return lhs | rhs }
+               let rhs = mask(infix.rightOperand, visited: visited, depth: depth + 1) {
+                return lhs | rhs
+            }
             guard let name = expression.as(DeclReferenceExprSyntax.self)?.baseName ??
                     expression.as(MemberAccessExprSyntax.self)?.declName.baseName else { return nil }
             if let constant = constants.initializer(for: name, in: symbols.path, arguments: symbols.arguments),
@@ -168,7 +172,9 @@ struct TarExtractionSafeguardsRule: AnalyzerRule {
                   name.text.hasPrefix("ARCHIVE_EXTRACT_"),
                   macro.symbolIdentifier?.hasSuffix("@macro@" + name.text) == true
             else { return nil }
-            if let flag = Self.protections.first(where: { $0.name == name.text }) { return flag.bit }
+            if let flag = Self.protections.first(where: { $0.name == name.text }) {
+                return flag.bit
+            }
             return Self.ordinary.contains(String(name.text.dropFirst("ARCHIVE_EXTRACT_".count))) ? 0 : nil
         }
     }

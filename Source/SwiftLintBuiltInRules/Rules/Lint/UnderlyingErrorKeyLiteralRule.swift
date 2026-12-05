@@ -69,7 +69,9 @@ struct UnderlyingErrorKeyLiteralRule: AnalyzerRule {
         var entries = [UnderlyingCause]()
 
         override func visitPost(_ node: CatchClauseSyntax) {
-            if let cause = UnderlyingCause(node) { entries.append(cause) }
+            if let cause = UnderlyingCause(node) {
+                entries.append(cause)
+            }
         }
     }
 }

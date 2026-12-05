@@ -82,7 +82,9 @@ private extension DeclSyntaxProtocol {
                 newlines = 0
             case let .newlines(count), let .carriageReturns(count), let .carriageReturnLineFeeds(count):
                 newlines += count
-                if newlines > 1 { lines.removeAll() }
+                if newlines > 1 {
+                    lines.removeAll()
+                }
             case .spaces, .tabs: break
             default: lines.removeAll()
             }

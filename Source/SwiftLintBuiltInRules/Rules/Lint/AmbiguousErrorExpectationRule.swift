@@ -72,7 +72,9 @@ struct AmbiguousErrorExpectationRule: AnalyzerRule {
             guard candidate.matchesFramework(in: path, arguments: compilerArguments) else { return nil }
             func signature(_ token: TokenSyntax) -> Signature? {
                 let position = token.positionAfterSkippingLeadingTrivia
-                if let cached = signatures[position] { return cached }
+                if let cached = signatures[position] {
+                    return cached
+                }
                 let result = Signature(token: token, path: path, arguments: compilerArguments)
                 signatures[position] = result
                 return result
@@ -160,7 +162,9 @@ struct AmbiguousErrorExpectationRule: AnalyzerRule {
                   argument.label == nil
             else { return }
             let calls = calls(in: argument.expression, parents: [])
-            if calls.count >= 2 { candidates.append(Candidate(assertion: name, error: nil, calls: calls)) }
+            if calls.count >= 2 {
+                candidates.append(Candidate(assertion: name, error: nil, calls: calls))
+            }
         }
 
         private func straightLineCalls(_ closure: ClosureExprSyntax) -> [Call]? {
@@ -168,7 +172,9 @@ struct AmbiguousErrorExpectationRule: AnalyzerRule {
             var found = [Call]()
             for item in closure.statements {
                 if let returned = item.item.as(ReturnStmtSyntax.self) {
-                    if let expression = returned.expression { found += calls(in: expression, parents: []) }
+                    if let expression = returned.expression {
+                        found += calls(in: expression, parents: [])
+                    }
                     break
                 }
                 if let variable = item.item.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
@@ -213,7 +219,9 @@ private extension ExprSyntax {
         if let attempt = `as`(TryExprSyntax.self) {
             return attempt.questionOrExclamationMark == nil ? attempt.expression.directCall : nil
         }
-        if let suspension = `as`(AwaitExprSyntax.self) { return suspension.expression.directCall }
+        if let suspension = `as`(AwaitExprSyntax.self) {
+            return suspension.expression.directCall
+        }
         return `as`(FunctionCallExprSyntax.self)
     }
 
@@ -236,7 +244,9 @@ private extension ExprSyntax {
 
 private extension FunctionCallExprSyntax {
     var callee: TokenSyntax? {
-        if let name = calledExpression.as(DeclReferenceExprSyntax.self) { return name.baseName }
+        if let name = calledExpression.as(DeclReferenceExprSyntax.self) {
+            return name.baseName
+        }
         guard let member = calledExpression.as(MemberAccessExprSyntax.self),
               let base = member.base, !base.tokens(viewMode: .sourceAccurate).contains(where: { $0.text == "?" })
         else { return nil }
@@ -247,10 +257,14 @@ private extension FunctionCallExprSyntax {
 private extension MacroExpansionExprSyntax {
     var isDiscarded: Bool {
         var node = parent
-        while node?.is(TryExprSyntax.self) == true || node?.is(AwaitExprSyntax.self) == true { node = node?.parent }
+        while node?.is(TryExprSyntax.self) == true || node?.is(AwaitExprSyntax.self) == true {
+            node = node?.parent
+        }
         guard let item = node?.as(CodeBlockItemSyntax.self), let list = item.parent?.as(CodeBlockItemListSyntax.self)
         else { return false }
-        if list.last?.id != item.id { return true }
+        if list.last?.id != item.id {
+            return true
+        }
         guard let function = list.parent?.as(CodeBlockSyntax.self)?.parent?.as(FunctionDeclSyntax.self)
         else { return false }
         return function.signature.returnClause == nil

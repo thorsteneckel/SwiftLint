@@ -9,12 +9,16 @@ struct TimeoutOperationWork {
         for item in closure.statements {
             let code = item.item
             if let (token, body) = unboundedLoop(code) {
-                if cannotCancel(body, unbounded: true) { findings.append(token) }
+                if cannotCancel(body, unbounded: true) {
+                    findings.append(token)
+                }
                 break
             }
             if let loop = code.as(ForStmtSyntax.self) {
                 guard let size = symbols.rangeSize(loop) else { break }
-                if size == .long, cannotCancel(loop.body, unbounded: false) { findings.append(loop.forKeyword) }
+                if size == .long, cannotCancel(loop.body, unbounded: false) {
+                    findings.append(loop.forKeyword)
+                }
                 guard hasOnlyIntegerWork(loop.body) else { break }
                 continue
             }
@@ -28,7 +32,9 @@ struct TimeoutOperationWork {
                 findings.append(name)
             }
             if returned != nil || symbols.types[base] == "Swift.Never" ||
-                base.is(IfExprSyntax.self) || base.is(SwitchExprSyntax.self) { break }
+                base.is(IfExprSyntax.self) || base.is(SwitchExprSyntax.self) {
+                break
+            }
         }
         return findings
     }
@@ -56,10 +62,14 @@ struct TimeoutOperationWork {
         let visitor = OperationExitVisitor(symbols: symbols, unbounded: unbounded)
         visitor.walk(body)
         guard !visitor.mayExit else { return false }
-        if unbounded { return true }
+        if unbounded {
+            return true
+        }
         return body.statements.contains { item in
             guard let value = item.item.as(ExprSyntax.self) else { return false }
-            if let operation = value.as(InfixOperatorExprSyntax.self) { return symbols.hasIntegerWork(operation) }
+            if let operation = value.as(InfixOperatorExprSyntax.self) {
+                return symbols.hasIntegerWork(operation)
+            }
             return value.as(FunctionCallExprSyntax.self).flatMap(symbols.configuredWork) != nil
         }
     }
@@ -88,10 +98,16 @@ private final class OperationExitVisitor: SyntaxVisitor {
 
     override func visitPost(_: BreakStmtSyntax) { mayExit = true }
 
-    override func visitPost(_: ContinueStmtSyntax) { if !unbounded { mayExit = true } }
+    override func visitPost(_: ContinueStmtSyntax) {
+        if !unbounded {
+            mayExit = true
+        }
+    }
 
     override func visitPost(_ node: TryExprSyntax) {
-        if node.questionOrExclamationMark?.tokenKind != .postfixQuestionMark { mayExit = true }
+        if node.questionOrExclamationMark?.tokenKind != .postfixQuestionMark {
+            mayExit = true
+        }
     }
 
     override func visitPost(_ node: AwaitExprSyntax) {

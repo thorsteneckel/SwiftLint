@@ -9,7 +9,9 @@ final class XMLDelegateDefinitions: SyntaxVisitor {
     private var extensions = [ExtensionDeclSyntax]()
 
     override func visitPost(_ node: ClassDeclSyntax) {
-        if node.modifiers.contains(where: { $0.name.tokenKind == .keyword(.final) }) { classes.append(node) }
+        if node.modifiers.contains(where: { $0.name.tokenKind == .keyword(.final) }) {
+            classes.append(node)
+        }
     }
 
     override func visitPost(_ node: ExtensionDeclSyntax) { extensions.append(node) }
@@ -43,7 +45,9 @@ final class XMLDelegateDefinitions: SyntaxVisitor {
            let base = result.base?.as(DeclReferenceExprSyntax.self)?.baseName, Self.usr(base, trace: trace) == usr {
             return true
         }
-        if let call = next?.item.as(FunctionCallExprSyntax.self), keeps(call, usr: usr, trace: trace) { return true }
+        if let call = next?.item.as(FunctionCallExprSyntax.self), keeps(call, usr: usr, trace: trace) {
+            return true
+        }
         return list.prefix { $0.position < item.position }.contains { entry in
             guard let statement = entry.item.as(DeferStmtSyntax.self), let only = statement.body.statements.onlyElement,
                   let call = only.item.as(FunctionCallExprSyntax.self) else { return false }
@@ -83,7 +87,9 @@ private extension Syntax {
     var ancestorItem: CodeBlockItemSyntax? {
         var node: Syntax? = self
         while let current = node {
-            if let item = current.as(CodeBlockItemSyntax.self) { return item }
+            if let item = current.as(CodeBlockItemSyntax.self) {
+                return item
+            }
             node = current.parent
         }
         return nil

@@ -82,7 +82,8 @@ struct FileExistencePreconditionRule: AnalyzerRule {
             guard check.condition.call.resolves(to: "fileExists(atPath:)", in: path, arguments: compilerArguments),
                   check.condition.hasStandardNegation(in: path, arguments: compilerArguments),
                   let action = check.actions.first(where: { $0.call.resolves(to: $0.name, in: path,
-                                                                             arguments: compilerArguments) })
+                                                                             arguments: compilerArguments)
+                  })
             else { return nil }
             let reason = action.requiresNewFile
                 ? "Use exclusive creation when an existing file must be preserved"
@@ -174,7 +175,9 @@ struct FileExistencePreconditionRule: AnalyzerRule {
                 Action(first, path: condition.path, exists: exists),
                 Action(second, path: condition.path, exists: !exists),
             ].compactMap(\.self)
-            if actions.isNotEmpty { checks.append(Check(condition: condition, actions: actions)) }
+            if actions.isNotEmpty {
+                checks.append(Check(condition: condition, actions: actions))
+            }
         }
     }
 }
@@ -261,7 +264,9 @@ private extension ExprSyntax {
     }
 
     var unwrappedOperation: ExprSyntax {
-        if let attempt = `as`(TryExprSyntax.self) { return attempt.expression.unwrappedOperation }
+        if let attempt = `as`(TryExprSyntax.self) {
+            return attempt.expression.unwrappedOperation
+        }
         if let assignment = `as`(InfixOperatorExprSyntax.self), assignment.operator.is(AssignmentExprSyntax.self),
            assignment.leftOperand.is(DiscardAssignmentExprSyntax.self) {
             return assignment.rightOperand.unwrappedOperation
@@ -272,9 +277,15 @@ private extension ExprSyntax {
 
 private extension CodeBlockItemSyntax {
     var firstOperation: ExprSyntax? {
-        if let expression = item.as(ExprSyntax.self) { return expression.unwrappedOperation }
-        if let returned = item.as(ReturnStmtSyntax.self) { return returned.expression?.unwrappedOperation }
-        if let block = item.as(DoStmtSyntax.self) { return block.body.statements.first?.firstOperation }
+        if let expression = item.as(ExprSyntax.self) {
+            return expression.unwrappedOperation
+        }
+        if let returned = item.as(ReturnStmtSyntax.self) {
+            return returned.expression?.unwrappedOperation
+        }
+        if let block = item.as(DoStmtSyntax.self) {
+            return block.body.statements.first?.firstOperation
+        }
         return item.as(VariableDeclSyntax.self)?.bindings.onlyElement?.initializer?.value.unwrappedOperation
     }
 }

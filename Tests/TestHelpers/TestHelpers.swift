@@ -81,7 +81,9 @@ private extension SwiftLintFile {
     }
 
     func removeTestFile() {
-        if let path { try? FileManager.default.removeItem(at: path) }
+        if let path {
+            try? FileManager.default.removeItem(at: path)
+        }
     }
 
     func makeCompilerArguments() -> [String] {
@@ -167,13 +169,21 @@ public extension Collection where Element == String {
     func violations(config: Configuration = Configuration.default, requiresFileOnDisk: Bool = false)
         -> [StyleViolation] {
             let files = map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
-            defer { if requiresFileOnDisk { files.forEach { $0.removeTestFile() } } }
+            defer {
+                if requiresFileOnDisk {
+                    files.forEach { $0.removeTestFile() }
+                }
+            }
             return files.violations(config: config, requiresFileOnDisk: requiresFileOnDisk)
     }
 
     func corrections(config: Configuration = Configuration.default, requiresFileOnDisk: Bool = false) -> [String: Int] {
         let files = map { SwiftLintFile.testFile(withContents: $0, persistToDisk: requiresFileOnDisk) }
-        defer { if requiresFileOnDisk { files.forEach { $0.removeTestFile() } } }
+        defer {
+            if requiresFileOnDisk {
+                files.forEach { $0.removeTestFile() }
+            }
+        }
         return files.corrections(config: config, requiresFileOnDisk: requiresFileOnDisk)
     }
 }

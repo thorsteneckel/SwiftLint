@@ -62,7 +62,9 @@ private extension DocCSummaryCapitalizationRule {
                 case .spaces, .tabs: break
                 case let .newlines(count), let .carriageReturns(count), let .carriageReturnLineFeeds(count):
                     newlines += count
-                    if newlines > 1 { break scan }
+                    if newlines > 1 {
+                        break scan
+                    }
                 case let .docLineComment(text) where !text.hasPrefix("////"):
                     groups.append([CommentProseLine(text.dropFirst(3), start: position)])
                     newlines = 0

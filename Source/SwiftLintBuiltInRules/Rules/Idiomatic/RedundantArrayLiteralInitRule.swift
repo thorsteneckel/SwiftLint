@@ -88,7 +88,9 @@ private final class LiteralInitializers: SyntaxVisitor {
             if let function = ancestor.as(FunctionDeclSyntax.self) {
                 return function.signature.returnClause.map { constructor.acceptsContext($0.type) } == true
             }
-            if ancestor.is(ClosureExprSyntax.self) || ancestor.is(AccessorDeclSyntax.self) { return false }
+            if ancestor.is(ClosureExprSyntax.self) || ancestor.is(AccessorDeclSyntax.self) {
+                return false
+            }
         }
         return false
     }
@@ -122,7 +124,9 @@ private struct ArrayConstructor {
             element = type.expression.trimmedDescription
         } else if let member = base.as(MemberAccessExprSyntax.self),
                   member.base?.trimmedDescription == "Swift", member.declName.baseName.text == "Array" {
-            if !explicitInit { position = member.declName.positionAfterSkippingLeadingTrivia }
+            if !explicitInit {
+                position = member.declName.positionAfterSkippingLeadingTrivia
+            }
         } else if base.as(DeclReferenceExprSyntax.self)?.baseName.text != "Array" {
             return nil
         }

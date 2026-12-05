@@ -93,7 +93,9 @@ private extension SuppressedNumberSourceErrorRule {
         }
 
         private static func throwsWhileLoading(_ signature: String) -> Bool {
-            if signature.hasSuffix(" throws -> Swift.String") { return true }
+            if signature.hasSuffix(" throws -> Swift.String") {
+                return true
+            }
             let suffix = #" throws\(([^()]+)\) -> Swift\.String$"#
             return signature.range(of: suffix, options: .regularExpression) != nil &&
                 !signature.hasSuffix(" throws(Swift.Never) -> Swift.String")
@@ -126,7 +128,9 @@ private extension SuppressedNumberSourceErrorRule {
         var candidates = [Candidate]()
 
         override func visitPost(_ node: TryExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

@@ -78,7 +78,9 @@ struct ExternalWebNavigationRule: AnalyzerRule {
         override func visitPost(_ node: OptionalBindingConditionSyntax) { constants.record(node) }
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if ["webView", "decidePolicy"].contains(node.name.text) { methods.append(node) }
+            if ["webView", "decidePolicy"].contains(node.name.text) {
+                methods.append(node)
+            }
         }
     }
 }

@@ -92,7 +92,9 @@ struct UnusedURLResourceKeyRule: AnalyzerRule {
         override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
         override func visitPost(_ node: MemberAccessExprSyntax) {
-            if let site = Site(node) { sites.append(site) }
+            if let site = Site(node) {
+                sites.append(site)
+            }
         }
     }
 }
@@ -164,7 +166,9 @@ private struct Site {
     }
 
     private func hasUnsharedURL(with symbols: FoundationFileSymbols, constants: FileLocalConstants) -> Bool {
-        if symbols.isFreshFileURL(receiver, before: queryItem, constants: constants) { return true }
+        if symbols.isFreshFileURL(receiver, before: queryItem, constants: constants) {
+            return true
+        }
         let source: ExprSyntax
         if let local = receiver.as(DeclReferenceExprSyntax.self)?.baseName {
             guard let binding = queryItem.precedingUnsharedConstant(named: local),
@@ -217,7 +221,9 @@ private extension SyntaxProtocol {
     var closestItem: CodeBlockItemSyntax? {
         var ancestor = parent
         while let node = ancestor {
-            if let item = node.as(CodeBlockItemSyntax.self) { return item }
+            if let item = node.as(CodeBlockItemSyntax.self) {
+                return item
+            }
             ancestor = node.parent
         }
         return nil

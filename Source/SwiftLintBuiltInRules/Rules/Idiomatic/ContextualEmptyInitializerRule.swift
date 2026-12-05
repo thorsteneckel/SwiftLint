@@ -75,11 +75,14 @@ private struct EmptyBinding {
               let call = binding.initializer?.value.as(FunctionCallExprSyntax.self), call.arguments.isEmpty,
               call.trailingClosure == nil, !call.hasError,
               call.tokens(viewMode: .sourceAccurate).allSatisfy({ !$0.leadingTrivia.containsComments &&
-                  !$0.trailingTrivia.containsComments }) else { return nil }
+                  !$0.trailingTrivia.containsComments
+              }) else { return nil }
         var ancestor = binding.parent
         while let current = ancestor {
             if current.is(MacroExpansionExprSyntax.self) || current.is(MacroExpansionDeclSyntax.self) ||
-                current.asProtocol((any WithAttributesSyntax).self)?.attributes.isEmpty == false { return nil }
+                current.asProtocol((any WithAttributesSyntax).self)?.attributes.isEmpty == false {
+                return nil
+            }
             ancestor = current.parent
         }
         self.call = call
@@ -174,7 +177,9 @@ private struct EmptyType {
 
 private extension ExprSyntax {
     var emptyTypeName: TokenSyntax? {
-        if let reference = `as`(DeclReferenceExprSyntax.self) { return reference.baseName }
+        if let reference = `as`(DeclReferenceExprSyntax.self) {
+            return reference.baseName
+        }
         guard let member = `as`(MemberAccessExprSyntax.self),
               member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Swift" else { return nil }
         return member.declName.baseName

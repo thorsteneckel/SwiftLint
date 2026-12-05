@@ -62,7 +62,9 @@ struct GroupedMultilineClosureChainRule: AnalyzerRule {
                   ["Swift.Array<", "Swift.ArraySlice<", "Swift.ContiguousArray<"].contains(where: type.hasPrefix),
                   chain.methods.allSatisfy({ token in
                       let offset = token.positionAfterSkippingLeadingTrivia.utf8Offset
-                      if let cached = standard[offset] { return cached }
+                      if let cached = standard[offset] {
+                          return cached
+                      }
                       let request = Request.cursorInfoWithoutSymbolGraph(
                           file: path.filepath, offset: ByteCount(offset), arguments: compilerArguments
                       )
@@ -89,7 +91,9 @@ struct GroupedMultilineClosureChainRule: AnalyzerRule {
         }
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let chain = GroupedChain(node, converter: converter) { chains.append(chain) }
+            if let chain = GroupedChain(node, converter: converter) {
+                chains.append(chain)
+            }
         }
     }
 }
@@ -116,7 +120,9 @@ private struct GroupedChain {
         while true {
             if let tuple = current.as(TupleExprSyntax.self), let element = tuple.elements.onlyElement,
                element.label == nil {
-                if element.expression.is(FunctionCallExprSyntax.self) { grouped = true }
+                if element.expression.is(FunctionCallExprSyntax.self) {
+                    grouped = true
+                }
                 current = element.expression
                 continue
             }

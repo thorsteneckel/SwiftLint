@@ -44,7 +44,9 @@ private extension CommentSentenceCapitalizationRule {
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
             for token in node.tokens(viewMode: .sourceAccurate) {
                 inspect(token.leadingTrivia, startingAt: token.position)
-                if token.tokenKind != .endOfFile { endGroup() }
+                if token.tokenKind != .endOfFile {
+                    endGroup()
+                }
                 inspect(token.trailingTrivia, startingAt: token.endPositionBeforeTrailingTrivia)
             }
             return .skipChildren
@@ -69,11 +71,15 @@ private extension CommentSentenceCapitalizationRule {
                     lineBreaks = 0
                 case let .blockComment(comment) where !comment.hasPrefix("/**"):
                     endGroup()
-                    for line in CommentProseLine.block(comment, prefixLength: 2, start: position) { append(line) }
+                    for line in CommentProseLine.block(comment, prefixLength: 2, start: position) {
+                        append(line)
+                    }
                     endGroup()
                 case let .newlines(count), let .carriageReturns(count), let .carriageReturnLineFeeds(count):
                     lineBreaks += count
-                    if lineBreaks > 1 { endGroup() }
+                    if lineBreaks > 1 {
+                        endGroup()
+                    }
                 case .spaces, .tabs: break
                 default: endGroup()
                 }
@@ -88,8 +94,12 @@ private extension CommentSentenceCapitalizationRule {
                 if delimiter.count >= 3 {
                     if let current = fence {
                         if marker == current.first, delimiter.count >= current.count,
-                           trimmed.dropFirst(delimiter.count).allSatisfy(\.isWhitespace) { fence = nil }
-                    } else { fence = delimiter }
+                           trimmed.dropFirst(delimiter.count).allSatisfy(\.isWhitespace) {
+                            fence = nil
+                        }
+                    } else {
+                        fence = delimiter
+                    }
                     sentence.removeAll()
                     return
                 }

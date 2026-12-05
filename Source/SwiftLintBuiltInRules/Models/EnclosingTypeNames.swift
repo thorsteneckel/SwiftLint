@@ -14,7 +14,9 @@ struct EnclosingTypeNames {
 
     mutating func name(containing reference: TokenSyntax) -> String? {
         guard let token = Self.owner(of: reference) else { return nil }
-        if let name = names[token.position] { return name }
+        if let name = names[token.position] {
+            return name
+        }
         guard let symbol = ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments) else { return nil }
         let name = symbol.components.joined(separator: ".")
         names[token.position] = name

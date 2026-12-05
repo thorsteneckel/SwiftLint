@@ -15,7 +15,9 @@ struct FoundationProcessLaunch {
     var enclosingFunction: FunctionDeclSyntax? {
         var ancestor = Syntax(run).parent
         while let node = ancestor {
-            if let function = node.as(FunctionDeclSyntax.self) { return function }
+            if let function = node.as(FunctionDeclSyntax.self) {
+                return function
+            }
             ancestor = node.parent
         }
         return nil
@@ -60,7 +62,9 @@ struct FoundationProcessCalls {
     }
 
     func usesInheritedEnvironment(_ launch: FoundationProcessLaunch) -> Bool {
-        if launch.inheritsEnvironment { return true }
+        if launch.inheritsEnvironment {
+            return true
+        }
         guard let getter = value(launch.environment)?.as(MemberAccessExprSyntax.self) else { return false }
         return symbol(getter.declName.baseName)?.components == ["Foundation", "ProcessInfo", "environment"]
     }

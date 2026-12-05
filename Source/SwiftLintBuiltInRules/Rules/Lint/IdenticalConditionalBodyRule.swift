@@ -65,7 +65,9 @@ struct IdenticalConditionalBodyRule: AnalyzerRule {
             var previous: ConditionalBranch?
             for element in node.cases {
                 let current = element.as(SwitchCaseSyntax.self).flatMap(ConditionalBranch.init)
-                if let previous, let current { pairs.append((previous, current)) }
+                if let previous, let current {
+                    pairs.append((previous, current))
+                }
                 previous = current
             }
         }
@@ -77,7 +79,9 @@ struct IdenticalConditionalBodyRule: AnalyzerRule {
                 pairs.append((first, ConditionalBranch(alternative)))
             } else if let block = body.as(CodeBlockSyntax.self) {
                 let last = ConditionalBranch(keyword: keyword, statements: block.statements, patterns: [])
-                if !first.isSimpleBooleanReturn || !last.isSimpleBooleanReturn { pairs.append((first, last)) }
+                if !first.isSimpleBooleanReturn || !last.isSimpleBooleanReturn {
+                    pairs.append((first, last))
+                }
             }
         }
     }
@@ -175,7 +179,9 @@ private final class BranchSymbols {
                       type.contains("<decl.var.type>"), names.insert(type).inserted else { return nil }
                 bindings[usr] = type
             }
-            if let expected, expected != names { return nil }
+            if let expected, expected != names {
+                return nil
+            }
             expected = names
         }
         return bindings

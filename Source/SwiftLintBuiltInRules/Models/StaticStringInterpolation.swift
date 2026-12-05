@@ -66,7 +66,9 @@ struct StaticStringInterpolation {
         if let assignment = literal.parent?.as(InfixOperatorExprSyntax.self) {
             return assignment.operator.is(AssignmentExprSyntax.self) && assignment.rightOperand.id == literal.id
         }
-        if literal.parent?.is(ReturnStmtSyntax.self) == true { return true }
+        if literal.parent?.is(ReturnStmtSyntax.self) == true {
+            return true
+        }
         return literal.parent?.as(CodeBlockItemSyntax.self)?.parent?.parent?.as(CodeBlockSyntax.self)?
             .parent?.is(FunctionDeclSyntax.self) == true
     }
@@ -75,7 +77,9 @@ struct StaticStringInterpolation {
         var candidates = [StaticStringInterpolation]()
 
         override func visitPost(_ node: StringLiteralExprSyntax) {
-            if let candidate = StaticStringInterpolation(node) { candidates.append(candidate) }
+            if let candidate = StaticStringInterpolation(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

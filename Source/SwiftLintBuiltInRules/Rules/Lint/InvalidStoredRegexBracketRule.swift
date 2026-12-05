@@ -107,7 +107,9 @@ struct InvalidStoredRegexBracketRule: AnalyzerRule {
             } else if byte == 93 {
                 sites.append(index)
                 // Bound the number of compiler invocations on a malformed pattern.
-                if sites.count > 32 { return nil }
+                if sites.count > 32 {
+                    return nil
+                }
             }
         }
         return sites

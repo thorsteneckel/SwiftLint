@@ -76,7 +76,9 @@ private extension PossibleRawStringInterpolationRule {
                     let nameStart = index + 2
                     guard isIdentifierStart(bytes[nameStart]) else { continue }
                     var end = nameStart + 1
-                    while end < bytes.count, isIdentifierContinuation(bytes[end]) { end += 1 }
+                    while end < bytes.count, isIdentifierContinuation(bytes[end]) {
+                        end += 1
+                    }
                     guard end < bytes.count, bytes[end] == 41,
                           isPlainIdentifier(Array(bytes[nameStart..<end])) else { continue }
                     violations.append(text.content.positionAfterSkippingLeadingTrivia.advanced(by: index))

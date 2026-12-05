@@ -127,7 +127,9 @@ struct OptionalSelectorProxy {
         guard overrides(method.name).contains("c:objc(pl)NSObject(im)respondsToSelector:"),
               let item = method.body?.statements.onlyElement?.item,
               let result = item.as(ReturnStmtSyntax.self)?.expression ?? item.as(ExprSyntax.self) else { return false }
-        if result.as(BooleanLiteralExprSyntax.self)?.literal.text == "false" { return true }
+        if result.as(BooleanLiteralExprSyntax.self)?.literal.text == "false" {
+            return true
+        }
         guard let call = result.as(FunctionCallExprSyntax.self),
               let access = call.calledExpression.as(MemberAccessExprSyntax.self),
               access.base?.is(SuperExprSyntax.self) == true,

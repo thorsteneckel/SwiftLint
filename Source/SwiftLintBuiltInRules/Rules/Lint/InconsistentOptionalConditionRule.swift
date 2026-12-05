@@ -137,7 +137,9 @@ private final class NilPath {
             return type?.hasPrefix("Swift.Optional<") == true || type == "Swift._OptionalNilComparisonType"
                 ? .absent : .unknown
         }
-        if isParameter(expression) { return .absent }
+        if isParameter(expression) {
+            return .absent
+        }
         let callee = expression.as(FunctionCallExprSyntax.self)?.calledExpression ?? expression
         let receiver = callee.as(MemberAccessExprSyntax.self)?.base ?? callee
         if let chain = receiver.as(OptionalChainingExprSyntax.self), isParameter(chain.expression) {

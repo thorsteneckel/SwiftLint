@@ -101,7 +101,9 @@ private extension PreferNonzeroBitCountRule {
                 (member.declName.baseName, symbol),
                 (equality, "==(_:_:)"),
             ]
-            if let count { symbols.append((count, "count")) }
+            if let count {
+                symbols.append((count, "count"))
+            }
             candidates.append(Candidate(start: binary.positionAfterSkippingLeadingTrivia, operand: first.expression,
                                         symbols: symbols))
         }
@@ -111,7 +113,9 @@ private extension PreferNonzeroBitCountRule {
 private extension FunctionCallExprSyntax {
     var singlePredicate: ClosureExprSyntax? {
         guard additionalTrailingClosures.isEmpty else { return nil }
-        if arguments.isEmpty { return trailingClosure }
+        if arguments.isEmpty {
+            return trailingClosure
+        }
         guard trailingClosure == nil, let argument = arguments.onlyElement else { return nil }
         return argument.expression.as(ClosureExprSyntax.self)
     }
@@ -139,9 +143,13 @@ private extension ClosureExprSyntax {
         let left = comparison.leftOperand
         let right = comparison.rightOperand
         if left.as(DeclReferenceExprSyntax.self)?.baseName.text == parameter,
-           right.as(StringLiteralExprSyntax.self)?.representedLiteralValue == "1" { return token }
+           right.as(StringLiteralExprSyntax.self)?.representedLiteralValue == "1" {
+            return token
+        }
         if right.as(DeclReferenceExprSyntax.self)?.baseName.text == parameter,
-           left.as(StringLiteralExprSyntax.self)?.representedLiteralValue == "1" { return token }
+           left.as(StringLiteralExprSyntax.self)?.representedLiteralValue == "1" {
+            return token
+        }
         return nil
     }
 }

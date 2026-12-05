@@ -23,7 +23,9 @@ struct PublicDocCFieldOrderRuleTests {
         let file = try #require(SwiftLintFile(path: path))
         var args = [path.filepath, "-module-name", "Docs"]
         let sdk = sdkPath()
-        if !sdk.isEmpty { args += ["-sdk", sdk] }
+        if !sdk.isEmpty {
+            args += ["-sdk", sdk]
+        }
         let configured = try PublicDocCFieldOrderRule(configuration: ["order": ["throws", "parameters", "returns"]])
         #expect(configured.validate(file: file, compilerArguments: args).isEmpty)
         let findings = PublicDocCFieldOrderRule().validate(file: file, compilerArguments: args)

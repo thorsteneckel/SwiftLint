@@ -16,7 +16,9 @@ struct GeneratedKeySize {
 
     func generation(_ call: FunctionCallExprSyntax) -> (Family, Int)? {
         guard let usr = symbols.identifier(of: call.calledExpression, selectingConstructor: true) else { return nil }
-        if let bits = Self.curveGenerators[usr] { return (.ellipticCurve, bits) }
+        if let bits = Self.curveGenerators[usr] {
+            return (.ellipticCurve, bits)
+        }
         guard let first = call.arguments.first?.expression else { return nil }
         switch usr {
         case "c:@F@SecKeyCreateRandomKey", "c:@F@SecKeyGeneratePair":
@@ -93,7 +95,9 @@ struct GeneratedKeySize {
             }
             guard current.is(DeclReferenceExprSyntax.self) || current.is(MemberAccessExprSyntax.self)
             else { return nil }
-            if let usr = symbols.identifier(of: current), usr.hasPrefix("c:@kSec") { return usr }
+            if let usr = symbols.identifier(of: current), usr.hasPrefix("c:@kSec") {
+                return usr
+            }
             guard let name = current.as(DeclReferenceExprSyntax.self)?.baseName,
                   let binding = constants.initializer(for: name, in: symbols.path, arguments: symbols.arguments),
                   visited.insert(binding.offset).inserted else { return nil }

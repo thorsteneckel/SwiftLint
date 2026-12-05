@@ -30,7 +30,8 @@ struct LocalKVCAccess {
               let key = arg.expression.as(StringLiteralExprSyntax.self)?.representedLiteralValue,
               let method = call.calledExpression.lastToken(viewMode: .sourceAccurate),
               !key.isEmpty, key.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) ||
-                      (48...57).contains($0) || $0 == 95 }) else { return nil }
+                      (48...57).contains($0) || $0 == 95
+              }) else { return nil }
         if let member = call.calledExpression.as(MemberAccessExprSyntax.self) {
             guard let ref = member.base?.as(DeclReferenceExprSyntax.self)?.baseName else { return nil }
             receiver = ref

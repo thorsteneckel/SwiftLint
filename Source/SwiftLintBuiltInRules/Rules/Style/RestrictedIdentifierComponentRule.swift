@@ -77,7 +77,9 @@ private extension RestrictedIdentifierComponentRule {
         }
         let declaration = sequence(first: Syntax(token), next: \.parent).first { $0.is(DeclSyntax.self) }
         guard let declaration else { return false }
-        if declaration.asProtocol((any WithAttributesSyntax).self)?.attributes.isEmpty == false { return false }
+        if declaration.asProtocol((any WithAttributesSyntax).self)?.attributes.isEmpty == false {
+            return false
+        }
         return declaration.asProtocol((any WithModifiersSyntax).self)?.modifiers.contains {
             ["override", "dynamic"].contains($0.name.text)
         } != true
@@ -122,7 +124,9 @@ private extension RestrictedIdentifierComponentRule {
     }
 
     static func isGenerated(_ file: SwiftLintFile) -> Bool {
-        if file.path?.lastPathComponent.lowercased().hasSuffix(".generated.swift") == true { return true }
+        if file.path?.lastPathComponent.lowercased().hasSuffix(".generated.swift") == true {
+            return true
+        }
         return file.syntaxTree.firstToken(viewMode: .sourceAccurate)?.leadingTrivia.contains { piece in
             switch piece {
             case let .lineComment(text), let .blockComment(text):

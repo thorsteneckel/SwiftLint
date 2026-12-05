@@ -14,7 +14,9 @@ final class PublicDocCVisibility {
 
     private func resolve(_ token: TokenSyntax) -> ResolvedSymbolPath? {
         let position = token.positionAfterSkippingLeadingTrivia
-        if let result = resolutions[position] { return result }
+        if let result = resolutions[position] {
+            return result
+        }
         let result = ResolvedSymbolPath(at: token, in: path, compilerArguments: arguments)
         resolutions[position] = result
         return result
@@ -38,7 +40,9 @@ final class PublicDocCVisibility {
     }
 
     private static func qualifiedName(_ type: TypeSyntax) -> [TokenSyntax]? {
-        if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil { return [simple.name] }
+        if let simple = type.as(IdentifierTypeSyntax.self), simple.genericArgumentClause == nil {
+            return [simple.name]
+        }
         guard let member = type.as(MemberTypeSyntax.self), member.genericArgumentClause == nil,
               let base = qualifiedName(member.baseType) else { return nil }
         return base + [member.name]

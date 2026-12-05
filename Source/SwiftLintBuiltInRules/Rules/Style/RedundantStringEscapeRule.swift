@@ -54,7 +54,9 @@ private extension RedundantStringEscapeRule {
             } else {
                 // A group of unescaped double quotes can become a closing delimiter.
                 let independent = escapes.filter { escape in
-                    if source[escape.upperBound] == UInt8(ascii: "'") { return true }
+                    if source[escape.upperBound] == UInt8(ascii: "'") {
+                        return true
+                    }
                     let delimiters = [UInt8(ascii: "\""), UInt8(ascii: "\\"), UInt8(ascii: "#")]
                     return !delimiters.contains(source[escape.lowerBound - 1])
                         && !delimiters.contains(source[escape.upperBound + 1])

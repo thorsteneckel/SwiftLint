@@ -59,7 +59,9 @@ struct SuspiciousCharacterSetTrimRule: AnalyzerRule {
     }
 
     private func looksLikeAffix(_ value: String) -> Bool {
-        if value.wholeMatch(of: #/(?:\.[\p{L}\p{N}]{2,}|\p{L}{2,}\.)/#) != nil { return true }
+        if value.wholeMatch(of: #/(?:\.[\p{L}\p{N}]{2,}|\p{L}{2,}\.)/#) != nil {
+            return true
+        }
         let scalars = value.unicodeScalars
         guard scalars.count >= 4, scalars.allSatisfy(\.properties.isAlphabetic) else { return false }
         let adjacent = zip(scalars, scalars.dropFirst())

@@ -91,9 +91,13 @@ enum StandardArrayReduction {
         }
 
         func resultIsUsed(reads: [String: [TokenSyntax]], path: URL, arguments: [String]) -> Bool {
-            if call.parent?.is(ReturnStmtSyntax.self) == true { return true }
+            if call.parent?.is(ReturnStmtSyntax.self) == true {
+                return true
+            }
             if let argument = call.parent?.as(LabeledExprSyntax.self),
-               argument.parent?.parent?.is(FunctionCallExprSyntax.self) == true { return true }
+               argument.parent?.parent?.is(FunctionCallExprSyntax.self) == true {
+                return true
+            }
             guard let binding = call.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
                   let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
                   let uses = reads[name.text], let original = symbol(name, in: path, arguments: arguments)
@@ -109,7 +113,9 @@ enum StandardArrayReduction {
         var reads = [String: [TokenSyntax]]()
 
         override func visitPost(_ node: FunctionCallExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
 
         override func visitPost(_ node: DeclReferenceExprSyntax) {

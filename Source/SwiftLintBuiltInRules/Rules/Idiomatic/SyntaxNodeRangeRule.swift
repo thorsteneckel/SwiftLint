@@ -109,7 +109,9 @@ struct SyntaxNodeRangeRule: AnalyzerRule {
         var ranges = [Bounds]()
 
         override func visitPost(_ node: InfixOperatorExprSyntax) {
-            if let range = Bounds(node) { ranges.append(range) }
+            if let range = Bounds(node) {
+                ranges.append(range)
+            }
         }
     }
 }

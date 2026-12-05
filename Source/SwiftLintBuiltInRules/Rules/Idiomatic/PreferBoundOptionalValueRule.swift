@@ -65,7 +65,9 @@ struct PreferBoundOptionalValueRule: AnalyzerRule {
                   let statements = node.successfulStatements else { return }
 
             for statement in statements {
-                if statement.endsStraightLineExecution { break }
+                if statement.endsStraightLineExecution {
+                    break
+                }
                 guard let call = statement.item.as(FunctionCallExprSyntax.self),
                       let chain = call.calledExpression.as(MemberAccessExprSyntax.self)?.base?
                         .as(OptionalChainingExprSyntax.self),
@@ -103,11 +105,15 @@ private extension OptionalBindingConditionSyntax {
 
 private extension IfExprSyntax {
     var isDiscardedConditional: Bool {
-        if elseBody == nil { return true }
+        if elseBody == nil {
+            return true
+        }
         guard let item = parent?.as(ExpressionStmtSyntax.self)?.parent?.as(CodeBlockItemSyntax.self),
               let items = item.parent?.as(CodeBlockItemListSyntax.self), let index = items.index(of: item)
         else { return false }
-        if items.index(after: index) != items.endIndex { return true }
+        if items.index(after: index) != items.endIndex {
+            return true
+        }
         guard let function = items.parent?.as(CodeBlockSyntax.self)?.parent?.as(FunctionDeclSyntax.self)
         else { return false }
         return function.signature.returnClause == nil

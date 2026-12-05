@@ -20,7 +20,9 @@ struct AppleCryptoSymbols {
             let constructors = secondary.filter {
                 $0["key.kind"]?.isEqualTo("source.lang.swift.ref.function.constructor") == true
             }
-            if !constructors.isEmpty { return constructors.onlyElement?["key.usr"] as? String }
+            if !constructors.isEmpty {
+                return constructors.onlyElement?["key.usr"] as? String
+            }
         }
         return info["key.usr"] as? String
     }

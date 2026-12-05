@@ -124,7 +124,9 @@ struct ConstantBooleanOperatorResultRule: AnalyzerRule {
             guard !node.hasError, let token = node.operator.as(BinaryOperatorExprSyntax.self)?.operator,
                   ["&&", "||", "==", "!="].contains(token.text),
                   let left = Operand(node.leftOperand), let right = Operand(node.rightOperand) else { return }
-            if case .local = left.input, case .local = right.input, left.input != right.input { return }
+            if case .local = left.input, case .local = right.input, left.input != right.input {
+                return
+            }
             let combine: (Bool, Bool) -> Bool
             switch token.text {
             case "&&": combine = { $0 && $1 }

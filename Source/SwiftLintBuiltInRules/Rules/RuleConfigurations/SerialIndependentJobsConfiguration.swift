@@ -27,7 +27,9 @@ struct IndependentJobBatches: Equatable, Sendable, AcceptableByConfigurationElem
 
     private static func isSymbol(_ name: String) -> Bool {
         guard !name.contains(where: \.isWhitespace) else { return false }
-        if name.hasPrefix("s:") { return name.count > 2 }
+        if name.hasPrefix("s:") {
+            return name.count > 2
+        }
         let components = name.split(separator: ".", omittingEmptySubsequences: false)
         return components.count >= 2 && components.allSatisfy(\.isNotEmpty) && name.hasSuffix(")")
     }

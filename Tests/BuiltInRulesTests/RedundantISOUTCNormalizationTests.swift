@@ -56,7 +56,9 @@ struct RedundantISOUTCNormalizationTests {
     func comparesOffsetsAndFractionsOnTheInstalledFoundation() {
         let parser = ISO8601DateFormatter()
         for fraction in ["", ".123"] {
-            if !fraction.isEmpty { parser.formatOptions.insert(.withFractionalSeconds) }
+            if !fraction.isEmpty {
+                parser.formatOptions.insert(.withFractionalSeconds)
+            }
             let time = "2024-02-29T11:22:33" + fraction
             let utc = parser.date(from: time + "Z")
             #expect(utc != nil)

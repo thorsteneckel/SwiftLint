@@ -49,7 +49,9 @@ private extension ReassignedCatchBindingRule {
 
         private func check(_ target: ExprSyntax) {
             if let tuple = target.as(TupleExprSyntax.self) {
-                for element in tuple.elements { check(element.expression) }
+                for element in tuple.elements {
+                    check(element.expression)
+                }
                 return
             }
             guard let reference = target.as(DeclReferenceExprSyntax.self),
@@ -63,7 +65,9 @@ private extension ReassignedCatchBindingRule {
 private extension DeclReferenceExprSyntax {
     func refersToCaughtError(_ identifier: Identifier) -> Bool {
         for result in lookup(identifier) {
-            if case .lookForMembers = result { return false }
+            if case .lookForMembers = result {
+                return false
+            }
             guard result.names.contains(where: { $0.identifier.name.utf8.elementsEqual(identifier.name.utf8) }) else {
                 continue
             }
@@ -80,7 +84,9 @@ private extension CatchItemSyntax {
     var mutableCaughtError: Identifier? {
         guard let binding = pattern?.as(ValueBindingPatternSyntax.self),
               binding.bindingSpecifier.tokenKind == .keyword(.var) else { return nil }
-        if let name = binding.pattern.as(IdentifierPatternSyntax.self) { return Identifier(name.identifier) }
+        if let name = binding.pattern.as(IdentifierPatternSyntax.self) {
+            return Identifier(name.identifier)
+        }
         guard let cast = binding.pattern.as(ExpressionPatternSyntax.self)?.expression.as(SequenceExprSyntax.self),
               cast.elements.count == 3, cast.elements.dropFirst().first?.is(UnresolvedAsExprSyntax.self) == true,
               cast.elements.last?.is(TypeExprSyntax.self) == true,

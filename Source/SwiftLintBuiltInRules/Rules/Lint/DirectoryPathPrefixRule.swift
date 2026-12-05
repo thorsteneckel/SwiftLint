@@ -69,6 +69,8 @@ private final class DirectoryPrefixVisitor: SyntaxVisitor {
     override func visitPost(_ node: VariableDeclSyntax) { constants.record(node) }
 
     override func visitPost(_ node: FunctionDeclSyntax) {
-        if let match = DirectoryPathPrefix(node) { candidates.append(match) }
+        if let match = DirectoryPathPrefix(node) {
+            candidates.append(match)
+        }
     }
 }

@@ -43,7 +43,9 @@ final class CooperativeExecutionContext {
     }
 
     private func isMainActor(_ name: TokenSyntax) -> Bool {
-        if let result = isolation[name.id] { return result }
+        if let result = isolation[name.id] {
+            return result
+        }
         let result = resolved(name)?.isMainActorIsolated == true
         isolation[name.id] = result
         return result
@@ -53,18 +55,30 @@ final class CooperativeExecutionContext {
         let parent = enclosingCall(closure)
         let callee = parent?.calledExpression.lastToken(viewMode: .sourceAccurate)
         let function = callee.flatMap(resolved)?.components
-        if let parent, parent.arguments.contains(where: { $0.label?.text == "executorPreference" }) { return false }
-        if let function, dedicatedExecutors.contains(function.joined(separator: ".")) { return false }
-        if closure.signature?.effectSpecifiers?.asyncSpecifier != nil { return true }
+        if let parent, parent.arguments.contains(where: { $0.label?.text == "executorPreference" }) {
+            return false
+        }
+        if let function, dedicatedExecutors.contains(function.joined(separator: ".")) {
+            return false
+        }
+        if closure.signature?.effectSpecifiers?.asyncSpecifier != nil {
+            return true
+        }
         for element in closure.signature?.attributes ?? [] {
             if let name = element.as(AttributeSyntax.self)?.attributeName.lastToken(viewMode: .sourceAccurate),
-               resolved(name)?.preciseIdentifier == "s:ScM" { return true }
+               resolved(name)?.preciseIdentifier == "s:ScM" {
+                return true
+            }
         }
         guard let function, let parent else { return false }
         if let item = closure.parent?.as(LabeledExprSyntax.self),
-           !["operation", "execute"].contains(item.label?.text ?? "") { return false }
+           !["operation", "execute"].contains(item.label?.text ?? "") {
+            return false
+        }
         if function == ["Swift", "Task"] || (function.count == 3 && function.first == "Swift" &&
-            function[1] == "Task" && function[2].hasPrefix("detached(")) { return true }
+            function[1] == "Task" && function[2].hasPrefix("detached(")) {
+            return true
+        }
         guard function.count == 3, function[0] == "Dispatch", function[1] == "DispatchQueue",
               function[2].hasPrefix("async("), let method = parent.calledExpression.as(MemberAccessExprSyntax.self),
               let name = method.base?.as(MemberAccessExprSyntax.self)?.declName.baseName else { return false }

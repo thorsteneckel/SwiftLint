@@ -141,6 +141,8 @@ private final class ParentVisitor: SyntaxVisitor {
 
     override func visitPost(_ node: MemberAccessExprSyntax) {
         if let candidate = FileURLStringExtraction.cocoaProperty(node, named: "deletingLastPathComponent"),
-           candidate.property.text == "path" { candidates.append(candidate) }
+           candidate.property.text == "path" {
+            candidates.append(candidate)
+        }
     }
 }

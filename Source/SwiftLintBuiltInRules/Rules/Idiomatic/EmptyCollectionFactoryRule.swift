@@ -160,7 +160,9 @@ private extension EmptyCollectionFactoryRule {
         }
 
         override func visitPost(_ node: ClosureExprSyntax) {
-            if let candidate = Candidate(node) { candidates.append(candidate) }
+            if let candidate = Candidate(node) {
+                candidates.append(candidate)
+            }
         }
     }
 }

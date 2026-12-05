@@ -89,7 +89,9 @@ private extension SimpleFormatInterpolationRule {
                 "%lld": "Swift.Int64",
                 "%llu": "Swift.UInt64",
             ]
-            if let expected = exact[specifier] { return type == expected }
+            if let expected = exact[specifier] {
+                return type == expected
+            }
             guard let index = arguments.lastIndex(of: "-target"),
                   let target = arguments.dropFirst(index + 1).first, target.contains("-apple-") else { return false }
             return type == (specifier == "%ld" ? "Swift.Int" : "Swift.UInt")
@@ -116,7 +118,9 @@ private extension SimpleFormatInterpolationRule {
         }
 
         private static func isStaticCallee(_ expr: ExprSyntax) -> Bool {
-            if let name = expr.as(DeclReferenceExprSyntax.self) { return name.baseName.text == "String" }
+            if let name = expr.as(DeclReferenceExprSyntax.self) {
+                return name.baseName.text == "String"
+            }
             guard let member = expr.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "String",
                   let module = member.base?.as(DeclReferenceExprSyntax.self) else { return false }
             return module.baseName.text == "Swift"
@@ -131,7 +135,9 @@ private extension SimpleFormatInterpolationRule {
             guard call.parent?.is(ReturnStmtSyntax.self) == true else { return false }
             var parent = call.parent
             while let node = parent {
-                if node.is(ClosureExprSyntax.self) || node.is(AccessorDeclSyntax.self) { return false }
+                if node.is(ClosureExprSyntax.self) || node.is(AccessorDeclSyntax.self) {
+                    return false
+                }
                 if let function = node.as(FunctionDeclSyntax.self) {
                     let result = function.signature.returnClause?.type.trimmedDescription
                     return result == "String" || result == "Swift.String"

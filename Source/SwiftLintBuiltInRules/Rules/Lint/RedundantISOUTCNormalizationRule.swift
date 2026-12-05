@@ -93,7 +93,9 @@ private extension RedundantISOUTCNormalizationRule {
         }
 
         func accepts(_ expression: ExprSyntax, with formatter: ISO8601DateFormatter) -> Bool {
-            if let text = literal(expression) { return equivalentUTC(text, with: formatter) }
+            if let text = literal(expression) {
+                return equivalentUTC(text, with: formatter)
+            }
             guard sources.isNotEmpty, let call = immutable(expression)?.as(FunctionCallExprSyntax.self),
                   let name = call.calledExpression.lastToken(viewMode: .sourceAccurate),
                   let source = resolved(name, requiringSystem: false),

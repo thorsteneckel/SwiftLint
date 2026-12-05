@@ -67,7 +67,9 @@ struct WebKitCallbackErrorResultRule: AnalyzerRule {
         var wrappers = [WebKitEvaluationWrapper]()
 
         override func visitPost(_ node: FunctionDeclSyntax) {
-            if let wrapper = WebKitEvaluationWrapper(node) { wrappers.append(wrapper) }
+            if let wrapper = WebKitEvaluationWrapper(node) {
+                wrappers.append(wrapper)
+            }
         }
     }
 }
@@ -167,7 +169,9 @@ private extension ClosureExprSyntax {
 private extension FunctionCallExprSyntax {
     var evaluationCompletion: (script: ExprSyntax, closure: ClosureExprSyntax)? {
         guard let script = arguments.first, script.label == nil else { return nil }
-        if arguments.count == 1, let trailingClosure { return (script.expression, trailingClosure) }
+        if arguments.count == 1, let trailingClosure {
+            return (script.expression, trailingClosure)
+        }
         guard arguments.count == 2, trailingClosure == nil, let handler = arguments.last,
               handler.label?.text == "completionHandler", let closure = handler.expression.as(ClosureExprSyntax.self)
         else { return nil }

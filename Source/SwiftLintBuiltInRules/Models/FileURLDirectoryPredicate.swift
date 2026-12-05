@@ -114,7 +114,9 @@ struct FileURLDirectoryPredicate {
             } else {
                 return nil
             }
-            if let flagValue, let call { return (flagValue, call) }
+            if let flagValue, let call {
+                return (flagValue, call)
+            }
         }
         return nil
     }

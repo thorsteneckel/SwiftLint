@@ -69,12 +69,16 @@ struct SharedDictionaryCounterRule: AnalyzerRule {
         var candidates = [CounterExpectation]()
 
         override func visitPost(_ node: ClassDeclSyntax) {
-            if let field = CounterField(node) { fields[node.name.offset] = field }
+            if let field = CounterField(node) {
+                fields[node.name.offset] = field
+            }
         }
 
         override func visitPost(_ node: CodeBlockItemListSyntax) {
             for index in node.indices {
-                if let candidate = CounterExpectation(node[index...].prefix(5)) { candidates.append(candidate) }
+                if let candidate = CounterExpectation(node[index...].prefix(5)) {
+                    candidates.append(candidate)
+                }
             }
         }
     }

@@ -78,7 +78,9 @@ struct NamedAppStorageDirectory {
         var current = member
         while let list = current.parent?.as(MemberBlockItemSyntax.self)?.parent,
               let parent = list.parent {
-            if parent.is(MemberBlockSyntax.self) { return parent.parent }
+            if parent.is(MemberBlockSyntax.self) {
+                return parent.parent
+            }
             guard let clause = parent.as(IfConfigClauseSyntax.self),
                   let directive = clause.parent?.parent?.as(IfConfigDeclSyntax.self) else { return nil }
             current = Syntax(directive)

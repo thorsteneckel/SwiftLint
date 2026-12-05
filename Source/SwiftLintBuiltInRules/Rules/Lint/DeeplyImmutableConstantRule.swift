@@ -123,7 +123,9 @@ private struct PublicReferences {
                   visited.insert(usr).inserted else { continue }
             if reference.value["key.is_system"]?.isEqualTo(true) == true {
                 if let name = reference.name, Self.mutableFoundationClasses.contains(name),
-                   reference.moduleName?.components(separatedBy: ".").first == "Foundation" { return true }
+                   reference.moduleName?.components(separatedBy: ".").first == "Foundation" {
+                    return true
+                }
                 continue
             }
             guard let offset = reference.value["key.offset"] as? Int64,
@@ -135,8 +137,12 @@ private struct PublicReferences {
                 guard let variable = member.decl.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
                       !variable.modifiers.contains(keyword: .static), !variable.modifiers.contains(keyword: .class),
                       variable.modifiers.contains(keyword: .public) else { continue }
-                if publiclyWritable(variable) { return true }
-                if let nested = StoredReference(variable) { pending.append(nested) }
+                if publiclyWritable(variable) {
+                    return true
+                }
+                if let nested = StoredReference(variable) {
+                    pending.append(nested)
+                }
             }
         }
         return false

@@ -25,7 +25,9 @@ struct CurlClientTransfer {
         var address: String?
         let harmless: Set<String> = ["--silent", "-s", "--show-error", "-S", "--verbose", "-v", "--fail", "-f"]
         while let item = rest.popFirst() {
-            if harmless.contains(item) { continue }
+            if harmless.contains(item) {
+                continue
+            }
             if clientOptions.contains(item) {
                 options.insert(item)
             } else if ["-x", "--proxy", "--noproxy"].contains(item) {
@@ -50,7 +52,9 @@ struct CurlClientTransfer {
 
     static func hostName(_ raw: String) -> String? {
         var name = raw.lowercased()
-        if name.hasSuffix(".") { name.removeLast() }
+        if name.hasSuffix(".") {
+            name.removeLast()
+        }
         guard !name.isEmpty, name.utf8.count <= 253 else { return nil }
         let labels = name.split(separator: ".", omittingEmptySubsequences: false)
         guard labels.allSatisfy({ label in
@@ -66,10 +70,14 @@ struct CurlClientTransfer {
     }
 
     private static func isLoopback(_ host: String) -> Bool {
-        if host == "localhost" || host.hasSuffix(".localhost") { return true }
+        if host == "localhost" || host.hasSuffix(".localhost") {
+            return true
+        }
         let labels = host.split(separator: ".")
         let numeric = labels.allSatisfy { part in
-            if part.hasPrefix("0x") { return part.dropFirst(2).allSatisfy(\.isHexDigit) }
+            if part.hasPrefix("0x") {
+                return part.dropFirst(2).allSatisfy(\.isHexDigit)
+            }
             return part.utf8.allSatisfy { (48...57).contains($0) }
         }
         guard numeric else { return false }

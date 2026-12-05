@@ -97,7 +97,9 @@ struct UnclosedLocalFileHandleRule: AnalyzerRule {
             var names: Set<String> = [name]
             var pending = [name]
             while let next = pending.popLast() {
-                for alias in aliasesByName[next] ?? [] where names.insert(alias).inserted { pending.append(alias) }
+                for alias in aliasesByName[next] ?? [] where names.insert(alias).inserted {
+                    pending.append(alias)
+                }
             }
             return names
         }

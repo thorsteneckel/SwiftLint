@@ -178,7 +178,9 @@ private extension ExprSyntax {
     var statusOperand: ExprSyntax {
         var value = self
         while let tuple = value.as(TupleExprSyntax.self), let element = tuple.elements.onlyElement,
-              element.label == nil, element.trailingComma == nil { value = element.expression }
+              element.label == nil, element.trailingComma == nil {
+            value = element.expression
+        }
         return value
     }
 }
