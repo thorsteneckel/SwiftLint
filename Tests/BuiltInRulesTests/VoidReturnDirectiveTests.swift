@@ -23,6 +23,40 @@ struct VoidReturnDirectiveTests {
     }
 
     @Test
+    func correctsReturnAfterReenableWhenFileStartsDisabled() {
+        let source = """
+        // swiftlint:disable return_value_from_void_function
+        func disabled() {
+            return print("disabled")
+        }
+        // swiftlint:enable return_value_from_void_function
+        func enabled() {
+            return print("enabled")
+        }
+        """
+        let expected = """
+        // swiftlint:disable return_value_from_void_function
+        func disabled() {
+            return print("disabled")
+        }
+        // swiftlint:enable return_value_from_void_function
+        func enabled() {
+            print("enabled")
+            return
+        }
+        """
+        let (violations, result, count) = lintAndCorrect(source)
+        #expect(violations.count == 1)
+        #expect(violations.first?.location.line == 7)
+        #expect(count == 1)
+        #expect(result == expected)
+        let (remainingViolations, resultAgain, secondCount) = lintAndCorrect(result)
+        #expect(remainingViolations.isEmpty)
+        #expect(secondCount == 0)
+        #expect(resultAgain == expected)
+    }
+
+    @Test
     func preservesDisabledReturnInsideEnabledItemList() {
         let source = """
         func disabledBranch() {
