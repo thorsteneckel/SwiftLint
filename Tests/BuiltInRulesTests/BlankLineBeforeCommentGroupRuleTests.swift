@@ -20,7 +20,7 @@ struct BlankLineBeforeCommentGroupRuleTests {
         #expect(!file.syntaxTree.hasError)
         let result = BlankLineBeforeCommentGroupRule().validate(file: file)
         #expect(result.count == 1)
-        if lineBreak == "\n" {
+        if lineBreak != "\r" {
             #expect(result.first?.location.line == 3)
         }
         #expect(result.first?.location.character == 3)
@@ -56,6 +56,7 @@ struct BlankLineBeforeCommentGroupRuleTests {
         let source = "func f() {\r\n    work(\"😀\")\r\n    // Explain the next action.\r\n    finish()\r\n}"
         let result = BlankLineBeforeCommentGroupRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 3)
         #expect(result.first?.location.character == 5)
     }
 
