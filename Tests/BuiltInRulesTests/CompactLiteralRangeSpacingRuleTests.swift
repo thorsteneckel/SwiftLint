@@ -66,6 +66,7 @@ struct CompactLiteralRangeSpacingRuleTests {
         let source = "// header\r\nlet emoji = \"😀\"; let range = 1 ... 3\r\n"
         let result = CompactLiteralRangeSpacingRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 33)
     }
 
