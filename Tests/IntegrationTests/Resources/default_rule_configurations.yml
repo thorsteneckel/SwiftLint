@@ -1037,6 +1037,13 @@ redundant_final:
   meta:
     opt-in: true
     correctable: true
+redundant_module_qualifier:
+  severity: warning
+  modules: ["Swift"]
+  excluded_symbols: []
+  meta:
+    opt-in: true
+    correctable: false
 redundant_nil_coalescing:
   severity: warning
   meta:
