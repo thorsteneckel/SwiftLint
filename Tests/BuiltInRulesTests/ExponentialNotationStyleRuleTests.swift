@@ -142,6 +142,7 @@ struct ExponentialNotationStyleRuleTests {
         let file = SwiftLintFile(contents: "// 😀\r\nlet value = 10e6")
         let result = ExponentialNotationStyleRule().validate(file: file)
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 13)
     }
 }
