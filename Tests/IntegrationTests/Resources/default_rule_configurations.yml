@@ -1228,6 +1228,12 @@ toggle_bool:
   meta:
     opt-in: true
     correctable: true
+tolerant_foundation_integer_parsing:
+  severity: warning
+  parser_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 trailing_closure:
   severity: warning
   only_single_muted_parameter: false

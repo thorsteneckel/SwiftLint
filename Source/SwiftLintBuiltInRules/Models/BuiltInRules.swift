@@ -214,6 +214,7 @@ public let builtInRules: [any Rule.Type] = [
     TestCaseAccessibilityRule.self,
     TodoRule.self,
     ToggleBoolRule.self,
+    TolerantFoundationIntegerParsingRule.self,
     TrailingClosureRule.self,
     TrailingCommaRule.self,
     TrailingNewlineRule.self,
