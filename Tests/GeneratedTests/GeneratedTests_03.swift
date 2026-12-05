@@ -194,17 +194,17 @@ struct FirstWhereRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct FlatMapOverMapReduceRuleGeneratedTests {
+struct FlatConditionComplexityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(FlatMapOverMapReduceRule.description)
+        verifyRule(FlatConditionComplexityRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
+struct FlatMapOverMapReduceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
+        verifyRule(FlatMapOverMapReduceRule.description)
     }
 }
