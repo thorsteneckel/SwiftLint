@@ -290,6 +290,12 @@ empty_parentheses_with_trailing_closure:
   meta:
     opt-in: false
     correctable: true
+empty_public_doc_block:
+  severity: warning
+  external_symbol_pages: []
+  meta:
+    opt-in: true
+    correctable: false
 empty_string:
   severity: warning
   meta:
