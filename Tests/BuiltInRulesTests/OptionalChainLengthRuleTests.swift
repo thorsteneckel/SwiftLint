@@ -65,7 +65,8 @@ struct OptionalChainLengthRuleTests {
         let rule = try OptionalChainLengthRule(configuration: ["warning": 2])
         let source = "let a = \"😀\"; let b = root?.a?.b?.c\r\nlet c = other?.d?.e?.f"
         let result = rule.validate(file: SwiftLintFile(contents: source)).sorted { $0.location < $1.location }
-        #expect(result.count == 2)
+        #expect(result.map(\.location.line) == [1, 2])
+        #expect(result.map(\.location.character) == [27, 14])
     }
 
     @Test
