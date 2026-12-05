@@ -6,6 +6,15 @@ import Testing
 @Suite(.rulesRegistered)
 struct EmptyLineCommentRuleTests {
     @Test
+    func reportsPositionAfterUnicodeWithCRLF() {
+        let source = "let first = 1\r\nlet emoji = \"😀\"; //\r\n"
+        let result = EmptyLineCommentRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 19)
+    }
+
+    @Test
     func reportsIsolatedAndInlineEmptyComments() {
         let source = """
         let first = 1
