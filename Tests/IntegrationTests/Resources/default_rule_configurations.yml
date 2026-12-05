@@ -1096,6 +1096,15 @@ required_enum_case:
   meta:
     opt-in: true
     correctable: false
+restricted_process_launch:
+  severity: warning
+  consumer_modules: []
+  launch_wrappers: []
+  allowed_callers: []
+  allowed_executables: []
+  meta:
+    opt-in: true
+    correctable: false
 return_arrow_whitespace:
   severity: warning
   meta:
