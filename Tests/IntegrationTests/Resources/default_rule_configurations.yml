@@ -1217,6 +1217,13 @@ test_case_accessibility:
   meta:
     opt-in: true
     correctable: true
+test_only_package_product:
+  severity: warning
+  test_only_products: []
+  root_package_paths: ["."]
+  meta:
+    opt-in: true
+    correctable: false
 todo:
   severity: warning
   only: [TODO, FIXME]
