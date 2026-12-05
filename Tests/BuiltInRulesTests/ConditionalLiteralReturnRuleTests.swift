@@ -63,6 +63,7 @@ struct ConditionalLiteralReturnRuleTests {
         let source = "// header\r\nfunc f() -> Int { let emoji = \"😀\"; if ready { return 1 } else { return 2 } }\r\n"
         let result = ConditionalLiteralReturnRule().validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
         #expect(result.first?.location.character == 37)
     }
 
