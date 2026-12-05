@@ -36,6 +36,7 @@ struct ShortLiteralRangeLoopRuleTests {
     func reportsPositionAfterCRLFAndUnicode() {
         let source = "let text = 1\r\nlet emoji = \"😀\"; for _ in 0..<1 {}"
         let violation = ShortLiteralRangeLoopRule().validate(file: SwiftLintFile(contents: source)).first
+        #expect(violation?.location.line == 2)
         #expect(violation?.location.character == 28)
     }
 
