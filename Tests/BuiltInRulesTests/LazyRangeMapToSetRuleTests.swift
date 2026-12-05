@@ -8,7 +8,7 @@ struct LazyRangeMapToSetRuleTests {
     func resolvesTheSetInitializerAndLazyMapWithKnownRangeSize() throws {
         let config = try #require(makeConfig(["severity": "error"], "lazy_range_map_to_set"))
         let code = """
-            let a = Set((0..<4096).map { $0 &* 2 })
+            let a: Set<Int> = Set((0..<4096).map { $0 &* 2 })
             let b = Set((-4095...0).map { $0 })
             let c = Set((0...4094).map { $0 ^ 3 })
             let d = Set((0..<4096).map { $0 & 255 })
@@ -41,7 +41,7 @@ struct LazyRangeMapToSetRuleTests {
             extension Set where Element == Int {
                 init(_ input: LazyMapSequence<Range<Int>, Int>) { self = [] }
             }
-            let values = Set((0..<8192).map { $0 &* 2 })
+            let values: Set<Int> = Set((0..<8192).map { $0 &* 2 })
             """
         #expect(violations(Example(code: code), config: config, requiresFileOnDisk: true).isEmpty)
     }
