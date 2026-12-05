@@ -13,7 +13,7 @@ struct RuleConfigurationTests {
     )
 
     @Test
-    func nestingConfigurationSetsCorrectly() {
+    func nestingConfigurationSetsCorrectly() throws {
         let config =
             [
                 "type_level": [
@@ -26,17 +26,13 @@ struct RuleConfigurationTests {
                 "always_allow_one_type_in_functions": true,
             ] as [String: any Sendable]
         var nestingConfig = defaultNestingConfiguration
-        do {
-            try nestingConfig.apply(configuration: config)
-            #expect(nestingConfig.typeLevel.warning == 7)
-            #expect(nestingConfig.functionLevel.warning == 8)
-            #expect(nestingConfig.typeLevel.error == 17)
-            #expect(nestingConfig.functionLevel.error == 18)
-            #expect(nestingConfig.alwaysAllowOneTypeInFunctions)
-            #expect(!nestingConfig.checkNestingInClosuresAndStatements)
-        } catch {
-            Issue.record("Failed to configure nested configurations")
-        }
+        try nestingConfig.apply(configuration: config)
+        #expect(nestingConfig.typeLevel.warning == 7)
+        #expect(nestingConfig.functionLevel.warning == 8)
+        #expect(nestingConfig.typeLevel.error == 17)
+        #expect(nestingConfig.functionLevel.error == 18)
+        #expect(nestingConfig.alwaysAllowOneTypeInFunctions)
+        #expect(!nestingConfig.checkNestingInClosuresAndStatements)
     }
 
     @Test
