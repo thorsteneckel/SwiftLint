@@ -26,6 +26,14 @@ struct AccessibilityTraitForButtonRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct AdjacentPairIterationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(AdjacentPairIterationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct AnonymousArgumentInMultilineClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ComputedAccessorsOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ComputedAccessorsOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ConditionalReturnsOnNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ConditionalReturnsOnNewlineRule.description)
     }
 }

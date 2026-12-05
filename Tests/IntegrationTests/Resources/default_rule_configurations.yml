@@ -8,6 +8,11 @@ accessibility_trait_for_button:
   meta:
     opt-in: true
     correctable: false
+adjacent_pair_iteration:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 anonymous_argument_in_multiline_closure:
   severity: warning
   meta:
