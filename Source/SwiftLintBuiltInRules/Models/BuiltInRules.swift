@@ -105,6 +105,7 @@ public let builtInRules: [any Rule.Type] = [
     LegacyCGGeometryFunctionsRule.self,
     LegacyConstantRule.self,
     LegacyConstructorRule.self,
+    LegacyEncryptionChoiceRule.self,
     LegacyHashingRule.self,
     LegacyMultipleRule.self,
     LegacyNSGeometryFunctionsRule.self,
