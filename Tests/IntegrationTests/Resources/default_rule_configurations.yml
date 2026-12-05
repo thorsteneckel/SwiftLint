@@ -129,6 +129,12 @@ computed_accessors_order:
   meta:
     opt-in: false
     correctable: false
+conditional_return_expression:
+  severity: warning
+  max_ternary_length: 80
+  meta:
+    opt-in: true
+    correctable: false
 conditional_returns_on_newline:
   severity: warning
   if_only: false
