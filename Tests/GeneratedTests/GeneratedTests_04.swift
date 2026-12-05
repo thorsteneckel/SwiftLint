@@ -98,6 +98,14 @@ struct IdentifierNameRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ImmediateRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediateRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImplicitGetterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LastWhereRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LastWhereRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LeadingWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LeadingWhitespaceRule.description)
     }
 }
