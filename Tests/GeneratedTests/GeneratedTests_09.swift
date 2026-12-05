@@ -202,9 +202,9 @@ struct UnhandledThrowingTaskRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct UnneededBreakInSwitchRuleGeneratedTests {
+struct UnhashedEqualityFieldRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(UnneededBreakInSwitchRule.description)
+        verifyRule(UnhashedEqualityFieldRule.description)
     }
 }
