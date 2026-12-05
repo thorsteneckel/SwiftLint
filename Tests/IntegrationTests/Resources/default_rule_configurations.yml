@@ -1157,6 +1157,12 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+ssh_host_key_decision:
+  severity: warning
+  test_validator_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default
