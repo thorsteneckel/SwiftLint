@@ -98,6 +98,14 @@ struct RedundantTypeAnnotationRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct RedundantViolationReasonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantViolationReasonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedFirstLastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedFirstLastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedImportsRule.description)
     }
 }
