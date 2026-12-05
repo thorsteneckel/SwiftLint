@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add a `network_json_class_selection` analyzer rule to detect constructing
+  runtime classes selected by a string in a network JSON dictionary.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
