@@ -12,6 +12,9 @@
 
 ### Enhancements
 
+* Add the `conditional_integer_min_max` analyzer rule for branches that select an integer extremum.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

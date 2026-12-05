@@ -129,6 +129,11 @@ computed_accessors_order:
   meta:
     opt-in: false
     correctable: false
+conditional_integer_min_max:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 conditional_returns_on_newline:
   severity: warning
   if_only: false
