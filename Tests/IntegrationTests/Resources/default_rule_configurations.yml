@@ -264,6 +264,12 @@ dynamic_inline:
   meta:
     opt-in: false
     correctable: false
+eager_log_message:
+  severity: warning
+  deferable_functions: []
+  meta:
+    opt-in: true
+    correctable: false
 empty_collection_literal:
   severity: warning
   meta:
