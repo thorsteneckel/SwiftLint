@@ -403,6 +403,11 @@ file_types_order:
   meta:
     opt-in: true
     correctable: false
+file_url_symbolic_link_check:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 final_test_case:
   severity: warning
   test_parent_classes: ["QuickSpec", "XCTestCase"]
