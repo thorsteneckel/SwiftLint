@@ -1,10 +1,22 @@
 @testable import SwiftLintBuiltInRules
 import SwiftLintCore
+import SwiftSyntax
 import TestHelpers
 import Testing
 
 @Suite(.rulesRegistered)
 struct EmptyMultilineStringRuleTests {
+    @Test
+    func reportsPositionAfterUnicodeWithCRLF() {
+        let source = "let emoji = \"😀\"\r\nlet text = \"\"\"\r\n\"\"\""
+        let file = SwiftLintFile(contents: source)
+        #expect(!file.syntaxTree.hasError)
+        let result = EmptyMultilineStringRule().validate(file: file)
+        #expect(result.count == 1)
+        #expect(result.first?.location.line == 2)
+        #expect(result.first?.location.character == 12)
+    }
+
     @Test
     func severityCanBeConfigured() throws {
         let file = SwiftLintFile(contents: "let text = \"\"\"\n\"\"\"")
