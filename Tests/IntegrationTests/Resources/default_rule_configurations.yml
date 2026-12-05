@@ -996,6 +996,12 @@ protocol_property_accessors_order:
   meta:
     opt-in: false
     correctable: true
+public_docc_field_order:
+  severity: warning
+  order: [parameters, returns, throws]
+  meta:
+    opt-in: true
+    correctable: false
 quick_discouraged_call:
   severity: warning
   meta:
