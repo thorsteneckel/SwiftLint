@@ -73,7 +73,8 @@ struct OptionalSelectorBranch {
               let expression = condition.as(InfixOperatorExprSyntax.self),
               let token = expression.operator.as(BinaryOperatorExprSyntax.self)?.operator,
               token.text == "==" else { return nil }
-        let left = expression.leftOperand, right = expression.rightOperand
+        let left = expression.leftOperand
+        let right = expression.rightOperand
         for (reference, selector) in [(left, right), (right, left)] {
             if let name = reference.as(DeclReferenceExprSyntax.self)?.baseName {
                 return Self(selector, returned: statement.body.statements, parameter: name,
