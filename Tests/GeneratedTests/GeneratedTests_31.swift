@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedURLResourceKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedURLResourceKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct YodaConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(YodaConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ZeroDurationTaskSleepRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ZeroDurationTaskSleepRule.description)
     }
 }

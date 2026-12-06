@@ -993,6 +993,12 @@ dynamic_inline:
   meta:
     opt-in: false
     correctable: false
+dynamic_javascript_evaluation:
+  severity: warning
+  source_parameter_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 eager_log_message:
   severity: warning
   deferable_functions: []

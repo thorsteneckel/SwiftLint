@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SyntacticSugarRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SyntacticSugarRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SyntaxKindGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TransportDateFormatterTimeZoneRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TransportDateFormatterTimeZoneRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TransportUTCTimeZoneRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TransportUTCTimeZoneRule.description)
     }
 }

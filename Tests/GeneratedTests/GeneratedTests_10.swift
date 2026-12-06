@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExternalProcessArgumentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalProcessArgumentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalShellCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileTypesOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLContentAccessDateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLContentAccessDateRule.description)
     }
 }

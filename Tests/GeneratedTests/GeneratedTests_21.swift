@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferTupleDestructuringRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferTupleDestructuringRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferTypeCheckingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicDocCSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicDocCSummaryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicMethodCountRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicMethodCountRule.description)
     }
 }

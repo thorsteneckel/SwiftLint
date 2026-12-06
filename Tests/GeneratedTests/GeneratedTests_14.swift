@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidSwiftLintCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidSwiftLintCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidatedArrayLoopIndexRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacySNMPVersionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacySNMPVersionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacySwiftUIAspectRatioRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacySwiftUIAspectRatioRule.description)
     }
 }

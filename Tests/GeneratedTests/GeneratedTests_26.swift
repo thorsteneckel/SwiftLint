@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SideEffectOnlyReductionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SideEffectOnlyReductionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SilentCatchContinueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaleActorStateWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaleActorStateWriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaleStreamResultDocumentationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaleStreamResultDocumentationRule.description)
     }
 }

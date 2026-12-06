@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantJoinedStringMapRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantJoinedStringMapRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantJumpLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RegularFileEmptinessReadRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RegularFileEmptinessReadRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RelativeFileURLBaseRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RelativeFileURLBaseRule.description)
     }
 }

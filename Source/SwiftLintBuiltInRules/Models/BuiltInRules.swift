@@ -189,6 +189,7 @@ public let builtInRules: [any Rule.Type] = [
     DuplicatedKeyInDictionaryLiteralRule.self,
     DynamicFactoryReturnTypeRule.self,
     DynamicInlineRule.self,
+    DynamicJavaScriptEvaluationRule.self,
     EagerLogMessageRule.self,
     EmptyCatchHandlerRule.self,
     EmptyCollectionFactoryRule.self,

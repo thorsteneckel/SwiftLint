@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImmediateRegexLiteralRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediateRegexLiteralRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidStoredRegexBracketRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidStoredRegexBracketRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidSwiftLintCommandRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidSwiftLintCommandRule.description)
     }
 }

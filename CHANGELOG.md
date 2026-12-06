@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the opt-in `dynamic_javascript_evaluation` analyzer rule to review
+  configured inputs passed to JavaScriptCore and WebKit evaluation APIs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#720](https://github.com/thorsteneckel/SwiftLint/issues/720)
+
 * Add the opt-in `extra_token_spacing` rule to report extra ASCII spaces between
   ordinary tokens. Alignment may trigger it. No correction is offered.  
   [thorsteneckel](https://github.com/thorsteneckel)

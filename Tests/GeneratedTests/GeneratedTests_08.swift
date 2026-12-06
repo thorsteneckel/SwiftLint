@@ -82,6 +82,14 @@ struct DynamicInlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct DynamicJavaScriptEvaluationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DynamicJavaScriptEvaluationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct EagerLogMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyPublicDocBlockRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyPublicDocBlockRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptySourceFileRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptySourceFileRule.description)
     }
 }
