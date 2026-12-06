@@ -8,8 +8,8 @@ struct ExtraTokenSpacingRule: Rule {
     static let description = RuleDescription(
         identifier: "extra_token_spacing",
         name: "Extra Token Spacing",
-        description: "Use a single space between ordinary tokens. Deliberate alignment may trigger this rule; "
-            + "files with syntax errors are skipped; closure signature `in` is handled separately",
+        description: "Use a single space between ordinary tokens. Deliberate alignment may trigger this rule. "
+            + "Files with syntax errors are skipped. Closure signature `in` is handled separately",
         kind: .style,
         nonTriggeringExamples: #examples([
             "let result = value",

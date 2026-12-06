@@ -13,7 +13,7 @@
 ### Enhancements
 
 * Add the opt-in `extra_token_spacing` rule to report extra ASCII spaces between
-  ordinary tokens. Alignment may trigger it; no correction is offered.  
+  ordinary tokens. Alignment may trigger it. No correction is offered.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
