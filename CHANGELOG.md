@@ -1185,7 +1185,8 @@
 * Add an opt-in advisory for configured task comment markers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add an opt-in advisory for configured task-comment ticket identifiers.  
+* Add an opt-in advisory for configured task-comment ticket identifiers and
+  URL patterns, including comments with authors.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in advisory for parenthesized ternary conditions.  
