@@ -1210,6 +1210,15 @@ syntactic_sugar:
   meta:
     opt-in: false
     correctable: true
+task_comment_author:
+  severity: warning
+  markers: []
+  allowed_handles: []
+  handle_pattern: ""
+  ticket_patterns: []
+  meta:
+    opt-in: true
+    correctable: false
 test_case_accessibility:
   severity: warning
   allowed_prefixes: []
