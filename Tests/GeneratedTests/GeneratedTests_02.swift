@@ -194,17 +194,17 @@ struct DynamicInlineRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct EmptyCollectionLiteralRuleGeneratedTests {
+struct DynamicJavaScriptEvaluationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(EmptyCollectionLiteralRule.description)
+        verifyRule(DynamicJavaScriptEvaluationRule.description)
     }
 }
 
 @Suite(.rulesRegistered)
-struct EmptyCountRuleGeneratedTests {
+struct EmptyCollectionLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(EmptyCountRule.description)
+        verifyRule(EmptyCollectionLiteralRule.description)
     }
 }
