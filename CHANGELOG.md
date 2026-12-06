@@ -1331,8 +1331,8 @@
 * Add the opt-in `explicit_empty_closure_parameters` rule for reviewing empty closure signatures.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `empty_task_comment_description` rule for empty TODO and FIXME descriptions,
-  with an optional check for simple TODO author markers.  
+* Add the opt-in `empty_task_comment_description` rule for empty TODO and FIXME
+  descriptions, with an optional check for simple author markers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `opposite_boolean_return_branches` advisory for reviewing
