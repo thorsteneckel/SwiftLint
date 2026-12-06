@@ -157,6 +157,7 @@ public let builtInRules: [any Rule.Type] = [
     PeriodSpacingRule.self,
     PreferAssetSymbolsRule.self,
     PreferConditionListRule.self,
+    PreferDictionaryPairIterationAnalyzerRule.self,
     PreferDictionaryPairIterationRule.self,
     PreferKeyPathRule.self,
     PreferNimbleRule.self,
