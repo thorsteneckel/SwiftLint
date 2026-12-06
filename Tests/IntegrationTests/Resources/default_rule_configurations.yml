@@ -1213,6 +1213,9 @@ syntactic_sugar:
 task_comment_author:
   severity: warning
   markers: []
+  allowed_handles: []
+  handle_pattern: ""
+  ticket_patterns: []
   meta:
     opt-in: true
     correctable: false
