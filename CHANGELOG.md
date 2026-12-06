@@ -369,7 +369,8 @@
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the `conflicting_error_log_privacy` analyzer rule to detect public copies of a
-  redacted error description in the same unified log message.  
+  redacted error description in the same unified log message, with an optional
+  USR-selected contract for privately logging locally handled errors.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `eager_log_message` analyzer rule to detect

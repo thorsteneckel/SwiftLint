@@ -467,6 +467,7 @@ conditional_self_assignment_branch:
     correctable: false
 conflicting_error_log_privacy:
   severity: warning
+  handled_error_function_usrs: []
   meta:
     opt-in: true
     correctable: false
