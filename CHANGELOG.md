@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the `conflicting_error_log_privacy` analyzer rule to detect public copies of a
+  redacted error description in the same unified log message, with an optional
+  USR-selected contract for privately logging locally handled errors.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

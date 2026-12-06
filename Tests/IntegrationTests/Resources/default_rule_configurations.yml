@@ -135,6 +135,12 @@ conditional_returns_on_newline:
   meta:
     opt-in: true
     correctable: false
+conflicting_error_log_privacy:
+  severity: warning
+  handled_error_function_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 contains_over_filter_count:
   severity: warning
   meta:
