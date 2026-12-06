@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedSetterValueRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct XMLResolverResourcePolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(XMLResolverResourcePolicyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct XMLTreeReaderPolicyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(XMLTreeReaderPolicyRule.description)
     }
 }

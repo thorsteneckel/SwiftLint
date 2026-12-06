@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShorthandOptionalBindingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShorthandOptionalBindingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ShuffledFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SourcePathLogGroupRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SourcePathLogGroupRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SplitRegexGraphemeClassRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SplitRegexGraphemeClassRule.description)
     }
 }

@@ -162,6 +162,14 @@ struct ExplicitInitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExplicitParsingRadixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExplicitParsingRadixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExplicitPublicAnySignatureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ExponentialNotationStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ExponentialNotationStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ExtensionAccessModifierRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ExtensionAccessModifierRule.description)
     }
 }

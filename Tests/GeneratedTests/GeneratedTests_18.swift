@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NoExtensionAccessModifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NoExtensionAccessModifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NoFallthroughOnlyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(OneDeclarationPerFileRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct OneSidedRangeLineBreakRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(OneSidedRangeLineBreakRule.description)
     }
 }

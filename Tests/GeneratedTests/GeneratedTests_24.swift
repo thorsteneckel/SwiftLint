@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegexControlCharacterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegexControlCharacterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RegularFileEmptinessReadRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedProcessLaunchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedProcessLaunchRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedXMLEntityScopeRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedXMLEntityScopeRule.description)
     }
 }

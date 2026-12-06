@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileTouchContentRewriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileTouchContentRewriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileTypesOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceTryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceTryRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceUnwrapOptionalChainRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceUnwrapOptionalChainRule.description)
     }
 }

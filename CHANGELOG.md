@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `explicit_parsing_radix` analyzer rule for explicitly configured
+  parameter parsing contracts.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_public_extension` analyzer rule to review public
   API added to types owned by other modules.  
   [thorsteneckel](https://github.com/thorsteneckel)

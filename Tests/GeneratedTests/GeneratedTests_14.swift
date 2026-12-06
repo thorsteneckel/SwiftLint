@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct InvalidRegexPatternRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(InvalidRegexPatternRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct InvalidStoredRegexBracketRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyObjcTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyObjcTypeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyRandomRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyRandomRule.description)
     }
 }

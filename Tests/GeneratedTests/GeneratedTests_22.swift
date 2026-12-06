@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicDocCFieldOrderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDocCFieldOrderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicDocCSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantGlobResultSortRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantGlobResultSortRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantISOUTCNormalizationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantISOUTCNormalizationRule.description)
     }
 }

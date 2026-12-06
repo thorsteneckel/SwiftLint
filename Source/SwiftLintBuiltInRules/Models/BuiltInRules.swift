@@ -224,6 +224,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitEnumRawValueRule.self,
     ExplicitFileTextEncodingRule.self,
     ExplicitInitRule.self,
+    ExplicitParsingRadixRule.self,
     ExplicitPublicAnySignatureRule.self,
     ExplicitSelfRule.self,
     ExplicitTopLevelACLRule.self,

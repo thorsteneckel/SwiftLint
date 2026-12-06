@@ -687,6 +687,14 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `explicit_parsing_radix` analyzer accepts parameter USRs in
+`binary_parameter_usrs`, `octal_parameter_usrs`, and
+`hexadecimal_parameter_usrs`. For a directly referenced configured parameter,
+it reviews `Int` parsing with an omitted or conflicting literal radix. It does
+not infer contracts from names, inspect wrapper implementations or validate
+input digits, signs, or prefixes. All lists default to empty. Conflicting
+entries are ignored. Compiler arguments are required. No correction is offered.
+
 For `colon`, set `strict_switch_case_spacing: true` to require exactly one
 space after a `case` or `default` colon when its first statement is on the same
 line. This option defaults to `false` and applies even when

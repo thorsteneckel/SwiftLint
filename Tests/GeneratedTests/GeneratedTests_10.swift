@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExtensionAccessModifierRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExtensionAccessModifierRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalProcessArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileResourceIDComparisonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileResourceIDComparisonRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileTouchContentRewriteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileTouchContentRewriteRule.description)
     }
 }
