@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the opt-in `external_public_extension` analyzer rule to review public
+  API added to types owned by other modules.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#725](https://github.com/thorsteneckel/SwiftLint/issues/725)
+
 * Add the opt-in `dynamic_javascript_evaluation` analyzer rule to review
   configured inputs passed to JavaScriptCore and WebKit evaluation APIs.  
   [thorsteneckel](https://github.com/thorsteneckel)

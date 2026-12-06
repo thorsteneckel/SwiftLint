@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OneVariablePerDeclarationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OneVariablePerDeclarationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OpeningBraceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PeriodSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PeriodSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PlainStringConcatenationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PlainStringConcatenationRule.description)
     }
 }

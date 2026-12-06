@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RegularFileEmptinessReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RegularFileEmptinessReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RelativeFileURLBaseRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedXMLEntityScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedXMLEntityScopeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ReturnArrowWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ReturnArrowWhitespaceRule.description)
     }
 }

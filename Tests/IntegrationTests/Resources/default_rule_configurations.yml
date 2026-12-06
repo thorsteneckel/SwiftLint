@@ -1236,6 +1236,13 @@ external_process_argument:
   meta:
     opt-in: true
     correctable: false
+external_public_extension:
+  severity: warning
+  allowed_modules: []
+  allowed_owner_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 external_shell_command:
   severity: warning
   external_parameters: []

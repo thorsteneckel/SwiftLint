@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdentityModuleAliasRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdentityModuleAliasRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediateRegexLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidRegexPatternRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidRegexPatternRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidStoredRegexBracketRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidStoredRegexBracketRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicDocCSummaryRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicDocCSummaryRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicMethodCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantISOUTCNormalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantISOUTCNormalizationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantInitializerNilCheckRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantInitializerNilCheckRule.description)
     }
 }

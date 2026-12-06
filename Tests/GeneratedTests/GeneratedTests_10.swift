@@ -18,6 +18,14 @@ struct ExternalProcessArgumentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalPublicExtensionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalPublicExtensionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalShellCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileTouchContentRewriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileTouchContentRewriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileTypesOrderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileTypesOrderRule.description)
     }
 }

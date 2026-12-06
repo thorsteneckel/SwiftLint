@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnhashedEqualityFieldRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnhashedEqualityFieldRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UninformativeRuleDescriptionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedParameterRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedSetterValueRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedSetterValueRule.description)
     }
 }

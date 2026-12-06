@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacySNMPVersionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacySNMPVersionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacySwiftUIAspectRatioRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MarkRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MarkRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MemberAccessDotPositionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MemberAccessDotPositionRule.description)
     }
 }

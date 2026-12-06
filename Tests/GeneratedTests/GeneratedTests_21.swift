@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferSwitchForLiteralComparisonsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferSwitchForLiteralComparisonsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferTupleDestructuringRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicDocCFieldOrderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicDocCFieldOrderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicDocCSummaryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicDocCSummaryRule.description)
     }
 }

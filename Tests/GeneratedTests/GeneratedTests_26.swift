@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ShuffledFirstRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ShuffledFirstRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SideEffectOnlyReductionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SplitRegexGraphemeClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SplitRegexGraphemeClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StaleActorStateWriteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StaleActorStateWriteRule.description)
     }
 }
