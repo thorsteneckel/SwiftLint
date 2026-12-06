@@ -358,6 +358,11 @@ extension_access_modifier:
   meta:
     opt-in: true
     correctable: false
+extra_token_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:
