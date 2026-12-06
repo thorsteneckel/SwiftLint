@@ -667,6 +667,15 @@ local_doc_comment:
   meta:
     opt-in: true
     correctable: false
+logger_identity:
+  severity: warning
+  target_modules: []
+  allowed_subsystems: []
+  allowed_categories: []
+  approved_factory_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 lower_acl_than_parent:
   severity: warning
   meta:
