@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the `underlying_error_key_literal` analyzer rule to detect a caught NSError
+  cause stored under the literal name of the Foundation key, and optionally detect
+  missing causes at configured function boundaries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

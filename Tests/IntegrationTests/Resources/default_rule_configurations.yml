@@ -1301,6 +1301,12 @@ unavailable_function:
   meta:
     opt-in: true
     correctable: false
+underlying_error_key_literal:
+  severity: warning
+  cause_preserving_function_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 unhandled_throwing_task:
   severity: error
   meta:
