@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicResultDocumentationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicResultDocumentationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantJoinedStringMapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantJoinedStringMapRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantJumpLabelRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantJumpLabelRule.description)
     }
 }

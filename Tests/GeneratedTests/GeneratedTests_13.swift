@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ImmediatelyCaughtEnumErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ImmediatelyInvokedClosureRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidSwiftLintCommandRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidSwiftLintCommandRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidatedArrayLoopIndexRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidatedArrayLoopIndexRule.description)
     }
 }

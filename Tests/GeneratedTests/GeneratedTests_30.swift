@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UninitializedLocalVariableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UninitializedLocalVariableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnlabeledBooleanArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedURLResourceKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedURLResourceKeyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedVoidExpressionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedVoidExpressionRule.description)
     }
 }

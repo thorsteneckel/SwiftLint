@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MutableTaskLocalDefaultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MutableTaskLocalDefaultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NSLocalizedStringKeyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NoGroupingExtensionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NoGroupingExtensionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NoMagicNumbersRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NoMagicNumbersRule.description)
     }
 }

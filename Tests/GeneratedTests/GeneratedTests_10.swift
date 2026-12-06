@@ -42,6 +42,14 @@ struct ExternalXMLParserPolicyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExtraTokenSpacingRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExtraTokenSpacingRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FTPTransportPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FileURLContentAccessDateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FileURLContentAccessDateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileURLContentModificationDateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileURLContentModificationDateRule.description)
     }
 }

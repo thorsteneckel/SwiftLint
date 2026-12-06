@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `extra_token_spacing` rule to report extra ASCII spaces between
+  ordinary tokens. Alignment may trigger it. No correction is offered.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add a `plain_string_concatenation` analyzer rule that checks whether ordinary
   text output can use Swift string interpolation.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SilentCatchContinueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SilentCatchContinueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SimpleBinaryContinuationIndentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StaleStreamResultDocumentationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StaleStreamResultDocumentationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StandardAppStorageDirectoryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StandardAppStorageDirectoryRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FormatArgumentPositioningRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FormatArgumentPositioningRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FormatArgumentTypeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ImmediateRegexLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ImmediateRegexLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ImmediatelyCaughtEnumErrorRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ImmediatelyCaughtEnumErrorRule.description)
     }
 }

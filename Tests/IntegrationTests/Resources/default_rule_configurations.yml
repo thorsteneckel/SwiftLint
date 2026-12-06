@@ -1254,6 +1254,11 @@ external_xml_parser_policy:
   meta:
     opt-in: true
     correctable: false
+extra_token_spacing:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:
