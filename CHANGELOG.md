@@ -12,8 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `empty_task_comment_description` rule for empty TODO and FIXME descriptions,
-  with an optional check for simple TODO author markers.  
+* Add the opt-in `empty_task_comment_description` rule for empty TODO and FIXME
+  descriptions, with an optional check for simple author markers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

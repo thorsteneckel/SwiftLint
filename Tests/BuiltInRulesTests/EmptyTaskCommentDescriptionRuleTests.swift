@@ -51,7 +51,14 @@ struct EmptyTaskCommentDescriptionRuleTests {
         #expect(result.first?.location.character == 22)
     }
 
-    @Test(arguments: ["// TODO(alex)", "// TODO(A_1-b):", "let value = 1 // TODO(user):  "])
+    @Test(arguments: [
+        "// TODO(alex)",
+        "// TODO(A_1-b):",
+        "let value = 1 // TODO(user):  ",
+        "// FIXME(alex):",
+        "// FIXME(@alex):",
+        "// TODO(@alex)",
+    ])
     func reportsSimpleAuthorMarkersOnlyWhenEnabled(source: String) throws {
         let file = SwiftLintFile(contents: source)
         #expect(EmptyTaskCommentDescriptionRule().validate(file: file).isEmpty)
@@ -66,7 +73,9 @@ struct EmptyTaskCommentDescriptionRuleTests {
         "// TODO(alex",
         "// TODO(alex space):",
         "// TODO(áléx):",
-        "// FIXME(alex):",
+        "// FIXME(@):",
+        "// FIXME(@@alex):",
+        "// FIXME(@alex): describe",
         "// todo(alex):",
         "// TODOS(alex):",
         "// note TODO(alex):",
