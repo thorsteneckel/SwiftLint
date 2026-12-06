@@ -14,8 +14,9 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
             Swift's zip stops at the shorter input. A debug assertion cannot validate a documented equal-length
             precondition in a normal optimized build. Use precondition or validate the input and report an error.
             This analyzer checks public functions whose two array parameters are compared in a DocC Precondition,
-            checked with assert and then zipped. It also checks direct zip-map returns that omit the length check.
-            A mapped zip still truncates before the transformation gets a chance to process unmatched elements.
+            checked with assert and then zipped. It also checks direct zip, zip-map, Array and Dictionary returns
+            that omit the length check. A mapped zip still truncates before the transformation processes unmatched
+            elements.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
@@ -34,6 +35,12 @@ struct DebugOnlyZipLengthCheckRule: AnalyzerRule {
             public func pair(_ keys: [Int], _ values: [String]) -> [(Int, String)] {
                 ↓assert(keys.count == values.count)
                 return Array(zip(keys, values))
+            }
+            """,
+            """
+            /// - Precondition: a.count == b.count.
+            public func pair(_ a: [Int], _ b: [Int]) -> [(Int, Int)] {
+                Array(↓zip(a, b))
             }
             """,
             """
@@ -97,7 +104,7 @@ private struct PairingFunction {
         if body.count == 2, let first = body.first?.item.as(FunctionCallExprSyntax.self),
            let check = DebugCountCheck(first, inputs: names), pair.map == nil || first.arguments.count == 1 {
             self.check = check
-        } else if body.count == 1, pair.map != nil, function.attributes.isEmpty,
+        } else if body.count == 1, function.attributes.isEmpty,
                   inputs.allSatisfy({ $0.attributes.isEmpty && !$0.type.is(AttributedTypeSyntax.self) }) {
             check = nil
         } else {
