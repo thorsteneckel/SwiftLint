@@ -5,6 +5,7 @@ import SwiftSyntax
 
 /// Expression types keyed by the exact UTF-8 byte range reported by SourceKit.
 struct SourceKitExpressionTypes {
+    private static let requestLock = NSLock()
     private var types = [Range<Int>: Set<String>]()
 
     init(file: URL, compilerArguments: [String]) {
@@ -16,7 +17,8 @@ struct SourceKitExpressionTypes {
             "key.fully_qualified": 1,
             "key.canonicalize_type": 1,
         ])
-        guard let response = try? request.sendIfNotDisabled(),
+        // SourceKit cancels overlapping expression-type requests for the same file, even with cancellation disabled.
+        guard let response = Self.requestLock.withLock({ try? request.sendIfNotDisabled() }),
               let entries = response["key.expression_type_list"] as? [[String: any SourceKitRepresentable]]
         else { return }
         for entry in entries {
