@@ -13,9 +13,10 @@ struct UnprotectedLockReleaseRule: Rule {
         rationale: """
             A throwing callback can exit a lock helper before it reaches `unlock()`. Set up `defer` immediately
             after acquiring the lock, or use `withLock`. This rule checks straight-line helpers that acquire a
-            Foundation lock, invoke a throwing closure parameter, and release the same lock in consecutive
-            statements. A callback can take ordinary numeric, Boolean or String value parameters. Passing the lock
-            or another reference can transfer cleanup responsibility. The receiver must be a parameter or an
+            Foundation lock, invoke a throwing closure parameter, and release the same lock, allowing only harmless
+            literal declarations between those operations. A callback can take ordinary numeric, Boolean or String
+            value parameters. Passing the lock or another reference can transfer cleanup responsibility. The
+            receiver must be a parameter or an
             immutable local binding. An existing `defer` or a handler that can perform cleanup prevents a diagnostic.
             """,
         kind: .lint,
@@ -60,6 +61,22 @@ struct UnprotectedLockReleaseRule: Rule {
             }
             """,
             """
+            func run(_ gate: NSLock, body: () throws -> Void) throws {
+                gate.lock()
+                let count = 1
+                ↓try body()
+                let done = true
+                gate.unlock()
+            }
+            """,
+            """
+            func run(_ gate: NSLock, body: () throws -> Void) {
+                gate.lock()
+                do { ↓try body() } catch { return }
+                gate.unlock()
+            }
+            """,
+            """
             func run<Value>(_ body: () throws -> Value) rethrows -> Value {
                 let gate = Foundation.NSRecursiveLock()
                 gate.lock()
@@ -75,24 +92,64 @@ struct UnprotectedLockReleaseRule: Rule {
 private extension UnprotectedLockReleaseRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: FunctionDeclSyntax) {
-            guard node.signature.effectSpecifiers?.throwsClause?.canThrow == true, let body = node.body else { return }
+            guard let body = node.body else { return }
+            let canThrow = node.signature.effectSpecifiers?.throwsClause?.canThrow == true
             let items = Array(body.statements)
             for (index, item) in items.enumerated() {
                 // An earlier defer can release the lock indirectly, including through a captured alias.
                 if item.item.is(DeferStmtSyntax.self) || item.item.is(IfConfigDeclSyntax.self) {
                     return
                 }
-                guard index + 2 < items.count,
-                      let lock = item.lockBinding(calling: "lock"),
-                      let callback = items[index + 1].escapingCallback,
-                      items[index + 2].lockBinding(calling: "unlock") == lock else { continue }
+                guard let lock = item.lockBinding(calling: "lock") else { continue }
+                guard let next = items.nextSignificant(after: index) else { continue }
+                let item = items[next]
+                let callback: TryExprSyntax?
+                if let scope = item.item.as(DoStmtSyntax.self) {
+                    let statements = Array(scope.body.statements)
+                    let propagates = scope.catchClauses.isEmpty && canThrow
+                    guard let attempt = statements.first?.escapingCallback,
+                          scope.catchClauses.first?.exitsWithoutCleanup == true || propagates else { continue }
+                    if statements.count == 2, statements[1].lockBinding(calling: "unlock") == lock {
+                        violations.append(attempt.positionAfterSkippingLeadingTrivia)
+                        continue
+                    }
+                    guard statements.count == 1 else { continue }
+                    callback = attempt
+                } else {
+                    callback = canThrow ? item.escapingCallback : nil
+                }
+                guard let callback, let release = items.nextSignificant(after: next),
+                      items[release].lockBinding(calling: "unlock") == lock else { continue }
                 violations.append(callback.positionAfterSkippingLeadingTrivia)
             }
         }
     }
 }
 
+private extension Array where Element == CodeBlockItemSyntax {
+    func nextSignificant(after index: Int) -> Int? {
+        var next = index + 1
+        while next < count, self[next].isHarmlessLiteralDeclaration {
+            next += 1
+        }
+        return next < count ? next : nil
+    }
+}
+
 private extension CodeBlockItemSyntax {
+    var isHarmlessLiteralDeclaration: Bool {
+        guard let variable = item.as(VariableDeclSyntax.self), variable.attributes.isEmpty,
+              variable.modifiers.isEmpty, variable.bindings.count == 1,
+              let binding = variable.bindings.onlyElement, binding.pattern.is(IdentifierPatternSyntax.self),
+              binding.typeAnnotation == nil, binding.accessorBlock == nil,
+              let value = binding.initializer?.value else { return false }
+        if let string = value.as(StringLiteralExprSyntax.self) {
+            return string.segments.allSatisfy { $0.is(StringSegmentSyntax.self) }
+        }
+        return value.is(IntegerLiteralExprSyntax.self) || value.is(FloatLiteralExprSyntax.self) ||
+            value.is(BooleanLiteralExprSyntax.self)
+    }
+
     func lockBinding(calling name: String) -> SyntaxIdentifier? {
         guard let call = item.as(FunctionCallExprSyntax.self), call.isNullary,
               let member = call.calledExpression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == name,
@@ -114,12 +171,6 @@ private extension CodeBlockItemSyntax {
     }
 
     var escapingCallback: TryExprSyntax? {
-        if let scope = item.as(DoStmtSyntax.self) {
-            guard scope.catchClauses.isEmpty || scope.catchClauses.onlyElement?.exitsWithoutCleanup == true else {
-                return nil
-            }
-            return scope.body.statements.onlyElement?.escapingCallback
-        }
         let initializer = item.as(VariableDeclSyntax.self)?.bindings.onlyElement?.initializer
         let expression = item.as(ExprSyntax.self) ?? initializer?.value
         guard let attempt = expression?.as(TryExprSyntax.self), attempt.questionOrExclamationMark == nil,
@@ -140,7 +191,9 @@ private extension LabeledExprSyntax {
            let parameter = reference.localDeclaration?.as(FunctionParameterSyntax.self) {
             return parameter.attributes.isEmpty && parameter.type.standardValueName == scalar
         }
-        if scalar == "Bool" { return expression.is(BooleanLiteralExprSyntax.self) }
+        if scalar == "Bool" {
+            return expression.is(BooleanLiteralExprSyntax.self)
+        }
         if scalar == "String" {
             guard let literal = expression.as(StringLiteralExprSyntax.self) else { return false }
             return literal.segments.allSatisfy { $0.is(StringSegmentSyntax.self) }
@@ -152,14 +205,24 @@ private extension LabeledExprSyntax {
 
 private extension CatchClauseSyntax {
     var exitsWithoutCleanup: Bool {
-        guard catchItems.isEmpty, let item = body.statements.onlyElement?.item else { return false }
+        let errorName: String
+        if catchItems.isEmpty {
+            errorName = "error"
+        } else {
+            guard let item = catchItems.onlyElement, item.whereClause == nil,
+                  let binding = item.pattern?.as(ValueBindingPatternSyntax.self),
+                  binding.bindingSpecifier.tokenKind == .keyword(.let),
+                  let pattern = binding.pattern.as(IdentifierPatternSyntax.self) else { return false }
+            errorName = pattern.identifier.text
+        }
+        guard let item = body.statements.onlyElement?.item else { return false }
         if let statement = item.as(ThrowStmtSyntax.self) {
-            return statement.expression.as(DeclReferenceExprSyntax.self)?.baseName.text == "error"
+            return statement.expression.as(DeclReferenceExprSyntax.self)?.baseName.text == errorName
         }
-        if let statement = item.as(ReturnStmtSyntax.self) {
-            return statement.expression == nil
-        }
-        return false
+        guard let statement = item.as(ReturnStmtSyntax.self) else { return false }
+        guard let expression = statement.expression else { return true }
+        return expression.is(BooleanLiteralExprSyntax.self) || expression.is(IntegerLiteralExprSyntax.self) ||
+            expression.is(FloatLiteralExprSyntax.self)
     }
 }
 
@@ -189,8 +252,20 @@ private extension TypeSyntax {
         let spelling = trimmedDescription
         let name = spelling.hasPrefix("Swift.") ? String(spelling.dropFirst("Swift.".count)) : spelling
         let values = [
-            "Bool", "String", "Int", "UInt", "Int8", "Int16", "Int32", "Int64",
-            "UInt8", "UInt16", "UInt32", "UInt64", "Float", "Double",
+            "Bool",
+            "String",
+            "Int",
+            "UInt",
+            "Int8",
+            "Int16",
+            "Int32",
+            "Int64",
+            "UInt8",
+            "UInt16",
+            "UInt32",
+            "UInt64",
+            "Float",
+            "Double",
         ]
         return values.contains(name) && hasUnshadowedRoot(self) ? name : nil
     }
@@ -225,7 +300,9 @@ private func hasUnshadowedRoot(_ type: some SyntaxProtocol) -> Bool {
         return false
     }
     for result in type.lookup(identifier) {
-        if !result.names.isEmpty { return false }
+        if !result.names.isEmpty {
+            return false
+        }
         if case let .lookForMembers(scope) = result,
            let group = scope.asProtocol((any DeclGroupSyntax).self),
            group.memberBlock.members.contains(where: { member in
