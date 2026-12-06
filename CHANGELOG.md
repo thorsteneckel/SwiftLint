@@ -13,7 +13,8 @@
 ### Enhancements
 
 * Add an opt-in `operator_linebreak` style rule with separate positions for
-  binary and assignment operators.  
+  binary and assignment operators and optional width checks for simple
+  assignments, including bindings with simple type annotations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line

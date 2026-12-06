@@ -31,8 +31,9 @@ struct OperatorLinebreakRule: Rule {
             operator would preserve Swift parsing or behavior. An optional positive `long_assignment_line_length`
             enables a separate advisory when a supported assignment and its right-hand side begin on the same
             physical line whose character count exceeds the configured width. No width is assumed by default;
-            this option requires trailing assignment position. Only plain `=` in single unannotated simple-name
-            bindings and direct simple-name assignment statements with simple literal, identifier or unqualified
+            this option requires trailing assignment position. Only plain `=` in single simple-name bindings with
+            an optional simple type annotation and direct simple-name assignment statements with simple literal,
+            identifier or unqualified
             call values is considered; compound assignments are excluded from this width check. Strings, macros,
             attributes, comments in the assignment, complex targets or values, and malformed affected declarations
             or expressions are excluded. The whole physical line is counted, including indentation and
@@ -56,6 +57,7 @@ struct OperatorLinebreakRule: Rule {
             "total\n  ↓+= value",
             "let value = first\n  ↓+ second".asExample(configuration: ["binary_operator_position": "trailing"]),
             "let value ↓=\n  first".asExample(configuration: ["assignment_operator_position": "leading"]),
+            "let value: Int ↓= item".asExample(configuration: ["long_assignment_line_length": 10]),
         ])
     )
 }
@@ -104,7 +106,7 @@ private extension OperatorLinebreakRule {
         override func visitPost(_ node: VariableDeclSyntax) {
             guard configuration.longAssignmentLineLength != nil, !node.hasError, node.attributes.isEmpty,
                   node.modifiers.isEmpty, let binding = node.bindings.onlyElement,
-                  binding.pattern.is(IdentifierPatternSyntax.self), binding.typeAnnotation == nil,
+                  binding.pattern.is(IdentifierPatternSyntax.self), isSimpleType(binding.typeAnnotation?.type),
                   binding.accessorBlock == nil, let initializer = binding.initializer,
                   isSimpleValue(initializer.value), !hasExcludedAncestor(node), !hasInternalComment(node),
                   let value = initializer.value.firstToken(viewMode: .sourceAccurate) else { return }
@@ -122,6 +124,12 @@ private extension OperatorLinebreakRule {
                 return
             }
             checkLongAssignment(assignment.equal, value: value)
+        }
+
+        private func isSimpleType(_ type: TypeSyntax?) -> Bool {
+            guard let type else { return true }
+            guard let identifier = type.as(IdentifierTypeSyntax.self) else { return false }
+            return identifier.genericArgumentClause == nil
         }
 
         private func isSimpleValue(_ value: ExprSyntax) -> Bool {

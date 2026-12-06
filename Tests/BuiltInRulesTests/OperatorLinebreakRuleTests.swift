@@ -283,11 +283,24 @@ struct OperatorLinebreakRuleTests {
         #expect(result.first?.location.line == 2)
     }
 
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func checksSimpleTypedBindings(newline: String) throws {
+        let rule = try OperatorLinebreakRule(configuration: ["long_assignment_line_length": 14])
+        let source = [
+            "let value: Int = item",
+            "let other: [Int] = item",
+            "let noted: Int /* note */ = item",
+            "@Wrapper var value: Int = item",
+        ]
+            .joined(separator: newline)
+        let result = rule.validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line) == [1])
+    }
+
     @Test
     func skipsUnsupportedAndCommentedLongAssignments() throws {
         let rule = try OperatorLinebreakRule(configuration: ["long_assignment_line_length": 8])
         let source = """
-        let typed: Int = value
         let text = "long string value"
         let first = value /* explanation */
         object.member = value
