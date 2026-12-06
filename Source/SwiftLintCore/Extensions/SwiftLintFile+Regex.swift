@@ -174,7 +174,9 @@ extension SwiftLintFile {
 
     public func ruleEnabled(violatingRanges: [NSRange], for rule: some Rule) -> [NSRange] {
         let fileRegions = regions()
-        if fileRegions.isEmpty { return violatingRanges }
+        if fileRegions.isEmpty {
+            return violatingRanges
+        }
         return violatingRanges.filter { range in
             let region = fileRegions.first {
                 $0.contains(Location(file: self, characterOffset: range.location))

@@ -1157,6 +1157,19 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+statement_after_opening_brace:
+  severity: warning
+  check_conditionals: true
+  check_loops: true
+  check_functions: true
+  allow_compact_functions: false
+  check_closures: false
+  allow_compact_guard: true
+  allow_compact_closures: true
+  ignore_conditional_returns: false
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default

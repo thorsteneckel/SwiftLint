@@ -112,7 +112,9 @@ private func preconcurrencyRequired(for syntax: some WithModifiersSyntax & WithA
         // Check attributes for global actors.
         let attributeNames = syntax.attributes.compactMap { $0.as(AttributeSyntax.self)?.attributeNameText }
         var required = globalActors.intersection(attributeNames).isNotEmpty
-        if required { return true }
+        if required {
+            return true
+        }
 
         // Check generic type constraints for `@Sendable`.
         if let whereClause = syntax.asProtocol((any WithGenericParametersSyntax).self)?.genericWhereClause {
@@ -122,7 +124,9 @@ private func preconcurrencyRequired(for syntax: some WithModifiersSyntax & WithA
                 }
                 return false
             }
-            if required { return true }
+            if required {
+                return true
+            }
         }
 
         // Check parameters for `@Sendable` and global actors.
@@ -132,7 +136,9 @@ private func preconcurrencyRequired(for syntax: some WithModifiersSyntax & WithA
         let visitor = SendableTypeVisitor(globalActors: globalActors)
         if let parameterClause {
             required = required || parameterClause.parameters.contains { visitor.walk(tree: $0, handler: \.found) }
-            if required { return true }
+            if required {
+                return true
+            }
         }
 
         // Check return types for `@Sendable` and global actors.

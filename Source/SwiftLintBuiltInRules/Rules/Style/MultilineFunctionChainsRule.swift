@@ -119,7 +119,9 @@ struct MultilineFunctionChainsRule: ASTRule, OptInRule {
 
         let uniqueLines = calls.map(\.dotLine).unique
 
-        if uniqueLines.count == 1 { return [] }
+        if uniqueLines.count == 1 {
+            return []
+        }
 
         // The first call (last here) is allowed to not have a leading newline.
         let noLeadingNewlineViolations = calls

@@ -187,7 +187,9 @@ private struct AccessibilityButtonTraitDeterminator {
         }
 
         // Check count argument: TapGesture() or TapGesture(count: 1)
-        if gestureCall.arguments.isEmpty { return true } // Default count is 1
+        if gestureCall.arguments.isEmpty {
+            return true
+        } // Default count is 1
 
         if let countArg = gestureCall.arguments.first(where: { $0.label?.text == "count" }) {
             return countArg.expression.as(IntegerLiteralExprSyntax.self)?.literal.text == "1"
@@ -213,7 +215,9 @@ private extension FunctionCallExprSyntax {
         let name = calledExpr.declName.baseName.text
 
         if name == "onTapGesture" {
-            if arguments.isEmpty { return true } // Default count is 1
+            if arguments.isEmpty {
+                return true
+            } // Default count is 1
             if let countArg = arguments.first(where: { $0.label?.text == "count" }) {
                 return countArg.expression.as(IntegerLiteralExprSyntax.self)?.literal.text == "1"
             }

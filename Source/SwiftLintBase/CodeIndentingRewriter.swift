@@ -64,10 +64,14 @@ public class CodeIndentingRewriter: SyntaxRewriter {
             switch (piece, indentation) {
             case let (.spaces(number), .spaces(requestedNumber)) where number >= requestedNumber:
                 indentedTrivia.append(.spaces(number - requestedNumber))
-                if isFirstToken { break }
+                if isFirstToken {
+                    break
+                }
             case let (.tabs(number), .tabs(requestedNumber)) where number >= requestedNumber:
                 indentedTrivia.append(.tabs(number - requestedNumber))
-                if isFirstToken { break }
+                if isFirstToken {
+                    break
+                }
             default: indentedTrivia.append(piece)
             }
         }
