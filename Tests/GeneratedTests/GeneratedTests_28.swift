@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SwitchForEqualityAlternativesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SwitchForEqualityAlternativesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SwitchForTypeChecksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TrailingNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TrailingNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TrailingSemicolonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TrailingSemicolonRule.description)
     }
 }

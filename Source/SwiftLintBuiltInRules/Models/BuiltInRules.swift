@@ -372,6 +372,7 @@ public let builtInRules: [any Rule.Type] = [
     LocalDocCommentRule.self,
     LocalElementSelfAssignmentRule.self,
     LocalTypedClosureBindingRule.self,
+    LoggerIdentityRule.self,
     LongEventWaitSleepRule.self,
     LoopClosureCapturesChangingValueRule.self,
     LoopCounterDirectionRule.self,

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PreferShortCircuitOrRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferShortCircuitOrRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferStandardSwapRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PublicAPIEdgeUnderscoreRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PublicDefaultLiteralLengthRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PublicDefaultLiteralLengthRule.description)
     }
 }

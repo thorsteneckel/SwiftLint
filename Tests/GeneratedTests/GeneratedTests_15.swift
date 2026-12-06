@@ -146,6 +146,14 @@ struct LocalTypedClosureBindingRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct LoggerIdentityRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LoggerIdentityRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LongEventWaitSleepRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ManualStringRawRepresentableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ManualStringRawRepresentableRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ManualVersionComponentsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ManualVersionComponentsRule.description)
     }
 }

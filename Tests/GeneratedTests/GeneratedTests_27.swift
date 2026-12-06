@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SourcePathLogGroupRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SourcePathLogGroupRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SplitRegexGraphemeClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SwitchCaseOnNewlineRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SwitchCaseOnNewlineRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SwitchForEqualityAlternativesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SwitchForEqualityAlternativesRule.description)
     }
 }

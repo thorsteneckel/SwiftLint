@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantGlobResultSortRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantGlobResultSortRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantISOUTCNormalizationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantVoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantVoidReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RegexCaptureIndexRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RegexCaptureIndexRule.description)
     }
 }

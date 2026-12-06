@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UndocumentedStreamElementsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UndocumentedStreamElementsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnhandledThrowingTaskRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnusedImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnusedImportRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedOptionalBindingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedOptionalBindingRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct XMLResolverResourcePolicyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(XMLResolverResourcePolicyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct XMLTreeReaderPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `logger_identity` analyzer for explicitly configured OSLog
+  target and identifier policies.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `explicit_parsing_radix` analyzer rule for explicitly configured
   parameter parsing contracts.  
   [thorsteneckel](https://github.com/thorsteneckel)

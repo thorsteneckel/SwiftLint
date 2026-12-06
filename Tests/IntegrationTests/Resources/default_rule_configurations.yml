@@ -2037,6 +2037,15 @@ local_typed_closure_binding:
   meta:
     opt-in: true
     correctable: false
+logger_identity:
+  severity: warning
+  target_modules: []
+  allowed_subsystems: []
+  allowed_categories: []
+  approved_factory_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 long_event_wait_sleep:
   severity: warning
   event_wait_functions: []

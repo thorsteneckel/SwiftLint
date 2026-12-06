@@ -687,6 +687,18 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `logger_identity` analyzer checks OSLog `Logger()` and literal
+`Logger(subsystem:category:)` construction in compiler modules explicitly named
+in `target_modules`. `allowed_subsystems` and `allowed_categories` define the
+permitted literal values. Functions listed by USR in `approved_factory_usrs`
+are exempt. Caller-injected loggers and dynamic identifiers are not inspected.
+All lists default to empty, so no modules are checked until configured. No
+correction is offered. Unresolvable SDK identities are skipped. The separately
+proposed [#415](https://github.com/thorsteneckel/SwiftLint/pull/415) checks
+checkout paths in log identifiers, while [#600](https://github.com/thorsteneckel/SwiftLint/pull/600)
+addresses evaluation of log expressions. Neither defines this target-specific
+identifier policy.
+
 The opt-in `explicit_parsing_radix` analyzer accepts parameter USRs in
 `binary_parameter_usrs`, `octal_parameter_usrs`, and
 `hexadecimal_parameter_usrs`. For a directly referenced configured parameter,
