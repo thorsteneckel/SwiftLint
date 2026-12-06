@@ -86,11 +86,37 @@ private extension RedundantVoidReturnRule {
     }
 
     final class Rewriter: ViolationsSyntaxRewriter<ConfigurationType> {
+        private lazy var originalDisabledRegions = file.regions().filter {
+            $0.areRulesDisabled(ruleIDs: RedundantVoidReturnRule.description.allIdentifiers)
+        }
+
+        override func visitAny(_ node: Syntax) -> Syntax? {
+            if node.is(SourceFileSyntax.self) ||
+                (node.is(CodeBlockItemListSyntax.self) && node.parent?.is(SourceFileSyntax.self) == true) {
+                return nil
+            }
+            return super.visitAny(node)
+        }
+
+        private func canRemove(_ output: ReturnClauseSyntax) -> Bool {
+            guard let previous = output.previousToken(viewMode: .sourceAccurate),
+                  !previous.trailingTrivia.containsComments,
+                  !output.tokens(viewMode: .sourceAccurate).contains(where: {
+                      $0.leadingTrivia.containsComments || $0.trailingTrivia.containsComments
+                  }) else {
+                return false
+            }
+            let start = Location(file: file, position: previous.endPositionBeforeTrailingTrivia)
+            let end = Location(file: file, position: output.endPosition)
+            guard start.line != nil, start.character != nil, end.line != nil, end.character != nil else { return false }
+            return !originalDisabledRegions.contains { $0.start < end && $0.end >= start }
+        }
+
         override func visit(_ node: ClosureSignatureSyntax) -> ClosureSignatureSyntax {
             guard configuration.includeClosures,
                   let output = node.returnClause,
-                  output.previousToken(viewMode: .sourceAccurate) != nil,
-                  output.containsRedundantVoidViolation
+                  output.containsRedundantVoidViolation,
+                  canRemove(output)
             else {
                 return super.visit(node)
             }
@@ -100,8 +126,8 @@ private extension RedundantVoidReturnRule {
 
         override func visit(_ node: FunctionSignatureSyntax) -> FunctionSignatureSyntax {
             guard let output = node.returnClause,
-                  output.previousToken(viewMode: .sourceAccurate) != nil,
-                  output.containsRedundantVoidViolation
+                  output.containsRedundantVoidViolation,
+                  canRemove(output)
             else {
                 return super.visit(node)
             }

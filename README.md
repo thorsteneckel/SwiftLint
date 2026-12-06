@@ -664,6 +664,10 @@ It's also possible to modify a `disable` or `enable` command by appending
 `:previous`, `:this` or `:next` for only applying the command to the previous,
 this (current) or next line respectively.
 
+When opposing line-scoped commands target the same rule and line, the command
+written later takes precedence on that line. A line-scoped command does not end
+an earlier unscoped command; the unscoped state resumes after the target line.
+
 For example:
 
 ```swift

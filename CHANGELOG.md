@@ -19,6 +19,27 @@
 
 ### Bug Fixes
 
+* Correct enabled `redundant_void_return` declarations after disabled
+  file-leading code.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Preserve unscoped rule state after overlapping line-scoped commands.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Keep blanket-disable warnings at their written position when a later
+  `:previous` command targets the same line.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Report unknown rule identifiers once per written disable command.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Fix `swiftlint:disable` command ranges around Unicode text by using UTF-16
+  columns consistently.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
+* Correct diagnostic line positions after CRLF line breaks.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Preserve inline comments when `control_statement` removes parentheses during
   `swiftlint --fix`.  
   [theamodhshetty](https://github.com/theamodhshetty)
