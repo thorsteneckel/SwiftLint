@@ -138,4 +138,61 @@ struct ColonRuleTests {
 
         verifyRule(description, ruleConfiguration: ["apply_to_dictionaries": false])
     }
+    @Test(arguments: [false, true])
+    func strictSwitchCaseSpacing(flexible: Bool) {
+        let nonTriggering = #examples([
+            "switch value { case .ready: run(); default: stop() }",
+            "switch value { case .ready:  /* comment */ run(); default:\n stop() }",
+            "switch value { case .ready: // comment\n run(); default:\r\n stop() }",
+            "let value: Int = 0; let dict = [1: 2]",
+            "switch value { case :  run() }",
+            "switch value { case  : run(); default: stop() }",
+            "switch value { case .ready // note: keep\n : run(); default: stop() }",
+            #"let input = "switch value { case .ready // keep\r\n :  run(); default: stop() }""#,
+        ])
+        let triggering = #examples([
+            "switch value { case .ready↓:  run(); default: stop() }",
+            "switch value { case .ready: run(); default↓:stop() }",
+            "switch value { case .ready↓:\trun(); default: stop() }",
+            "switch value { case .one, .two where ready↓:  run(); default: stop() }",
+            "switch value { case .ready↓:  run(); default↓:stop() }",
+            "switch value { case .ready↓ :  run(); default: stop() }",
+            "switch value { case .ready↓ : /* keep */ run(); default↓ :\r\n stop() }"
+                .asExample(testWrappingInString: false),
+            "switch value { case .ready // note: keep\n ↓:  run(); default: stop() }",
+            "switch value { case .ready // keep\r\n ↓:  run(); default: stop() }"
+                .asExample(testWrappingInString: false),
+        ])
+        let corrections = #corrections([
+            "switch value { case .ready↓:  run(); default: stop() }":
+                "switch value { case .ready: run(); default: stop() }",
+            "switch value { case .ready: run(); default↓:stop() }":
+                "switch value { case .ready: run(); default: stop() }",
+            "switch value { case .ready↓:\trun(); default: stop() }":
+                "switch value { case .ready: run(); default: stop() }",
+            "switch value { case .one, .two where ready↓:  run(); default: stop() }":
+                "switch value { case .one, .two where ready: run(); default: stop() }",
+            "switch value { case .ready↓ :  run(); default: stop() }":
+                "switch value { case .ready: run(); default: stop() }",
+            "switch value { case .ready↓ : /* keep */ run(); default↓ :\r\n stop() }":
+                "switch value { case .ready: /* keep */ run(); default:\r\n stop() }",
+            "switch value { case .ready // note: keep\n ↓:  run(); default: stop() }":
+                "switch value { case .ready // note: keep\n : run(); default: stop() }",
+            "switch value { case .ready // keep\r\n ↓:  run(); default: stop() }":
+                "switch value { case .ready // keep\r\n : run(); default: stop() }",
+        ])
+        let description = ColonRule.description.with(nonTriggeringExamples: nonTriggering)
+            .with(triggeringExamples: triggering).with(corrections: corrections)
+        verifyRule(description, ruleConfiguration: ["strict_switch_case_spacing": true,
+                                                     "flexible_right_spacing": flexible])
+    }
+
+    @Test(arguments: [false, true])
+    func defaultSwitchCaseSpacingAllowsAlignment(flexible: Bool) {
+        let description = ColonRule.description.with(nonTriggeringExamples: #examples([
+            "switch value { case .ready:  run(); default:  stop() }",
+        ])).with(triggeringExamples: []).with(corrections: [:])
+        verifyRule(description, ruleConfiguration: ["flexible_right_spacing": flexible])
+    }
+
 }

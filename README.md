@@ -683,6 +683,11 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+For `colon`, set `strict_switch_case_spacing: true` to require exactly one
+space after a `case` or `default` colon when its first statement is on the same
+line. This option defaults to `false` and applies even when
+`flexible_right_spacing` is enabled. Comments and line breaks are left alone.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
