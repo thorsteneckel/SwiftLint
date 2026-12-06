@@ -5,7 +5,7 @@ import SwiftParser
 import SwiftSyntax
 
 struct UnderlyingErrorKeyLiteralRule: AnalyzerRule {
-    var configuration = SeverityConfiguration<Self>(.warning)
+    var configuration = UnderlyingErrorKeyLiteralConfiguration()
 
     static let description = RuleDescription(
         identifier: "underlying_error_key_literal",
@@ -16,9 +16,25 @@ struct UnderlyingErrorKeyLiteralRule: AnalyzerRule {
             name is a different dictionary key, so the resulting NSError does not expose the cause through that key.
             This analyzer checks a caught error explicitly attached to a newly thrown NSError. It leaves intentionally
             omitted causes and existing underlying-error entries alone and verifies the replacement in the target SDK.
+            Projects can additionally configure `cause_preserving_function_usrs` with SourceKit `key.usr` values
+            of functions that must preserve causes. Obtain a USR from SourceKit cursor information at the function
+            declaration, for example `s:3App4loadyyKF` for a matching function in module `App`. In those
+            functions, a direct catch-to-throw translation to a
+            Foundation NSError with missing, nil, empty, or clearly cause-free userInfo is reported. The default
+            empty list disables this additional check. Only literal strings under Foundation localized-description,
+            failure-reason, and recovery-suggestion keys are recognized as cause-free dictionary entries. Unknown
+            keys and values, nested closures, custom NSError
+            types and rethrows are left alone; this check does not infer a privacy policy or offer a correction.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
+            """
+            import Foundation
+            func work() throws {}
+            func boundary() throws {
+                do { try work() } catch { throw NSError(domain: "Store", code: 1) }
+            }
+            """,
             """
             import Foundation
             func work() throws {}
@@ -49,28 +65,127 @@ struct UnderlyingErrorKeyLiteralRule: AnalyzerRule {
             Issue.missingCompilerArguments(path: path, ruleID: Self.identifier).print()
             return []
         }
-        let finder = Visitor(viewMode: .sourceAccurate)
+        let finder = Visitor(collectOmissions: !configuration.causePreservingFunctionUSRs.isEmpty)
         guard let tree = file.foldedSyntaxTree else { return [] }
         finder.walk(tree)
-        guard finder.entries.isNotEmpty, path.passesSourceKitTypeChecking(compilerArguments: compilerArguments)
+        guard finder.entries.isNotEmpty || finder.omissions.isNotEmpty,
+              path.passesSourceKitTypeChecking(compilerArguments: compilerArguments)
         else { return [] }
         let types = SourceKitExpressionTypes(file: path, compilerArguments: compilerArguments)
         let bytes = Array(file.contents.utf8)
-        return finder.entries.compactMap { entry in
+        let literalViolations: [StyleViolation] = finder.entries.compactMap { entry in
             guard entry.isUnderlyingCause(types: types, path: path, arguments: compilerArguments),
                   entry.resolvesKey(bytes, path: path, arguments: compilerArguments) else { return nil }
             let position = entry.literal.positionAfterSkippingLeadingTrivia
             return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
                                   location: Location(file: file, position: position))
         }
+        let omissionViolations: [StyleViolation] = finder.omissions.compactMap { omission in
+            guard omission.isSelected(configuration.causePreservingFunctionUSRs, path: path,
+                                      arguments: compilerArguments),
+                  omission.isFoundationNSError(types: types, path: path, arguments: compilerArguments) else {
+                return nil
+            }
+            return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
+                                  location: Location(file: file,
+                                                     position: omission.constructor.positionAfterSkippingLeadingTrivia),
+                                  reason: "Preserve the caught error as the underlying cause at this boundary")
+        }
+        return literalViolations + omissionViolations
     }
 
     private final class Visitor: SyntaxVisitor {
         var entries = [UnderlyingCause]()
+        var omissions = [MissingUnderlyingCause]()
+        private let collectOmissions: Bool
+
+        init(collectOmissions: Bool) {
+            self.collectOmissions = collectOmissions
+            super.init(viewMode: .sourceAccurate)
+        }
 
         override func visitPost(_ node: CatchClauseSyntax) {
-            if let cause = UnderlyingCause(node) { entries.append(cause) }
+            if let cause = UnderlyingCause(node) {
+                entries.append(cause)
+            }
+            if collectOmissions, let omission = MissingUnderlyingCause(node) {
+                omissions.append(omission)
+            }
         }
+    }
+}
+
+private struct MissingUnderlyingCause {
+    let constructor: FunctionCallExprSyntax
+    let functionName: TokenSyntax
+    let initializerLabel: TokenSyntax
+    let captionKeys: [TokenSyntax]
+
+    init?(_ clause: CatchClauseSyntax) {
+        guard let statement = clause.body.statements.onlyElement?.item.as(ThrowStmtSyntax.self),
+              let call = statement.expression.as(FunctionCallExprSyntax.self),
+              (2...3).contains(call.arguments.count),
+              let label = call.arguments.last?.label else { return nil }
+        var ancestor = Syntax(clause).parent
+        var function: FunctionDeclSyntax?
+        while let node = ancestor {
+            if node.is(ClosureExprSyntax.self) || node.is(InitializerDeclSyntax.self) ||
+                node.is(AccessorDeclSyntax.self) {
+                return nil
+            }
+            if let declaration = node.as(FunctionDeclSyntax.self) {
+                function = declaration
+                break
+            }
+            ancestor = node.parent
+        }
+        guard let function else { return nil }
+        guard let captions = Self.causeFreeCaptionKeys(call, label: label) else { return nil }
+        constructor = call
+        functionName = function.name
+        initializerLabel = label
+        captionKeys = captions
+    }
+
+    private static func causeFreeCaptionKeys(_ call: FunctionCallExprSyntax, label: TokenSyntax) -> [TokenSyntax]? {
+        guard call.arguments.count == 3 else { return label.text == "code" ? [] : nil }
+        guard label.text == "userInfo", let argument = call.arguments.last else { return nil }
+        guard !argument.expression.is(NilLiteralExprSyntax.self) else { return [] }
+        guard let dictionary = argument.expression.as(DictionaryExprSyntax.self) else { return nil }
+        guard let elements = dictionary.content.as(DictionaryElementListSyntax.self) else { return [] }
+        let allowed = [
+            "NSLocalizedDescriptionKey",
+            "NSLocalizedFailureReasonErrorKey",
+            "NSLocalizedRecoverySuggestionErrorKey",
+        ]
+        var captions = [TokenSyntax]()
+        for entry in elements {
+            guard entry.value.as(StringLiteralExprSyntax.self)?.representedLiteralValue != nil else { return nil }
+            let key = entry.key.as(DeclReferenceExprSyntax.self)?.baseName ??
+                entry.key.as(MemberAccessExprSyntax.self).flatMap { member in
+                    member.base?.as(DeclReferenceExprSyntax.self)?.baseName.text == "Foundation" ?
+                        member.declName.baseName : nil
+                }
+            guard let key, allowed.contains(key.text) else { return nil }
+            captions.append(key)
+        }
+        return captions
+    }
+
+    func isSelected(_ usrs: Set<String>, path: URL, arguments: [String]) -> Bool {
+        guard !usrs.isEmpty else { return false }
+        let request = Request.cursorInfoWithoutSymbolGraph(
+            file: path.filepath, offset: ByteCount(functionName.positionAfterSkippingLeadingTrivia.utf8Offset),
+            arguments: arguments
+        )
+        guard let info = try? request.sendIfNotDisabled(), let usr = info["key.usr"] as? String else { return false }
+        return usrs.contains(usr)
+    }
+
+    func isFoundationNSError(types: SourceKitExpressionTypes, path: URL, arguments: [String]) -> Bool {
+        types[constructor] == "Foundation.NSError" &&
+            initializerLabel.isFoundationError("init(domain:code:userInfo:)", at: path, arguments: arguments) &&
+            captionKeys.allSatisfy { $0.isFoundationError($0.text, at: path, arguments: arguments) }
     }
 }
 
@@ -157,7 +272,9 @@ private extension DictionaryElementListSyntax {
         var others = [TokenSyntax]()
         let reserved = [NSUnderlyingErrorKey, "NSMultipleUnderlyingErrors", "NSMultipleUnderlyingErrorsKey"]
         let captions = [
-            "NSLocalizedDescriptionKey", "NSLocalizedFailureReasonErrorKey", "NSLocalizedRecoverySuggestionErrorKey",
+            "NSLocalizedDescriptionKey",
+            "NSLocalizedFailureReasonErrorKey",
+            "NSLocalizedRecoverySuggestionErrorKey",
         ]
         for element in self {
             if let string = element.key.as(StringLiteralExprSyntax.self)?.representedLiteralValue {
