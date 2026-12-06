@@ -1476,7 +1476,8 @@
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the `unprotected_lock_release` opt-in rule for lock helpers whose
-  throwing callback can bypass `unlock()`, including callbacks that take simple values.  
+  throwing callback can bypass `unlock()`, including callbacks that take simple
+  values, harmless intervening literal declarations and caught early exits.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `repeat_while_true` rule to suggest `while true` for
