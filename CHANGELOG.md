@@ -13,7 +13,8 @@
 ### Enhancements
 
 * Add the `parameter_member_mutation` opt-in rule to report writes through
-  parameters in APIs that treat inputs as read-only, including local aliases of known classes.  
+  parameters in APIs that treat inputs as read-only, including explicitly typed
+  local aliases and alias chains of known classes.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
