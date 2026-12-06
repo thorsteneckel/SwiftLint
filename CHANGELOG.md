@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add the opt-in `statement_after_opening_brace` rule for block body layout.  
+* Add the opt-in `statement_after_opening_brace` rule for block body layout,
+  with an option to allow compact functions and initializers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
