@@ -15,8 +15,9 @@ struct ParameterMemberMutationRule: Rule {
             Assigning to a property or subscript of a reference received as a parameter can change state visible to
             the caller. Enable this rule for APIs that treat inputs as read-only. It checks assignment, standard
             compound assignment, and explicit `&` access. Closure parameters require an explicit type because an
-            inferred parameter may be `inout`. An unannotated local `let` alias is also checked if its initializer is a
-            parameter of a class identifiable in the same file. Calls and unresolved types require further analysis.
+            inferred parameter may be `inout`. Local `let` aliases and alias chains are also checked when their class
+            type is identifiable in the same file. Explicit alias types must identify the same class as the parameter.
+            Calls and unresolved types require further analysis.
             """,
         kind: .lint,
         nonTriggeringExamples: #examples([
@@ -33,6 +34,7 @@ struct ParameterMemberMutationRule: Rule {
         triggeringExamples: #examples([
             "func rename(_ person: Person) { ↓person.name = name }",
             "final class User { var name = \"\" }; func edit(_ u: User) { let alias = u; ↓alias.name = \"A\" }",
+            "final class User { var count = 0 }; func edit(_ u: User) { let a: User = u; let b = a; ↓b.count += 1 }",
             "func increment(counter value: Counter) { ↓value.count += 1 }",
             "func update(_ person: Person?) { ↓person?.addresses[0].city = city }",
             "func update(_ items: Store) { ↓items[key] = value }",
@@ -46,12 +48,14 @@ struct ParameterMemberMutationRule: Rule {
 
 private extension ParameterMemberMutationRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
-        private var fileClasses = Set<Identifier>()
+        private var fileClasses: [Identifier: SyntaxIdentifier] = [:]
 
         override func visit(_ node: SourceFileSyntax) -> SyntaxVisitorContinueKind {
-            fileClasses = Set(node.statements.compactMap { item in
-                item.item.as(ClassDeclSyntax.self).flatMap { Identifier($0.name) }
-            })
+            let classes = node.statements.compactMap { $0.item.as(ClassDeclSyntax.self) }
+            let grouped = Dictionary(grouping: classes.compactMap { declaration in
+                Identifier(declaration.name).map { ($0, declaration.id) }
+            }, by: { $0.0 })
+            fileClasses = grouped.compactMapValues { $0.onlyElement?.1 }
             return .visitChildren
         }
 
@@ -98,28 +102,42 @@ private extension ExprSyntax {
 }
 
 private extension DeclReferenceExprSyntax {
-    func isReadOnlyInput(fileClasses: Set<Identifier>) -> Bool {
+    func isReadOnlyInput(fileClasses: [Identifier: SyntaxIdentifier]) -> Bool {
         switch declaration?.as(SyntaxEnum.self) {
         case let .functionParameter(parameter): return !parameter.type.hasInOutSpecifier
         case let .closureParameter(parameter): return parameter.type?.hasInOutSpecifier == false
+        case .identifierPattern:
+            var visited = Set<SyntaxIdentifier>()
+            return aliasClass(fileClasses: fileClasses, visited: &visited) != nil
+        default: return false
+        }
+    }
+
+    private func aliasClass(
+        fileClasses: [Identifier: SyntaxIdentifier], visited: inout Set<SyntaxIdentifier>
+    ) -> SyntaxIdentifier? {
+        guard let declaration, visited.insert(declaration.id).inserted else { return nil }
+        switch declaration.as(SyntaxEnum.self) {
+        case let .functionParameter(parameter) where parameter.attributes.isEmpty && !parameter.type.hasInOutSpecifier:
+            return parameter.type.as(IdentifierTypeSyntax.self)?.classID(in: fileClasses)
+        case let .closureParameter(parameter)
+            where parameter.attributes.isEmpty && parameter.type?.hasInOutSpecifier == false:
+            return parameter.type?.as(IdentifierTypeSyntax.self)?.classID(in: fileClasses)
         case let .identifierPattern(pattern):
-            guard let binding = pattern.parent?.as(PatternBindingSyntax.self), binding.typeAnnotation == nil,
+            guard let binding = pattern.parent?.as(PatternBindingSyntax.self),
                   binding.accessorBlock == nil, let variable = binding.parent?.parent?.as(VariableDeclSyntax.self),
                   variable.bindingSpecifier.tokenKind == .keyword(.let), variable.modifiers.isEmpty,
                   variable.attributes.isEmpty, variable.bindings.count == 1,
                   variable.parent?.is(CodeBlockItemSyntax.self) == true,
                   let source = binding.initializer?.value.as(DeclReferenceExprSyntax.self),
-                  let type = source.plainParameterType?.as(IdentifierTypeSyntax.self) else { return false }
-            return type.identifiesClass(in: fileClasses)
-        default: return false
-        }
-    }
-
-    private var plainParameterType: TypeSyntax? {
-        switch declaration?.as(SyntaxEnum.self) {
-        case let .functionParameter(parameter) where parameter.attributes.isEmpty: parameter.type
-        case let .closureParameter(parameter) where parameter.attributes.isEmpty: parameter.type
-        default: nil
+                  let classID = source.aliasClass(fileClasses: fileClasses, visited: &visited) else { return nil }
+            if let annotation = binding.typeAnnotation {
+                guard annotation.type.as(IdentifierTypeSyntax.self)?.classID(in: fileClasses) == classID else {
+                    return nil
+                }
+            }
+            return classID
+        default: return nil
         }
     }
 
@@ -137,16 +155,16 @@ private extension DeclReferenceExprSyntax {
 }
 
 private extension IdentifierTypeSyntax {
-    func identifiesClass(in fileClasses: Set<Identifier>) -> Bool {
-        guard genericArgumentClause == nil, let identifier = Identifier(name) else { return false }
+    func classID(in fileClasses: [Identifier: SyntaxIdentifier]) -> SyntaxIdentifier? {
+        guard genericArgumentClause == nil, let identifier = Identifier(name) else { return nil }
         for result in lookup(identifier) {
             switch result {
-            case let .fromScope(_, names): return names.first.map { Syntax($0.syntax).is(ClassDeclSyntax.self) } == true
+            case let .fromScope(_, names): return names.first.flatMap { Syntax($0.syntax).as(ClassDeclSyntax.self)?.id }
             case .lookForImplicitClosureParameters: continue
-            default: return false
+            default: return nil
             }
         }
-        return fileClasses.contains(identifier)
+        return fileClasses[identifier]
     }
 }
 

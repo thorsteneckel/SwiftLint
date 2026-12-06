@@ -56,6 +56,24 @@ struct ParameterMemberMutationRuleTests {
     }
 
     @Test
+    func followsTypedAliasChainsAndRespectsShadowing() {
+        let source = """
+        final class User { var count = 0 }
+        func edit(_ user: User, _ writable: inout User) {
+            let first: User = user
+            let second: User = first
+            second.count += 1
+            do { let first = User(); let second: User = first; second.count = 2 }
+            do { final class User { var count = 0 }; let copy: User = User(); copy.count = 3 }
+            let mutable: User = writable
+            mutable.count = 4
+        }
+        """
+        let result = ParameterMemberMutationRule().validate(file: SwiftLintFile(contents: source))
+        #expect(result.compactMap(\.location.line) == [5])
+    }
+
+    @Test
     func usesConfiguredSeverityAndLocalDisable() throws {
         let source = """
         func edit(_ person: Person) {
