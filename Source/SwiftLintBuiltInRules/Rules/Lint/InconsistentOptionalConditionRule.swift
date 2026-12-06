@@ -11,20 +11,28 @@ struct InconsistentOptionalConditionRule: AnalyzerRule {
     static let description = RuleDescription(
         identifier: "inconsistent_optional_condition",
         name: "Inconsistent Optional Condition",
-        description: "Avoid force-unwrapping a parameter on the nil path of an optional-chain condition",
+        description: "Avoid force-unwrapping an optional on the nil path of an optional-chain condition",
         rationale: """
             For example, `user?.active != true` succeeds when `user` is nil. A following
             `&& user!.verified` then evaluates the forced unwrap. The analyzer follows the
-            standard Swift short-circuit operators for an immutable function parameter.
+            standard Swift short-circuit operators for an immutable function parameter, its local `let` aliases,
+            or a local optional explicitly initialized to nil. Typed aliases and other local initializers are not
+            followed. A local nil initialization is considered only after preceding nil initializations.
             It considers a function's entry condition or return expression and continues
             past a guard only when that guard also succeeds with a nil argument.
             """,
         kind: .lint,
         nonTriggeringExamples: [
             (prefix + "func check(_ user: User?) -> Bool { user?.active == true && user!.verified }").asExample(),
+            (prefix + "func check(_ user: User?) -> Bool { let u = user; return u?.active == true && u!.verified }")
+                .asExample(),
         ],
         triggeringExamples: [
             (prefix + "func check(_ user: User?) -> Bool { user?.active != true && user↓!.verified }").asExample(),
+            (prefix + "func check(_ user: User?) -> Bool { let u = user; return u?.active != true && u↓!.verified }")
+                .asExample(),
+            (prefix + "func check(_ user: User?) -> Bool { let u = user; return u?.active == true || u↓!.verified }")
+                .asExample(),
         ],
         requiresFileOnDisk: true
     )
@@ -44,9 +52,21 @@ struct InconsistentOptionalConditionRule: AnalyzerRule {
         for function in visitor.functions {
             for parameter in function.signature.parameterClause.parameters where parameter.attributes.isEmpty {
                 guard !parameter.type.is(AttributedTypeSyntax.self) else { continue }
-                let flow = NilPath(parameter: parameter, path: path, arguments: compilerArguments, types: types)
+                let flow = NilPath(name: parameter.secondName ?? parameter.firstName, path: path,
+                                   arguments: compilerArguments, types: types)
                 flow.check(function.body)
                 positions.formUnion(flow.positions)
+            }
+            if let body = function.body {
+                let items = Array(body.statements)
+                for (index, item) in items.enumerated() {
+                    // Only a preceding nil initialization is known to complete without altering control flow.
+                    guard let declaration = item.item.as(VariableDeclSyntax.self),
+                          let name = declaration.nilLocalName else { break }
+                    let flow = NilPath(name: name, path: path, arguments: compilerArguments, types: types)
+                    flow.check(items.dropFirst(index + 1))
+                    positions.formUnion(flow.positions)
+                }
             }
         }
         return positions.sorted().map {
@@ -73,15 +93,17 @@ private final class NilPath {
         case absent, boolean(Bool), unknown
     }
 
-    let parameter: TokenSyntax
+    private var sources: Set<Int>
+    private var sourceNames: Set<String>
     let path: URL
     let arguments: [String]
     let types: SourceKitExpressionTypes
     private var sawChain = false
     private(set) var positions = Set<AbsolutePosition>()
 
-    init(parameter: FunctionParameterSyntax, path: URL, arguments: [String], types: SourceKitExpressionTypes) {
-        self.parameter = parameter.secondName ?? parameter.firstName
+    init(name: TokenSyntax, path: URL, arguments: [String], types: SourceKitExpressionTypes) {
+        self.sources = [name.positionAfterSkippingLeadingTrivia.utf8Offset]
+        self.sourceNames = [name.unescapedIdentifier]
         self.path = path
         self.arguments = arguments
         self.types = types
@@ -89,9 +111,16 @@ private final class NilPath {
 
     func check(_ body: CodeBlockSyntax?) {
         guard let body else { return }
-        for item in body.statements.map(\.item) {
+        check(body.statements)
+    }
+
+    func check(_ statements: some Collection<CodeBlockItemSyntax>) {
+        for statement in statements {
+            let item = statement.item
             sawChain = false
-            if let statement = item.as(GuardStmtSyntax.self) {
+            if let declaration = item.as(VariableDeclSyntax.self) {
+                guard addAlias(declaration) else { return }
+            } else if let statement = item.as(GuardStmtSyntax.self) {
                 guard passes(statement.conditions) else { return }
             } else if let statement = item.as(IfExprSyntax.self) {
                 _ = passes(statement.conditions)
@@ -137,16 +166,18 @@ private final class NilPath {
             return type?.hasPrefix("Swift.Optional<") == true || type == "Swift._OptionalNilComparisonType"
                 ? .absent : .unknown
         }
-        if isParameter(expression) {
+        if isSource(expression) {
             return .absent
         }
-        let callee = expression.as(FunctionCallExprSyntax.self)?.calledExpression ?? expression
-        let receiver = callee.as(MemberAccessExprSyntax.self)?.base ?? callee
-        if let chain = receiver.as(OptionalChainingExprSyntax.self), isParameter(chain.expression) {
+        var receiver = expression.as(FunctionCallExprSyntax.self)?.calledExpression ?? expression
+        while let member = receiver.as(MemberAccessExprSyntax.self), let base = member.base {
+            receiver = base
+        }
+        if let chain = receiver.as(OptionalChainingExprSyntax.self), isSource(chain.expression) {
             sawChain = true
             return .absent
         }
-        if mayReport, sawChain, let force = receiver.as(ForceUnwrapExprSyntax.self), isParameter(force.expression) {
+        if mayReport, sawChain, let force = receiver.as(ForceUnwrapExprSyntax.self), isSource(force.expression) {
             positions.insert(force.exclamationMark.positionAfterSkippingLeadingTrivia)
         }
         return .unknown
@@ -174,14 +205,42 @@ private final class NilPath {
         token.refersToStandardLibrarySymbol(named: name, in: path, compilerArguments: arguments)
     }
 
-    private func isParameter(_ expression: ExprSyntax) -> Bool {
-        guard let name = expression.as(DeclReferenceExprSyntax.self)?.baseName, name.text == parameter.text,
+    private func addAlias(_ declaration: VariableDeclSyntax) -> Bool {
+        guard declaration.bindingSpecifier.tokenKind == .keyword(.let), declaration.attributes.isEmpty,
+              declaration.modifiers.isEmpty, let binding = declaration.bindings.onlyElement,
+              binding.typeAnnotation == nil, binding.accessorBlock == nil,
+              let pattern = binding.pattern.as(IdentifierPatternSyntax.self),
+              let initializer = binding.initializer?.value, isSource(initializer) else { return false }
+        sources.insert(pattern.identifier.positionAfterSkippingLeadingTrivia.utf8Offset)
+        sourceNames.insert(pattern.identifier.unescapedIdentifier)
+        return true
+    }
+
+    private func isSource(_ expression: ExprSyntax) -> Bool {
+        guard let name = expression.as(DeclReferenceExprSyntax.self)?.baseName,
+              sourceNames.contains(name.unescapedIdentifier),
               types[expression]?.hasPrefix("Swift.Optional<") == true else { return false }
         let offset = ByteCount(name.positionAfterSkippingLeadingTrivia.utf8Offset)
         let request = Request.cursorInfoWithoutSymbolGraph(file: path.filepath, offset: offset, arguments: arguments)
         guard let info = try? request.sendIfNotDisabled(), let file = info["key.filepath"] as? String,
               let declaredAt = info["key.offset"] as? Int64 else { return false }
         return path.matchesSourceKitFilePath(file) &&
-            declaredAt == parameter.positionAfterSkippingLeadingTrivia.utf8Offset
+            sources.contains(Int(declaredAt))
+    }
+}
+
+private extension VariableDeclSyntax {
+    var nilLocalName: TokenSyntax? {
+        guard bindingSpecifier.tokenKind == .keyword(.let), attributes.isEmpty, modifiers.isEmpty,
+              let binding = bindings.onlyElement, binding.accessorBlock == nil,
+              binding.typeAnnotation?.type.is(OptionalTypeSyntax.self) == true,
+              binding.initializer?.value.is(NilLiteralExprSyntax.self) == true else { return nil }
+        return binding.pattern.as(IdentifierPatternSyntax.self)?.identifier
+    }
+}
+
+private extension TokenSyntax {
+    var unescapedIdentifier: String {
+        text.trimmingCharacters(in: CharacterSet(charactersIn: "`"))
     }
 }
