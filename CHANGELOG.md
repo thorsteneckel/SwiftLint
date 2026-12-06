@@ -13,7 +13,8 @@
 ### Enhancements
 
 * Add the opt-in `inconsistent_optional_condition` analyzer rule to detect
-  an optional chain followed by a reachable force unwrap of the same parameter.  
+  an optional chain followed by a reachable force unwrap of the same parameter
+  or its local `let` alias, as well as a local optional initialized to nil.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
