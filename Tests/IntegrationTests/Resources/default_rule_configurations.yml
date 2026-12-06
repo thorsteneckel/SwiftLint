@@ -3990,6 +3990,7 @@ unclosed_local_file_handle:
     correctable: false
 underlying_error_key_literal:
   severity: warning
+  cause_preserving_function_usrs: []
   meta:
     opt-in: true
     correctable: false

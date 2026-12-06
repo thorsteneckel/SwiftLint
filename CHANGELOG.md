@@ -446,8 +446,9 @@
 * Add the `predicate_method_name` analyzer rule to review Boolean query names and their argument labels.
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the `underlying_error_key_literal` analyzer rule to detect a caught NSError cause
-  stored under the literal name of the Foundation key.  
+* Add the `underlying_error_key_literal` analyzer rule to detect a caught NSError
+  cause stored under the literal name of the Foundation key, and optionally detect
+  missing causes at configured function boundaries.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `docc_field_separator` analyzer rule to detect
