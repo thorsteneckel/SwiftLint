@@ -1178,7 +1178,8 @@
   callable bodies.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add an opt-in advisory for author handles in selected task comments.  
+* Add an opt-in advisory for author handles in selected task comments, with
+  configurable handle formats, team lists and alternative ticket references.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add an opt-in advisory for configured task comment markers.  

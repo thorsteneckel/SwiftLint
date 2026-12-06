@@ -110,6 +110,69 @@ struct TaskCommentAuthorRuleTests {
     }
 
     @Test
+    func configuredHandlesAndTicketAlternative() throws {
+        let rule = try TaskCommentAuthorRule(configuration: [
+            "markers": ["TODO", "FIXME"],
+            "allowed_handles": ["alice", "@bob"],
+            "ticket_patterns": ["ABC-[0-9]+"],
+        ])
+        for source in [
+            "// TODO(@alice): work",
+            "// FIXME(bob): work",
+            "// TODO: ABC-12 work",
+            "// FIXME(): ABC-3 work",
+        ] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
+        }
+        for source in ["// TODO(eve): work", "// FIXME: ABC-12x", "// TODO: ABC-12,", "// FIXME: XABC-12"] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).count == 1)
+        }
+        for invalid in ["@", "alice smith", "@@alice"] {
+            #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentAuthorRule.identifier)) {
+                try TaskCommentAuthorRule(configuration: ["allowed_handles": [invalid]])
+            }
+        }
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentAuthorRule.identifier)) {
+            try TaskCommentAuthorRule(configuration: ["ticket_patterns": ["["]])
+        }
+    }
+
+    @Test
+    func configuredHandlePatternUsesEntireNormalizedHandle() throws {
+        let rule = try TaskCommentAuthorRule(configuration: [
+            "markers": ["FIXME"],
+            "handle_pattern": "a|alice[.][0-9]+",
+            "allowed_handles": ["alice.12"],
+        ])
+        #expect(rule.validate(file: SwiftLintFile(contents: "// FIXME(@alice.12): work")).isEmpty)
+        #expect(rule.validate(file: SwiftLintFile(contents: "// FIXME(alice.12x): work")).count == 1)
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentAuthorRule.identifier)) {
+            try TaskCommentAuthorRule(configuration: ["handle_pattern": "["])
+        }
+    }
+
+    @Test
+    func patternsMatchEntireTokenAndValidateWrappedExpression() throws {
+        let rule = try TaskCommentAuthorRule(configuration: [
+            "markers": ["TODO"],
+            "handle_pattern": "a|alice",
+            "ticket_patterns": ["ABC-1|ABC-12"],
+        ])
+        for source in ["// TODO(alice): work", "// TODO: ABC-12 work"] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
+        }
+        for source in ["// TODO(alicex): work", "// TODO: ABC-123 work"] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).count == 1)
+        }
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentAuthorRule.identifier)) {
+            try TaskCommentAuthorRule(configuration: ["handle_pattern": "(?x)#comment"])
+        }
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentAuthorRule.identifier)) {
+            try TaskCommentAuthorRule(configuration: ["ticket_patterns": ["(?x)#comment"]])
+        }
+    }
+
+    @Test
     func validatesMarkersAndSeverity() throws {
         let scalar = try TaskCommentAuthorRule(configuration: ["markers": "TODO"])
         #expect(scalar.validate(file: SwiftLintFile(contents: "// TODO: missing")).count == 1)
