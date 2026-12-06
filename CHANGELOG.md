@@ -13,7 +13,8 @@
 ### Enhancements
 
 * Add the `debug_only_zip_length_check` analyzer rule to detect equal-length contracts
-  guarded only by a debug assertion before zipping arrays and unchecked zip-map results.  
+  guarded only by a debug assertion before zipping arrays, unchecked zip-map
+  results and direct unchecked zip, array and dictionary returns.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
