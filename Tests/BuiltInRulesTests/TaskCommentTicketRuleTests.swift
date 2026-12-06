@@ -22,10 +22,17 @@ struct TaskCommentTicketRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO:", "// FIXME: description", "// TODO: ABC-", "// TODO: ABC-123x",
-        "// TODO: ABC-123, description", "// TODO: XABC-123", "// TODO: ABC-١",
-        "// TODO: [ABC-123]", "// TODO: https://example.com/issues/123",
-        "// TODO: description ABC-123", "// TODO:\n// ABC-123 description",
+        "// TODO:",
+        "// FIXME: description",
+        "// TODO: ABC-",
+        "// TODO: ABC-123x",
+        "// TODO: ABC-123, description",
+        "// TODO: XABC-123",
+        "// TODO: ABC-١",
+        "// TODO: [ABC-123]",
+        "// TODO: https://example.com/issues/123",
+        "// TODO: description ABC-123",
+        "// TODO:\n// ABC-123 description",
     ])
     func reportsMissingOrUnsupportedTicketTokens(source: String) throws {
         let rule = try TaskCommentTicketRule(configuration: config)
@@ -33,9 +40,14 @@ struct TaskCommentTicketRuleTests {
     }
 
     @Test(arguments: [
-        "// TODO", "// TODO(alex): missing", "// todo: missing", "// TODOS: missing",
-        "// note TODO: missing", "/// TODO: missing", "/* TODO: missing */",
-        "let text = \"// TODO: missing\"", "//\u{0301}TODO: missing",
+        "// TODO",
+        "// todo: missing",
+        "// TODOS: missing",
+        "// note TODO: missing",
+        "/// TODO: missing",
+        "/* TODO: missing */",
+        "let text = \"// TODO: missing\"",
+        "//\u{0301}TODO: missing",
     ])
     func ignoresOtherForms(source: String) throws {
         let rule = try TaskCommentTicketRule(configuration: config)
@@ -59,6 +71,40 @@ struct TaskCommentTicketRuleTests {
         let result = rule.validate(file: SwiftLintFile(contents: source))
         #expect(result.count == 2)
         #expect(result.compactMap(\.location.line).sorted() == [2, 4])
+    }
+
+    @Test
+    func checksURLsAndAuthorForms() throws {
+        let rule = try TaskCommentTicketRule(configuration: [
+            "ticket_prefixes": ["ABC"],
+            "ticket_url_patterns": ["https://tracker[.]example/issues/[0-9]+"],
+        ])
+        for source in ["// TODO(alex): ABC-1", "// FIXME(@alex): https://tracker.example/issues/12"] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).isEmpty)
+        }
+        for source in [
+            "// TODO(alex): missing",
+            "// FIXME: https://tracker.example/issues/12x",
+            "// TODO: https://tracker.example/issues/12,",
+            "// TODO: xhttps://tracker.example/issues/12",
+        ] {
+            #expect(rule.validate(file: SwiftLintFile(contents: source)).count == 1)
+        }
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentTicketRule.identifier)) {
+            try TaskCommentTicketRule(configuration: ["ticket_url_patterns": ["["]])
+        }
+    }
+
+    @Test
+    func urlPatternsMatchEntireTokenAndValidateWrappedExpression() throws {
+        let rule = try TaskCommentTicketRule(configuration: [
+            "ticket_url_patterns": ["https://t[.]example/1|https://t[.]example/12"],
+        ])
+        #expect(rule.validate(file: SwiftLintFile(contents: "// TODO: https://t.example/12")).isEmpty)
+        #expect(rule.validate(file: SwiftLintFile(contents: "// TODO: https://t.example/123")).count == 1)
+        #expect(throws: Issue.invalidConfiguration(ruleID: TaskCommentTicketRule.identifier)) {
+            try TaskCommentTicketRule(configuration: ["ticket_url_patterns": ["(?x)#comment"]])
+        }
     }
 
     @Test

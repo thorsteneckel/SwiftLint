@@ -1213,6 +1213,7 @@ syntactic_sugar:
 task_comment_ticket:
   severity: warning
   ticket_prefixes: []
+  ticket_url_patterns: []
   meta:
     opt-in: true
     correctable: false

@@ -12,7 +12,8 @@
 
 ### Enhancements
 
-* Add an opt-in advisory for configured task-comment ticket identifiers.  
+* Add an opt-in advisory for configured task-comment ticket identifiers and
+  URL patterns, including comments with authors.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
