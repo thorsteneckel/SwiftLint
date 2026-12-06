@@ -1901,6 +1901,9 @@
   branch and revision requirements in release package manifests.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
+* Add the opt-in `strict_switch_case_spacing` option to the `colon` rule for
+  single-space switch labels with a statement on the same line.
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
