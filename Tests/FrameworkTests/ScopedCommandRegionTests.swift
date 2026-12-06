@@ -198,7 +198,8 @@ struct ScopedCommandRegionTests {
         let storage = RuleStorage()
         let linter = Linter(file: file, configuration: config).collect(into: storage)
         let corrections = linter.correct(using: storage)
-        let expectedOutput = expected.split(separator: "\n", omittingEmptySubsequences: false).joined(separator: newline)
+        let expectedOutput = expected.split(separator: "\n", omittingEmptySubsequences: false)
+            .joined(separator: newline)
         #expect(corrections["redundant_void_return"] == 2)
         #expect(file.contents == expectedOutput)
         let secondStorage = RuleStorage()
@@ -325,5 +326,4 @@ struct ScopedCommandRegionTests {
         #expect(!region.disabledRuleIdentifiers.contains("colon"))
         #expect(region.disabledRuleIdentifiers.contains("force_cast"))
     }
-
 }
