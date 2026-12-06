@@ -1238,7 +1238,8 @@
   statements and declarations.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
-* Add the opt-in `statement_after_opening_brace` rule for block body layout.  
+* Add the opt-in `statement_after_opening_brace` rule for block body layout,
+  with an option to allow compact functions and initializers.  
   [thorsteneckel](https://github.com/thorsteneckel)
 
 * Add the opt-in `multiline_dictionary_elements` rule to place entries of a

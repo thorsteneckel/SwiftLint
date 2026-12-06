@@ -10,6 +10,8 @@ struct StatementAfterOpeningBraceConfiguration: SeverityBasedRuleConfiguration {
     private(set) var checkLoops = true
     @ConfigurationElement(key: "check_functions")
     private(set) var checkFunctions = true
+    @ConfigurationElement(key: "allow_compact_functions")
+    private(set) var allowCompactFunctions = false
     @ConfigurationElement(key: "check_closures")
     private(set) var checkClosures = false
     @ConfigurationElement(key: "allow_compact_guard")

@@ -3599,6 +3599,7 @@ statement_after_opening_brace:
   check_conditionals: true
   check_loops: true
   check_functions: true
+  allow_compact_functions: false
   check_closures: false
   allow_compact_guard: true
   allow_compact_closures: true

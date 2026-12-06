@@ -14,7 +14,9 @@ struct StatementAfterOpeningBraceRule: Rule {
             the line of their opening brace. Function-like bodies include functions, initializers, deinitializers,
             explicit accessors, and implicit getters. Empty blocks are allowed. Conditional, loop, function, and
             closure checks can be configured independently; closures are not checked by default. A compact guard
-            with a single item is allowed by default. Valid Swift requires a guard's else body to exit its scope;
+            with a single item is allowed by default. Set `allow_compact_functions` to allow a single-item function
+            or initializer body when both braces are on the same line. Deinitializers and accessors remain checked.
+            Valid Swift requires a guard's else body to exit its scope;
             this syntactic exception may also allow an invalid guard body while code is being edited.
 
             When closure checks are enabled, a compact single-item closure is allowed by default. A closure with a
@@ -45,6 +47,8 @@ struct StatementAfterOpeningBraceRule: Rule {
             "if condition { work() }".asExample(configuration: ["check_conditionals": false]),
             "for item in items { work(item) }".asExample(configuration: ["check_loops": false]),
             "func work() { action() }".asExample(configuration: ["check_functions": false]),
+            "func work() { action() }".asExample(configuration: ["allow_compact_functions": true]),
+            "struct S { init() { work() } }".asExample(configuration: ["allow_compact_functions": true]),
             "var value: Int { get { 1 } }".asExample(configuration: ["check_functions": false]),
             "guard condition else { return }".asExample(configuration: ["allow_compact_guard": true]),
             "let closure = { work() }".asExample(configuration: ["check_closures": true]),
@@ -77,6 +81,10 @@ struct StatementAfterOpeningBraceRule: Rule {
             "while condition { ↓work() }",
             "repeat { ↓work() } while condition",
             "func work() { ↓action() }",
+            "func work() { ↓action()\n}".asExample(configuration: ["allow_compact_functions": true]),
+            "func work() { ↓action(); finish() }".asExample(configuration: ["allow_compact_functions": true]),
+            "class S { deinit { ↓work() } }".asExample(configuration: ["allow_compact_functions": true]),
+            "var value: Int { ↓1 }".asExample(configuration: ["allow_compact_functions": true]),
             "class S { init() { ↓work() }; deinit { ↓work() } }",
             "var value: Int { ↓1 }",
             "var value: Int { get { ↓1 } }",
@@ -100,22 +108,29 @@ struct StatementAfterOpeningBraceRule: Rule {
 private extension StatementAfterOpeningBraceRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: CodeBlockSyntax) {
-            switch node.parent?.kind {
-            case .ifExpr:
-                guard configuration.checkConditionals,
-                      !isIgnoredConditionalReturn(node) else { return }
-            case .guardStmt:
-                guard configuration.checkConditionals,
-                      !isAllowedCompactGuard(node),
-                      !isIgnoredConditionalReturn(node) else { return }
-            case .forStmt, .whileStmt, .repeatStmt:
-                guard configuration.checkLoops else { return }
-            case .functionDecl, .initializerDecl, .deinitializerDecl, .accessorDecl:
-                guard configuration.checkFunctions else { return }
-            default:
-                return
-            }
+            guard shouldCheck(node) else { return }
             check(firstIn: node.statements, after: node.leftBrace, closing: node.rightBrace)
+        }
+
+        private func shouldCheck(_ node: CodeBlockSyntax) -> Bool {
+            switch node.parent?.kind {
+            case .ifExpr, .guardStmt:
+                return shouldCheckConditional(node)
+            case .forStmt, .whileStmt, .repeatStmt:
+                guard configuration.checkLoops else { return false }
+            case .functionDecl, .initializerDecl:
+                guard configuration.checkFunctions, !isAllowedCompactFunction(node) else { return false }
+            case .deinitializerDecl, .accessorDecl:
+                guard configuration.checkFunctions else { return false }
+            default:
+                return false
+            }
+            return true
+        }
+
+        private func shouldCheckConditional(_ node: CodeBlockSyntax) -> Bool {
+            guard configuration.checkConditionals, !isIgnoredConditionalReturn(node) else { return false }
+            return node.parent?.kind != .guardStmt || !isAllowedCompactGuard(node)
         }
 
         override func visitPost(_ node: AccessorBlockSyntax) {
@@ -145,6 +160,11 @@ private extension StatementAfterOpeningBraceRule {
                 return
             }
             violations.append(token.positionAfterSkippingLeadingTrivia)
+        }
+
+        private func isAllowedCompactFunction(_ node: CodeBlockSyntax) -> Bool {
+            configuration.allowCompactFunctions && node.statements.count == 1 &&
+                sameLine(node.leftBrace, node.rightBrace)
         }
 
         private func isAllowedCompactGuard(_ node: CodeBlockSyntax) -> Bool {
