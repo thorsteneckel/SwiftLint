@@ -851,6 +851,13 @@ opening_brace:
   meta:
     opt-in: false
     correctable: true
+operator_linebreak:
+  severity: warning
+  binary_operator_position: leading
+  assignment_operator_position: trailing
+  meta:
+    opt-in: true
+    correctable: false
 operator_usage_whitespace:
   severity: warning
   lines_look_around: 2
