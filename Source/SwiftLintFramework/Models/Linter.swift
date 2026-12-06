@@ -52,25 +52,30 @@ private func disableOrigins(in file: SwiftLintFile) -> [DisableOriginKey: Disabl
     return origins
 }
 
+private struct DisableRegions {
+    let accounting: [Region]
+    let effective: [Region]
+}
+
 private extension Rule {
-    func superfluousDisableCommandViolations(regions: [Region],
-                                             effectiveRegions: [Region],
+    func superfluousDisableCommandViolations(regions: DisableRegions,
                                              file: SwiftLintFile,
                                              origins: [DisableOriginKey: DisableOrigin],
                                              superfluousDisableCommandRule: SuperfluousDisableCommandRule?,
                                              allViolations: [StyleViolation]) -> [StyleViolation] {
-        guard regions.isNotEmpty, let superfluousDisableCommandRule else {
+        guard regions.accounting.isNotEmpty, let superfluousDisableCommandRule else {
             return []
         }
 
-        let regions = regions.perIdentifierRegions
+        let accountingRegions = regions.accounting.perIdentifierRegions
+        let effectiveRegions = regions.effective
 
         let regionsDisablingSuperfluousDisableRule = effectiveRegions.perIdentifierRegions.filter { region in
             region.isRuleDisabled(superfluousDisableCommandRule)
         }
 
         var superfluousDisableCommandViolations = [StyleViolation]()
-        for region in regions {
+        for region in accountingRegions {
             if regionsDisablingSuperfluousDisableRule.contains(where: { $0.contains(region.start) }) {
                 continue
             }
@@ -115,8 +120,11 @@ private extension Rule {
     }
 
     private func previousDisableIsSuppressed(
-        for identifier: RuleIdentifier, at target: Location, in file: SwiftLintFile,
-        suppressingRegions: [Region], origins: [DisableOriginKey: DisableOrigin]
+        for identifier: RuleIdentifier,
+        at target: Location,
+        in file: SwiftLintFile,
+        suppressingRegions: [Region],
+        origins: [DisableOriginKey: DisableOrigin]
     ) -> Bool {
         guard !suppressingRegions.isEmpty, let line = target.line,
               let origin = origins[DisableOriginKey(identifier: identifier, line: line, character: target.character)],
@@ -233,8 +241,7 @@ private extension Rule {
             restrictingRuleIdentifiers: ruleIdentifiers, includingMaskedDisables: true
         )
         let superfluousDisableCommandViolations = superfluousDisableCommandViolations(
-            regions: accountingRegions,
-            effectiveRegions: regions,
+            regions: DisableRegions(accounting: accountingRegions, effective: regions),
             file: file,
             origins: origins,
             superfluousDisableCommandRule: superfluousDisableCommandRule,
@@ -572,14 +579,8 @@ public struct CollectedLinter {
         let commands = file.commands
         return commands.enumerated().flatMap { index, command -> [StyleViolation] in
             guard command.action == .disable else { return [] }
-            if command.modifier == .previous {
-                let source = Location(file: file.path, line: command.line, character: command.range?.upperBound)
-                if regions.contains(where: {
-                    $0.contains(source) && ($0.disabledRuleIdentifiers.contains(.all) ||
-                        $0.disabledRuleIdentifiers.contains(superfluousRuleIdentifier))
-                }) {
-                    return []
-                }
+            if previousCommandIsSuppressed(command, regions: regions, identifier: superfluousRuleIdentifier) {
+                return []
             }
             let line: Int
             switch command.modifier {
@@ -614,6 +615,17 @@ public struct CollectedLinter {
                     reason: superfluousDisableCommandRule.reason(forNonExistentRule: id.stringRepresentation)
                 )
             }
+        }
+    }
+
+    private func previousCommandIsSuppressed(
+        _ command: Command, regions: [Region], identifier: RuleIdentifier
+    ) -> Bool {
+        guard command.modifier == .previous else { return false }
+        let source = Location(file: file.path, line: command.line, character: command.range?.upperBound)
+        return regions.contains {
+            $0.contains(source) && ($0.disabledRuleIdentifiers.contains(.all) ||
+                $0.disabledRuleIdentifiers.contains(identifier))
         }
     }
 
