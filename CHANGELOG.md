@@ -12,6 +12,11 @@
 
 ### Enhancements
 
+* Add the opt-in `external_public_extension` analyzer rule to review public
+  API added to types owned by other modules.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+  [#725](https://github.com/thorsteneckel/SwiftLint/issues/725)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  

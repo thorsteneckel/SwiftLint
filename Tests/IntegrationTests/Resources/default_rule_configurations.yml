@@ -353,6 +353,13 @@ explicit_type_interface:
   meta:
     opt-in: true
     correctable: false
+external_public_extension:
+  severity: warning
+  allowed_modules: []
+  allowed_owner_modules: []
+  meta:
+    opt-in: true
+    correctable: false
 extension_access_modifier:
   severity: warning
   meta:
