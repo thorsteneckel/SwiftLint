@@ -146,6 +146,14 @@ struct SQLKitExternalAssemblyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SQLKitExternalRawRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SQLKitExternalRawRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SelfBindingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SortedEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SortedEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SortedFirstLastRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SortedFirstLastRule.description)
     }
 }

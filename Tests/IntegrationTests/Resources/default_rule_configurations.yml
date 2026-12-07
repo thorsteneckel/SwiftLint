@@ -1164,6 +1164,13 @@ sqlkit_external_assembly:
   meta:
     opt-in: true
     correctable: false
+sqlkit_external_raw:
+  severity: warning
+  external_source_usrs: []
+  sql_sink_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default

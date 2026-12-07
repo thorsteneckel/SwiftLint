@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `sqlkit_external_raw` analyzer to review configured external
+  raw SQL at SQLKit uses.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `sqlkit_external_assembly` analyzer for configured external
   values assembled into SQLKit raw queries.
   [thorsteneckel](https://github.com/thorsteneckel)
