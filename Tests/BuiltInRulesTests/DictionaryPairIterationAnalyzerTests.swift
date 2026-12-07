@@ -8,7 +8,7 @@ import Testing
 @testable import SwiftLintFramework
 
 @Suite(.rulesRegistered)
-struct PreferDictionaryPairIterationAnalyzerRuleTests {
+struct DictionaryPairIterationAnalyzerTests {
     @Test
     func missingCompilerArgumentsProducesNoViolation() {
         let file = SwiftLintFile(contents: "func f(_ d: [Int: Int]) { for (k, v) in zip(d.keys, d.values) {} }")
@@ -105,16 +105,20 @@ struct PreferDictionaryPairIterationAnalyzerRuleTests {
         let cache = directory.appending(path: "ModuleCache").path
         let compiler = Process()
         compiler.executableURL = URL(filePath: "/usr/bin/xcrun")
-        compiler.arguments = ["swiftc", "-module-cache-path", cache, "-emit-module", "-module-name", "ForeignZip", moduleSource.path,
-                              "-emit-module-path", directory.appending(path: "ForeignZip.swiftmodule").path]
+        compiler.arguments = [
+            "swiftc", "-module-cache-path", cache, "-emit-module", "-module-name", "ForeignZip", moduleSource.path,
+            "-emit-module-path", directory.appending(path: "ForeignZip.swiftmodule").path,
+        ]
         try compiler.run()
         compiler.waitUntilExit()
         try #require(compiler.terminationStatus == 0)
 
         let typechecker = Process()
         typechecker.executableURL = URL(filePath: "/usr/bin/xcrun")
-        typechecker.arguments = ["swiftc", "-typecheck", "-module-cache-path", cache,
-                                 "-I", directory.path, clientSource.path]
+        typechecker.arguments = [
+            "swiftc", "-typecheck", "-module-cache-path", cache,
+            "-I", directory.path, clientSource.path,
+        ]
         try typechecker.run()
         typechecker.waitUntilExit()
         try #require(typechecker.terminationStatus == 0)
