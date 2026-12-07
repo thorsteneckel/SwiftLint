@@ -45,29 +45,24 @@ struct PreferDictionaryPairIterationRule: Rule {
 private extension PreferDictionaryPairIterationRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: ForStmtSyntax) {
-            guard node.pattern.as(TuplePatternSyntax.self)?.elements.count == 2,
-                  let call = node.sequence.as(FunctionCallExprSyntax.self),
-                  call.arguments.count == 2, call.arguments.allSatisfy({ $0.label == nil }),
-                  let keys = call.arguments.first?.expression.dictionaryForView(named: "keys"),
-                  let values = call.arguments.last?.expression.dictionaryForView(named: "values"),
-                  keys.id == values.id, call.isStandardZip else { return }
+            guard let call = node.dictionaryPairZipCandidate, call.isStandardZip else { return }
             violations.append(call.positionAfterSkippingLeadingTrivia)
         }
 
         override func visitPost(_ node: SubscriptCallExprSyntax) {
             guard node.isUnwrappedLookup, let item = node.arguments.onlyElement, item.label == nil,
                   let reference = item.expression.as(DeclReferenceExprSyntax.self),
-                  let key = reference.declaration?.as(IdentifierPatternSyntax.self),
+                  let key = reference.dictionaryIterationDeclaration?.as(IdentifierPatternSyntax.self),
                   let loop = key.parent?.as(ForStmtSyntax.self),
                   let dictionary = loop.sequence.dictionaryForView(named: "keys"),
                   let receiver = node.calledExpression.as(DeclReferenceExprSyntax.self),
-                  receiver.declaration?.id == dictionary.id else { return }
+                  receiver.dictionaryIterationDeclaration?.id == dictionary.id else { return }
             violations.append(node.positionAfterSkippingLeadingTrivia)
         }
     }
 }
 
-private extension FunctionCallExprSyntax {
+extension FunctionCallExprSyntax {
     var isStandardZip: Bool {
         if let member = calledExpression.as(MemberAccessExprSyntax.self),
            member.declName.baseName.text == "zip",
@@ -110,7 +105,7 @@ private extension ExprSyntax {
     func dictionaryForView(named name: String) -> Syntax? {
         guard let member = `as`(MemberAccessExprSyntax.self), member.declName.baseName.text == name,
               let reference = member.base?.as(DeclReferenceExprSyntax.self),
-              let declaration = reference.declaration else { return nil }
+              let declaration = reference.dictionaryIterationDeclaration else { return nil }
         if let parameter = declaration.as(FunctionParameterSyntax.self) {
             return parameter.attributes.isEmpty && parameter.type.is(DictionaryTypeSyntax.self) ? declaration : nil
         }
@@ -126,8 +121,8 @@ private extension ExprSyntax {
     }
 }
 
-private extension DeclReferenceExprSyntax {
-    var declaration: Syntax? {
+extension DeclReferenceExprSyntax {
+    var dictionaryIterationDeclaration: Syntax? {
         guard let identifier = Identifier(baseName) else { return nil }
         for result in lookup(identifier) {
             switch result {
@@ -137,5 +132,17 @@ private extension DeclReferenceExprSyntax {
             }
         }
         return nil
+    }
+}
+
+extension ForStmtSyntax {
+    var dictionaryPairZipCandidate: FunctionCallExprSyntax? {
+        guard pattern.as(TuplePatternSyntax.self)?.elements.count == 2,
+              let call = sequence.as(FunctionCallExprSyntax.self),
+              call.arguments.count == 2, call.arguments.allSatisfy({ $0.label == nil }),
+              let keys = call.arguments.first?.expression.dictionaryForView(named: "keys"),
+              let values = call.arguments.last?.expression.dictionaryForView(named: "values"),
+              keys.id == values.id else { return nil }
+        return call
     }
 }
