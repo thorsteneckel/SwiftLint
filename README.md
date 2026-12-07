@@ -683,6 +683,15 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `vapor_error_disclosure` analyzer reviews direct reflected-error
+responses in Vapor `ErrorMiddleware` registrations. Configure both
+`production_registration_usrs` and `error_parameter_usrs` explicitly. Both
+lists default to empty. A configured registration is a project assertion about
+production relevance. The rule inspects a single direct registration and response.
+It does not prove that the function is called, the middleware handles a request,
+or its effective order. Conditional and indirect flows remain unverified. No
+automatic correction is provided.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

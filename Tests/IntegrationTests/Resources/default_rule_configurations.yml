@@ -1401,6 +1401,13 @@ valid_ibinspectable:
   meta:
     opt-in: false
     correctable: false
+vapor_error_disclosure:
+  severity: warning
+  production_registration_usrs: []
+  error_parameter_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 variable_shadowing:
   severity: warning
   ignore_parameters: true
