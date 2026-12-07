@@ -714,6 +714,13 @@ not infer contracts from names, inspect wrapper implementations or validate
 input digits, signs, or prefixes. All lists default to empty. Conflicting
 entries are ignored. Compiler arguments are required. No correction is offered.
 
+The `explicit_parsing_radix` analyzer checks dynamic inputs under a configured
+parameter contract. [PR #387](https://github.com/thorsteneckel/SwiftLint/pull/387)
+addresses constant parsing expressions, while
+[PR #491](https://github.com/thorsteneckel/SwiftLint/pull/491) addresses integer
+formatting. A wrapper that already selects a base is outside the direct call
+being reviewed. This rule does not follow wrappers or infer a format from names.
+
 For `colon`, set `strict_switch_case_spacing: true` to require exactly one
 space after a `case` or `default` colon when its first statement is on the same
 line. This option defaults to `false` and applies even when

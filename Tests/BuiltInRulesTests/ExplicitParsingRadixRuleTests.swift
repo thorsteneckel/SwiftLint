@@ -1,9 +1,9 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
-import TestHelpers
 import SwiftParser
 import SwiftSyntax
+import TestHelpers
 import Testing
 
 @testable import SwiftLintBuiltInRules
@@ -26,15 +26,20 @@ struct ExplicitParsingRadixRuleTests {
     }
 
     @Test(arguments: [
-        "parseHex(text)", "Int(\"123\")", "Int(\"-ff\", radix: 16)",
-        "Int(\"0xff\", radix: 16)", "Int(\"xyz\", radix: 16)",
-        "Int(text, radix: base)", "Int(text.trimmingCharacters(in: spaces), radix: 16)",
+        "parseHex(text)",
+        "Int(\"123\")",
+        "Int(\"-ff\", radix: 16)",
+        "Int(\"0xff\", radix: 16)",
+        "Int(\"xyz\", radix: 16)",
+        "Int(text, radix: base)",
+        "Int(text.trimmingCharacters(in: spaces), radix: 16)",
     ])
     func ignoresUnconfiguredOrIndirectInputs(source: String) {
         let visitor = ParsingRadixVisitor(viewMode: .sourceAccurate)
         visitor.walk(Parser.parse(source: source))
         #expect(visitor.candidates.isEmpty)
     }
+
     @Test
     func checksRealStandardLibraryOverloads() throws {
         let source = """
@@ -45,6 +50,8 @@ struct ExplicitParsingRadixRuleTests {
                 _ = Swift.Int(text, radix: 0x10)
                 _ = Int(substring)
             }
+            func parseHex(_ wrapped: String) -> Int? { Int(wrapped, radix: 16) }
+            func useWrapper(_ text: String) -> Int? { parseHex(text) }
             """
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".swift")
         defer { try? FileManager.default.removeItem(at: url) }
@@ -57,8 +64,13 @@ struct ExplicitParsingRadixRuleTests {
             file: url.path, offset: ByteCount(byteOffset), arguments: arguments
         ).sendIfNotDisabled()
         let usr = try #require(response["key.usr"] as? String)
+        let wrappedRange = try #require(source.range(of: "wrapped: String"))
+        let wrappedResponse = try Request.cursorInfoWithoutSymbolGraph(
+            file: url.path, offset: ByteCount(source[..<wrappedRange.lowerBound].utf8.count), arguments: arguments
+        ).sendIfNotDisabled()
+        let wrappedUSR = try #require(wrappedResponse["key.usr"] as? String)
         var rule = ExplicitParsingRadixRule()
-        try rule.configuration.apply(configuration: ["hexadecimal_parameter_usrs": [usr]])
+        try rule.configuration.apply(configuration: ["hexadecimal_parameter_usrs": [usr, wrappedUSR]])
         let findings = rule.validate(file: file, compilerArguments: arguments)
         #expect(findings.count == 2)
         #expect(findings.map(\.location.line) == [2, 4])
@@ -74,8 +86,10 @@ struct ExplicitParsingRadixRuleTests {
         try octalRule.configuration.apply(configuration: ["octal_parameter_usrs": [usr]])
         #expect(octalRule.validate(file: file, compilerArguments: arguments).map(\.location.line) == [2, 3, 5])
         var conflictingRule = ExplicitParsingRadixRule()
-        try conflictingRule.configuration.apply(configuration: ["octal_parameter_usrs": [usr],
-                                                               "hexadecimal_parameter_usrs": [usr]])
+        try conflictingRule.configuration.apply(configuration: [
+            "octal_parameter_usrs": [usr],
+            "hexadecimal_parameter_usrs": [usr],
+        ])
         #expect(conflictingRule.validate(file: file, compilerArguments: arguments).isEmpty)
     }
 
@@ -107,5 +121,4 @@ struct ExplicitParsingRadixRuleTests {
         try rule.configuration.apply(configuration: ["hexadecimal_parameter_usrs": [usr]])
         #expect(rule.validate(file: file, compilerArguments: [url.path]).isEmpty)
     }
-
 }
