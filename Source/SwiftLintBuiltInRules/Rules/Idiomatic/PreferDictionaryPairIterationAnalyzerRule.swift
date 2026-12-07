@@ -3,7 +3,7 @@ import SourceKittenFramework
 import SwiftLintCore
 import SwiftSyntax
 
-// Lint and analyze run independently, so each rule reports its own supported calls.
+// Lint and analyze can run independently, so each rule reports its own supported calls.
 // Keep the analyzer's registered type name aligned with the existing rule.
 // swiftlint:disable:next type_name
 struct PreferDictionaryPairIterationAnalyzerRule: AnalyzerRule {
@@ -15,7 +15,7 @@ struct PreferDictionaryPairIterationAnalyzerRule: AnalyzerRule {
         description: "Resolve implicit Swift.zip calls when preferring dictionary pair iteration",
         rationale: """
             Resolves Swift.zip with compiler information independently of the syntax-only rule.
-            Running lint and analyze separately may report the same qualified or explicitly imported call twice.
+            Separate lint and analyze runs may report the same qualified or explicitly imported call twice.
             """,
         kind: .idiomatic,
         nonTriggeringExamples: #examples([
@@ -40,6 +40,7 @@ struct PreferDictionaryPairIterationAnalyzerRule: AnalyzerRule {
             "func other() { let zip = 1; print(zip) }\nfunc f(_ d: [Int: Int]) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
             "func f() { let d = [1: 2]; for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: Dictionary<Int, Int?>) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v as Any) } }",
+            "func f(_ d: Dictionary<Int, Int>) { for (k, v) in Swift.↓zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: [Int: Int]) { let copy = d; for (k, v) in ↓zip(copy.keys, copy.values) { print(k, v) } }",
         ]),
         requiresFileOnDisk: true

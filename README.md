@@ -818,6 +818,29 @@ only when every URL passed to it is suitable for disclosure. The analyzer cannot
 verify that contract or prove URL stability. These are static findings; runtime
 diagnostic behavior and all SDK versions have not been independently verified.
 
+The `prefer_dictionary_pair_iteration_analyzer` rule uses compiler information
+to resolve `zip`. Independent lint and analyze commands may report the same
+call. A SwiftLintFramework client can explicitly combine its configured lint
+and analyzer rules for one file:
+
+```swift
+let result = try DictionaryPairIterationCombined.validate(
+    file: file, configuration: configuration,
+    compilerArguments: compilerArguments, baseline: baseline
+)
+let findings = result.violations
+```
+
+The file must be readable on disk and compiler arguments must be supplied. The
+API throws when its before-and-after checks detect a changed file, compiler
+arguments are absent, or both strict and lenient are configured. Callers must
+avoid changing the file during validation. It applies configured severity and
+the supplied baseline before joining matching dictionary iteration findings.
+`result.unfiltered` contains the severity-adjusted findings before baseline
+filtering and coalescing for clients that write baselines. This API does not
+change the separate CLI commands or use the persistent linter cache. Clients
+must register and enable the desired rules in their configuration.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

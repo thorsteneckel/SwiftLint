@@ -341,6 +341,17 @@ public struct Linter {
                 configuration: Configuration = Configuration.default,
                 cache: LinterCache? = nil,
                 compilerArguments: [String] = []) {
+        self.init(file: file, configuration: configuration, cache: cache, compilerArguments: compilerArguments,
+                  includeSyntaxRules: false)
+    }
+
+    package init(
+        file: SwiftLintFile,
+        configuration: Configuration,
+        cache: LinterCache? = nil,
+        compilerArguments: [String],
+        includeSyntaxRules: Bool
+    ) {
         self.file = file
         self.cache = cache
         self.configuration = configuration
@@ -350,7 +361,7 @@ public struct Linter {
             if compilerArguments.isEmpty {
                 return !(rule is any AnalyzerRule)
             }
-            return rule is any AnalyzerRule || rule is SuperfluousDisableCommandRule
+            return includeSyntaxRules || rule is any AnalyzerRule || rule is SuperfluousDisableCommandRule
         }
         self.rules = rules
         self.isCollecting = rules.contains(where: { $0 is any AnyCollectingRule })
