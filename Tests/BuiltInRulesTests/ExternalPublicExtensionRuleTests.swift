@@ -14,13 +14,8 @@ struct ExternalPublicExtensionRuleTests {
     }
 
     #if os(macOS)
-    @Test(.temporaryDirectory, .sourceKitRequestsWithoutRule)
-    func externalModuleAccessAndAliases() throws {
-        let directory = URL.cwd
-        let module = directory.appending(path: "ForeignKit.swift")
-        let client = directory.appending(path: "Client.swift")
-        let cache = directory.appending(path: "ModuleCache").path
-        try """
+    private var foreignFixture: String {
+        """
             public struct External { public init() {} }
             internal struct Hidden {}
             @_spi(Secret) public struct SecretType {}
@@ -30,8 +25,11 @@ struct ExternalPublicExtensionRuleTests {
             public typealias Specialized = Box<Int>
             public typealias ForeignAlias = External
             public protocol ForeignProtocol {}
-            """.write(to: module, atomically: true, encoding: .utf8)
-        let source = """
+            """
+    }
+
+    private var clientFixture: String {
+        """
             @_spi(Secret) @testable import ForeignKit
             public struct Local {}
             public protocol LocalProtocol {}
@@ -60,6 +58,16 @@ struct ExternalPublicExtensionRuleTests {
             public protocol WitnessProtocol { func witness() }
             extension ForeignKit.External: WitnessProtocol { public func witness() {} }
             """
+    }
+
+    @Test(.temporaryDirectory, .sourceKitRequestsWithoutRule)
+    func externalModuleAccessAndAliases() throws {
+        let directory = URL.cwd
+        let module = directory.appending(path: "ForeignKit.swift")
+        let client = directory.appending(path: "Client.swift")
+        let cache = directory.appending(path: "ModuleCache").path
+        try foreignFixture.write(to: module, atomically: true, encoding: .utf8)
+        let source = clientFixture
         try source.write(to: client, atomically: true, encoding: .utf8)
         func runCompiler(_ arguments: [String]) throws {
             let process = Process()
@@ -69,9 +77,13 @@ struct ExternalPublicExtensionRuleTests {
             process.waitUntilExit()
             try #require(process.terminationStatus == 0)
         }
-        try runCompiler(["-enable-testing", "-emit-module", "-module-name", "ForeignKit", module.path,
-                         "-emit-module-path", directory.appending(path: "ForeignKit.swiftmodule").path])
-        try runCompiler(["-typecheck", "-D", "REVIEW_ENABLED", "-module-name", "Client", "-I", directory.path, client.path])
+        try runCompiler([
+            "-enable-testing", "-emit-module", "-module-name", "ForeignKit", module.path,
+            "-emit-module-path", directory.appending(path: "ForeignKit.swiftmodule").path,
+        ])
+        try runCompiler([
+            "-typecheck", "-D", "REVIEW_ENABLED", "-module-name", "Client", "-I", directory.path, client.path,
+        ])
         let sdk = Process()
         let sdkOutput = Pipe()
         sdk.executableURL = URL(filePath: "/usr/bin/xcrun")
@@ -81,10 +93,13 @@ struct ExternalPublicExtensionRuleTests {
         let sdkData = sdkOutput.fileHandleForReading.readDataToEndOfFile()
         sdk.waitUntilExit()
         try #require(sdk.terminationStatus == 0)
-        let sdkPath = try #require(String(data: sdkData, encoding: .utf8)).trimmingCharacters(in: .whitespacesAndNewlines)
+        let sdkPath = try #require(String(data: sdkData, encoding: .utf8))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
         let file = try #require(SwiftLintFile(path: client, isTestFile: true))
-        let arguments = ["-D", "REVIEW_ENABLED", "-module-name", "Client", "-sdk", sdkPath,
-                         "-module-cache-path", cache, "-I", directory.path, client.path]
+        let arguments = [
+            "-D", "REVIEW_ENABLED", "-module-name", "Client", "-sdk", sdkPath,
+            "-module-cache-path", cache, "-I", directory.path, client.path,
+        ]
         let violations = ExternalPublicExtensionRule().validate(file: file, compilerArguments: arguments)
         let witness = try #require(source.range(of: "public func witness()"))
         let witnessLine = source[..<witness.lowerBound].filter { $0 == "\n" }.count + 1

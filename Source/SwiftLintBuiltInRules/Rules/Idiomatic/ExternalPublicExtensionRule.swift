@@ -77,8 +77,10 @@ struct ExternalPublicExtensionRule: AnalyzerRule {
                   let isSPI = match["key.is_spi"], isSPI.isEqualTo(false) else { return nil }
             return match["key.modulename"] as? String
         }
-        guard ["source.lang.swift.ref.struct", "source.lang.swift.ref.class", "source.lang.swift.ref.enum",
-               "source.lang.swift.ref.protocol"].contains(kind), isPublicSymbol(info) else { return nil }
+        guard [
+            "source.lang.swift.ref.struct", "source.lang.swift.ref.class", "source.lang.swift.ref.enum",
+            "source.lang.swift.ref.protocol",
+        ].contains(kind), isPublicSymbol(info) else { return nil }
         return info["key.modulename"] as? String
     }
     private static func isPublicSymbol(_ info: [String: any SourceKitRepresentable]) -> Bool {
@@ -107,8 +109,9 @@ private final class ExtensionVisitor: SyntaxVisitor {
     var candidates: [Candidate] = []
 
     override func visitPost(_ node: ExtensionDeclSyntax) {
-        guard !node.attributes.contains(where: { $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription == "_spi" })
-        else { return }
+        guard !node.attributes.contains(where: {
+            $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription == "_spi"
+        }) else { return }
         let typePosition: AbsolutePosition
         if let identifier = node.extendedType.as(IdentifierTypeSyntax.self) {
             typePosition = identifier.name.positionAfterSkippingLeadingTrivia
@@ -124,25 +127,30 @@ private final class ExtensionVisitor: SyntaxVisitor {
             let access = modifiers.accessLevelModifier(setter: false)?.name.tokenKind
             guard access == .keyword(.public) || access == .keyword(.open) ||
                     (access == nil && extensionAccess == .keyword(.public)) else { return nil }
-            let token: TokenSyntax?
-            if let named = decl.asProtocol((any NamedDeclSyntax).self) {
-                token = named.name
-            } else if let variable = decl.as(VariableDeclSyntax.self),
-                      variable.bindings.count == 1 {
-                token = variable.bindings.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier
-            } else if let initializer = decl.as(InitializerDeclSyntax.self) {
-                token = initializer.initKeyword
-            } else if let subscriptDecl = decl.as(SubscriptDeclSyntax.self) {
-                token = subscriptDecl.subscriptKeyword
-            } else {
-                token = nil
-            }
+            let token = declarationToken(decl)
             guard let token else { return nil }
             return Member(position: decl.positionAfterSkippingLeadingTrivia,
                           symbolPosition: token.positionAfterSkippingLeadingTrivia)
         }
         if !members.isEmpty { candidates.append(Candidate(typePosition: typePosition, members: members)) }
     }
+    private func declarationToken(_ decl: DeclSyntax) -> TokenSyntax? {
+        let token: TokenSyntax?
+        if let named = decl.asProtocol((any NamedDeclSyntax).self) {
+            token = named.name
+        } else if let variable = decl.as(VariableDeclSyntax.self),
+                  variable.bindings.count == 1 {
+            token = variable.bindings.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier
+        } else if let initializer = decl.as(InitializerDeclSyntax.self) {
+            token = initializer.initKeyword
+        } else if let subscriptDecl = decl.as(SubscriptDeclSyntax.self) {
+            token = subscriptDecl.subscriptKeyword
+        } else {
+            token = nil
+        }
+        return token
+    }
+
     private func declarations(in members: MemberBlockItemListSyntax) -> [DeclSyntax] {
         members.flatMap { member in
             guard let conditional = member.decl.as(IfConfigDeclSyntax.self) else { return [member.decl] }
