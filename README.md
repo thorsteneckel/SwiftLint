@@ -683,6 +683,14 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `tree_sitter_query_evidence` analyzer consumes a project-controlled
+`evidence_path` produced by a separately run pinned validator. Configure the
+grammar and runtime revisions, ABI, and exact initializer and factory USRs.
+The mapping from factory to grammar is a project assertion. SwiftLint reads the
+evidence as data and does not launch the validator. Missing or unmatched
+records are unverified. Only direct single-line literal queries are checked.
+See the [validator contract](Documentation/Proposals/tree-sitter-query-validation.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
