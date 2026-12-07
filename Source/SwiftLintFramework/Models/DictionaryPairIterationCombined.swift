@@ -22,8 +22,9 @@ public enum DictionaryPairIterationCombined {
         guard let path = file.path, let before = try? String(contentsOf: path, encoding: .utf8),
               before == file.contents else { throw Failure.unreadableOrChangedFile }
         let storage = RuleStorage()
-        let findings = Linter(file: file, configuration: configuration, compilerArguments: compilerArguments,
-                              includeSyntaxRules: true).collect(into: storage).styleViolations(using: storage)
+        let linter = Linter(file: file, configuration: configuration, compilerArguments: compilerArguments,
+                            includeSyntaxRules: true).collect(into: storage)
+        let findings = linter.styleViolations(using: storage)
         guard let after = try? String(contentsOf: path, encoding: .utf8), before == after else {
             throw Failure.unreadableOrChangedFile
         }
@@ -36,7 +37,8 @@ public enum DictionaryPairIterationCombined {
             }
             return finding
         }
-        let filtered = baseline?.filter(unfiltered) ?? unfiltered
+        let baselineFiltered = baseline?.filter(unfiltered) ?? unfiltered
+        let filtered = linter.deduplicateSQLKitViolations(baselineFiltered)
         let pairs = DictionaryPairIterationLocations.pairs(in: file)
         let result = filtered.filter { candidate in
             if candidate.ruleIdentifier == "prefer_dictionary_pair_iteration" {
