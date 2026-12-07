@@ -98,6 +98,14 @@ struct PreferDateNowRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct PreferDictionaryPairIterationAnalyzerRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PreferDictionaryPairIterationAnalyzerRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PreferDictionaryPairIterationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferSelfInStaticReferencesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferSelfInStaticReferencesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferSelfTypeOverTypeOfSelfRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferSelfTypeOverTypeOfSelfRule.description)
     }
 }

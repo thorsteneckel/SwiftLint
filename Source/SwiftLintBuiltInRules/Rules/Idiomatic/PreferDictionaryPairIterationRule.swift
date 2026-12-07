@@ -45,12 +45,7 @@ struct PreferDictionaryPairIterationRule: Rule {
 private extension PreferDictionaryPairIterationRule {
     final class Visitor: ViolationsSyntaxVisitor<ConfigurationType> {
         override func visitPost(_ node: ForStmtSyntax) {
-            guard node.pattern.as(TuplePatternSyntax.self)?.elements.count == 2,
-                  let call = node.sequence.as(FunctionCallExprSyntax.self),
-                  call.arguments.count == 2, call.arguments.allSatisfy({ $0.label == nil }),
-                  let keys = call.arguments.first?.expression.dictionaryForView(named: "keys"),
-                  let values = call.arguments.last?.expression.dictionaryForView(named: "values"),
-                  keys.id == values.id, call.isStandardZip else { return }
+            guard let call = node.dictionaryPairZipCandidate, call.isStandardZip else { return }
             violations.append(call.positionAfterSkippingLeadingTrivia)
         }
 
@@ -67,7 +62,7 @@ private extension PreferDictionaryPairIterationRule {
     }
 }
 
-private extension FunctionCallExprSyntax {
+extension FunctionCallExprSyntax {
     var isStandardZip: Bool {
         if let member = calledExpression.as(MemberAccessExprSyntax.self),
            member.declName.baseName.text == "zip",
@@ -128,7 +123,7 @@ private extension ExprSyntax {
     }
 }
 
-private extension DeclReferenceExprSyntax {
+extension DeclReferenceExprSyntax {
     var declaration: Syntax? {
         guard let identifier = Identifier(baseName) else { return nil }
         for result in lookup(identifier) {
@@ -139,5 +134,17 @@ private extension DeclReferenceExprSyntax {
             }
         }
         return nil
+    }
+}
+
+extension ForStmtSyntax {
+    var dictionaryPairZipCandidate: FunctionCallExprSyntax? {
+        guard pattern.as(TuplePatternSyntax.self)?.elements.count == 2,
+              let call = sequence.as(FunctionCallExprSyntax.self),
+              call.arguments.count == 2, call.arguments.allSatisfy({ $0.label == nil }),
+              let keys = call.arguments.first?.expression.dictionaryForView(named: "keys"),
+              let values = call.arguments.last?.expression.dictionaryForView(named: "values"),
+              keys.id == values.id else { return nil }
+        return call
     }
 }

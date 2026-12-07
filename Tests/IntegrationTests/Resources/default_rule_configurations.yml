@@ -2698,6 +2698,11 @@ prefer_dictionary_pair_iteration:
   meta:
     opt-in: true
     correctable: false
+prefer_dictionary_pair_iteration_analyzer:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 prefer_else_if:
   severity: warning
   meta:

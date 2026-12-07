@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PublicAPIEdgeUnderscoreRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PublicAPIEdgeUnderscoreRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PublicDefaultLiteralLengthRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantFloatingPointRoundingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantFloatingPointRoundingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantFullArraySliceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantFullArraySliceRule.description)
     }
 }
