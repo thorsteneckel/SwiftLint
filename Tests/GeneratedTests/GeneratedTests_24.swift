@@ -146,6 +146,14 @@ struct RequiredImportsRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ResolvedPackageEvidenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ResolvedPackageEvidenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedAPIMemberRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedImportsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedKVCKeyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedKVCKeyRule.description)
     }
 }

@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add an opt-in `resolved_package_evidence` analyzer for configured package
+  version evidence and explicitly unverified imports.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `tree_sitter_query_evidence` analyzer and a separate pinned
   validator for reviewing configured Tree-sitter queries.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct TrailingCommaRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TrailingCommaRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrailingCommentSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UncheckedProcessOutcomeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UncheckedProcessOutcomeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UncheckedRecordChunksRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UncheckedRecordChunksRule.description)
     }
 }

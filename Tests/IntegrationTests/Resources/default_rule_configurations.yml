@@ -3266,6 +3266,29 @@ required_imports:
   meta:
     opt-in: true
     correctable: false
+resolved_package_evidence:
+  severity: warning
+  module: ""
+  file: ""
+  target: ""
+  context: ""
+  lockfile: ""
+  sha256: ""
+  identity: ""
+  location: ""
+  advisory: ""
+  lower: ""
+  upper: ""
+  exception_advisory: ""
+  exception_context: ""
+  exception_file: ""
+  exception_target: ""
+  exception_module: ""
+  exception_identity: ""
+  exception_location: ""
+  meta:
+    opt-in: true
+    correctable: false
 restricted_api_member:
   severity: warning
   members: {}

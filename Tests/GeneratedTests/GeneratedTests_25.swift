@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedKVCKeyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedKVCKeyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedLocalVariableNamesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SharedTestDateProviderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SharedTestDateProviderRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShippingDebugTrapRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShippingDebugTrapRule.description)
     }
 }

@@ -597,6 +597,7 @@ public let builtInRules: [any Rule.Type] = [
     RequiredEnumCaseRule.self,
     RequiredEnvironmentValueRule.self,
     RequiredImportsRule.self,
+    ResolvedPackageEvidenceRule.self,
     RestrictedAPIMemberRule.self,
     RestrictedCatchScopeRule.self,
     RestrictedControlFlowLabelsRule.self,

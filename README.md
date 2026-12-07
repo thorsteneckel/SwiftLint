@@ -727,6 +727,20 @@ evidence as data and does not launch the validator. Missing or unmatched
 records are unverified. Only direct single-line literal queries are checked.
 See the [validator contract](Documentation/Proposals/tree-sitter-query-validation.md).
 
+A scoped `resolved_package_evidence` exception requires explicit
+`exception_advisory`, `exception_context`, `exception_file`, `exception_target`,
+`exception_module`, `exception_identity`, and `exception_location` values. All
+must match the configured affected case exactly. An exception never suppresses
+unverified evidence.
+
+The opt-in `resolved_package_evidence` analyzer checks one configured import in
+one absolute `file`. Set `module`, `target`, `context`, `lockfile`, `sha256`,
+`identity`, `location`, `advisory`, `lower`, and `upper` for that build. The
+package mapping and advisory range are project assertions, not a discovered
+module graph. Missing or ambiguous evidence is reported as unverified. Only
+supported remote source-control pins are assessed. See the
+[configuration and limitations](Documentation/ResolvedPackageEvidence.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
