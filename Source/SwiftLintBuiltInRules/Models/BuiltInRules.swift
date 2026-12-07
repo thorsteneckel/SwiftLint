@@ -98,6 +98,7 @@ public let builtInRules: [any Rule.Type] = [
     InvalidSwiftLintCommandRule.self,
     InvisibleCharacterRule.self,
     IsDisjointRule.self,
+    JavaScriptSourceURLRule.self,
     JoinedDefaultParameterRule.self,
     LargeTupleRule.self,
     LastWhereRule.self,
