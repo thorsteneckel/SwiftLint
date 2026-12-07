@@ -1,9 +1,9 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
-import TestHelpers
 import SwiftParser
 import SwiftSyntax
+import TestHelpers
 import Testing
 
 @testable import SwiftLintBuiltInRules
@@ -74,8 +74,10 @@ struct ExplicitParsingRadixRuleTests {
         try octalRule.configuration.apply(configuration: ["octal_parameter_usrs": [usr]])
         #expect(octalRule.validate(file: file, compilerArguments: arguments).map(\.location.line) == [2, 3, 5])
         var conflictingRule = ExplicitParsingRadixRule()
-        try conflictingRule.configuration.apply(configuration: ["octal_parameter_usrs": [usr],
-                                                               "hexadecimal_parameter_usrs": [usr]])
+        try conflictingRule.configuration.apply(configuration: [
+            "octal_parameter_usrs": [usr],
+            "hexadecimal_parameter_usrs": [usr],
+        ])
         #expect(conflictingRule.validate(file: file, compilerArguments: arguments).isEmpty)
     }
 
@@ -107,5 +109,4 @@ struct ExplicitParsingRadixRuleTests {
         try rule.configuration.apply(configuration: ["hexadecimal_parameter_usrs": [usr]])
         #expect(rule.validate(file: file, compilerArguments: [url.path]).isEmpty)
     }
-
 }

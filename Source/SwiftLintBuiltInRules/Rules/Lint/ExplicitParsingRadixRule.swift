@@ -67,6 +67,7 @@ final class ParsingRadixVisitor: SyntaxVisitor {
         let radix: Int
         let explicitRadix: Bool
     }
+
     private(set) var candidates: [Candidate] = []
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
