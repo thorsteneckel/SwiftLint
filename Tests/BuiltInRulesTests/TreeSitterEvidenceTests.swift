@@ -61,6 +61,26 @@ struct TreeSitterEvidenceTests {
     }
 
     @Test
+    func duplicateAlternativesRequireCompleteSimpleQuery() {
+        func duplicate(_ query: String) -> Int? {
+            TreeSitterDuplicateAlternatives.firstDuplicateOffset(in: Data(query.utf8))
+        }
+        #expect(duplicate("[(object) (object)]") == 10)
+        #expect(duplicate("[(object) (array) (object)]") == 18)
+        #expect(duplicate("[(object) (array)]") == nil)
+        #expect(duplicate("[(object) @value (object) @value]") == 17)
+        #expect(duplicate("[(object) @left (object) @right]") == nil)
+        #expect(duplicate("[(object) @value (object)]") == nil)
+        #expect(duplicate("[(object) @value (array) @value]") == nil)
+        #expect(duplicate("[(object) @value (#eq? @value \"x\") (object) @value]") == nil)
+        #expect(duplicate("[(object) @value (object) @value] (#eq? @value \"x\")") == nil)
+        #expect(duplicate("[(object) (object)] @value") == nil)
+        #expect(duplicate("[(object) (object)] (#eq? @value \"x\")") == nil)
+        #expect(duplicate("[(object) (object name: (string))]") == nil)
+        #expect(duplicate("[(object) (object)") == nil)
+    }
+
+    @Test
     func exactBytesAndGrammar() {
         let query = Data("(missing_node)".utf8)
         let entry = TreeSitterEvidence.Entry(

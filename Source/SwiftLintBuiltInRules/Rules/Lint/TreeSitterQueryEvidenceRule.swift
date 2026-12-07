@@ -18,7 +18,9 @@ struct TreeSitterQueryEvidenceRule: AnalyzerRule {
             ambiguous or malformed evidence is unverified. Only direct Query(language: Language(language:
             factory()), data: Data("...".utf8)) calls with resolved configured declarations and single-line literal
             query strings are checked. Normal and raw string escapes are mapped to Swift source bytes. Interpolation,
-            multiline literals, dynamic language values and alternative query analysis remain unverified.
+            multiline literals and dynamic language values remain unverified. For valid evidence, a complete
+            alternation of simple named nodes with identical optional simple captures is checked for duplicates.
+            Predicates are excluded.
             """,
         kind: .lint,
         nonTriggeringExamples: [],
@@ -26,6 +28,8 @@ struct TreeSitterQueryEvidenceRule: AnalyzerRule {
         requiresFileOnDisk: true
     )
 
+    // Keep evidence verification and the two diagnostic paths together.
+    // swiftlint:disable:next function_body_length
     func validate(file: SwiftLintFile, compilerArguments: [String]) -> [StyleViolation] {
         guard let path = file.path else { return [] }
         guard !compilerArguments.isEmpty else {
@@ -73,7 +77,13 @@ struct TreeSitterQueryEvidenceRule: AnalyzerRule {
             let offset: Int
             switch result {
             case let .invalidNode(value), let .invalidField(value): offset = value
-            case .valid: return nil
+            case .valid:
+                guard let duplicate = TreeSitterDuplicateAlternatives.firstDuplicateOffset(in: candidate.literal.data),
+                      candidate.literal.sourceOffsets.indices.contains(duplicate) else { return nil }
+                return StyleViolation(ruleDescription: Self.description, severity: configuration.severity,
+                                      location: Location(file: file, byteOffset: ByteCount(
+                                        candidate.sourceStart + candidate.literal.sourceOffsets[duplicate]
+                                      )), reason: "Review duplicate Tree-sitter query alternative")
             case .unverified:
                 Issue.genericWarning(
                     "tree_sitter_query_evidence: no matching unambiguous record; query unverified"
