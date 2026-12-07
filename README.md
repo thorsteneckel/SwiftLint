@@ -683,6 +683,20 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+A scoped `resolved_package_evidence` exception requires explicit
+`exception_advisory`, `exception_context`, `exception_file`, `exception_target`,
+`exception_module`, `exception_identity`, and `exception_location` values. All
+must match the configured affected case exactly. An exception never suppresses
+unverified evidence.
+
+The opt-in `resolved_package_evidence` analyzer checks one configured import in
+one absolute `file`. Set `module`, `target`, `context`, `lockfile`, `sha256`,
+`identity`, `location`, `advisory`, `lower`, and `upper` for that build. The
+package mapping and advisory range are project assertions, not a discovered
+module graph. Missing or ambiguous evidence is reported as unverified. Only
+supported remote source-control pins are assessed. See the
+[configuration and limitations](Documentation/ResolvedPackageEvidence.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
