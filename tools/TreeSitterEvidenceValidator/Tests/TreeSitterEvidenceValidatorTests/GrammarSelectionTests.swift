@@ -46,6 +46,6 @@ final class GrammarSelectionTests: XCTestCase {
         let grammar = try LoadedGrammar(nil)
         XCTAssertEqual(grammar.name, "tree-sitter-json")
         XCTAssertGreaterThanOrEqual(ts_language_abi_version(grammar.language),
-                                    TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION)
+                                    UInt32(TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION))
     }
 }
