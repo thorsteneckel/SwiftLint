@@ -8,4 +8,8 @@ struct ExternalYamsConstructorConfiguration: SeverityBasedRuleConfiguration {
     private(set) var externalSourceUSRs: Set<String> = []
     @ConfigurationElement(key: "effectful_constructor_usrs")
     private(set) var effectfulConstructorUSRs: Set<String> = []
+    @ConfigurationElement(key: "effect_sink_usrs")
+    private(set) var effectSinkUSRs: Set<String> = []
+    @ConfigurationElement(key: "effectful_tags")
+    private(set) var effectfulTags: Set<String> = []
 }
