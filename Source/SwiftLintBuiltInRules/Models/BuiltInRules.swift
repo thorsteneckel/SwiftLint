@@ -711,6 +711,7 @@ public let builtInRules: [any Rule.Type] = [
     TrailingWhitespaceRule.self,
     TransportDateFormatterTimeZoneRule.self,
     TransportUTCTimeZoneRule.self,
+    TreeSitterQueryEvidenceRule.self,
     TrivialPrivateAccessorMethodsRule.self,
     TupleMapForwardingRule.self,
     TypeBodyLengthRule.self,

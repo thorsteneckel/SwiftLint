@@ -58,6 +58,14 @@ struct TransportUTCTimeZoneRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct TreeSitterQueryEvidenceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(TreeSitterQueryEvidenceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct TrivialPrivateAccessorMethodsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UncheckedRecordChunksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UncheckedRecordChunksRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnclosedLocalFileHandleRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnclosedLocalFileHandleRule.description)
     }
 }

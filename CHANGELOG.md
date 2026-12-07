@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `tree_sitter_query_evidence` analyzer and a separate pinned
+  validator for reviewing configured Tree-sitter queries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_yams_constructor` analyzer for configured external
   YAML sources and effectful Yams constructor factories.  
   [thorsteneckel](https://github.com/thorsteneckel)

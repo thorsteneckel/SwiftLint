@@ -719,6 +719,14 @@ space after a `case` or `default` colon when its first statement is on the same
 line. This option defaults to `false` and applies even when
 `flexible_right_spacing` is enabled. Comments and line breaks are left alone.
 
+The opt-in `tree_sitter_query_evidence` analyzer consumes a project-controlled
+`evidence_path` produced by a separately run pinned validator. Configure the
+grammar and runtime revisions, ABI, and exact initializer and factory USRs.
+The mapping from factory to grammar is a project assertion. SwiftLint reads the
+evidence as data and does not launch the validator. Missing or unmatched
+records are unverified. Only direct single-line literal queries are checked.
+See the [validator contract](Documentation/Proposals/tree-sitter-query-validation.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

@@ -3939,6 +3939,20 @@ transport_utc_time_zone:
   meta:
     opt-in: true
     correctable: false
+tree_sitter_query_evidence:
+  severity: warning
+  evidence_path: ""
+  grammar: ""
+  grammar_revision: ""
+  runtime_revision: ""
+  grammar_abi: 0
+  query_initializer_usr: ""
+  language_initializer_usr: ""
+  grammar_factory_usr: ""
+  data_initializer_usr: ""
+  meta:
+    opt-in: true
+    correctable: false
 trivial_private_accessor_methods:
   severity: warning
   meta:
