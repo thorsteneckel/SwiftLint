@@ -138,6 +138,7 @@ struct ColonRuleTests {
 
         verifyRule(description, ruleConfiguration: ["apply_to_dictionaries": false])
     }
+
     @Test(arguments: [false, true])
     func strictSwitchCaseSpacing(flexible: Bool) {
         let nonTriggering = #examples([
@@ -183,8 +184,10 @@ struct ColonRuleTests {
         ])
         let description = ColonRule.description.with(nonTriggeringExamples: nonTriggering)
             .with(triggeringExamples: triggering).with(corrections: corrections)
-        verifyRule(description, ruleConfiguration: ["strict_switch_case_spacing": true,
-                                                     "flexible_right_spacing": flexible])
+        verifyRule(description, ruleConfiguration: [
+            "strict_switch_case_spacing": true,
+            "flexible_right_spacing": flexible,
+        ])
     }
 
     @Test(arguments: [false, true])
@@ -194,5 +197,4 @@ struct ColonRuleTests {
         ])).with(triggeringExamples: []).with(corrections: [:])
         verifyRule(description, ruleConfiguration: ["flexible_right_spacing": flexible])
     }
-
 }

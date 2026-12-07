@@ -55,35 +55,10 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
                 }
 
                 if configuration.strictSwitchCaseSpacing, caseStatementPositions.contains(current.position) {
-                    guard !malformedSwitchLabels.contains(current.position) else { return nil }
-                    let leftTrivia = previous.trailingTrivia + current.leadingTrivia
-                    let hasLeftSpacing = leftTrivia.isNotEmpty && leftTrivia.allSatisfy { piece in
-                        switch piece {
-                        case .spaces, .tabs: true
-                        default: false
-                        }
-                    }
-                    let start = hasLeftSpacing ? previous.endPositionBeforeTrailingTrivia :
-                        current.positionAfterSkippingLeadingTrivia
-                    let gap = current.trailingTrivia + next.leadingTrivia
-                    let canCheckRightSpacing =
-                        switchCaseFirstStatements[current.position] == next.positionAfterSkippingLeadingTrivia &&
-                        gap.allSatisfy { piece in
-                            switch piece {
-                            case .spaces, .tabs: true
-                            default: false
-                            }
-                        }
-                    if canCheckRightSpacing {
-                        if hasLeftSpacing || gap != [.spaces(1)] {
-                            let end = next.positionAfterSkippingLeadingTrivia
-                            return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
-                        }
-                    } else if hasLeftSpacing {
-                        let end = current.positionAfterSkippingLeadingTrivia
-                        return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
-                    }
-                    return nil
+                    return Self.strictCaseRange(
+                        previous: previous, current: current, next: next,
+                        firstStatements: switchCaseFirstStatements, malformedLabels: malformedSwitchLabels
+                    )
                 }
                 if previous.trailingTrivia.isNotEmpty, !previous.trailingTrivia.containsBlockComments() {
                     let start = ByteCount(previous.endPositionBeforeTrailingTrivia)
@@ -117,8 +92,46 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
             }
     }
 
+    private static func strictCaseRange(
+        previous: TokenSyntax,
+        current: TokenSyntax,
+        next: TokenSyntax,
+        firstStatements: [AbsolutePosition: AbsolutePosition],
+        malformedLabels: [AbsolutePosition]
+    ) -> ByteRange? {
+        guard !malformedLabels.contains(current.position) else { return nil }
+        let leftTrivia = previous.trailingTrivia + current.leadingTrivia
+        let hasLeftSpacing = leftTrivia.isNotEmpty && leftTrivia.allSatisfy { piece in
+            switch piece {
+            case .spaces, .tabs: true
+            default: false
+            }
+        }
+        let start = hasLeftSpacing ? previous.endPositionBeforeTrailingTrivia :
+            current.positionAfterSkippingLeadingTrivia
+        let gap = current.trailingTrivia + next.leadingTrivia
+        let canCheckRightSpacing =
+            firstStatements[current.position] == next.positionAfterSkippingLeadingTrivia &&
+            gap.allSatisfy { piece in
+                switch piece {
+                case .spaces, .tabs: true
+                default: false
+                }
+            }
+        if canCheckRightSpacing {
+            if hasLeftSpacing || gap != [.spaces(1)] {
+                let end = next.positionAfterSkippingLeadingTrivia
+                return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
+            }
+        } else if hasLeftSpacing {
+            let end = current.positionAfterSkippingLeadingTrivia
+            return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
+        }
+        return nil
+    }
+
     func substitution(for violationRange: NSRange, in file: SwiftLintFile) -> (NSRange, String)? {
-        let text = (file.contents as NSString).substring(with: violationRange)
+        let text = file.stringView.nsString.substring(with: violationRange)
         return (violationRange, text.contains(":") ? ": " : "")
     }
 }
