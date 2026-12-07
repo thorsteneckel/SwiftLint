@@ -336,6 +336,14 @@ explicit_init:
   meta:
     opt-in: true
     correctable: true
+explicit_parsing_radix:
+  severity: warning
+  binary_parameter_usrs: []
+  octal_parameter_usrs: []
+  hexadecimal_parameter_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 explicit_self:
   severity: warning
   meta:
