@@ -683,6 +683,46 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `vapor_fluent_writable_fields` analyzer requires exact SourceKit USRs
+in `model_usr`, `request_content_usr`, `request_database_usr`, `decode_usr`, and
+`save_usr`. Configure the complete `decoded_fields_after_hooks` and
+`allowed_fields` sets using Swift property names. These project contracts must
+account for CodingKeys, wrappers, custom decoding, and hooks. An incomplete
+contract can miss fields. Entries in `safe_override_field_usrs` use `name=USR`
+and assert that a setter has no side effects. The rule checks direct decode and
+async save on the same request, including supported literal overrides. Other
+flows remain unverified. Findings describe potentially request-controlled input
+before the save call. Save middleware, database triggers and other later effects
+are not inspected, so the rule does not establish the persisted values. No fix
+is offered.
+
+For `vapor_fluent_writable_fields`, a direct decode followed by configured
+side-effect-free literal overrides can represent a narrow denylist mapping. A
+new model field is reviewed only after it is added to the project's
+`decoded_fields_after_hooks` contract. The rule does not discover a complete
+field inventory or infer custom decoding and hooks by default. As an explicit project
+contract, `standard_decoder_model_usrs` lists model USRs for which the application
+confirms the FluentKit standard decoder and a nonmutating `afterDecode` witness.
+For these models, locally declared `@Field` and `@OptionalField` properties are
+added when SourceKit resolves their wrappers to FluentKit. Locally declared
+custom decoder or `afterDecode` implementations disable this discovery. The
+contract is an assertion by the project, not proof of compiler witnesses. Fields
+in other files, other wrappers and unresolved symbols are not inventoried. In the inspected FluentKit version,
+the default `Fields.init(from:)` uses reflected Swift property names and ignores a
+model's `CodingKeys` enum. A custom decoder can behave differently. Verify the
+actual decoding implementation before treating those names as a complete inventory.
+
+For the narrow dictionary bulk-update path, `bulk_database_keys` and
+`bulk_allowed_keys` are exact database-key contracts, independent of Swift
+property names. The analyzer accepts only a direct String dictionary decode,
+one fixed inequality filter, a direct FieldKey/bind mapping, and a direct
+query/set/update chain. A route closure also requires its exact Vapor `post` USR
+in `vapor_post_usrs` and an unconditional direct registration statement. Every
+local binding, closure parameter and relevant
+API must resolve. Other mappings, multi-key filters and indirect flows are
+unverified. The contract does not prove which request keys are present or
+whether a database column exists.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
