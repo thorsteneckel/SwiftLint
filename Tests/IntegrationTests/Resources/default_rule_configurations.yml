@@ -170,6 +170,11 @@ convenience_type:
   meta:
     opt-in: true
     correctable: false
+cuckoo_constant_then:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 cyclomatic_complexity:
   warning: 10
   error: 20
