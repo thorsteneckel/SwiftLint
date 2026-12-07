@@ -16,8 +16,8 @@ struct ExternalCitadelCommandRule: AnalyzerRule {
             exact SourceKit USRs for external String variables or zero-argument String providers. The empty default
             makes no assumption about input provenance. The method and source must resolve. Unavailable information
             is skipped. Fixed commands are ignored. Immutable local aliases and direct single-statement local
-            wrappers with one parameter are followed. Wrapper calls in closures and syntactically false branches
-            are skipped. The containing function or an unknown branch may still never run. Other wrappers,
+            wrappers with one parameter are followed. Calls in closures and syntactically dead branches are skipped.
+            The containing function or an unknown branch may still never run. Other wrappers,
             transformations, quoting helpers and constant
             command mappings are not followed. Unreported code is not
             necessarily safe. Review the remote shell and its input handling. No correction is offered.
@@ -126,10 +126,11 @@ private final class CitadelCommandVisitor: SyntaxVisitor {
         if let function = node.calledExpression.as(DeclReferenceExprSyntax.self),
            let argument = node.arguments.onlyElement, argument.label == nil,
            let source = sourcePosition(argument.expression), node.trailingClosure == nil,
-           isDirectStatement(node), isEligibleWrapperCall(node) {
+           isDirectStatement(node), isEligibleCall(node) {
             localCalls.append((function.baseName.positionAfterSkippingLeadingTrivia, source))
         }
-        guard !node.hasError, let member = node.calledExpression.as(MemberAccessExprSyntax.self),
+        guard !node.hasError, isDirectStatement(node), isEligibleCall(node),
+              let member = node.calledExpression.as(MemberAccessExprSyntax.self),
               ["executeCommand", "executeCommandStream", "executeCommandPair"].contains(member.declName.baseName.text),
               let argument = node.arguments.first,
               argument.label == nil else { return }
@@ -162,6 +163,13 @@ private final class CitadelCommandVisitor: SyntaxVisitor {
         var current = node.parent
         while let ancestor = current {
             if let item = ancestor.as(CodeBlockItemSyntax.self) {
+                if let variable = item.item.as(VariableDeclSyntax.self),
+                   variable.bindingSpecifier.tokenKind == .keyword(.let), variable.attributes.isEmpty,
+                   let binding = variable.bindings.onlyElement,
+                   binding.pattern.is(IdentifierPatternSyntax.self), binding.accessorBlock == nil,
+                   let initializer = binding.initializer?.value {
+                    return directlyExecutes(initializer, call: node)
+                }
                 let expression = item.item.as(ReturnStmtSyntax.self)?.expression ?? item.item.as(ExprSyntax.self)
                 guard let expression else { return false }
                 return directlyExecutes(expression, call: node)
@@ -171,16 +179,32 @@ private final class CitadelCommandVisitor: SyntaxVisitor {
         return false
     }
 
-    private func isEligibleWrapperCall(_ node: FunctionCallExprSyntax) -> Bool {
+    private func isEligibleCall(_ node: FunctionCallExprSyntax) -> Bool {
         var current: Syntax? = Syntax(node)
+        var scanExits = true
         while let child = current, let parent = child.parent {
+            if scanExits, let item = child.as(CodeBlockItemSyntax.self),
+               let list = parent.as(CodeBlockItemListSyntax.self),
+               list.prefix(while: { $0.position < item.position }).contains(where: {
+                   $0.item.is(ReturnStmtSyntax.self) || $0.item.is(ThrowStmtSyntax.self)
+               }) {
+                return false
+            }
+            if parent.is(FunctionDeclSyntax.self) {
+                scanExits = false
+            }
             if parent.is(ClosureExprSyntax.self) {
                 return false
             }
-            if let branch = parent.as(IfExprSyntax.self), child.id == branch.body.id,
-               let condition = branch.conditions.onlyElement?.condition.as(BooleanLiteralExprSyntax.self),
-               condition.literal.tokenKind == .keyword(.false) {
-                return false
+            if let branch = parent.as(IfExprSyntax.self),
+               let condition = branch.conditions.onlyElement?.condition.as(BooleanLiteralExprSyntax.self) {
+                if child.id == branch.body.id, condition.literal.tokenKind == .keyword(.false) {
+                    return false
+                }
+                if let elseBody = branch.elseBody, child.id == elseBody.id,
+                   condition.literal.tokenKind == .keyword(.true) {
+                    return false
+                }
             }
             current = parent
         }
