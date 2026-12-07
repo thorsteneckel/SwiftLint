@@ -683,6 +683,20 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `unsafe_leaf_tag_default` analyzer accepts tag declaration USRs in
+`html_default_registered_tag_usrs`. Each entry asserts that the tag's default
+instance is registered for HTML rendering. Only direct, unmodified LeafKit tag
+parameter returns are considered. Unknown registrations, other output formats,
+encoders, and indirect flows are not inferred. A narrow registration check
+also covers a direct `LeafRenderer` tags dictionary and a local tag whose
+single Boolean escape initializer defaults to false and whose true branch
+returns fixed text. This path also requires `production_registration_usrs`, an
+explicit project assertion that a registration function is production relevant.
+Explicit false is included and true is excluded. The rule does not prove that the
+function is called, the renderer is used, or a tag is rendered. Other initializers,
+branches and registrations are unverified. Findings are not coordinated with
+other Leaf rules. Both lists default to empty and no correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
