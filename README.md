@@ -683,6 +683,14 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `sqlkit_external_assembly` analyzer uses exact SourceKit USRs in
+`external_source_usrs` for external String values and `sql_sink_usrs` for SQLKit
+`SQLDatabase.raw` methods. Both lists default to empty. The rule follows selected
+local aliases to supported direct `run`, `all`, and `first` calls. It does not
+prove the containing function runs. Branches, indirect flows, and unresolvable
+operators are outside its scope. Fixed strings and `bind:` are excluded. No
+automatic correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

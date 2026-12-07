@@ -1157,6 +1157,13 @@ sorted_imports:
   meta:
     opt-in: true
     correctable: true
+sqlkit_external_assembly:
+  severity: warning
+  external_source_usrs: []
+  sql_sink_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 statement_position:
   severity: warning
   statement_mode: default
