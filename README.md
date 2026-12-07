@@ -741,6 +741,15 @@ module graph. Missing or ambiguous evidence is reported as unverified. Only
 supported remote source-control pins are assessed. See the
 [configuration and limitations](Documentation/ResolvedPackageEvidence.md).
 
+The opt-in `vapor_error_disclosure` analyzer reviews direct reflected-error
+responses in Vapor `ErrorMiddleware` registrations. Configure both
+`production_registration_usrs` and `error_parameter_usrs` explicitly. Both
+lists default to empty. A configured registration is a project assertion about
+production relevance. The rule inspects a single direct registration and response.
+It does not prove that the function is called, the middleware handles a request,
+or its effective order. Conditional and indirect flows remain unverified. No
+automatic correction is provided.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

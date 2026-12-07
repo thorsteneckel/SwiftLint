@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `vapor_error_disclosure` analyzer for reviewing direct reflected
+  error responses in explicitly configured Vapor registrations.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add an opt-in `resolved_package_evidence` analyzer for configured package
   version evidence and explicitly unverified imports.  
   [thorsteneckel](https://github.com/thorsteneckel)

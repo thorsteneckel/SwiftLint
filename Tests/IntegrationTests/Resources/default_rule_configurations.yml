@@ -4275,6 +4275,13 @@ value_data_class:
   meta:
     opt-in: true
     correctable: false
+vapor_error_disclosure:
+  severity: warning
+  production_registration_usrs: []
+  error_parameter_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 variable_shadowing:
   severity: warning
   ignore_parameters: true

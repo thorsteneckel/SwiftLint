@@ -98,6 +98,14 @@ struct ValueDataClassRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct VaporErrorDisclosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VaporErrorDisclosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WebViewScriptURLRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WebViewScriptURLRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WildcardListenerAddressRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WildcardListenerAddressRule.description)
     }
 }

@@ -766,6 +766,7 @@ public let builtInRules: [any Rule.Type] = [
     UnusedVoidExpressionRule.self,
     ValidIBInspectableRule.self,
     ValueDataClassRule.self,
+    VaporErrorDisclosureRule.self,
     VariableShadowingRule.self,
     VerticalParameterAlignmentOnCallRule.self,
     VerticalParameterAlignmentRule.self,
