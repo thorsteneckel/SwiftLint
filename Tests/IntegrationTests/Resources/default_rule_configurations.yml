@@ -1344,6 +1344,13 @@ unowned_variable_capture:
   meta:
     opt-in: true
     correctable: false
+unsafe_leaf_tag_default:
+  severity: warning
+  html_default_registered_tag_usrs: []
+  production_registration_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 untyped_error_in_catch:
   severity: warning
   meta:
