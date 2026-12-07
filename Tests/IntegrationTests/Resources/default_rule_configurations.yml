@@ -358,6 +358,15 @@ extension_access_modifier:
   meta:
     opt-in: true
     correctable: false
+external_yams_constructor:
+  severity: warning
+  external_source_usrs: []
+  effectful_constructor_usrs: []
+  effect_sink_usrs: []
+  effectful_tags: []
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:

@@ -683,6 +683,16 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `external_yams_constructor` analyzer requires exact SourceKit USRs
+in `external_source_usrs`, `effectful_constructor_usrs`, and `effect_sink_usrs`,
+plus `effectful_tags`. The source and effect-sink lists are project assertions.
+It checks a local three-statement scalar-map factory with one configured tag and
+one direct configured sink call. The same map must reach a Yams Constructor used
+in a direct `load` call. Aliases, further map mutation, indirect handlers and
+other factory shapes are not analyzed. The rule does not inspect YAML text or
+prove that a configured tag appears at runtime. YAMLDecoder and custom decoding
+effects require separate analysis.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
