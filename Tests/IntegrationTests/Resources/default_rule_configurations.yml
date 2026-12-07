@@ -99,6 +99,7 @@ collection_alignment:
 colon:
   severity: warning
   flexible_right_spacing: false
+  strict_switch_case_spacing: false
   apply_to_dictionaries: true
   meta:
     opt-in: false

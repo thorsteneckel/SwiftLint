@@ -32,6 +32,8 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
         let positionsToSkip = visitor.positionsToSkip
         let dictionaryPositions = visitor.dictionaryPositions
         let caseStatementPositions = visitor.caseStatementPositions
+        let switchCaseFirstStatements = visitor.switchCaseFirstStatements
+        let malformedSwitchLabels = visitor.malformedSwitchLabels
 
         return syntaxTree
             .windowsOfThreeTokens()
@@ -52,6 +54,12 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
                     return nil
                 }
 
+                if configuration.strictSwitchCaseSpacing, caseStatementPositions.contains(current.position) {
+                    return Self.strictCaseRange(
+                        previous: previous, current: current, next: next,
+                        firstStatements: switchCaseFirstStatements, malformedLabels: malformedSwitchLabels
+                    )
+                }
                 if previous.trailingTrivia.isNotEmpty, !previous.trailingTrivia.containsBlockComments() {
                     let start = ByteCount(previous.endPositionBeforeTrailingTrivia)
                     let end = ByteCount(current.endPosition)
@@ -84,8 +92,47 @@ struct ColonRule: SubstitutionCorrectableRule, SourceKitFreeRule {
             }
     }
 
-    func substitution(for violationRange: NSRange, in _: SwiftLintFile) -> (NSRange, String)? {
-        (violationRange, ": ")
+    private static func strictCaseRange(
+        previous: TokenSyntax,
+        current: TokenSyntax,
+        next: TokenSyntax,
+        firstStatements: [AbsolutePosition: AbsolutePosition],
+        malformedLabels: [AbsolutePosition]
+    ) -> ByteRange? {
+        guard !malformedLabels.contains(current.position) else { return nil }
+        let leftTrivia = previous.trailingTrivia + current.leadingTrivia
+        let hasLeftSpacing = leftTrivia.isNotEmpty && leftTrivia.allSatisfy { piece in
+            switch piece {
+            case .spaces, .tabs: true
+            default: false
+            }
+        }
+        let start = hasLeftSpacing ? previous.endPositionBeforeTrailingTrivia :
+            current.positionAfterSkippingLeadingTrivia
+        let gap = current.trailingTrivia + next.leadingTrivia
+        let canCheckRightSpacing =
+            firstStatements[current.position] == next.positionAfterSkippingLeadingTrivia &&
+            gap.allSatisfy { piece in
+                switch piece {
+                case .spaces, .tabs: true
+                default: false
+                }
+            }
+        if canCheckRightSpacing {
+            if hasLeftSpacing || gap != [.spaces(1)] {
+                let end = next.positionAfterSkippingLeadingTrivia
+                return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
+            }
+        } else if hasLeftSpacing {
+            let end = current.positionAfterSkippingLeadingTrivia
+            return ByteRange(location: ByteCount(start), length: ByteCount(end) - ByteCount(start))
+        }
+        return nil
+    }
+
+    func substitution(for violationRange: NSRange, in file: SwiftLintFile) -> (NSRange, String)? {
+        let text = file.stringView.nsString.substring(with: violationRange)
+        return (violationRange, text.contains(":") ? ": " : "")
     }
 }
 
@@ -93,6 +140,8 @@ private final class ColonRuleVisitor: SyntaxVisitor {
     var positionsToSkip: [AbsolutePosition] = []
     var dictionaryPositions: [AbsolutePosition] = []
     var caseStatementPositions: [AbsolutePosition] = []
+    var switchCaseFirstStatements: [AbsolutePosition: AbsolutePosition] = [:]
+    var malformedSwitchLabels: [AbsolutePosition] = []
 
     override func visitPost(_ node: TernaryExprSyntax) {
         positionsToSkip.append(node.colon.position)
@@ -122,6 +171,16 @@ private final class ColonRuleVisitor: SyntaxVisitor {
 
     override func visitPost(_ node: DictionaryElementSyntax) {
         dictionaryPositions.append(node.colon.position)
+    }
+
+    override func visitPost(_ node: SwitchCaseSyntax) {
+        guard let colon = node.label.lastToken(viewMode: .sourceAccurate), colon.tokenKind == .colon else { return }
+        if node.label.hasError {
+            malformedSwitchLabels.append(colon.position)
+            return
+        }
+        guard let first = node.statements.first?.firstToken(viewMode: .sourceAccurate) else { return }
+        switchCaseFirstStatements[colon.position] = first.positionAfterSkippingLeadingTrivia
     }
 
     override func visitPost(_ node: SwitchCaseLabelSyntax) {
