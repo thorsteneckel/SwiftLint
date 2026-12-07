@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `javascript_source_url` analyzer for configured URL-based
+  script loaders. It suggests preserving an approved JavaScript origin.
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
