@@ -16,6 +16,35 @@ struct DynamicJavaScriptEvaluationRuleTests {
     }
 
     #if os(macOS)
+    @Test(.temporaryDirectory)
+    func bundleLookupDoesNotGuaranteeResourceIdentityOrContents() throws {
+        func bundle(_ name: String, contents: String) throws -> (Bundle, URL) {
+            let root = URL.cwd.appending(path: "\(name).bundle", directoryHint: .isDirectory)
+            let resources = root.appending(path: "Contents/Resources", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+            let info: [String: String] = ["CFBundleIdentifier": "test.\(name)", "CFBundleName": name]
+            let data = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
+            try data.write(to: root.appending(path: "Contents/Info.plist"))
+            let script = resources.appending(path: "fixed.js")
+            try contents.write(to: script, atomically: true, encoding: .utf8)
+            return (try #require(Bundle(url: root)), script)
+        }
+        let (approved, approvedFile) = try bundle("Approved", contents: "fixed()")
+        let (foreign, foreignFile) = try bundle("Foreign", contents: "foreign()")
+        let found = try #require(approved.url(forResource: "fixed", withExtension: "js"))
+        let foreignFound = try #require(foreign.url(forResource: "fixed", withExtension: "js"))
+        #expect(found.standardizedFileURL == approvedFile.standardizedFileURL)
+        #expect(foreignFound.standardizedFileURL == foreignFile.standardizedFileURL)
+        #expect(found.standardizedFileURL != foreignFound.standardizedFileURL)
+        #expect(try String(contentsOf: found, encoding: .utf8) == "fixed()")
+        #expect(approved.url(forResource: "missing", withExtension: "js") == nil)
+        try "changed()".write(to: approvedFile, atomically: true, encoding: .utf8)
+        #expect(try String(contentsOf: found, encoding: .utf8) == "changed()")
+        try FileManager.default.removeItem(at: approvedFile)
+        #expect(!FileManager.default.fileExists(atPath: found.path))
+        #expect(throws: (any Error).self) { try String(contentsOf: found, encoding: .utf8) }
+    }
+
     private func systemSDKPath() throws -> String {
         let sdk = Process()
         let output = Pipe()
@@ -46,7 +75,7 @@ struct DynamicJavaScriptEvaluationRuleTests {
                 Other().evaluateScript(userInput)
             }
             func unrelated(_ context: JSContext, _ userInput: String) { context.evaluateScript(userInput) }
-            func approvedBundleResource(_ context: JSContext) {
+            func untracedBundleResource(_ context: JSContext) {
                 guard let url = Bundle.main.url(forResource: "fixed", withExtension: "js"),
                       let script = try? String(contentsOf: url, encoding: .utf8) else { return }
                 context.evaluateScript(script)
