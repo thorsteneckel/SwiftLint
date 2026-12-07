@@ -202,9 +202,9 @@ struct RedundantCommentSlashesRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct RedundantDecimalLiteralConversionRuleGeneratedTests {
+struct RedundantCryptoSwiftDigestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(RedundantDecimalLiteralConversionRule.description)
+        verifyRule(RedundantCryptoSwiftDigestRule.description)
     }
 }

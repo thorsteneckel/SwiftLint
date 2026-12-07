@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the `redundant_cryptoswift_digest` analyzer rule to review redundant
+  CryptoSwift SHA-256 conversions when symbol resolution confirms the APIs.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `unsafe_leaf_fragment` analyzer for reviewing direct external
   text embedded in configured Leaf HTML tags.  
   [thorsteneckel](https://github.com/thorsteneckel)

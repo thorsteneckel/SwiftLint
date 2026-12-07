@@ -3037,6 +3037,11 @@ redundant_comment_slashes:
   meta:
     opt-in: true
     correctable: false
+redundant_cryptoswift_digest:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 redundant_decimal_literal_conversion:
   severity: warning
   meta:

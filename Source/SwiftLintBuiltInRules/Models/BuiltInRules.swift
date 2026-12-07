@@ -554,6 +554,7 @@ public let builtInRules: [any Rule.Type] = [
     RedundantArrayLiteralInitRule.self,
     RedundantBooleanComparisonRule.self,
     RedundantCommentSlashesRule.self,
+    RedundantCryptoSwiftDigestRule.self,
     RedundantDecimalLiteralConversionRule.self,
     RedundantDiscardableLetRule.self,
     RedundantDoScopeRule.self,

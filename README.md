@@ -882,6 +882,12 @@ function is called, the renderer is used, or a tag is rendered. Other initialize
 branches and registrations are unverified. Findings are not coordinated with
 other Leaf rules. Both lists default to empty and no correction is offered.
 
+The `redundant_cryptoswift_digest` analyzer rule reviews CryptoSwift
+`String.bytes.sha256().toHexString()` chains when compiler information confirms
+that `String.sha256()` resolves to the corresponding CryptoSwift overload. Add
+it to `analyzer_rules` and run `swiftlint analyze` with compiler arguments. The
+rule does not automatically correct code and skips unresolved expressions.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

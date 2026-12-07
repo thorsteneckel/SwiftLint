@@ -29,6 +29,23 @@ extension URL {
         return virtual.passesSourceKitTypeChecking(compilerArguments: inputs) && check(virtual, inputs)
     }
 
+    /// Reject ambiguous compiler input before checking a replacement for a new rule.
+    func withSafelyTypeCheckedBuffer(
+        contents: String, compilerArguments: [String], check: (URL, [String]) -> Bool
+    ) -> Bool {
+        guard filepath.hasPrefix("/"), compilerArguments.filter({ $0 == filepath }).count == 1,
+              !compilerArguments.contains(where: {
+                  $0 == "-filelist" || $0.hasPrefix("-filelist=") || $0.hasPrefix("@")
+              })
+        else { return false }
+        let sourceFiles = compilerArguments.filter { $0.hasSuffix(".swift") }
+        guard sourceFiles.allSatisfy({ $0.hasPrefix("/") }),
+              Set(sourceFiles.map { URL(fileURLWithPath: $0).lastPathComponent }).count == sourceFiles.count else {
+            return false
+        }
+        return withTypeCheckedBuffer(contents: contents, compilerArguments: compilerArguments, check: check)
+    }
+
     /// Whether SourceKit returned diagnostics for this source without reporting a compiler error.
     func passesSourceKitTypeChecking(compilerArguments: [String]) -> Bool {
         let diagnostics = Request.customRequest(request: [
