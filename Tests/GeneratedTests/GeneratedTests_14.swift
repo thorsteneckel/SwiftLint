@@ -98,6 +98,14 @@ struct IsolatedMinorVersionAvailabilityRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct JavaScriptSourceURLRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(JavaScriptSourceURLRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct JoinedDefaultParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct LegacyEncryptionChoiceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(LegacyEncryptionChoiceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct LegacyHashingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(LegacyHashingRule.description)
     }
 }

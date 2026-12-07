@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnrestrictedArchiveDecoderRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnrestrictedArchiveDecoderRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidReturnRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidReturnRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WeakDelegateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WeakDelegateRule.description)
     }
 }

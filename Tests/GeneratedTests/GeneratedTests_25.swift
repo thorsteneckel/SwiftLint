@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedGlobalSymbolRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedGlobalSymbolRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedIdentifierComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SetInsertLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SetInsertLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ShadowedStandardLibraryNameRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ShadowedStandardLibraryNameRule.description)
     }
 }

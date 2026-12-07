@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `javascript_source_url` analyzer for configured URL-based
+  script loaders. It suggests preserving an approved JavaScript origin.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `unused_vapor_parameter` analyzer for reviewing direct Vapor
   routes under an explicit complete-middleware contract.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PropertyDocReturnsPrefixRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropertyDocReturnsPrefixRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PropertyGetterMethodNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantDecimalLiteralConversionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantDecimalLiteralConversionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantDiscardableLetRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantDiscardableLetRule.description)
     }
 }

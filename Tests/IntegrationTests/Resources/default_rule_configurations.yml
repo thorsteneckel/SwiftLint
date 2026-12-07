@@ -1868,6 +1868,12 @@ isolated_minor_version_availability:
   meta:
     opt-in: true
     correctable: false
+javascript_source_url:
+  severity: warning
+  script_loader_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 joined_default_parameter:
   severity: warning
   meta:

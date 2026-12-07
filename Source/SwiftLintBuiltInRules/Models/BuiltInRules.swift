@@ -341,6 +341,7 @@ public let builtInRules: [any Rule.Type] = [
     InvisibleCharacterRule.self,
     IsDisjointRule.self,
     IsolatedMinorVersionAvailabilityRule.self,
+    JavaScriptSourceURLRule.self,
     JoinedDefaultParameterRule.self,
     KeyGenerationProfileRule.self,
     LabelVariableCollisionRule.self,

@@ -796,6 +796,25 @@ constant-string handler. Other groups, forwarding, dynamic paths and delegated
 handlers remain unreported. List intentionally unused names
 in `intentional_parameters`. All lists default to empty. No fix is offered.
 
+Add `javascript_source_url` to `analyzer_rules` and run `swiftlint analyze`
+with compiler arguments. Configure `script_loader_usrs` with exact USRs for
+functions that accept one unlabeled Foundation URL and return the script text.
+This asserts that the URLs may be exposed in diagnostics. The rule checks direct
+loader calls passed to `JSContext.evaluateScript(_:)`, with a URL variable as
+argument. The list defaults to empty. Anonymous scripts, existing source URLs,
+unsupported expressions and unresolved symbols are skipped. No automatic
+correction is offered.
+
+Investigation: the baseline built-in rule sources and tests contain no direct
+`JSContext.evaluateScript` or `withSourceURL` check. A resource URL can identify
+a loaded script, and a stable virtual URL can identify an embedded script when
+the project explicitly approves it. Anonymous scripts have no established origin;
+calls already carrying `withSourceURL:` need no additional attribution. A local
+file URL may expose a private path in JavaScript diagnostics, so approve a loader
+only when every URL passed to it is suitable for disclosure. The analyzer cannot
+verify that contract or prove URL stability. These are static findings; runtime
+diagnostic behavior and all SDK versions have not been independently verified.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnchangedReduceAccumulatorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnchangedReduceAccumulatorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnchangedWhileConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UnreadLocalWriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UnreadLocalWriteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnrestrictedArchiveDecoderRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnrestrictedArchiveDecoderRule.description)
     }
 }
