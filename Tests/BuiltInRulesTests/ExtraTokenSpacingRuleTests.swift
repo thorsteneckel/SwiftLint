@@ -42,7 +42,10 @@ struct ExtraTokenSpacingRuleTests {
     @Test
     func specializedRulesDoNotReportTheSameGap() {
         var rules: Set<String> = [
-            ExtraTokenSpacingRule.identifier, "comma", "colon", "operator_usage_whitespace",
+            ExtraTokenSpacingRule.identifier,
+            "comma",
+            "colon",
+            "operator_usage_whitespace",
             "function_name_whitespace",
         ]
         for identifier in ["condition_keyword_spacing", "closure_parameter_in_spacing"]
