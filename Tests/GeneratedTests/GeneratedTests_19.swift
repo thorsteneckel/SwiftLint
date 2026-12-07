@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct OffsetRandomRangeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(OffsetRandomRangeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct OneDeclarationPerFileRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ParameterMemberMutationRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ParameterMemberMutationRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ParameterizedTestDefaultRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ParameterizedTestDefaultRule.description)
     }
 }

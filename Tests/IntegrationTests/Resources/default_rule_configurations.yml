@@ -1275,6 +1275,13 @@ external_xml_parser_policy:
   meta:
     opt-in: true
     correctable: false
+external_yams_constructor:
+  severity: warning
+  external_source_usrs: []
+  effectful_constructor_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 extra_token_spacing:
   severity: warning
   meta:

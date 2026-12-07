@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LegacyObjcTypeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LegacyObjcTypeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LegacyRandomRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MalformedFormatSpecifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MalformedFormatSpecifierRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ManualStringRawRepresentableRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ManualStringRawRepresentableRule.description)
     }
 }

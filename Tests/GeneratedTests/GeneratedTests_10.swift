@@ -66,6 +66,14 @@ struct ExternalXMLParserPolicyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalYamsConstructorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalYamsConstructorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExtraTokenSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilePermissionAPIRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilePermissionAPIRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FileResourceIDComparisonRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FileResourceIDComparisonRule.description)
     }
 }

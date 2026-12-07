@@ -237,6 +237,7 @@ public let builtInRules: [any Rule.Type] = [
     ExternalWebNavigationRule.self,
     ExternalXMLDocumentEntitiesRule.self,
     ExternalXMLParserPolicyRule.self,
+    ExternalYamsConstructorRule.self,
     ExtraTokenSpacingRule.self,
     FTPTransportPolicyRule.self,
     FallthroughRule.self,

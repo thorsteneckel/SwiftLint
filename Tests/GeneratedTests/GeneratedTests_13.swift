@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdenticalOperandsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalOperandsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdentifierNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct InvalidFopenModeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(InvalidFopenModeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InvalidFormatConversionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InvalidFormatConversionRule.description)
     }
 }

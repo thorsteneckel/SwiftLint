@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ManualStringRawRepresentableRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ManualStringRawRepresentableRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ManualVersionComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineParametersRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineTernaryExpressionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineTernaryExpressionRule.description)
     }
 }

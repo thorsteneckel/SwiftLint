@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedEnumeratedRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedEnumeratedRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedImportRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct XCTFailMessageRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(XCTFailMessageRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct XCTSpecificMatcherRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(XCTSpecificMatcherRule.description)
     }
 }

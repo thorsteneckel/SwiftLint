@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_yams_constructor` analyzer for configured external
+  YAML sources and effectful Yams constructor factories.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `prefer_dictionary_pair_iteration_analyzer` rule to resolve
   implicit standard-library `zip` calls with compiler information.  
   [thorsteneckel](https://github.com/thorsteneckel)

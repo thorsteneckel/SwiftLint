@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct FileResourceIDComparisonRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(FileResourceIDComparisonRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct FileTouchContentRewriteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ForceCastRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ForceCastRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ForceTryRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ForceTryRule.description)
     }
 }
