@@ -130,6 +130,14 @@ struct SNMPSessionPrivacyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SQLKitExternalAssemblyRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SQLKitExternalAssemblyRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SSHHostKeyDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ServerTrustDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ServerTrustDecisionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SetInsertLoopRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SetInsertLoopRule.description)
     }
 }

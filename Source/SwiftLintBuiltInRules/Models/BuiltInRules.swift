@@ -620,6 +620,7 @@ public let builtInRules: [any Rule.Type] = [
     ReusedAnyIteratorRule.self,
     SIMDClampRule.self,
     SNMPSessionPrivacyRule.self,
+    SQLKitExternalAssemblyRule.self,
     SSHHostKeyDecisionRule.self,
     ScalarIdentityConversionRule.self,
     SecretRandomnessSourceRule.self,

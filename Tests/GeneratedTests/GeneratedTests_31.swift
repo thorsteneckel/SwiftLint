@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnreadLocalWriteRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnreadLocalWriteRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnrestrictedArchiveDecoderRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidFunctionInTernaryConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
     }
 }

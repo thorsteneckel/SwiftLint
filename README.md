@@ -841,6 +841,14 @@ filtering and coalescing for clients that write baselines. This API does not
 change the separate CLI commands or use the persistent linter cache. Clients
 must register and enable the desired rules in their configuration.
 
+The opt-in `sqlkit_external_assembly` analyzer uses exact SourceKit USRs in
+`external_source_usrs` for external String values and `sql_sink_usrs` for SQLKit
+`SQLDatabase.raw` methods. Both lists default to empty. The rule follows selected
+local aliases to supported direct `run`, `all`, and `first` calls. It does not
+prove the containing function runs. Branches, indirect flows, and unresolvable
+operators are outside its scope. Fixed strings and `bind:` are excluded. No
+automatic correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

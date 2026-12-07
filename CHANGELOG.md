@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `sqlkit_external_assembly` analyzer for configured external
+  values assembled into SQLKit raw queries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `javascript_source_url` analyzer for configured URL-based
   script loaders. It suggests preserving an approved JavaScript origin.  
   [thorsteneckel](https://github.com/thorsteneckel)

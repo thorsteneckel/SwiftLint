@@ -3660,6 +3660,13 @@ split_regex_grapheme_class:
   meta:
     opt-in: true
     correctable: false
+sqlkit_external_assembly:
+  severity: warning
+  external_source_usrs: []
+  sql_sink_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 ssh_host_key_decision:
   severity: warning
   test_validator_usrs: []
