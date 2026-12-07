@@ -760,6 +760,7 @@ public let builtInRules: [any Rule.Type] = [
     UnreadLocalWriteRule.self,
     UnrestrictedArchiveDecoderRule.self,
     UnsafeLeafFragmentRule.self,
+    UnsafeLeafRenderFallbackRule.self,
     UnsafeLeafTagDefaultRule.self,
     UntypedErrorInCatchRule.self,
     UnusedClosureParameterRule.self,

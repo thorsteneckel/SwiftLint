@@ -908,6 +908,16 @@ when equally unambiguous.
 The manifest is a project-supplied build attestation. These checks do not prove
 that the artifacts were built from that checkout.
 
+Add `unsafe_leaf_render_fallback` to `analyzer_rules` and run
+`swiftlint analyze` with compiler arguments. Configure exact `html_tag_usrs` and
+`html_text_encoder_usrs` as project assertions about HTML output and text
+encoding, plus `unsafe_tag_protocol_usr`, `context_parameters_usr`,
+`leafdata_string_property_usr` and `leafdata_string_factory_usr` for the
+corresponding LeafKit declarations. The rule checks a narrow guarded fallback,
+including a direct local raw-output helper and literal-false dead branches. It
+does not prove that a dynamic branch is reached or that other output is safe. Empty or unresolved configuration produces no finding. It offers no fix;
+findings may overlap other Leaf rules until cross-rule deduplication exists.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

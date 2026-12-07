@@ -50,6 +50,14 @@ struct UnsafeLeafFragmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnsafeLeafRenderFallbackRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnsafeLeafRenderFallbackRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnsafeLeafTagDefaultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalParameterAlignmentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalParameterAlignmentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceBetweenCasesRule.description)
     }
 }
