@@ -14,6 +14,13 @@ sources, but the analyzer does not establish that the resource or its bundle
 is trustworthy. Unknown provenance requires human review; silence is not a
 proof of safety. Test fixtures also need project-specific review.
 
+The analyzer fixture includes a bundle-loading expression whose resulting local
+variable is outside the configured parameter flow. That case is skipped for
+the same reason regardless of the bundle URL or resource bytes. A separate
+temporary-bundle test exercises actual resource lookup, a missing name, a
+foreign bundle, changed bytes and deletion after lookup. Those filesystem
+observations do not establish that the analyzer checked any of those properties.
+
 For fixed WebKit function bodies, `callAsyncJavaScript` accepts a separate
 arguments dictionary and a content world. This is a possible design where the
 deployment target supports the API (macOS 11 or iOS 14 and later according to
