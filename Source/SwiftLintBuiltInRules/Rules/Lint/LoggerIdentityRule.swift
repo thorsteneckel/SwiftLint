@@ -1,7 +1,7 @@
 import Foundation
 import SourceKittenFramework
-import SwiftParser
 import SwiftLintCore
+import SwiftParser
 import SwiftSyntax
 
 struct LoggerIdentityRule: AnalyzerRule {
@@ -31,7 +31,9 @@ struct LoggerIdentityRule: AnalyzerRule {
             }
             if let factory = candidate.factory, !configuration.approvedFactoryUSRs.isEmpty {
                 guard let response = cursor(factory), let usr = response["key.usr"] as? String else { return nil }
-                if configuration.approvedFactoryUSRs.contains(usr) { return nil }
+                if configuration.approvedFactoryUSRs.contains(usr) {
+                    return nil
+                }
             }
             guard let response = cursor(candidate.position) else { return nil }
             let constructor: [String: any SourceKitRepresentable]?
@@ -44,15 +46,20 @@ struct LoggerIdentityRule: AnalyzerRule {
             guard Self.isSystemLogger(response, constructor: constructor, named: candidate.named) else { return nil }
             if let subsystem = candidate.subsystem, let category = candidate.category,
                configuration.allowedSubsystems.contains(subsystem),
-               configuration.allowedCategories.contains(category) { return nil }
+               configuration.allowedCategories.contains(category) {
+                return nil
+            }
             return StyleViolation(ruleDescription: Self.description,
                                   severity: configuration.severityConfiguration.severity,
                                   location: Location(file: file, byteOffset: ByteCount(candidate.position)))
         }
     }
 
-    static func isSystemLogger(_ response: [String: any SourceKitRepresentable],
-                               constructor: [String: any SourceKitRepresentable]?, named: Bool) -> Bool {
+    static func isSystemLogger(
+        _ response: [String: any SourceKitRepresentable],
+        constructor: [String: any SourceKitRepresentable]?,
+        named: Bool
+    ) -> Bool {
         guard let usr = response["key.usr"] as? String, usr == "s:2os6LoggerV" else { return false }
         let expected = named ? "s:2os6LoggerV9subsystem8categoryACSS_SStcfc" : "s:2os6LoggerVACycfc"
         if let constructor {
@@ -77,6 +84,7 @@ final class LoggerIdentityVisitor: SyntaxVisitor {
         let subsystem: String?
         let category: String?
     }
+
     private(set) var candidates: [Candidate] = []
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
@@ -96,7 +104,9 @@ final class LoggerIdentityVisitor: SyntaxVisitor {
         while let current = ancestor {
             if current.is(ClosureExprSyntax.self) || current.is(StructDeclSyntax.self) ||
                 current.is(ClassDeclSyntax.self) || current.is(EnumDeclSyntax.self) ||
-                current.is(ActorDeclSyntax.self) || current.is(ExtensionDeclSyntax.self) { break }
+                current.is(ActorDeclSyntax.self) || current.is(ExtensionDeclSyntax.self) {
+                break
+            }
             if let function = current.as(FunctionDeclSyntax.self) {
                 factory = function.name.positionAfterSkippingLeadingTrivia
                 break
@@ -104,7 +114,8 @@ final class LoggerIdentityVisitor: SyntaxVisitor {
             ancestor = current.parent
         }
         candidates.append(Candidate(position: name.positionAfterSkippingLeadingTrivia, factory: factory,
-                                    explicitInitializer: initializer?.positionAfterSkippingLeadingTrivia, named: !node.arguments.isEmpty, subsystem: subsystem, category: category))
+                                    explicitInitializer: initializer?.positionAfterSkippingLeadingTrivia,
+                                    named: !node.arguments.isEmpty, subsystem: subsystem, category: category))
     }
 
     private func loggerTokens(_ expression: ExprSyntax) -> (TokenSyntax, TokenSyntax?)? {
