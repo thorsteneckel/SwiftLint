@@ -683,6 +683,15 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `fluent_empty_string_policy` analyzer accepts exact field SourceKit
+USRs in `equivalent_field_usrs`. Each entry asserts that the project treats nil
+and the empty string as equivalent for that field. The list defaults to empty.
+The rule checks resolved FluentKit `@OptionalField` attributes on `String?`,
+`Swift.String?`, and `Optional<String>` fields declared directly in a class that
+explicitly names FluentKit `Model`. Inherited, extension-based, and indirect model
+conformances are not inferred. Existing data, schema, and
+application semantics require separate review. No correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

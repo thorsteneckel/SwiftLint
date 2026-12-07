@@ -76,6 +76,7 @@ public let builtInRules: [any Rule.Type] = [
     FinalTestCaseRule.self,
     FirstWhereRule.self,
     FlatMapOverMapReduceRule.self,
+    FluentEmptyStringPolicyRule.self,
     ForWhereRule.self,
     ForceCastRule.self,
     ForceTryRule.self,
