@@ -27,14 +27,21 @@ struct TreeSitterEvidence: Decodable {
     let grammarABI: Int
     let entries: [Entry]
 
-    func result(for query: Data, grammar expectedGrammar: String, grammarRevision expectedGrammarRevision: String,
-                runtimeRevision expectedRuntimeRevision: String, abi expectedABI: Int) -> Result {
+    func result(
+        for query: Data,
+        grammar expectedGrammar: String,
+        grammarRevision expectedGrammarRevision: String,
+        runtimeRevision expectedRuntimeRevision: String,
+        abi expectedABI: Int
+    ) -> Result {
         guard schemaVersion == 1, grammar == expectedGrammar, grammarRevision == expectedGrammarRevision,
               runtimeRevision == expectedRuntimeRevision, grammarABI == expectedABI,
-              String(data: query, encoding: .utf8) != nil else { return .unverified }
+              String(bytes: query, encoding: .utf8) != nil else { return .unverified }
         let matches = entries.filter { Data(base64Encoded: $0.queryBase64) == query }
         guard matches.count == 1, let entry = matches.first else { return .unverified }
-        if entry.outcome == "valid", entry.errorOffset == nil { return .valid }
+        if entry.outcome == "valid", entry.errorOffset == nil {
+            return .valid
+        }
         guard let offset = entry.errorOffset, offset >= 0, offset < query.count,
               query[query.startIndex + offset] & 0xC0 != 0x80 else { return .unverified }
         switch entry.outcome {
@@ -50,6 +57,8 @@ struct TreeSitterLiteralBytes: Equatable {
     let data: Data
     let sourceOffsets: [Int]
 
+    // The escape cases belong together so that each one retains the same source-offset mapping.
+    // swiftlint:disable:next cyclomatic_complexity
     init?(_ source: String, rawPounds: Int) {
         let bytes = Array(source.utf8)
         var decoded: [UInt8] = []
@@ -67,7 +76,9 @@ struct TreeSitterLiteralBytes: Equatable {
                 continue
             }
             var marker = index + 1
-            while marker < bytes.count, bytes[marker] == 35, marker - index <= rawPounds { marker += 1 }
+            while marker < bytes.count, bytes[marker] == 35, marker - index <= rawPounds {
+                marker += 1
+            }
             guard marker - index - 1 == rawPounds else {
                 append([bytes[index]], at: index)
                 index += 1
@@ -85,7 +96,8 @@ struct TreeSitterLiteralBytes: Equatable {
             case 117:
                 guard marker + 1 < bytes.count, bytes[marker + 1] == 123,
                       let end = bytes[(marker + 2)...].firstIndex(of: 125), end > marker + 2,
-                      let code = UInt32(String(decoding: bytes[(marker + 2)..<end], as: UTF8.self), radix: 16),
+                      let hex = String(bytes: bytes[(marker + 2)..<end], encoding: .utf8),
+                      let code = UInt32(hex, radix: 16),
                       let scalar = Unicode.Scalar(code) else { return nil }
                 append(Array(String(scalar).utf8), at: start)
                 index = end + 1
@@ -119,7 +131,9 @@ enum TreeSitterEvidenceFile {
                 guard let chunk = try handle.read(upToCount: min(64 * 1024, maximumBytes + 1 - result.count)),
                       !chunk.isEmpty else { return result }
                 result.append(chunk)
-                if result.count > maximumBytes { return nil }
+                if result.count > maximumBytes {
+                    return nil
+                }
             } catch {
                 return nil
             }

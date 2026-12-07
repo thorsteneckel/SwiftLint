@@ -9,6 +9,8 @@ import Testing
 @Suite(.rulesRegistered, .temporaryDirectory, .sourceKitRequestsWithoutRule)
 struct TreeSitterEvidenceIntegrationTests {
     #if os(macOS)
+    // Keep validator output, compiler resolution, and resulting source locations in one integration check.
+    // swiftlint:disable function_body_length
     @Test(.enabled(if: ProcessInfo.processInfo.environment["SWIFTLINT_TREE_SITTER_SWIFTC_ARGS"] != nil &&
                         ProcessInfo.processInfo.environment["SWIFTLINT_TREE_SITTER_VALIDATOR"] != nil))
     func validatesRealQueriesAndResolvedDeclarations() throws {
@@ -38,6 +40,8 @@ struct TreeSitterEvidenceIntegrationTests {
         let evidencePath = directory.appending(path: "evidence.json")
         try evidenceData.write(to: evidencePath)
 
+        // Preserve the exact fixture source and its byte offsets.
+        // swiftlint:disable line_length
         let source = #"""
             import Foundation
             import SwiftTreeSitter
@@ -53,10 +57,16 @@ struct TreeSitterEvidenceIntegrationTests {
                 _ = Query(language: Language(language: tree_sitter_json()), data: Data("(missing_node)".utf8))
             }
             """#
+        // swiftlint:enable line_length
         let path = directory.appending(path: "TreeSitterProbe.swift")
         try source.write(to: path, atomically: true, encoding: .utf8)
-        let arguments = moduleArguments + ["-module-name", "TreeSitterProbe", "-module-cache-path",
-                                           directory.appending(path: "ModuleCache").filepath, path.filepath]
+        let arguments = moduleArguments + [
+            "-module-name",
+            "TreeSitterProbe",
+            "-module-cache-path",
+            directory.appending(path: "ModuleCache").filepath,
+            path.filepath,
+        ]
         let compiler = Process()
         compiler.executableURL = URL(filePath: "/usr/bin/xcrun")
         compiler.arguments = ["swiftc", "-typecheck"] + arguments
@@ -85,9 +95,11 @@ struct TreeSitterEvidenceIntegrationTests {
         let factoryUSRs = Set(factorySymbols.compactMap { $0.value["key.usr"] as? String })
         let factory = try #require(factoryUSRs.count == 1 ? factoryUSRs.first : nil)
         let configuration: [String: Any] = [
-            "evidence_path": evidencePath.filepath, "grammar": "tree-sitter-json",
+            "evidence_path": evidencePath.filepath,
+            "grammar": "tree-sitter-json",
             "grammar_revision": "ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24",
-            "runtime_revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406", "grammar_abi": 14,
+            "runtime_revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+            "grammar_abi": 14,
             "query_initializer_usr": try initializer("Query(language:", modules: ["SwiftTreeSitter"]),
             "language_initializer_usr": try initializer("Language(language:", modules: ["SwiftTreeSitter"]),
             "grammar_factory_usr": factory,
@@ -103,5 +115,6 @@ struct TreeSitterEvidenceIntegrationTests {
         }
         #expect(findings.map(\.location) == expected)
     }
+    // swiftlint:enable function_body_length
     #endif
 }

@@ -35,10 +35,13 @@ struct TreeSitterEvidenceTests {
 
     @Test
     func combinedEscapesMapBackToLiteralSource() throws {
+        // Keep the byte-offset fixture unchanged.
+        // swiftlint:disable line_length
         let source = ##"""
             let a = Query(language: Language(language: tree_sitter_json()), data: Data("é\n\u{1F600}(missing)".utf8))
             let b = Query(language: Language(language: tree_sitter_json()), data: Data(#"é\#n\#u{1F600}(missing)"#.utf8))
             """##
+        // swiftlint:enable line_length
         let visitor = TreeSitterEvidenceCandidateVisitor(viewMode: .sourceAccurate)
         visitor.walk(SwiftLintFile(contents: source).syntaxTree)
         #expect(visitor.candidates.count == 2)
@@ -48,7 +51,7 @@ struct TreeSitterEvidenceTests {
         for candidate in visitor.candidates {
             #expect(Array(candidate.literal.data) == expected)
             let sourceOffset = candidate.sourceStart + candidate.literal.sourceOffsets[decodedOffset]
-            #expect(String(decoding: sourceBytes[sourceOffset..<(sourceOffset + 7)], as: UTF8.self) == "missing")
+            #expect(String(bytes: sourceBytes[sourceOffset..<(sourceOffset + 7)], encoding: .utf8) == "missing")
         }
         #expect(TreeSitterLiteralBytes(#"\u{}"#, rawPounds: 0) == nil)
         #expect(TreeSitterLiteralBytes(#"\u{D800}"#, rawPounds: 0) == nil)
@@ -60,11 +63,18 @@ struct TreeSitterEvidenceTests {
     @Test
     func exactBytesAndGrammar() {
         let query = Data("(missing_node)".utf8)
-        let entry = TreeSitterEvidence.Entry(queryBase64: query.base64EncodedString(), outcome: "node_type", errorOffset: 1)
-        let evidence = TreeSitterEvidence(schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
-                                         runtimeRevision: runtimeRevision, grammarABI: 14, entries: [entry])
-        func result(_ data: Data, revision: String = "ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24") -> TreeSitterEvidence.Result {
-            evidence.result(for: data, grammar: grammar, grammarRevision: revision, runtimeRevision: runtimeRevision, abi: 14)
+        let entry = TreeSitterEvidence.Entry(
+            queryBase64: query.base64EncodedString(), outcome: "node_type", errorOffset: 1
+        )
+        let evidence = TreeSitterEvidence(
+            schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
+            runtimeRevision: runtimeRevision, grammarABI: 14, entries: [entry]
+        )
+        func result(_ data: Data, revision: String = "ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24")
+            -> TreeSitterEvidence.Result {
+            evidence.result(
+                for: data, grammar: grammar, grammarRevision: revision, runtimeRevision: runtimeRevision, abi: 14
+            )
         }
         #expect(result(query) == .invalidNode(1))
         #expect(result(Data("(missing_node) ".utf8)) == .unverified)
@@ -113,24 +123,34 @@ struct TreeSitterEvidenceTests {
         let query = Data("(é)".utf8)
         let encoded = query.base64EncodedString()
         let duplicate = TreeSitterEvidence.Entry(queryBase64: encoded, outcome: "valid", errorOffset: nil)
-        let evidence = TreeSitterEvidence(schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
-                                         runtimeRevision: runtimeRevision, grammarABI: 14, entries: [duplicate, duplicate])
+        let evidence = TreeSitterEvidence(
+            schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
+            runtimeRevision: runtimeRevision, grammarABI: 14, entries: [duplicate, duplicate]
+        )
         #expect(evidence.result(for: query, grammar: grammar, grammarRevision: grammarRevision,
                                 runtimeRevision: runtimeRevision, abi: 14) == .unverified)
         let scalarMiddle = TreeSitterEvidence.Entry(queryBase64: encoded, outcome: "field", errorOffset: 2)
-        let malformed = TreeSitterEvidence(schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
-                                          runtimeRevision: runtimeRevision, grammarABI: 14, entries: [scalarMiddle])
+        let malformed = TreeSitterEvidence(
+            schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
+            runtimeRevision: runtimeRevision, grammarABI: 14, entries: [scalarMiddle]
+        )
         #expect(malformed.result(for: query, grammar: grammar, grammarRevision: grammarRevision,
                                  runtimeRevision: runtimeRevision, abi: 14) == .unverified)
         let invalidUTF8 = Data([0xFF])
-        let invalidEntry = TreeSitterEvidence.Entry(queryBase64: invalidUTF8.base64EncodedString(), outcome: "valid", errorOffset: nil)
-        let invalidEncoding = TreeSitterEvidence(schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
-                                                runtimeRevision: runtimeRevision, grammarABI: 14, entries: [invalidEntry])
+        let invalidEntry = TreeSitterEvidence.Entry(
+            queryBase64: invalidUTF8.base64EncodedString(), outcome: "valid", errorOffset: nil
+        )
+        let invalidEncoding = TreeSitterEvidence(
+            schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
+            runtimeRevision: runtimeRevision, grammarABI: 14, entries: [invalidEntry]
+        )
         #expect(invalidEncoding.result(for: invalidUTF8, grammar: grammar, grammarRevision: grammarRevision,
                                        runtimeRevision: runtimeRevision, abi: 14) == .unverified)
         let outOfRange = TreeSitterEvidence.Entry(queryBase64: encoded, outcome: "field", errorOffset: query.count)
-        let invalid = TreeSitterEvidence(schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
-                                        runtimeRevision: runtimeRevision, grammarABI: 14, entries: [outOfRange])
+        let invalid = TreeSitterEvidence(
+            schemaVersion: 1, grammar: grammar, grammarRevision: grammarRevision,
+            runtimeRevision: runtimeRevision, grammarABI: 14, entries: [outOfRange]
+        )
         #expect(invalid.result(for: query, grammar: grammar, grammarRevision: grammarRevision,
                                runtimeRevision: runtimeRevision, abi: 14) == .unverified)
     }

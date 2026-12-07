@@ -37,9 +37,13 @@ struct TreeSitterQueryEvidenceRule: AnalyzerRule {
               configuration.grammarABI > 0, !configuration.queryInitializerUSR.isEmpty,
               !configuration.languageInitializerUSR.isEmpty, !configuration.grammarFactoryUSR.isEmpty,
               !configuration.dataInitializerUSR.isEmpty,
-              let data = TreeSitterEvidenceFile.read(from: URL(fileURLWithPath: configuration.evidencePath, relativeTo: .cwd)),
+              let data = TreeSitterEvidenceFile.read(
+                from: URL(fileURLWithPath: configuration.evidencePath, relativeTo: .cwd)
+              ),
               let evidence = try? JSONDecoder().decode(TreeSitterEvidence.self, from: data) else {
-            Issue.genericWarning("tree_sitter_query_evidence: evidence or configuration unavailable; queries unverified").print()
+            Issue.genericWarning(
+                "tree_sitter_query_evidence: evidence or configuration unavailable; queries unverified"
+            ).print()
             return []
         }
         func matches(_ position: AbsolutePosition, _ usr: String, module: String?) -> Bool {
@@ -71,7 +75,9 @@ struct TreeSitterQueryEvidenceRule: AnalyzerRule {
             case let .invalidNode(value), let .invalidField(value): offset = value
             case .valid: return nil
             case .unverified:
-                Issue.genericWarning("tree_sitter_query_evidence: no matching unambiguous record; query unverified").print()
+                Issue.genericWarning(
+                    "tree_sitter_query_evidence: no matching unambiguous record; query unverified"
+                ).print()
                 return nil
             }
             guard candidate.literal.sourceOffsets.indices.contains(offset) else { return nil }
@@ -92,13 +98,15 @@ final class TreeSitterEvidenceCandidateVisitor: SyntaxVisitor {
         let sourceStart: Int
         let literal: TreeSitterLiteralBytes
     }
+
     var candidates: [Candidate] = []
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
         guard let query = node.calledExpression.as(DeclReferenceExprSyntax.self), query.baseName.text == "Query",
               node.arguments.count == 2, let languageArg = node.arguments.first, languageArg.label?.text == "language",
               let languageCall = languageArg.expression.as(FunctionCallExprSyntax.self),
-              let language = languageCall.calledExpression.as(DeclReferenceExprSyntax.self), language.baseName.text == "Language",
+              let language = languageCall.calledExpression.as(DeclReferenceExprSyntax.self),
+              language.baseName.text == "Language",
               let factoryArg = languageCall.arguments.onlyElement, factoryArg.label?.text == "language",
               let factoryCall = factoryArg.expression.as(FunctionCallExprSyntax.self), factoryCall.arguments.isEmpty,
               let factory = factoryCall.calledExpression.as(DeclReferenceExprSyntax.self),
@@ -115,6 +123,7 @@ final class TreeSitterEvidenceCandidateVisitor: SyntaxVisitor {
                                     dataInitializer: dataInitializer.positionAfterSkippingLeadingTrivia,
                                     sourceStart: mapped.start, literal: mapped.literal))
     }
+
     private func mappedLiteral(_ string: StringLiteralExprSyntax) -> (start: Int, literal: TreeSitterLiteralBytes)? {
         guard string.openingQuote.text == "\"" else { return nil }
         let segments = string.segments.compactMap { $0.as(StringSegmentSyntax.self) }
