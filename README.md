@@ -751,14 +751,15 @@ module graph. Missing or ambiguous evidence is reported as unverified. Only
 supported remote source-control pins are assessed. See the
 [configuration and limitations](Documentation/ResolvedPackageEvidence.md).
 
-The opt-in `vapor_error_disclosure` analyzer reviews direct reflected-error
-responses in Vapor `ErrorMiddleware` registrations. Configure both
-`production_registration_usrs` and `error_parameter_usrs` explicitly. Both
-lists default to empty. A configured registration is a project assertion about
-production relevance. The rule inspects a single direct registration and response.
-It does not prove that the function is called, the middleware handles a request,
-or its effective order. Conditional and indirect flows remain unverified. No
-automatic correction is provided.
+The opt-in `vapor_error_disclosure` analyzer checks reflected-error responses
+in explicitly configured production setup functions. Configure exact
+`production_registration_usrs` and `error_parameter_usrs`. A configured setup is
+a project assertion about production relevance. The rule supports a single
+registration or a default handler followed by that registration on the same app,
+either directly or inside a direct `app.environment == .production` guard.
+The local sequence does not prove that the setup is called, that middleware
+handles a request, or the effective order outside it. Other guards, middleware
+arrangements and indirect flows remain unverified. No correction is offered.
 
 For the scope and limitations of `dynamic_javascript_evaluation`, including
 resource provenance and separately bound WebKit arguments, see the
