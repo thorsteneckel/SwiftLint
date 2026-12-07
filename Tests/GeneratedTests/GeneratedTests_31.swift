@@ -90,6 +90,14 @@ struct UnusedURLResourceKeyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnusedVaporParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedVaporParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedVoidExpressionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WeakDelegateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WeakDelegateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WeakProtectionDigestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WeakProtectionDigestRule.description)
     }
 }

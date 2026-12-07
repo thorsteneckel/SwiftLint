@@ -784,6 +784,18 @@ explicitly names FluentKit `Model`. Inherited, extension-based, and indirect mod
 conformances are not inferred. Existing data, schema, and
 application semantics require separate review. No correction is offered.
 
+Add `unused_vapor_parameter` to `analyzer_rules` and run `swiftlint analyze`
+with compiler arguments. The rule requires registration function USRs in
+`complete_registration_usrs` and exact Vapor route-method USRs in
+`vapor_get_usrs`. Supplying a registration USR asserts that middleware and
+other request handling for those registrations do not consume route parameters.
+The analyzer considers direct `Application.get` registrations and one direct
+`Application.grouped(...).get(...)` path when its exact Vapor `grouped` USR is
+configured in `vapor_grouped_usrs`. Both require literal path components and a
+constant-string handler. Other groups, forwarding, dynamic paths and delegated
+handlers remain unreported. List intentionally unused names
+in `intentional_parameters`. All lists default to empty. No fix is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

@@ -765,6 +765,7 @@ public let builtInRules: [any Rule.Type] = [
     UnusedParameterRule.self,
     UnusedSetterValueRule.self,
     UnusedURLResourceKeyRule.self,
+    UnusedVaporParameterRule.self,
     UnusedVoidExpressionRule.self,
     ValidIBInspectableRule.self,
     ValueDataClassRule.self,

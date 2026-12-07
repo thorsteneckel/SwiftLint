@@ -4260,6 +4260,15 @@ unused_url_resource_key:
   meta:
     opt-in: true
     correctable: false
+unused_vapor_parameter:
+  severity: warning
+  complete_registration_usrs: []
+  vapor_get_usrs: []
+  vapor_grouped_usrs: []
+  intentional_parameters: []
+  meta:
+    opt-in: true
+    correctable: false
 unused_void_expression:
   severity: warning
   meta:
