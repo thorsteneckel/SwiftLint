@@ -23,8 +23,10 @@ struct ExternalYamsConstructorRuleTests {
         #expect(discovered.cyamlDir == cyamlDir.standardizedFileURL.resolvingSymlinksInPath())
         let invalid = ["SWIFTLINT_TEST_YAMS_MODULE_DIR": root.appending(path: "missing").path]
         #expect(YamsModulePaths.resolve(startingAt: [executable], environment: invalid) == nil)
-        let overrides = ["SWIFTLINT_TEST_YAMS_MODULE_DIR": moduleDir.path,
-                         "SWIFTLINT_TEST_YAMS_CYAML_DIR": cyamlDir.path]
+        let overrides = [
+            "SWIFTLINT_TEST_YAMS_MODULE_DIR": moduleDir.path,
+            "SWIFTLINT_TEST_YAMS_CYAML_DIR": cyamlDir.path,
+        ]
         #expect(YamsModulePaths.resolve(startingAt: [], environment: overrides) == discovered)
     }
 
@@ -41,17 +43,8 @@ struct ExternalYamsConstructorRuleTests {
     }
 
     #if os(macOS)
-    @Test
-    func checksConfiguredSourceAndEffectfulConstructor() throws {
-        let starts = [Bundle.main.executableURL, Bundle(for: YamsTestBundleMarker.self).bundleURL,
-                      CommandLine.arguments.first.map { URL(fileURLWithPath: $0) }].compactMap { $0 }
-        let paths = try #require(
-            YamsModulePaths.resolve(startingAt: starts, environment: ProcessInfo.processInfo.environment),
-            "Yams.swiftmodule or CYaml module.modulemap not found. Set the SWIFTLINT_TEST_YAMS_* directory overrides."
-        )
-        let moduleDir = paths.moduleDir.path
-        let cyamlDir = paths.cyamlDir.path
-        let source = """
+    private var fixtureSource: String {
+        """
             import Yams
             func externalYAML() -> String { CommandLine.arguments.last ?? "first: &x !Action do\\nsecond: *x" }
             func trustedYAML() -> String { "hello: world" }
@@ -77,11 +70,28 @@ struct ExternalYamsConstructorRuleTests {
                 _ = OtherParser.load(yaml: externalYAML(), .default, effectfulConstructor())
             }
             """
+    }
+
+    @Test
+    func checksConfiguredSourceAndEffectfulConstructor() throws {
+        let starts = [
+            Bundle.main.executableURL, Bundle(for: YamsTestBundleMarker.self).bundleURL,
+            CommandLine.arguments.first.map { URL(fileURLWithPath: $0) },
+        ].compactMap(\.self)
+        let paths = try #require(
+            YamsModulePaths.resolve(startingAt: starts, environment: ProcessInfo.processInfo.environment),
+            "Yams.swiftmodule or CYaml module.modulemap not found. Set the SWIFTLINT_TEST_YAMS_* directory overrides."
+        )
+        let moduleDir = paths.moduleDir.path
+        let cyamlDir = paths.cyamlDir.path
+        let source = fixtureSource
         let path = URL.cwd.appending(path: "YamsFixture.swift")
         try source.write(to: path, atomically: true, encoding: .utf8)
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
-        let args = ["-module-name", "RuleFixture", "-sdk", sdkPath(), "-I", moduleDir, "-I", cyamlDir,
-                    "-module-cache-path", URL.cwd.appending(path: "ModuleCache").filepath, path.filepath]
+        let args = [
+            "-module-name", "RuleFixture", "-sdk", sdkPath(), "-I", moduleDir, "-I", cyamlDir,
+            "-module-cache-path", URL.cwd.appending(path: "ModuleCache").filepath, path.filepath,
+        ]
         let compiler = Process()
         compiler.executableURL = URL(filePath: "/usr/bin/xcrun")
         compiler.arguments = ["swiftc", "-typecheck"] + args
@@ -91,10 +101,9 @@ struct ExternalYamsConstructorRuleTests {
         func info(_ marker: String) throws -> [String: any SourceKitRepresentable] {
             let range = try #require(source.range(of: marker))
             let offset = source.utf8.distance(from: source.utf8.startIndex, to: range.lowerBound)
-            let response = try Request.cursorInfoWithoutSymbolGraph(
+            return try Request.cursorInfoWithoutSymbolGraph(
                 file: path.filepath, offset: ByteCount(offset), arguments: args
             ).sendIfNotDisabled()
-            return response
         }
         let externalUSR = try #require(info("externalYAML() ->")["key.usr"] as? String)
         let factory = try info("effectfulConstructor() ->")
@@ -107,8 +116,10 @@ struct ExternalYamsConstructorRuleTests {
             "s:4Yams4load4yaml___ypSgSS_AA8ResolverCAA11ConstructorCAA6ParserC8EncodingOtKF")
         var rule = ExternalYamsConstructorRule()
         #expect(rule.validate(file: file, compilerArguments: args).isEmpty)
-        try rule.configuration.apply(configuration: ["external_source_usrs": [externalUSR],
-                                                      "effectful_constructor_usrs": [factoryUSR]])
+        try rule.configuration.apply(configuration: [
+            "external_source_usrs": [externalUSR],
+            "effectful_constructor_usrs": [factoryUSR],
+        ])
         let findings = rule.validate(file: file, compilerArguments: args)
         #expect(findings.map(\.location.line) == [17])
         #expect(rule.validate(file: file, compilerArguments: []).isEmpty)
