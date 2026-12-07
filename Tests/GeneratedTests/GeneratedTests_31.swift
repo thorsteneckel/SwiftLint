@@ -26,6 +26,14 @@ struct UnrestrictedArchiveDecoderRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnsafeLeafFragmentRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnsafeLeafFragmentRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalWhitespaceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalWhitespaceRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidFunctionInTernaryConditionRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidFunctionInTernaryConditionRule.description)
     }
 }

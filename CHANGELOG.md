@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `unsafe_leaf_fragment` analyzer for reviewing direct external
+  text embedded in configured Leaf HTML tags.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `sqlkit_external_assembly` analyzer for configured external
   values assembled into SQLKit raw queries.  
   [thorsteneckel](https://github.com/thorsteneckel)

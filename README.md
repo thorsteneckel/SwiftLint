@@ -849,6 +849,25 @@ prove the containing function runs. Branches, indirect flows, and unresolvable
 operators are outside its scope. Fixed strings and `bind:` are excluded. No
 automatic correction is offered.
 
+Add `unsafe_leaf_fragment` to `analyzer_rules` and run `swiftlint analyze`
+with compiler arguments. Configure `html_tag_usrs` and `external_context_usrs`
+to assert that each tag emits HTML and every parameter index of each specified
+LeafContext can contain external text. Both lists default to empty. The rule
+checks direct parameter text between two literal fragments joined by the standard
+Swift `String` operator. Optionally, `html_text_encoder_usrs` lists exact `(String) -> String`
+encoder declarations suitable for HTML text. The rule also reviews exact interpolation
+forms with a simple `<script>` body or one quoted attribute on a matching simple tag,
+provided SourceKit resolves the proven standard String interpolation overload. Suitability
+for an attribute or script remains unknown unless the same encoder USR is explicitly
+listed in `html_attribute_encoder_usrs` or `html_script_encoder_usrs`, respectively.
+Each list is a project assertion for that context. Attribute-encoder approval suppresses review only
+for title, alt, and aria-label. Event, URL, CSS, and other attributes remain review findings.
+Only ASCII
+letters, digits and spaces are accepted outside tags, and mixed markup is skipped. Other encoders,
+markup forms, interpolations, indirect and unresolved flows are not inferred.
+It offers no automatic correction. Findings may overlap `unsafe_leaf_tag_default`
+and the Leaf render-path check until cross-rule deduplication is available.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
