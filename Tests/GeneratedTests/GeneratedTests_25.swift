@@ -154,6 +154,14 @@ struct SQLKitExternalAssemblyRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct SQLKitExternalRawRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SQLKitExternalRawRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SSHHostKeyDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SelfRetainingMethodCacheRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SelfRetainingMethodCacheRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SemicolonSpacingRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SemicolonSpacingRule.description)
     }
 }

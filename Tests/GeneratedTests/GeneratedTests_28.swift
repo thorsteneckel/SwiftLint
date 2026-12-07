@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct StrictFilePrivateRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(StrictFilePrivateRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct StringSplitEndFieldRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct TestCaseAccessibilityRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(TestCaseAccessibilityRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct TestOnlyPackageProductRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(TestOnlyPackageProductRule.description)
     }
 }

@@ -623,6 +623,7 @@ public let builtInRules: [any Rule.Type] = [
     SIMDClampRule.self,
     SNMPSessionPrivacyRule.self,
     SQLKitExternalAssemblyRule.self,
+    SQLKitExternalRawRule.self,
     SSHHostKeyDecisionRule.self,
     ScalarIdentityConversionRule.self,
     SecretRandomnessSourceRule.self,

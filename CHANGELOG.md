@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `sqlkit_external_raw` analyzer to review configured external
+  raw SQL at SQLKit uses.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `vapor_fluent_writable_fields` analyzer to review potentially
   request-controlled model fields before a direct save.  
   [thorsteneckel](https://github.com/thorsteneckel)

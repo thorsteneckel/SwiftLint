@@ -958,6 +958,19 @@ API must resolve. Other mappings, multi-key filters and indirect flows are
 unverified. The contract does not prove which request keys are present or
 whether a database column exists.
 
+Add `sqlkit_external_raw` to `analyzer_rules` and run `swiftlint analyze`
+with compiler arguments. Configure exact `external_source_usrs` and
+`sql_sink_usrs` to identify project-specific external inputs and SQLKit raw
+sinks. Both lists default to empty. The rule follows supported immutable local
+aliases and direct terminal calls, but does not perform general taint analysis
+or prove runtime reachability. It offers no automatic correction. When both SQLKit
+advisories use identical policies and report the same assembly, their findings
+are reconciled after baseline filtering; differing policies are reported separately.
+Framework clients receive both original findings from `styleViolations(using:)`
+and `styleViolationsAndRuleTimes(using:)`. To coalesce after baseline filtering,
+use `styleViolations(using:baseline:)`. These methods use the linter cache when
+one is configured.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

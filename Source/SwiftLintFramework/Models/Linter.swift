@@ -4,6 +4,12 @@ import SwiftLintCore
 
 // swiftlint:disable file_length
 
+package enum SQLKitFindingPolicy {
+    package static let assemblyIdentifier = "sqlkit_external_assembly"
+    package static let rawIdentifier = "sqlkit_external_raw"
+    package static let optionKeys: Set<String> = ["external_source_usrs", "sql_sink_usrs"]
+}
+
 private let warnSourceKitFailedOnceImpl: Void = {
     Issue.genericWarning("SourceKit-based rules will be skipped because sourcekitd has failed.").print()
 }()
@@ -412,6 +418,23 @@ public struct CollectedLinter {
         getStyleViolations(using: storage).0
     }
 
+    /// Returns original findings before SQLKit coalescing, including both baseline alternatives.
+    /// Use these findings when writing a baseline that must preserve both rule identifiers.
+    public func uncoalescedStyleViolations(using storage: RuleStorage) -> [StyleViolation] {
+        getStyleViolations(using: storage).0
+    }
+
+    /// Applies a baseline to original findings before coalescing equivalent SQLKit findings.
+    public func styleViolations(using storage: RuleStorage, baseline: Baseline) -> [StyleViolation] {
+        deduplicateSQLKitViolations(baseline.filter(uncoalescedStyleViolations(using: storage)))
+    }
+
+    /// Preserves SQLKit alternatives when a later baseline filter needs both findings.
+    package func styleViolations(using storage: RuleStorage, preservingSQLKitAlternatives: Bool) -> [StyleViolation] {
+        let violations = getStyleViolations(using: storage).0
+        return preservingSQLKitAlternatives ? violations : deduplicateSQLKitViolations(violations)
+    }
+
     /// Computes or retrieves style violations and the time spent executing each rule.
     ///
     /// - parameter storage: The storage object containing all collected info.
@@ -419,7 +442,14 @@ public struct CollectedLinter {
     /// - returns: All style violations found by this linter, and the time spent executing each rule.
     public func styleViolationsAndRuleTimes(using storage: RuleStorage)
         -> ([StyleViolation], [(id: String, time: Double)]) {
-            getStyleViolations(using: storage, benchmark: true)
+        getStyleViolations(using: storage, benchmark: true)
+    }
+
+    /// Preserves SQLKit alternatives when a later baseline filter needs both findings.
+    package func styleViolationsAndRuleTimes(using storage: RuleStorage, preservingSQLKitAlternatives: Bool)
+        -> ([StyleViolation], [(id: String, time: Double)]) {
+        let (violations, times) = getStyleViolations(using: storage, benchmark: true)
+        return (preservingSQLKitAlternatives ? violations : deduplicateSQLKitViolations(violations), times)
     }
 
     private func getStyleViolations(using storage: RuleStorage,
@@ -489,6 +519,31 @@ public struct CollectedLinter {
         file.invalidateCache()
 
         return (violations, ruleTimes)
+    }
+
+    /// Coalesces equivalent SQLKit findings after directive and baseline filtering.
+    package func deduplicateSQLKitViolations(_ violations: [StyleViolation]) -> [StyleViolation] {
+        guard let assembly = rules.first(where: { type(of: $0).identifier == SQLKitFindingPolicy.assemblyIdentifier }),
+              let raw = rules.first(where: { type(of: $0).identifier == SQLKitFindingPolicy.rawIdentifier }),
+              assembly.createConfigurationDescription(exclusiveOptions: SQLKitFindingPolicy.optionKeys)
+                  == raw.createConfigurationDescription(exclusiveOptions: SQLKitFindingPolicy.optionKeys) else {
+            return violations
+        }
+        return violations.filter { violation in
+            if violation.ruleIdentifier == SQLKitFindingPolicy.rawIdentifier {
+                guard let other = violations.first(where: {
+                    $0.ruleIdentifier == SQLKitFindingPolicy.assemblyIdentifier && $0.location == violation.location
+                }) else { return true }
+                return violation.severity > other.severity
+            }
+            if violation.ruleIdentifier == SQLKitFindingPolicy.assemblyIdentifier {
+                return !violations.contains { other in
+                    other.ruleIdentifier == SQLKitFindingPolicy.rawIdentifier && other.location == violation.location &&
+                        other.severity > violation.severity
+                }
+            }
+            return true
+        }
     }
 
     private func cachedStyleViolations(benchmark: Bool = false, byteOrderMark: LinterCache.ByteOrderMark? = nil)

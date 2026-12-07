@@ -178,7 +178,9 @@ package struct LintOrAnalyzeCommand {
                 CustomRuleTimer.shared.activate()
                 let start = Date()
                 let (violationsBeforeLeniency, currentRuleTimes) = linter
-                    .styleViolationsAndRuleTimes(using: builder.storage)
+                    .styleViolationsAndRuleTimes(
+                        using: builder.storage, preservingSQLKitAlternatives: true
+                    )
                 currentViolations = applyLeniency(
                     options: options,
                     strict: builder.configuration.strict,
@@ -194,10 +196,13 @@ package struct LintOrAnalyzeCommand {
                     options: options,
                     strict: builder.configuration.strict,
                     lenient: builder.configuration.lenient,
-                    violations: linter.styleViolations(using: builder.storage)
+                    violations: linter.styleViolations(
+                        using: builder.storage, preservingSQLKitAlternatives: true
+                    )
                 )
             }
-            let filteredViolations = baseline?.filter(currentViolations) ?? currentViolations
+            let baselineFiltered = baseline?.filter(currentViolations) ?? currentViolations
+            let filteredViolations = linter.deduplicateSQLKitViolations(baselineFiltered)
             visitorMutationQueue.sync {
                 builder.unfilteredViolations += currentViolations
                 builder.violations += filteredViolations
