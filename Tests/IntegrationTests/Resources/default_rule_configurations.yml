@@ -358,6 +358,12 @@ extension_access_modifier:
   meta:
     opt-in: true
     correctable: false
+external_citadel_command:
+  severity: warning
+  external_source_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 fallthrough:
   severity: warning
   meta:

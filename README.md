@@ -683,6 +683,19 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `external_citadel_command` analyzer accepts exact SourceKit USRs in
+`external_source_usrs` for external String variables or zero-argument String
+providers. The list defaults to empty and asserts provenance. The rule checks
+direct arguments and direct interpolations in supported Citadel SSH command
+methods. Immutable local aliases and direct single-statement local wrappers
+with one String parameter are followed when their declarations resolve.
+Only direct call statements, return expressions and simple `let` initializers
+containing a direct call are followed. Calls in closures, syntactically dead
+branches and statements after a prior return or throw are skipped.
+Calls nested in other expressions, other wrappers, transformations, and quoting
+helpers are not followed.
+Unreported code is not necessarily safe. No correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
