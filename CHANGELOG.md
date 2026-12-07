@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `tree_sitter_query_evidence` analyzer and a separate pinned
+  validator for reviewing configured Tree-sitter queries.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add autocorrection to the `multiline_call_arguments` rule, expanding single-line
   and multi-line calls to one-argument-per-line, including nested calls whose closing
   `)` would otherwise be stranded with the last argument.  
