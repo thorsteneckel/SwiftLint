@@ -6,7 +6,7 @@ import Testing
 @testable import SwiftLintBuiltInRules
 
 @Suite(.rulesRegistered)
-struct VaporErrorDisclosureRuleRegisteredReasonTests {
+struct VaporErrorDisclosureReasonTests {
     @Test
     func constructsRegisteredFinding() throws {
         let registered = try #require(RuleRegistry.shared.rule(forID: VaporErrorDisclosureRule.identifier))

@@ -40,7 +40,8 @@ struct VaporErrorDisclosureRule: AnalyzerRule {
                   let errorKind = error["key.kind"] as? String,
                   errorKind == "source.lang.swift.ref.var.local",
                   let use = cursor(candidate.use), Self.belongsToVapor(use, symbol: "use"),
-                  let middleware = cursor(candidate.middleware), Self.belongsToVapor(middleware, symbol: "ErrorMiddleware"),
+                  let middleware = cursor(candidate.middleware),
+                  Self.belongsToVapor(middleware, symbol: "ErrorMiddleware"),
                   let response = cursor(candidate.response), Self.belongsToVapor(response, symbol: "Response"),
                   let body = cursor(candidate.body), Self.belongsToVapor(body, symbol: "Body"),
                   let reflecting = cursor(candidate.reflecting), Self.isStandardReflectingInitializer(reflecting)
@@ -78,6 +79,7 @@ final class VaporErrorDisclosureVisitor: SyntaxVisitor {
         let error: AbsolutePosition
         let errorDeclaration: AbsolutePosition
     }
+
     private(set) var candidates: [Candidate] = []
 
     override func visitPost(_ node: FunctionDeclSyntax) {
