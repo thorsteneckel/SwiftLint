@@ -194,6 +194,7 @@ public let builtInRules: [any Rule.Type] = [
     ReturnArrowWhitespaceRule.self,
     ReturnValueFromVoidFunctionRule.self,
     SQLKitExternalAssemblyRule.self,
+    SQLKitExternalRawRule.self,
     SelfBindingRule.self,
     SelfInPropertyInitializationRule.self,
     ShorthandArgumentRule.self,
