@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UntypedErrorInCatchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UntypedErrorInCatchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedClosureParameterRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WeakProtectionDigestRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WeakProtectionDigestRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WebKitCallbackErrorResultRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WebKitCallbackErrorResultRule.description)
     }
 }

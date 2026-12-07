@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct MultilineParametersBracketsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(MultilineParametersBracketsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct MultilineParametersRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NetworkJSONClassSelectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NetworkJSONClassSelectionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct NeutralIntegerOperationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(NeutralIntegerOperationRule.description)
     }
 }

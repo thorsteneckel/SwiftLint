@@ -279,6 +279,7 @@ public let builtInRules: [any Rule.Type] = [
     FixedPositionVersionCheckRule.self,
     FlatConditionComplexityRule.self,
     FlatMapOverMapReduceRule.self,
+    FluentEmptyStringPolicyRule.self,
     ForWhereRule.self,
     ForceCastRule.self,
     ForceTryRule.self,

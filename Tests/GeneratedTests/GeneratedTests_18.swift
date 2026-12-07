@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NeutralIntegerOperationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NeutralIntegerOperationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NewerVersionBranchFirstRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct ObjectLiteralRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(ObjectLiteralRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ObsoleteTLSMinimumRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ObsoleteTLSMinimumRule.description)
     }
 }

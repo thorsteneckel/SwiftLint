@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `fluent_empty_string_policy` analyzer to review explicitly
+  selected Fluent fields.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `external_citadel_command` analyzer for reviewing configured
   external input in SSH commands.  
   [thorsteneckel](https://github.com/thorsteneckel)
