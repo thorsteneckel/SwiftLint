@@ -34,6 +34,14 @@ struct UnsafeLeafFragmentRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnsafeLeafTagDefaultRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnsafeLeafTagDefaultRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalWhitespaceOpeningBracesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalWhitespaceOpeningBracesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceRule.description)
     }
 }

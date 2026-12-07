@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct VerticalWhitespaceRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VerticalWhitespaceRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
