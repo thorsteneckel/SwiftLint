@@ -130,6 +130,14 @@ struct UnusedSetterValueRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct UnusedVaporParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedVaporParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ValidIBInspectableRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidFunctionInTernaryConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
     }
 }

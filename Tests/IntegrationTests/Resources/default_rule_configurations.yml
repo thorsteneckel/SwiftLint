@@ -1396,6 +1396,15 @@ unused_setter_value:
   meta:
     opt-in: false
     correctable: false
+unused_vapor_parameter:
+  severity: warning
+  complete_registration_usrs: []
+  vapor_get_usrs: []
+  vapor_grouped_usrs: []
+  intentional_parameters: []
+  meta:
+    opt-in: true
+    correctable: false
 valid_ibinspectable:
   severity: warning
   meta:
