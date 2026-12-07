@@ -1,6 +1,5 @@
 import Foundation
 import TreeSitter
-import TreeSitterJSON
 
 private struct Evidence: Encodable {
     struct Entry: Encodable {
@@ -9,8 +8,8 @@ private struct Evidence: Encodable {
         let errorOffset: UInt32?
     }
     let schemaVersion = 1
-    let grammar = "tree-sitter-json"
-    let grammarRevision = "ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24"
+    let grammar: String
+    let grammarRevision: String
     let runtimeRevision = "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
     let grammarABI: UInt32
     let entries: [Entry]
@@ -19,10 +18,14 @@ private struct Evidence: Encodable {
 enum ValidatorError: Error { case missingInput, invalidInput, inputTooLarge, invalidUTF8, incompatibleGrammar }
 
 do {
-    let paths = CommandLine.arguments.dropFirst()
-    guard !paths.isEmpty else { throw ValidatorError.missingInput }
+    let arguments = Array(CommandLine.arguments.dropFirst())
+    guard !arguments.isEmpty else { throw ValidatorError.missingInput }
+    let options = try GrammarArguments.parse(arguments)
+    let paths = options.queries
     guard paths.count <= 512 else { throw ValidatorError.inputTooLarge }
-    let language = tree_sitter_json()
+    let grammar = try LoadedGrammar(options.external)
+    defer { withExtendedLifetime(grammar) {} }
+    let language = grammar.language
     let abi = ts_language_abi_version(language)
     guard abi >= TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION, abi <= TREE_SITTER_LANGUAGE_VERSION else {
         throw ValidatorError.incompatibleGrammar
@@ -56,7 +59,8 @@ do {
     }
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    FileHandle.standardOutput.write(try encoder.encode(Evidence(grammarABI: abi, entries: entries)))
+    let evidence = Evidence(grammar: grammar.name, grammarRevision: grammar.revision, grammarABI: abi, entries: entries)
+    FileHandle.standardOutput.write(try encoder.encode(evidence))
     FileHandle.standardOutput.write(Data("\n".utf8))
 } catch {
     FileHandle.standardError.write(Data("tree-sitter-evidence-validator: \(error)\n".utf8))
