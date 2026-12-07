@@ -52,11 +52,11 @@ private extension PreferDictionaryPairIterationRule {
         override func visitPost(_ node: SubscriptCallExprSyntax) {
             guard node.isUnwrappedLookup, let item = node.arguments.onlyElement, item.label == nil,
                   let reference = item.expression.as(DeclReferenceExprSyntax.self),
-                  let key = reference.declaration?.as(IdentifierPatternSyntax.self),
+                  let key = reference.dictionaryIterationDeclaration?.as(IdentifierPatternSyntax.self),
                   let loop = key.parent?.as(ForStmtSyntax.self),
                   let dictionary = loop.sequence.dictionaryForView(named: "keys"),
                   let receiver = node.calledExpression.as(DeclReferenceExprSyntax.self),
-                  receiver.declaration?.id == dictionary.id else { return }
+                  receiver.dictionaryIterationDeclaration?.id == dictionary.id else { return }
             violations.append(node.positionAfterSkippingLeadingTrivia)
         }
     }
@@ -107,7 +107,7 @@ private extension ExprSyntax {
     func dictionaryForView(named name: String) -> Syntax? {
         guard let member = `as`(MemberAccessExprSyntax.self), member.declName.baseName.text == name,
               let reference = member.base?.as(DeclReferenceExprSyntax.self),
-              let declaration = reference.declaration else { return nil }
+              let declaration = reference.dictionaryIterationDeclaration else { return nil }
         if let parameter = declaration.as(FunctionParameterSyntax.self) {
             return parameter.attributes.isEmpty && parameter.type.is(DictionaryTypeSyntax.self) ? declaration : nil
         }
@@ -124,7 +124,7 @@ private extension ExprSyntax {
 }
 
 extension DeclReferenceExprSyntax {
-    var declaration: Syntax? {
+    var dictionaryIterationDeclaration: Syntax? {
         guard let identifier = Identifier(baseName) else { return nil }
         for result in lookup(identifier) {
             switch result {

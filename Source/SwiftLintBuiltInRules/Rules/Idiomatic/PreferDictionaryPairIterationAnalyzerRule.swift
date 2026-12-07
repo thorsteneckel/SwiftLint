@@ -4,6 +4,8 @@ import SwiftLintCore
 import SwiftSyntax
 
 // Lint and analyze run independently, so each rule reports its own supported calls.
+// Keep the analyzer's registered type name aligned with the existing rule.
+// swiftlint:disable:next type_name
 struct PreferDictionaryPairIterationAnalyzerRule: AnalyzerRule {
     var configuration = SeverityConfiguration<Self>(.warning)
 
@@ -17,18 +19,24 @@ struct PreferDictionaryPairIterationAnalyzerRule: AnalyzerRule {
             """,
         kind: .idiomatic,
         nonTriggeringExamples: #examples([
+            // Preserve this compiler-overload fixture as one literal.
+            // swiftlint:disable:next line_length
             "func zip(_ a: Dictionary<Int, Int>.Keys, _ b: Dictionary<Int, Int>.Values) -> [(Int, Int)] { [] }\nfunc f(_ d: [Int: Int]) { for (k, v) in zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: [Int: Int], _ e: [Int: Int]) { for (k, v) in zip(d.keys, e.values) { print(k, v) } }",
             "func f() { var d = [1: 2]; for (k, v) in zip(d.keys, d.values) { print(k, v) } }",
+            // swiftlint:disable:next line_length
             "struct Store { let keys: [Int]; let values: [Int] }; func f(_ d: Store) { for (k, v) in zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: [Int: Int]) { for (v, k) in zip(d.values, d.keys) { print(k, v) } }",
+            // swiftlint:disable:next line_length
             "func f(_ d: [Int: Int]) { let zip: (Dictionary<Int, Int>.Keys, Dictionary<Int, Int>.Values) -> [(Int, Int)] = { _, _ in [] }; for (k, v) in zip(d.keys, d.values) { print(k, v) } }",
         ]),
         triggeringExamples: #examples([
             "func f(_ d: [Int: Int]) { for (k, v) in Swift.↓zip(d.keys, d.values) { print(k, v) } }",
             "import func Swift.zip\nfunc f(_ d: [Int: Int]) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
+            // swiftlint:disable:next line_length
             "func zip<T, U>(_ a: T, _ b: U) -> [(Int, Int)] { [] }\nfunc f(_ d: [Int: Int]) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: [Int: Int]) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
+            // swiftlint:disable:next line_length
             "func other() { let zip = 1; print(zip) }\nfunc f(_ d: [Int: Int]) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
             "func f() { let d = [1: 2]; for (k, v) in ↓zip(d.keys, d.values) { print(k, v) } }",
             "func f(_ d: Dictionary<Int, Int?>) { for (k, v) in ↓zip(d.keys, d.values) { print(k, v as Any) } }",
@@ -83,7 +91,8 @@ private final class ImplicitZipVisitor: SyntaxVisitor {
               keys.declName.baseName.text == "keys", values.declName.baseName.text == "values",
               let keyBase = keys.base?.as(DeclReferenceExprSyntax.self),
               let valueBase = values.base?.as(DeclReferenceExprSyntax.self),
-              let declaration = keyBase.declaration, declaration.id == valueBase.declaration?.id,
+              let declaration = keyBase.dictionaryIterationDeclaration,
+              declaration.id == valueBase.dictionaryIterationDeclaration?.id,
               declaration.isStableLocalValue else { return }
         let zip: TokenSyntax
         if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self), reference.baseName.text == "zip" {
