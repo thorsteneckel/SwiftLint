@@ -683,6 +683,13 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `external_yams_constructor` analyzer requires exact SourceKit USRs
+in `external_source_usrs` and `effectful_constructor_usrs`. These lists assert
+source provenance and constructor effects and default to empty. The rule checks
+direct zero-argument source and constructor calls passed to Yams `load` with an
+explicit resolver and constructor. It does not analyze general data flow, decoder
+effects, or alias exhaustion. No automatic correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.
