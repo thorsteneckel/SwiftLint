@@ -91,7 +91,8 @@ private final class ImplicitZipVisitor: SyntaxVisitor {
               keys.declName.baseName.text == "keys", values.declName.baseName.text == "values",
               let keyBase = keys.base?.as(DeclReferenceExprSyntax.self),
               let valueBase = values.base?.as(DeclReferenceExprSyntax.self),
-              let declaration = keyBase.declaration, declaration.id == valueBase.declaration?.id,
+              let declaration = keyBase.dictionaryIterationDeclaration,
+              declaration.id == valueBase.dictionaryIterationDeclaration?.id,
               declaration.isStableLocalValue else { return }
         let zip: TokenSyntax
         if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self), reference.baseName.text == "zip" {
