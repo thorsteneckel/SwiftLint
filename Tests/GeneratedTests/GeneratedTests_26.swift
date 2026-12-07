@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SerialIndependentJobsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SerialIndependentJobsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ServerTrustDecisionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SingleTestClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SingleTestClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SmallFileCompleteReadRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SmallFileCompleteReadRule.description)
     }
 }

@@ -112,6 +112,7 @@ public let builtInRules: [any Rule.Type] = [
     ControlStatementRule.self,
     ConvenienceTypeRule.self,
     CooperativeDescriptorWaitRule.self,
+    CuckooConstantThenRule.self,
     CurrentDirectoryPathRule.self,
     CurrentHomeTildeExpansionRule.self,
     CyclomaticComplexityRule.self,

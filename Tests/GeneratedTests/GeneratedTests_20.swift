@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PackageReleaseRequirementRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PackageReleaseRequirementRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PackageResourceSourcePathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct PreferMapForAppendLoopRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(PreferMapForAppendLoopRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct PreferModuleImportRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(PreferModuleImportRule.description)
     }
 }

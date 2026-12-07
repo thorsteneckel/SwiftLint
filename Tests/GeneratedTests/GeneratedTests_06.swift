@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DictionaryValueTransformationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DictionaryValueTransformationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DigitsWithoutBasePrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DoCatchStatementCountRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DoCatchStatementCountRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DocBlockClosingNewlineRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DocBlockClosingNewlineRule.description)
     }
 }

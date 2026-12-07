@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct LoopCounterDirectionRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(LoopCounterDirectionRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct LoopGuardBindingsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct MultilineDictionaryElementsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(MultilineDictionaryElementsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct MultilineFunctionChainsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(MultilineFunctionChainsRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct NetworkArchiveClassListRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(NetworkArchiveClassListRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct NetworkJSONClassSelectionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct NumberedIdentifierStyleRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(NumberedIdentifierStyleRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct ObjectIdentifierTableKeyRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(ObjectIdentifierTableKeyRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RestrictedControlFlowLabelsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RestrictedControlFlowLabelsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RestrictedExportNameRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct SemicolonSpacingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(SemicolonSpacingRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct SerialIndependentJobsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(SerialIndependentJobsRule.description)
     }
 }

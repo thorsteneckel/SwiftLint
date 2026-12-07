@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DocBlockClosingNewlineRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DocBlockClosingNewlineRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DocCEmptyFunctionSignatureSummaryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DuplicateEnumCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DuplicateEnumCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DuplicateGuardedCatchRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DuplicateGuardedCatchRule.description)
     }
 }

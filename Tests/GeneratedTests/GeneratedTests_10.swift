@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ExponentialNotationStyleRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExponentialNotationStyleRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExtensionAccessModifierRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilePathComponentsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilePathComponentsRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FilePathIsAbsoluteRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FilePathIsAbsoluteRule.description)
     }
 }

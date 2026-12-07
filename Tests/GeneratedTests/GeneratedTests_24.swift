@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantStringEnumValueRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantStringEnumValueRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantStringEscapeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedCatchScopeRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedCatchScopeRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedControlFlowLabelsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedControlFlowLabelsRule.description)
     }
 }

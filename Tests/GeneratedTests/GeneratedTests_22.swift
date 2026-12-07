@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct PropagatedCatchErrorRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(PropagatedCatchErrorRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct PropertyDocReturnsPrefixRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RedundantCommentSlashesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RedundantCommentSlashesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RedundantCryptoSwiftDigestRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RedundantCryptoSwiftDigestRule.description)
     }
 }

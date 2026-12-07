@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct IdenticalBooleanReturnBranchesRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(IdenticalBooleanReturnBranchesRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct IdenticalConditionalBodyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IntegerRangeConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IntegerRangeConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct InterpolatedFormatTemplateRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(InterpolatedFormatTemplateRule.description)
     }
 }

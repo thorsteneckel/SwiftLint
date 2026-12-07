@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `cuckoo_constant_then` analyzer for reviewing constant Cuckoo
+  stubs with a verified `thenReturn` overload.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the `redundant_cryptoswift_digest` analyzer rule to review redundant
   CryptoSwift SHA-256 conversions when symbol resolution confirms the APIs.  
   [thorsteneckel](https://github.com/thorsteneckel)

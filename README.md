@@ -888,6 +888,26 @@ that `String.sha256()` resolves to the corresponding CryptoSwift overload. Add
 it to `analyzer_rules` and run `swiftlint analyze` with compiler arguments. The
 rule does not automatically correct code and skips unresolved expressions.
 
+Add `cuckoo_constant_then` to `analyzer_rules` and run `swiftlint analyze`
+with compiler arguments to review Cuckoo `then` closures. The rule checks an
+integer literal only when the original stub has a `Swift.Int` output and a
+compatible Cuckoo `thenReturn` overload can be type-checked. Other literals,
+allocations, captures, thrown errors and unresolved cases are skipped. No
+automatic correction is offered.
+
+The generated-mock integration test requires `SWIFTLINT_CUCKOO_SWIFTC_ARGS`,
+`SWIFTLINT_CUCKOO_GENERATOR`, and `SWIFTLINT_CUCKOO_PROVENANCE`. The last is a
+JSON object with `sourceDirectory`, `sourceCommit`, `generatorVersion`,
+`generatorSHA256`, `runtimeModule`, and `runtimeSHA256`. The test checks a clean
+checkout, including nonignored untracked files, and its commit, the generator's
+reported version against the checked source, the two artifact hashes, and an
+unambiguous runtime module search path. Directory-form modules require one binary
+matching the explicit target architecture and no interface fallback. Flat modules
+with a sibling interface are also excluded. Framework module paths are supported
+when equally unambiguous.
+The manifest is a project-supplied build attestation. These checks do not prove
+that the artifacts were built from that checkout.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

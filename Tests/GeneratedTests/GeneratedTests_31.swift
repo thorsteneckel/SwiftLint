@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnqualifiedPrintCallRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnqualifiedPrintCallRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnreachableRegexBackreferenceRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalWhitespaceBetweenCasesRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalWhitespaceBetweenCasesRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalWhitespaceClosingBracesRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalWhitespaceClosingBracesRule.description)
     }
 }

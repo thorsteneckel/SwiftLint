@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct SmallFileCompleteReadRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(SmallFileCompleteReadRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct SoleNestedIfRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct StrictFilePrivateRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(StrictFilePrivateRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct StringSplitEndFieldRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(StringSplitEndFieldRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct DuplicateGuardedCatchRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(DuplicateGuardedCatchRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct DuplicateImportsRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct EmptyPrivateFinalClassRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(EmptyPrivateFinalClassRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct EmptyPublicDocBlockRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(EmptyPublicDocBlockRule.description)
     }
 }

@@ -66,6 +66,14 @@ struct CooperativeDescriptorWaitRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct CuckooConstantThenRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(CuckooConstantThenRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct CurrentDirectoryPathRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct DictionaryPairConstructionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(DictionaryPairConstructionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct DictionaryValueTransformationRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(DictionaryValueTransformationRule.description)
     }
 }

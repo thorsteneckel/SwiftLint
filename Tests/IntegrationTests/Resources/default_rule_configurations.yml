@@ -582,6 +582,11 @@ cooperative_descriptor_wait:
   meta:
     opt-in: true
     correctable: false
+cuckoo_constant_then:
+  severity: warning
+  meta:
+    opt-in: true
+    correctable: false
 current_directory_path:
   severity: warning
   meta:
