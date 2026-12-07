@@ -4356,6 +4356,23 @@ vapor_error_disclosure:
   meta:
     opt-in: true
     correctable: false
+vapor_fluent_writable_fields:
+  severity: warning
+  model_usr: ""
+  request_content_usr: ""
+  decode_usr: ""
+  save_usr: ""
+  request_database_usr: ""
+  safe_override_field_usrs: []
+  standard_decoder_model_usrs: []
+  decoded_fields_after_hooks: []
+  vapor_post_usrs: []
+  bulk_database_keys: []
+  bulk_allowed_keys: []
+  allowed_fields: []
+  meta:
+    opt-in: true
+    correctable: false
 variable_shadowing:
   severity: warning
   ignore_parameters: true

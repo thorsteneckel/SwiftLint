@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `vapor_fluent_writable_fields` analyzer to review potentially
+  request-controlled model fields before a direct save.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `cuckoo_constant_then` analyzer for reviewing constant Cuckoo
   stubs with a verified `thenReturn` overload.  
   [thorsteneckel](https://github.com/thorsteneckel)

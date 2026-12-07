@@ -777,6 +777,7 @@ public let builtInRules: [any Rule.Type] = [
     ValidIBInspectableRule.self,
     ValueDataClassRule.self,
     VaporErrorDisclosureRule.self,
+    VaporFluentWritableFieldsRule.self,
     VariableShadowingRule.self,
     VerticalParameterAlignmentOnCallRule.self,
     VerticalParameterAlignmentRule.self,

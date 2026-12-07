@@ -186,6 +186,14 @@ struct VaporErrorDisclosureRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct VaporFluentWritableFieldsRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VaporFluentWritableFieldsRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VerticalParameterAlignmentOnCallRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VerticalParameterAlignmentOnCallRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VerticalParameterAlignmentRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VerticalParameterAlignmentRule.description)
     }
 }
