@@ -683,6 +683,12 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The `redundant_cryptoswift_digest` analyzer rule reviews CryptoSwift
+`String.bytes.sha256().toHexString()` chains when compiler information confirms
+that `String.sha256()` resolves to the corresponding CryptoSwift overload. Add
+it to `analyzer_rules` and run `swiftlint analyze` with compiler arguments. The
+rule does not automatically correct code and skips unresolved expressions.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

@@ -149,6 +149,7 @@ let package = Package(
         .testTarget(
             name: "BuiltInRulesTests",
             dependencies: [
+                .product(name: "CryptoSwift", package: "CryptoSwift", condition: .when(platforms: [.macOS])),
                 "SwiftLintBuiltInRules",
                 "TestHelpers",
             ],
