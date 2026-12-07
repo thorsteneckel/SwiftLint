@@ -683,6 +683,10 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+For the scope and limitations of `dynamic_javascript_evaluation`, including
+resource provenance and separately bound WebKit arguments, see the
+[JavaScript evaluation review](Documentation/Proposals/javascript-evaluation.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

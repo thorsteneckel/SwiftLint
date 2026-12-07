@@ -16,12 +16,26 @@ struct DynamicJavaScriptEvaluationRuleTests {
     }
 
     #if os(macOS)
+    private func systemSDKPath() throws -> String {
+        let sdk = Process()
+        let output = Pipe()
+        sdk.executableURL = URL(filePath: "/usr/bin/xcrun")
+        sdk.arguments = ["--show-sdk-path"]
+        sdk.standardOutput = output
+        try sdk.run()
+        let sdkData = output.fileHandleForReading.readDataToEndOfFile()
+        sdk.waitUntilExit()
+        try #require(sdk.terminationStatus == 0)
+        return try #require(String(data: sdkData, encoding: .utf8))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     @Test(.temporaryDirectory, .sourceKitRequestsWithoutRule)
     func resolvedSourcesAndFrameworkSinks() throws {
         let directory = URL.cwd
         let path = directory.appending(path: "Client.swift")
         let source = #"""
-            import JavaScriptCore
+            import Foundation; import JavaScriptCore
             import WebKit
             struct Other { func evaluateScript(_ s: String) {} }
             func js(_ context: JSContext, _ userInput: String) {
@@ -32,6 +46,11 @@ struct DynamicJavaScriptEvaluationRuleTests {
                 Other().evaluateScript(userInput)
             }
             func unrelated(_ context: JSContext, _ userInput: String) { context.evaluateScript(userInput) }
+            func approvedBundleResource(_ context: JSContext) {
+                guard let url = Bundle.main.url(forResource: "fixed", withExtension: "js"),
+                      let script = try? String(contentsOf: url, encoding: .utf8) else { return }
+                context.evaluateScript(script)
+            }
             @MainActor func web(_ view: WKWebView, _ userInput: String) async throws {
                 view.evaluateJavaScript(/*WK*/userInput, completionHandler: nil)
                 view.evaluateJavaScript(userInput, in: nil, in: .page) { _ in }
@@ -40,20 +59,15 @@ struct DynamicJavaScriptEvaluationRuleTests {
             }
             """#
         try source.write(to: path, atomically: true, encoding: .utf8)
-        let sdk = Process()
-        let output = Pipe()
-        sdk.executableURL = URL(filePath: "/usr/bin/xcrun")
-        sdk.arguments = ["--show-sdk-path"]
-        sdk.standardOutput = output
-        try sdk.run()
-        let sdkData = output.fileHandleForReading.readDataToEndOfFile()
-        sdk.waitUntilExit()
-        try #require(sdk.terminationStatus == 0)
-        let sdkPath = try #require(String(data: sdkData, encoding: .utf8))
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let sdkPath = try systemSDKPath()
         let arguments = [
-            "-module-name", "Client", "-sdk", sdkPath, "-module-cache-path",
-            directory.appending(path: "ModuleCache").path, path.path,
+            "-module-name",
+            "Client",
+            "-sdk",
+            sdkPath,
+            "-module-cache-path",
+            directory.appending(path: "ModuleCache").path,
+            path.path,
         ]
         func sourceUSR(_ marker: String) throws -> String {
             let range = try #require(source.range(of: marker))
@@ -69,7 +83,7 @@ struct DynamicJavaScriptEvaluationRuleTests {
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
         let violations = rule.validate(file: file, compilerArguments: arguments)
         #expect(violations.count == 6)
-        #expect(violations.compactMap(\.location.line) == [5, 6, 7, 13, 14, 15])
+        #expect(violations.compactMap(\.location.line) == [5, 6, 7, 18, 19, 20])
     }
     #endif
 }
