@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UnusedClosureParameterRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UnusedClosureParameterRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UnusedControlFlowLabelRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct WebKitCallbackErrorResultRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(WebKitCallbackErrorResultRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct WebViewScriptURLRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(WebViewScriptURLRule.description)
     }
 }

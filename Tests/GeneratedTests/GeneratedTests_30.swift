@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct UncheckedProcessOutcomeRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(UncheckedProcessOutcomeRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct UncheckedRecordChunksRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct UntypedErrorInCatchRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(UntypedErrorInCatchRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct UnusedClosureParameterRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(UnusedClosureParameterRule.description)
     }
 }

@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct ForceCastRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ForceCastRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ForceTryRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct IdenticalConditionalBodyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(IdenticalConditionalBodyRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct IdenticalLiteralRandomBoundsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(IdenticalLiteralRandomBoundsRule.description)
     }
 }

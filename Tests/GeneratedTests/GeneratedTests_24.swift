@@ -10,6 +10,14 @@ import Testing
 @testable import SwiftLintCore
 
 @Suite(.rulesRegistered)
+struct RedundantTypeAnnotationRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(RedundantTypeAnnotationRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct RedundantViolationReasonRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct RestrictedIdentifierComponentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(RestrictedIdentifierComponentRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct RestrictedImportsRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(RestrictedImportsRule.description)
     }
 }

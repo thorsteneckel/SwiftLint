@@ -12,6 +12,10 @@
 
 ### Enhancements
 
+* Add the opt-in `external_citadel_command` analyzer for reviewing configured
+  external input in SSH commands.  
+  [thorsteneckel](https://github.com/thorsteneckel)
+
 * Add the opt-in `vapor_error_disclosure` analyzer for reviewing direct reflected
   error responses in explicitly configured Vapor registrations.  
   [thorsteneckel](https://github.com/thorsteneckel)

@@ -231,6 +231,7 @@ public let builtInRules: [any Rule.Type] = [
     ExplicitTypeInterfaceRule.self,
     ExponentialNotationStyleRule.self,
     ExtensionAccessModifierRule.self,
+    ExternalCitadelCommandRule.self,
     ExternalProcessArgumentRule.self,
     ExternalPublicExtensionRule.self,
     ExternalShellCommandRule.self,

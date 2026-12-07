@@ -18,6 +18,14 @@ struct ExtensionAccessModifierRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct ExternalCitadelCommandRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(ExternalCitadelCommandRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct ExternalProcessArgumentRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct FilePathIsAbsoluteRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(FilePathIsAbsoluteRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct FilePermissionAPIRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(FilePermissionAPIRule.description)
     }
 }
