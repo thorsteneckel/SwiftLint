@@ -683,6 +683,16 @@ identifiers.
 Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll
 run SwiftLint from. The following parameters can be configured:
 
+The opt-in `vapor_error_disclosure` analyzer checks reflected-error responses
+in explicitly configured production setup functions. Configure exact
+`production_registration_usrs` and `error_parameter_usrs`. A configured setup is
+a project assertion about production relevance. The rule supports a single
+registration or a default handler followed by that registration on the same app,
+either directly or inside a direct `app.environment == .production` guard.
+The local sequence does not prove that the setup is called, that middleware
+handles a request, or the effective order outside it. Other guards, middleware
+arrangements and indirect flows remain unverified. No correction is offered.
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

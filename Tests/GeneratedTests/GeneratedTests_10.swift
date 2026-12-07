@@ -138,6 +138,14 @@ struct ValidIBInspectableRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
+struct VaporErrorDisclosureRuleGeneratedTests {
+    @Test
+    func withDefaultConfiguration() {
+        verifyRule(VaporErrorDisclosureRule.description)
+    }
+}
+
+@Suite(.rulesRegistered)
 struct VariableShadowingRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
@@ -198,13 +206,5 @@ struct VoidFunctionInTernaryConditionRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
         verifyRule(VoidFunctionInTernaryConditionRule.description)
-    }
-}
-
-@Suite(.rulesRegistered)
-struct VoidReturnRuleGeneratedTests {
-    @Test
-    func withDefaultConfiguration() {
-        verifyRule(VoidReturnRule.description)
     }
 }
