@@ -750,6 +750,10 @@ It does not prove that the function is called, the middleware handles a request,
 or its effective order. Conditional and indirect flows remain unverified. No
 automatic correction is provided.
 
+For the scope and limitations of `dynamic_javascript_evaluation`, including
+resource provenance and separately bound WebKit arguments, see the
+[JavaScript evaluation review](Documentation/Proposals/javascript-evaluation.md).
+
 Rule inclusion:
 
 * `disabled_rules`: Disable rules from the default enabled set.

@@ -31,7 +31,8 @@ struct DynamicJavaScriptEvaluationRule: AnalyzerRule {
         "c:objc(cs)JSContext(im)evaluateScript:",
         "c:objc(cs)JSContext(im)evaluateScript:withSourceURL:",
         "c:objc(cs)WKWebView(im)evaluateJavaScript:completionHandler:",
-        "s:So9WKWebViewC6WebKitE18evaluateJavaScript_2inAE17completionHandlerySS_So11WKFrameInfoCSgSo14WKContentWorldCys6ResultOyyps5Error_pGcSgtF",
+        "s:So9WKWebViewC6WebKitE18evaluateJavaScript_2inAE17completionHandlerySS_"
+            + "So11WKFrameInfoCSgSo14WKContentWorldCys6ResultOyyps5Error_pGcSgtF",
         "s:So9WKWebViewC6WebKitE18evaluateJavaScript_2in12contentWorldypSgSS_So11WKFrameInfoCSgSo09WKContentJ0CtYaKF",
     ]
 
@@ -66,6 +67,7 @@ private final class ScriptVisitor: SyntaxVisitor {
         let sink: AbsolutePosition
         let sources: [AbsolutePosition]
     }
+
     var candidates: [Candidate] = []
 
     override func visitPost(_ node: FunctionCallExprSyntax) {
@@ -78,7 +80,8 @@ private final class ScriptVisitor: SyntaxVisitor {
     }
 
     private func sourcePositions(_ expression: ExprSyntax) -> [AbsolutePosition] {
-        if let reference = expression.as(DeclReferenceExprSyntax.self), let identifier = Identifier(reference.baseName) {
+        if let reference = expression.as(DeclReferenceExprSyntax.self),
+           let identifier = Identifier(reference.baseName) {
             for result in reference.lookup(identifier) {
                 switch result {
                 case let .fromScope(_, names):
