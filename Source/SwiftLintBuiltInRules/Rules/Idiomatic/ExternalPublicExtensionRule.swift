@@ -78,11 +78,14 @@ struct ExternalPublicExtensionRule: AnalyzerRule {
             return match["key.modulename"] as? String
         }
         guard [
-            "source.lang.swift.ref.struct", "source.lang.swift.ref.class", "source.lang.swift.ref.enum",
+            "source.lang.swift.ref.struct",
+            "source.lang.swift.ref.class",
+            "source.lang.swift.ref.enum",
             "source.lang.swift.ref.protocol",
         ].contains(kind), isPublicSymbol(info) else { return nil }
         return info["key.modulename"] as? String
     }
+
     private static func isPublicSymbol(_ info: [String: any SourceKitRepresentable]) -> Bool {
         guard let usr = info["key.usr"] as? String,
               let graph = info["key.symbol_graph"] as? String, let data = graph.data(using: .utf8),
@@ -132,8 +135,11 @@ private final class ExtensionVisitor: SyntaxVisitor {
             return Member(position: decl.positionAfterSkippingLeadingTrivia,
                           symbolPosition: token.positionAfterSkippingLeadingTrivia)
         }
-        if !members.isEmpty { candidates.append(Candidate(typePosition: typePosition, members: members)) }
+        if !members.isEmpty {
+            candidates.append(Candidate(typePosition: typePosition, members: members))
+        }
     }
+
     private func declarationToken(_ decl: DeclSyntax) -> TokenSyntax? {
         let token: TokenSyntax?
         if let named = decl.asProtocol((any NamedDeclSyntax).self) {

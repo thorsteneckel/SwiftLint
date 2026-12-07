@@ -57,6 +57,7 @@ struct ExternalPublicExtensionRuleTests {
             }
             public protocol WitnessProtocol { func witness() }
             extension ForeignKit.External: WitnessProtocol { public func witness() {} }
+            extension ForeignKit.Box where T == Int { public func constrained() {} }
             """
     }
 
@@ -77,38 +78,82 @@ struct ExternalPublicExtensionRuleTests {
             process.waitUntilExit()
             try #require(process.terminationStatus == 0)
         }
-        try runCompiler([
-            "-enable-testing", "-emit-module", "-module-name", "ForeignKit", module.path,
-            "-emit-module-path", directory.appending(path: "ForeignKit.swiftmodule").path,
-        ])
-        try runCompiler([
-            "-typecheck", "-D", "REVIEW_ENABLED", "-module-name", "Client", "-I", directory.path, client.path,
-        ])
-        let sdk = Process()
-        let sdkOutput = Pipe()
-        sdk.executableURL = URL(filePath: "/usr/bin/xcrun")
-        sdk.arguments = ["--show-sdk-path"]
-        sdk.standardOutput = sdkOutput
-        try sdk.run()
-        let sdkData = sdkOutput.fileHandleForReading.readDataToEndOfFile()
-        sdk.waitUntilExit()
-        try #require(sdk.terminationStatus == 0)
-        let sdkPath = try #require(String(data: sdkData, encoding: .utf8))
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        try runCompiler(moduleArguments(module: module, directory: directory))
+        try runCompiler(clientArguments(client: client, directory: directory))
+        let sdkPath = try currentSDKPath()
         let file = try #require(SwiftLintFile(path: client, isTestFile: true))
         let arguments = [
-            "-D", "REVIEW_ENABLED", "-module-name", "Client", "-sdk", sdkPath,
-            "-module-cache-path", cache, "-I", directory.path, client.path,
+            "-D",
+            "REVIEW_ENABLED",
+            "-module-name",
+            "Client",
+            "-sdk",
+            sdkPath,
+            "-module-cache-path",
+            cache,
+            "-I",
+            directory.path,
+            client.path,
         ]
         let violations = ExternalPublicExtensionRule().validate(file: file, compilerArguments: arguments)
         let witness = try #require(source.range(of: "public func witness()"))
         let witnessLine = source[..<witness.lowerBound].filter { $0 == "\n" }.count + 1
-        #expect(violations.compactMap(\.location.line) == [7, 8, 11, 12, 18, 21, witnessLine])
+        let constrained = try #require(source.range(of: "public func constrained()"))
+        let constrainedLine = source[..<constrained.lowerBound].filter { $0 == "\n" }.count + 1
+        let expected = [7, 8, 11, 12, 18, 21, witnessLine, constrainedLine]
+        #expect(violations.compactMap(\.location.line) == expected)
+        for version in ["5", "6"] {
+            let versionArguments = ["-swift-version", version] + arguments
+            try runCompiler(["-typecheck"] + versionArguments)
+            let versionFindings = ExternalPublicExtensionRule().validate(
+                file: file, compilerArguments: versionArguments
+            )
+            #expect(versionFindings.compactMap(\.location.line) == expected)
+        }
 
         let approved = try ExternalPublicExtensionRule(configuration: ["allowed_owner_modules": ["ForeignKit"]])
         #expect(approved.validate(file: file, compilerArguments: arguments).isEmpty)
         let integration = try ExternalPublicExtensionRule(configuration: ["allowed_modules": ["Client"]])
         #expect(integration.validate(file: file, compilerArguments: arguments).isEmpty)
+    }
+
+    private func currentSDKPath() throws -> String {
+        let sdk = Process()
+        let output = Pipe()
+        sdk.executableURL = URL(filePath: "/usr/bin/xcrun")
+        sdk.arguments = ["--show-sdk-path"]
+        sdk.standardOutput = output
+        try sdk.run()
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        sdk.waitUntilExit()
+        try #require(sdk.terminationStatus == 0)
+        return try #require(String(data: data, encoding: .utf8))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func moduleArguments(module: URL, directory: URL) -> [String] {
+        [
+            "-enable-testing",
+            "-emit-module",
+            "-module-name",
+            "ForeignKit",
+            module.path,
+            "-emit-module-path",
+            directory.appending(path: "ForeignKit.swiftmodule").path,
+        ]
+    }
+
+    private func clientArguments(client: URL, directory: URL) -> [String] {
+        [
+            "-typecheck",
+            "-D",
+            "REVIEW_ENABLED",
+            "-module-name",
+            "Client",
+            "-I",
+            directory.path,
+            client.path,
+        ]
     }
     #endif
 }
