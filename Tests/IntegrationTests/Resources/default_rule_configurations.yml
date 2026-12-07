@@ -419,6 +419,12 @@ flatmap_over_map_reduce:
   meta:
     opt-in: true
     correctable: false
+fluent_empty_string_policy:
+  severity: warning
+  equivalent_field_usrs: []
+  meta:
+    opt-in: true
+    correctable: false
 for_where:
   severity: warning
   allow_for_as_filter: false

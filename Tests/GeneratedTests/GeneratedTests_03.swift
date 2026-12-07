@@ -202,9 +202,9 @@ struct FlatMapOverMapReduceRuleGeneratedTests {
 }
 
 @Suite(.rulesRegistered)
-struct ForWhereRuleGeneratedTests {
+struct FluentEmptyStringPolicyRuleGeneratedTests {
     @Test
     func withDefaultConfiguration() {
-        verifyRule(ForWhereRule.description)
+        verifyRule(FluentEmptyStringPolicyRule.description)
     }
 }
