@@ -49,9 +49,12 @@ struct DynamicJavaScriptEvaluationRuleTests {
         let sdkData = output.fileHandleForReading.readDataToEndOfFile()
         sdk.waitUntilExit()
         try #require(sdk.terminationStatus == 0)
-        let sdkPath = try #require(String(data: sdkData, encoding: .utf8)).trimmingCharacters(in: .whitespacesAndNewlines)
-        let arguments = ["-module-name", "Client", "-sdk", sdkPath, "-module-cache-path",
-                         directory.appending(path: "ModuleCache").path, path.path]
+        let sdkPath = try #require(String(data: sdkData, encoding: .utf8))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let arguments = [
+            "-module-name", "Client", "-sdk", sdkPath, "-module-cache-path",
+            directory.appending(path: "ModuleCache").path, path.path,
+        ]
         func sourceUSR(_ marker: String) throws -> String {
             let range = try #require(source.range(of: marker))
             let offset = source[..<range.upperBound].utf8.count
@@ -60,9 +63,9 @@ struct DynamicJavaScriptEvaluationRuleTests {
             ).sendIfNotDisabled()
             return try #require(info["key.usr"] as? String)
         }
-        let js = try sourceUSR("/*JS*/")
+        let javaScript = try sourceUSR("/*JS*/")
         let web = try sourceUSR("/*WK*/")
-        let rule = try DynamicJavaScriptEvaluationRule(configuration: ["source_parameter_usrs": [js, web]])
+        let rule = try DynamicJavaScriptEvaluationRule(configuration: ["source_parameter_usrs": [javaScript, web]])
         let file = try #require(SwiftLintFile(path: path, isTestFile: true))
         let violations = rule.validate(file: file, compilerArguments: arguments)
         #expect(violations.count == 6)
