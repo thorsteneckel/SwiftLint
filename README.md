@@ -689,7 +689,9 @@ providers. The list defaults to empty and asserts provenance. The rule checks
 direct arguments and direct interpolations in supported Citadel SSH command
 methods. Immutable local aliases and direct single-statement local wrappers
 with one String parameter are followed when their declarations resolve.
-Only direct wrapper call statements and return expressions are followed.
+Only direct call statements, return expressions and simple `let` initializers
+containing a direct call are followed. Calls in closures, syntactically dead
+branches and statements after a prior return or throw are skipped.
 Calls nested in other expressions, other wrappers, transformations, and quoting
 helpers are not followed.
 Unreported code is not necessarily safe. No correction is offered.
