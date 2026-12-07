@@ -1,9 +1,9 @@
 import Foundation
 import SourceKittenFramework
 import SwiftLintCore
-import TestHelpers
 import SwiftParser
 import SwiftSyntax
+import TestHelpers
 import Testing
 
 @testable import SwiftLintBuiltInRules
@@ -46,31 +46,48 @@ struct LoggerIdentityRuleTests {
         ).sendIfNotDisabled()
         let usr = try #require(response["key.usr"] as? String)
         var rule = LoggerIdentityRule()
-        try rule.configuration.apply(configuration: ["target_modules": ["PolicyDemo"],
-                                                       "allowed_subsystems": ["com.example"],
-                                                       "allowed_categories": ["network"],
-                                                       "approved_factory_usrs": [usr]])
+        try rule.configuration.apply(configuration: [
+            "target_modules": ["PolicyDemo"],
+            "allowed_subsystems": ["com.example"],
+            "allowed_categories": ["network"],
+            "approved_factory_usrs": [usr],
+        ])
         let findings = rule.validate(file: file, compilerArguments: arguments)
         #expect(findings.map(\.location.line) == [3, 6, 8, 10, 11, 12, 13])
-        #expect(rule.validate(file: file, compilerArguments: ["-sdk", sdkPath(), "-module-name", "Other", url.path]).isEmpty)
+        let otherArguments = ["-sdk", sdkPath(), "-module-name", "Other", url.path]
+        #expect(rule.validate(file: file, compilerArguments: otherArguments).isEmpty)
         var noFactoryExemption = LoggerIdentityRule()
-        try noFactoryExemption.configuration.apply(configuration: ["target_modules": ["PolicyDemo"],
-            "allowed_subsystems": ["com.example"], "allowed_categories": ["network"]])
-        #expect(noFactoryExemption.validate(file: file, compilerArguments: arguments).map(\.location.line).filter { $0 == 3 }.count == 2)
+        try noFactoryExemption.configuration.apply(configuration: [
+            "target_modules": ["PolicyDemo"],
+            "allowed_subsystems": ["com.example"],
+            "allowed_categories": ["network"],
+        ])
+        let factoryFindings = noFactoryExemption.validate(file: file, compilerArguments: arguments)
+        #expect(factoryFindings.map(\.location.line).filter { $0 == 3 }.count == 2)
         #expect(LoggerIdentityRule().validate(file: file, compilerArguments: arguments).isEmpty)
     }
     #endif
 
-    @Test(arguments: ["Logger()", "Logger(subsystem: \"example\", category: \"db\")", "os.Logger()", "Logger.init()", "os.Logger.init()",
-                      "Logger(subsystem: \"\", category: \"db\")"])
+    @Test(arguments: [
+        "Logger()",
+        "Logger(subsystem: \"example\", category: \"db\")",
+        "os.Logger()",
+        "Logger.init()",
+        "os.Logger.init()",
+        "Logger(subsystem: \"\", category: \"db\")",
+    ])
     func visitsStaticConstructors(source: String) {
         let visitor = LoggerIdentityVisitor(viewMode: .sourceAccurate)
         visitor.walk(Parser.parse(source: source))
         #expect(visitor.candidates.count == 1)
     }
 
-    @Test(arguments: ["Logger(subsystem: id, category: \"db\")", "Logger(subsystem: \"\\(id)\", category: \"db\")",
-                      "makeLogger()", "injectedLogger"])
+    @Test(arguments: [
+        "Logger(subsystem: id, category: \"db\")",
+        "Logger(subsystem: \"\\(id)\", category: \"db\")",
+        "makeLogger()",
+        "injectedLogger",
+    ])
     func ignoresDynamicOrInjectedValues(source: String) {
         let visitor = LoggerIdentityVisitor(viewMode: .sourceAccurate)
         visitor.walk(Parser.parse(source: source))
